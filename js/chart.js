@@ -240,6 +240,7 @@
         const d = new Date(this.bars[i].t), pd = i > 0 ? new Date(this.bars[i - 1].t) : null;
         let lbl = null;
         if (intra) { if (!pd || d.getDate() !== pd.getDate()) lbl = d.getDate() + ' ' + MON[d.getMonth()]; else if (i % every === 0) lbl = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+        else if (step > 864e5 * 25) { if (!pd || d.getFullYear() !== pd.getFullYear()) lbl = String(d.getFullYear()); else if (span <= 40 && step < 864e5 * 80) lbl = MON[d.getMonth()]; } // monthly and longer bars
         else if (span > 500) { if (pd && d.getFullYear() !== pd.getFullYear()) lbl = String(d.getFullYear()); }
         else if (span > 60) { if (pd && d.getMonth() !== pd.getMonth()) lbl = d.getMonth() === 0 ? String(d.getFullYear()) : MON[d.getMonth()]; }
         else if (i % every === 0) lbl = d.getDate() + ' ' + MON[d.getMonth()];

@@ -13,7 +13,7 @@
     get lists() { return store.get('lists', DEFAULT_LISTS); }, set lists(v) { store.set('lists', v); },
     get listId() { return store.get('listId', 'main'); }, set listId(v) { store.set('listId', v); },
     get sym() { return store.get('sym', DEFAULT_LISTS[0].items[0]); }, set sym(v) { store.set('sym', v); },
-    get tf() { return store.get('tf', '1d'); }, set tf(v) { store.set('tf', v); },
+    get tf() { const v = store.get('tf', '1d'); return G.Data.TF[v] ? v : '1d'; }, set tf(v) { store.set('tf', v); },
     get studies() { return store.get('studies', DEFAULT_STUDIES); }, set studies(v) { store.set('studies', v); },
     get ctype() { return store.get('ctype', 'candle'); }, set ctype(v) { store.set('ctype', v); },
     get log() { return store.get('log', false); }, set log(v) { store.set('log', v); },
@@ -70,8 +70,11 @@
 
   function buildToolbar() {
     const tb = ui.toolbar; tb.replaceChildren();
-    const tfs = h('div', { class: 'seg', role: 'group', 'aria-label': 'Timeframe' });
-    Object.entries(D.TF).forEach(([k, v]) => tfs.append(h('button', { 'aria-pressed': String(st.tf === k), onclick: () => { st.tf = k; [...tfs.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === v.label))); load(st.sym); } }, v.label)));
+    // Timeframe dropdown, 5 minutes to 6 months, grouped by unit
+    const groups = new Map(); Object.entries(D.TF).forEach(([k, v]) => { if (!groups.has(v.group)) groups.set(v.group, []); groups.get(v.group).push([k, v]); });
+    const tfSel = h('select', { 'aria-label': 'Time interval', title: 'Time interval (one candle =)', onchange: e => { st.tf = e.target.value; load(st.sym); } },
+      [...groups].map(([g, list]) => h('optgroup', { label: g }, list.map(([k, v]) => h('option', { value: k, selected: st.tf === k }, v.name)))));
+    const tfs = h('label', { class: 'tf-select' }, icon('clock', 16), tfSel);
     const types = h('div', { class: 'seg', role: 'group', 'aria-label': 'Chart type' });
     [['candle', 'Candles'], ['hollow', 'Hollow'], ['ohlc', 'Bars'], ['line', 'Line'], ['area', 'Area']].forEach(([k, l]) => types.append(h('button', { 'aria-pressed': String(st.ctype === k), onclick: () => { st.ctype = k; ui.chart.setOption('hollow', k === 'hollow'); ui.chart.setType(k === 'hollow' ? 'candle' : k); [...types.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === l))); } }, l)));
     ui.chart.setOption('hollow', st.ctype === 'hollow'); ui.chart.setType(st.ctype === 'hollow' ? 'candle' : st.ctype);

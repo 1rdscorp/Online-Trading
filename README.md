@@ -40,7 +40,7 @@ The lessons paraphrase and summarise the books; they do not reproduce them. A fe
 - *Quiz review*: rounds of 10 questions, with the ones you missed earlier asked first.
 
 **Markets**: a charting terminal.
-- Charts: candles, hollow candles, OHLC bars, line or area; 15m to 1W timeframes; zoom and pan by wheel, drag or pinch; log scale.
+- Charts: candles, hollow candles, OHLC bars, line or area; a time-interval dropdown from 5 minutes to 6 months (5m, 15m, 30m, 1H, 2H, 4H, 1D, 1W, 1M, 3M, 6M); zoom and pan by wheel, drag or pinch; log scale.
 - Indicators: SMA, EMA, WMA, MA ribbon, golden/death cross, Bollinger Bands with %b and BandWidth, Keltner, Donchian, Ichimoku, Parabolic SAR, VWAP, MIDAS (anchored VWAP), automatic Elliott wave count, Fibonacci retracements and extensions, auto support/resistance, ZigZag, pivots, RSI, MACD, Stochastic, Williams %R, CCI, ROC, ADX/DMI, ATR, OBV, MFI, A/D line and Value Charts. Click a chip to change its parameters.
 - Drawing tools: trend line, ray, horizontal line, Fibonacci, Elliott 0-5 ABC (points snap to highs and lows) and measure. Drawings are saved per symbol and timeframe.
 - An analysis panel scores trend, momentum, volatility and volume readings, and links each one to the lesson that explains it.

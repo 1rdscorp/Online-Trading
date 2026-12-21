@@ -140,7 +140,7 @@
     if (m.hist[n] != null) add('Momentum', 'MACD histogram', m.hist[n].toFixed(3), m.hist[n] > 0 ? 'up' : 'down', m.hist[n] > (m.hist[n - 1] || 0) ? 'Momentum improving' : 'Momentum fading');
     if (bb.pctB[n] != null) add('Volatility', 'Bollinger %b', bb.pctB[n].toFixed(2), 'flat', bb.pctB[n] > 1 ? 'Closed above the upper band' : bb.pctB[n] < 0 ? 'Closed below the lower band' : 'Inside the bands');
     if (bb.bw[n] != null) { const bw = bb.bw.filter(v => v != null).slice(-125), mn = Math.min(...bw); add('Volatility', 'BandWidth', (bb.bw[n] * 100).toFixed(1) + '%', 'flat', bb.bw[n] <= mn * 1.05 ? 'Squeeze: 6-month low volatility' : 'Normal'); }
-    if (at) add('Volatility', 'ATR(14)', G.PriceChart.fmtP(at) + ` (${(at / px * 100).toFixed(1)}%)`, 'flat', 'Typical daily range; a 2×ATR stop sits at ' + G.PriceChart.fmtP(px - 2 * at));
+    if (at) add('Volatility', 'ATR(14)', G.PriceChart.fmtP(at) + ` (${(at / px * 100).toFixed(1)}%)`, 'flat', 'Typical range per bar; a 2×ATR stop sits at ' + G.PriceChart.fmtP(px - 2 * at));
     const hi52 = T.highest(bars, 252), lo52 = T.lowest(bars, 252);
     add('Range', 'Position in range', `${(((px - lo52) / (hi52 - lo52 || 1)) * 100).toFixed(0)}%`, 'flat', `Low ${G.PriceChart.fmtP(lo52)} — High ${G.PriceChart.fmtP(hi52)} (last ${Math.min(252, bars.length)} bars)`);
     return { items: out, score, max: out.filter(x => x.tone !== 'flat').length };

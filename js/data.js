@@ -7,13 +7,40 @@
 (function (G) {
   'use strict';
   const { store } = G.U;
+  /* Timeframes. binance/td/av = native interval at each provider; agg = combine smaller bars into this size;
+     cb = Coinbase granularity (seconds) + number of 300-candle requests to make. */
+  const MO = 2629746e3; // average month in ms
   const TF = {
-    '15m': { label: '15m', binance: '15m', cb: 900, td: '15min', ms: 9e5, intraday: true },
-    '1h': { label: '1H', binance: '1h', cb: 3600, td: '1h', ms: 36e5, intraday: true },
-    '4h': { label: '4H', binance: '4h', cb: 21600, td: '4h', ms: 144e5, intraday: true },
-    '1d': { label: '1D', binance: '1d', cb: 86400, td: '1day', ms: 864e5 },
-    '1w': { label: '1W', binance: '1w', cb: 86400, td: '1week', ms: 6048e5 }
+    '5m':  { label: '5m',  name: '5 minutes',  group: 'Minutes', binance: '5m',  cb: { g: 300, n: 2 },  td: '5min',   ms: 3e5,   intraday: true },
+    '15m': { label: '15m', name: '15 minutes', group: 'Minutes', binance: '15m', cb: { g: 900, n: 2 },  td: '15min',  ms: 9e5,   intraday: true },
+    '30m': { label: '30m', name: '30 minutes', group: 'Minutes', binance: '30m', cb: { g: 900, n: 3, agg: true }, td: '30min', ms: 18e5, intraday: true },
+    '1h':  { label: '1H',  name: '1 hour',     group: 'Hours',   binance: '1h',  cb: { g: 3600, n: 2 }, td: '1h',     ms: 36e5,  intraday: true },
+    '2h':  { label: '2H',  name: '2 hours',    group: 'Hours',   binance: '2h',  cb: { g: 3600, n: 4, agg: true }, td: '2h', ms: 72e5, intraday: true },
+    '4h':  { label: '4H',  name: '4 hours',    group: 'Hours',   binance: '4h',  cb: { g: 3600, n: 6, agg: true }, td: '4h', ms: 144e5, intraday: true },
+    '1d':  { label: '1D',  name: '1 day',      group: 'Days and weeks', binance: '1d', cb: { g: 86400, n: 2 }, td: '1day', av: 'd', ms: 864e5 },
+    '1w':  { label: '1W',  name: '1 week',     group: 'Days and weeks', binance: '1w', cb: { g: 86400, n: 5, agg: true }, td: '1week', av: 'w', ms: 6048e5 },
+    '1mo': { label: '1M',  name: '1 month',    group: 'Months',  binance: '1M',  cb: { g: 86400, n: 12, agg: true }, td: '1month', av: 'm', ms: MO },
+    '3mo': { label: '3M',  name: '3 months',   group: 'Months',  binance: '1M', agg: true, cb: { g: 86400, n: 12, agg: true }, td: '1month', tdAgg: true, av: 'm', ms: 3 * MO },
+    '6mo': { label: '6M',  name: '6 months',   group: 'Months',  binance: '1M', agg: true, cb: { g: 86400, n: 12, agg: true }, td: '1month', tdAgg: true, av: 'm', ms: 6 * MO }
   };
+  /* Combine bars into the buckets of timeframe tf (calendar weeks/months/quarters/half-years in UTC). */
+  function bucketOf(t, tf) {
+    const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth();
+    if (tf === '1w') return Math.floor((t / 864e5 + 3) / 7);
+    if (tf === '1mo') return y * 12 + m;
+    if (tf === '3mo') return y * 4 + Math.floor(m / 3);
+    if (tf === '6mo') return y * 2 + Math.floor(m / 6);
+    return Math.floor(t / TF[tf].ms);
+  }
+  function aggregate(bars, tf) {
+    const out = []; let cur = null;
+    for (const b of bars) {
+      const k = bucketOf(b.t, tf);
+      if (!cur || cur.k !== k) { cur = { k, t: b.t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v }; out.push(cur); }
+      else { cur.h = Math.max(cur.h, b.h); cur.l = Math.min(cur.l, b.l); cur.c = b.c; cur.v += b.v; }
+    }
+    return out.map(({ k, ...b }) => b);
+  }
   const settings = () => store.get('settings', {});
   const saveSettings = s => store.set('settings', s);
   const cache = new Map();
@@ -42,34 +69,38 @@
   async function binanceCandles(base, tf, limit = 1000) {
     const r = await getJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${base}USDT&interval=${TF[tf].binance}&limit=${limit}`);
     if (!Array.isArray(r) || !r.length) throw new Error('no data');
-    return { bars: r.map(k => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] })), source: 'Binance public market data (' + base + '/USDT)' };
+    let bars = r.map(k => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }));
+    if (TF[tf].agg) bars = aggregate(bars, tf);
+    return { bars, source: 'Binance public market data (' + base + '/USDT)' };
   }
   async function coinbaseCandles(base, tf) {
-    const g = TF[tf].cb, now = Date.now(), jobs = [], n = tf === '1w' ? 4 : 2;
+    const { g, n, agg } = TF[tf].cb, now = Date.now(), jobs = [];
     for (let k = 0; k < n; k++) { const e = now - k * 300 * g * 1000, s = e - 300 * g * 1000; jobs.push(getJSON(`https://api.exchange.coinbase.com/products/${base}-USD/candles?granularity=${g}&start=${new Date(s).toISOString()}&end=${new Date(e).toISOString()}`).catch(() => [])); }
     const all = (await Promise.all(jobs)).flat();
     if (!all.length) throw new Error('no data');
     const m = new Map(); all.forEach(k => m.set(k[0], { t: k[0] * 1000, l: +k[1], h: +k[2], o: +k[3], c: +k[4], v: +k[5] }));
     let bars = [...m.values()].sort((a, b) => a.t - b.t);
-    if (tf === '1w') bars = weekly(bars);
+    if (agg) bars = aggregate(bars, tf);
     return { bars, source: 'Coinbase Exchange (' + base + '-USD)' };
   }
-  function weekly(bars) { const out = []; let cur = null; for (const b of bars) { const d = new Date(b.t), wk = Math.floor((b.t / 864e5 + 3) / 7); if (!cur || cur.wk !== wk) { cur = { wk, t: b.t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v }; out.push(cur); } else { cur.h = Math.max(cur.h, b.h); cur.l = Math.min(cur.l, b.l); cur.c = b.c; cur.v += b.v; } } return out.map(({ wk, ...b }) => b); }
 
   /* ---------- stocks ---------- */
   async function twelveCandles(symbol, tf, key) {
     const r = await getJSON(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(symbol)}&interval=${TF[tf].td}&outputsize=${TF[tf].intraday ? 800 : 1500}&order=asc&apikey=${key}`);
     if (r.status === 'error' || !r.values) { const e = new Error(r.message || 'Twelve Data error'); e.code = r.code; throw e; }
-    return { bars: r.values.map(v => ({ t: parseT(v.datetime), o: +v.open, h: +v.high, l: +v.low, c: +v.close, v: +(v.volume || 0) })), source: 'Twelve Data' + (key === 'demo' ? ' (demo key)' : ''), name: r.meta && r.meta.symbol, exchange: r.meta && r.meta.exchange, currency: r.meta && r.meta.currency };
+    let bars = r.values.map(v => ({ t: parseT(v.datetime), o: +v.open, h: +v.high, l: +v.low, c: +v.close, v: +(v.volume || 0) }));
+    if (TF[tf].tdAgg) bars = aggregate(bars, tf);
+    return { bars, source: 'Twelve Data' + (key === 'demo' ? ' (demo key)' : ''), name: r.meta && r.meta.symbol, exchange: r.meta && r.meta.exchange, currency: r.meta && r.meta.currency };
   }
   function parseT(s) { return s.length <= 10 ? Date.parse(s + 'T00:00:00Z') : Date.parse(s.replace(' ', 'T') + 'Z'); }
   async function alphaCandles(symbol, tf, key) {
-    if (TF[tf].intraday) throw new Error('Alpha Vantage free plan: daily/weekly only');
-    const fn = tf === '1w' ? 'TIME_SERIES_WEEKLY' : 'TIME_SERIES_DAILY';
+    if (TF[tf].intraday) throw new Error('Alpha Vantage free plan: daily, weekly and monthly only');
+    const fn = { d: 'TIME_SERIES_DAILY', w: 'TIME_SERIES_WEEKLY', m: 'TIME_SERIES_MONTHLY' }[TF[tf].av];
     const r = await getJSON(`https://www.alphavantage.co/query?function=${fn}&symbol=${encodeURIComponent(symbol)}&outputsize=compact&apikey=${key}`);
-    const ser = r['Time Series (Daily)'] || r['Weekly Time Series'];
+    const ser = r['Time Series (Daily)'] || r['Weekly Time Series'] || r['Monthly Time Series'];
     if (!ser) throw new Error(r.Note || r.Information || r['Error Message'] || 'Alpha Vantage error');
-    const bars = Object.entries(ser).map(([d, v]) => ({ t: Date.parse(d + 'T00:00:00Z'), o: +v['1. open'], h: +v['2. high'], l: +v['3. low'], c: +v['4. close'], v: +v['5. volume'] })).sort((a, b) => a.t - b.t);
+    let bars = Object.entries(ser).map(([d, v]) => ({ t: Date.parse(d + 'T00:00:00Z'), o: +v['1. open'], h: +v['2. high'], l: +v['3. low'], c: +v['4. close'], v: +v['5. volume'] })).sort((a, b) => a.t - b.t);
+    if (tf === '3mo' || tf === '6mo') bars = aggregate(bars, tf);
     return { bars, source: 'Alpha Vantage' };
   }
   const DEMO_OK = ['AAPL', 'QQQ'];
@@ -79,13 +110,15 @@
     let seed = 0; for (const ch of sym.symbol) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
     const start = sym.type === 'crypto' ? 500 + seed % 40000 : 20 + seed % 400;
     const bars = G.Synth.walk(600, { seed: seed + (tf.length * 7), start, sigma: sym.type === 'crypto' ? 0.03 : 0.016 });
-    const ms = TF[tf].ms, end = Date.now() - (Date.now() % ms);
-    bars.forEach((b, i) => b.t = end - (bars.length - 1 - i) * ms);
+    const months = { '1mo': 1, '3mo': 3, '6mo': 6 }[tf];
+    if (months) { const now = new Date(), y = now.getUTCFullYear(), m = now.getUTCMonth() - (now.getUTCMonth() % months); const n = Math.min(bars.length, Math.round(360 / months)); bars.splice(0, bars.length - n); bars.forEach((b, i) => b.t = Date.UTC(y, m - (n - 1 - i) * months, 1)); }
+    else { const ms = TF[tf].ms, end = Date.now() - (Date.now() % ms); bars.forEach((b, i) => b.t = end - (bars.length - 1 - i) * ms); }
     return { bars, source: 'Simulated data (not real prices)', demo: true };
   }
 
   /* sym: { type: 'crypto'|'stock', symbol, name } */
   async function candles(sym, tf, { force } = {}) {
+    if (!TF[tf]) tf = '1d';
     const key = sym.type + ':' + sym.symbol + ':' + tf, hit = cache.get(key);
     if (hit && !force && Date.now() - hit.at < Math.min(TF[tf].ms, 5 * 6e4)) return hit.data;
     let data, errs = [];

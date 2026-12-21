@@ -250,6 +250,12 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
 .sym-head .chg { font-size: 15px; font-weight: 600; margin-left: 6px; }
 .sym-head .acts { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
 .toolbar { display: flex; gap: 8px; align-items: center; padding: 0 16px 8px; flex-wrap: wrap; }
+.tf-select { position: relative; display: inline-flex; align-items: center; flex: none; color: var(--ink-2); }
+.tf-select svg { position: absolute; left: 10px; pointer-events: none; }
+.tf-select select { appearance: none; -webkit-appearance: none; background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239fb0c4' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r-s); min-height: 34px; padding: 6px 30px 6px 33px; font: inherit; font-size: 14px; cursor: pointer; }
+.tf-select select:hover { border-color: var(--accent); }
+.tf-select select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tf-select option, .tf-select optgroup { background: #141c27; color: var(--ink); }
 .toolbar .sep { width: 1px; height: 24px; background: var(--line-2); }
 .toolbar .tools .seg button { padding: 6px 9px; }
 .studies { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 6px; }
