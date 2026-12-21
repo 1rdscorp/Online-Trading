@@ -1,6 +1,6 @@
 /* Canvas price chart: candles/line/bars, overlays, indicator panes,
    pan & zoom (mouse, wheel, touch), crosshair, and drawing tools
-   (trend line, horizontal line, Fibonacci retracement, Elliott labels, measure). */
+   (registry, rendering and editing live in drawings.js). */
 (function (G) {
   'use strict';
   const DPR = () => Math.max(1, Math.min(3, window.devicePixelRatio || 1));
@@ -8,13 +8,12 @@
   const fmtP = v => { if (v == null || !isFinite(v)) return ''; const a = Math.abs(v); return a >= 1000 ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : a >= 1 ? v.toFixed(2) : a >= 0.01 ? v.toFixed(4) : v.toPrecision(3); };
   const fmtV = v => { const a = Math.abs(v); return a >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : v.toFixed(a < 10 ? 2 : 0); };
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const ELLIOTT_SEQ = ['0', '1', '2', '3', '4', '5', 'A', 'B', 'C'];
-  const FIB_R = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
 
   class PriceChart {
     constructor(el, opts = {}) {
-      this.el = el; this.opts = Object.assign({ type: 'candle', volume: true, axisW: 64, timeH: 22, rightPad: 4, interactive: true, minBars: 12, log: false, intraday: false }, opts);
+      this.el = el; this.opts = Object.assign({ type: 'candle', volume: true, axisW: 64, timeH: 22, rightPad: 4, interactive: true, minBars: 12, log: false, intraday: false, magnet: true }, opts);
       this.bars = []; this.overlays = []; this.panes = []; this.drawings = []; this.tool = null; this.pending = null;
+      this.selId = null; this.hist = []; this.redo = []; this.keepTool = false; this.hideDrawings = false; this.dstyle = { color: '#f2c14e', width: 1.5, dash: 'solid' };
       this.view = { start: 0, end: 0 }; this.hover = null; this.listeners = {};
       this.canvas = document.createElement('canvas'); this.canvas.className = 'pc-canvas'; this.canvas.tabIndex = 0;
       this.canvas.setAttribute('role', 'img'); this.canvas.setAttribute('aria-label', opts.label || 'Price chart');
@@ -26,7 +25,7 @@
     }
     on(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); return this; }
     emit(ev, d) { (this.listeners[ev] || []).forEach(f => f(d)); }
-    destroy() { this.ro.disconnect(); this.canvas.remove(); this.dead = true; }
+    destroy() { this.ro.disconnect(); this.canvas.remove(); if (this.bar) this.bar.remove(); this.dead = true; }
     resize() {
       const r = this.el.getBoundingClientRect(), d = DPR();
       this.w = Math.max(50, r.width); this.h = Math.max(80, r.height);
@@ -44,8 +43,16 @@
     setPanes(p) { this.panes = p || []; this.draw(); }
     setType(t) { this.opts.type = t; this.draw(); }
     setOption(k, v) { this.opts[k] = v; this.draw(); }
-    setTool(t) { this.tool = t; this.pending = null; this.canvas.style.cursor = t ? 'crosshair' : ''; this.draw(); }
-    setDrawings(d) { this.drawings = d || []; this.draw(); }
+    setTool(t) {
+      this.tool = t || null; this.pending = null; this.canvas.style.cursor = t ? 'crosshair' : '';
+      if (t) this.selId = null; if (G.Drawings) G.Drawings.showBar(this);
+      this.emit('tool', this.tool); this.emit('toolprogress', 0); this.draw();
+    }
+    setDrawings(d) {
+      const N = G.Drawings ? G.Drawings.normalize : x => x;
+      this.drawings = (d || []).map(x => N(Object.assign({}, x))).filter(x => x && x.pts && x.pts.length).map(x => Object.assign(x, { id: x.id || Date.now() + Math.random() }));
+      this.selId = null; this.pending = null; this.hist = []; this.redo = []; if (G.Drawings) G.Drawings.showBar(this); this.draw();
+    }
     fit(n) {
       const len = this.bars.length, show = Math.min(len, n || this.opts.fitBars || 160);
       this.view.end = len - 1 + this.opts.rightPad; this.view.start = Math.max(-2, len - show - 0.5);
@@ -75,7 +82,19 @@
       return rng[0] + f * (rng[1] - rng[0]);
     }
     tOf(i) { const b = this.bars; if (!b.length) return 0; if (i >= 0 && i < b.length) return b[Math.round(i)].t; const step = b.length > 1 ? b[b.length - 1].t - b[b.length - 2].t : 864e5; return i < 0 ? b[0].t + i * step : b[b.length - 1].t + (i - b.length + 1) * step; }
-    idxOfT(t) { const b = this.bars; if (!b.length) return 0; let lo = 0, hi = b.length - 1; if (t > b[hi].t) { const step = b.length > 1 ? b[hi].t - b[hi - 1].t : 864e5; return hi + (t - b[hi].t) / step; } if (t < b[0].t) return 0; while (lo < hi) { const m = (lo + hi) >> 1; if (b[m].t < t) lo = m + 1; else hi = m; } return lo; }
+    idxOfT(t) { // fractional bar index of a timestamp; extrapolates beyond both ends so drawings keep their shape
+      const b = this.bars, n = b.length; if (!n) return 0;
+      const step = n > 1 ? b[n - 1].t - b[n - 2].t : 864e5;
+      if (t >= b[n - 1].t) return n - 1 + (t - b[n - 1].t) / step;
+      if (t <= b[0].t) return (t - b[0].t) / (n > 1 ? b[1].t - b[0].t : step);
+      let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (b[m].t < t) lo = m + 1; else hi = m; }
+      return b[lo].t === t ? lo : lo - 1 + (t - b[lo - 1].t) / (b[lo].t - b[lo - 1].t);
+    }
+    tAt(i) { // timestamp at a fractional bar index
+      const b = this.bars, n = b.length; if (!n) return 0;
+      if (i >= 0 && i <= n - 1) { const f = Math.floor(i); return f >= n - 1 ? b[n - 1].t : b[f].t + (b[f + 1].t - b[f].t) * (i - f); }
+      return this.tOf(i);
+    }
     /* ---------- drawing ---------- */
     colors() {
       const e = this.el; return {
@@ -267,31 +286,9 @@
       ctx.fillStyle = color; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - w / 2, y - 9, w, 18, 9); else ctx.rect(x - w / 2, y - 9, w, 18); ctx.fill();
       ctx.fillStyle = '#0b1118'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y + 0.5); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     }
-    /* ---------- user drawings (stored in time/price so they survive reloads) ---------- */
-    drawDrawings(C) {
-      const ctx = this.ctx, all = this.drawings.slice(); if (this.pending && this.pending.preview) all.push(this.pending.preview);
-      const col = d => d.color || '#f2c14e';
-      for (const d of all) {
-        const P = q => [this.xOf(this.idxOfT(q.t)), this.yOf(q.p)];
-        ctx.lineWidth = 1.6; ctx.strokeStyle = col(d); ctx.fillStyle = col(d);
-        if (d.kind === 'trend' || d.kind === 'ray' || d.kind === 'measure') {
-          const [x1, y1] = P(d.a), [x2, y2] = P(d.b); ctx.beginPath(); ctx.moveTo(x1, y1);
-          if (d.kind === 'ray' && x2 !== x1) { const k = (y2 - y1) / (x2 - x1); ctx.lineTo(this.L.W, y1 + k * (this.L.W - x1)); } else ctx.lineTo(x2, y2);
-          ctx.stroke(); [[x1, y1], [x2, y2]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); });
-          if (d.kind === 'measure') { const ch = d.b.p - d.a.p, pct = ch / d.a.p * 100, n = Math.round(this.idxOfT(d.b.t) - this.idxOfT(d.a.t)); ctx.fillStyle = (ch >= 0 ? C.up : C.down) + '22'; ctx.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); this.bubble(`${ch >= 0 ? '+' : ''}${fmtP(ch)} (${pct.toFixed(2)}%) · ${n} bars`, (x1 + x2) / 2, Math.min(y1, y2) - 12, ch >= 0 ? C.up : C.down); }
-        } else if (d.kind === 'hline') { const y = this.yOf(d.a.p); ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(this.L.W, y); ctx.stroke(); ctx.setLineDash([]); this.tag(fmtP(d.a.p), this.L.W - 6, y - 4, col(d), 'right'); }
-        else if (d.kind === 'fib') {
-          const [x1, y1] = P(d.a), [x2] = P(d.b), xl = Math.min(x1, x2), xr = Math.max(this.L.W, Math.max(x1, x2));
-          FIB_R.forEach(r => { const p = d.b.p - (d.b.p - d.a.p) * r, y = this.yOf(p); ctx.strokeStyle = r === 0.618 || r === 0.382 ? '#f2c14e' : '#8fb3d9'; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.moveTo(xl, y); ctx.lineTo(xr, y); ctx.stroke(); ctx.globalAlpha = 1; this.tag(`${(r * 100).toFixed(1)}%  ${fmtP(p)}`, xl + 4, y - 3, ctx.strokeStyle, 'left'); });
-          ctx.strokeStyle = col(d); ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, this.yOf(d.b.p)); ctx.stroke(); ctx.setLineDash([]);
-        } else if (d.kind === 'elliott') {
-          const pts = d.points.map(P); ctx.strokeStyle = col(d); ctx.beginPath(); pts.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
-          d.points.forEach((q, k) => { const [x, y] = pts[k], prev = d.points[k - 1], next = d.points[k + 1]; const isHigh = (prev ? q.p >= prev.p : next ? q.p >= next.p : true); this.bubble(ELLIOTT_SEQ[k] || '?', x, y + (isHigh ? -14 : 14), col(d)); });
-        } else if (d.kind === 'text') { const [x, y] = P(d.a); this.bubble(d.text, x, y, col(d)); }
-      }
-    }
+    drawDrawings() { if (G.Drawings) G.Drawings.render(this); }
     snap(i, y) { // magnet to the nearest OHLC value of the bar under the cursor
-      const b = this.bars[Math.max(0, Math.min(this.bars.length - 1, Math.round(i)))]; if (!b) return this.pOf(y);
+      const b = this.bars[Math.max(0, Math.min(this.bars.length - 1, Math.round(i)))]; if (!b || this.opts.magnet === false) return this.pOf(y);
       const p = this.pOf(y), cand = [b.o, b.h, b.l, b.c]; let best = p, bd = Infinity;
       for (const v of cand) { const d = Math.abs(this.yOf(v) - y); if (d < bd) { bd = d; best = v; } }
       return bd < 14 ? best : p;
@@ -304,56 +301,51 @@
     }
     point(e) { const r = this.canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
     bind() {
-      const cv = this.canvas; let drag = null, pinch = null; const touches = new Map();
-      const toolClick = (x, y) => {
-        const i = Math.round(this.iOf(x)), q = { t: this.tOf(i), p: this.snap(i, y) };
-        const t = this.tool;
-        if (t === 'hline') { this.addDrawing({ kind: 'hline', a: q }); return; }
-        if (t === 'text') { const txt = this.opts.textPrompt ? this.opts.textPrompt() : 'Note'; if (txt) this.addDrawing({ kind: 'text', a: q, text: txt }); return; }
-        if (t === 'elliott') {
-          const sw = this.swingSnap(i, y); if (sw) { q.t = this.tOf(sw.i); q.p = sw.p; }
-          if (!this.pending) this.pending = { kind: 'elliott', points: [q] }; else this.pending.points.push(q);
-          this.pending.preview = { kind: 'elliott', points: this.pending.points.slice() };
-          if (this.pending.points.length >= (this.opts.elliottLen || 6)) { const d = { kind: 'elliott', points: this.pending.points }; this.pending = null; this.addDrawing(d); }
-          this.emit('toolprogress', this.pending ? this.pending.points.length : 0); this.draw(); return;
-        }
-        if (!this.pending) { this.pending = { kind: t, a: q }; } else { const d = { kind: t, a: this.pending.a, b: q }; this.pending = null; this.addDrawing(d); }
-        this.draw();
-      };
+      const cv = this.canvas, D = () => G.Drawings; let drag = null, pinch = null; const touches = new Map();
       cv.addEventListener('pointerdown', e => {
         cv.setPointerCapture(e.pointerId); touches.set(e.pointerId, this.point(e));
-        if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.abs(a.x - b.x) || 1, view: Object.assign({}, this.view), cx: (a.x + b.x) / 2 }; drag = null; return; }
-        const p = this.point(e); drag = { x: p.x, y: p.y, view: Object.assign({}, this.view), moved: false, yZoom: p.x > this.L.W };
+        if (touches.size === 2) {
+          const [a, b] = [...touches.values()]; pinch = { d: Math.abs(a.x - b.x) || 1, view: Object.assign({}, this.view), cx: (a.x + b.x) / 2 };
+          if (drag && drag.own && drag.own.mode === 'place' && drag.own.fresh) this.pending = null;
+          drag = null; return;
+        }
+        const p = this.point(e);
+        drag = { x: p.x, y: p.y, view: Object.assign({}, this.view), moved: false, own: D() ? D().down(this, e, p) : false };
+        this.draw();
       });
       cv.addEventListener('pointermove', e => {
         const p = this.point(e);
         if (touches.has(e.pointerId)) touches.set(e.pointerId, p);
         if (pinch && touches.size === 2) { const [a, b] = [...touches.values()]; const d = Math.abs(a.x - b.x) || 1, f = pinch.d / d; this.zoomAt(pinch.cx, f, pinch.view); return; }
         if (drag && (Math.abs(p.x - drag.x) > 3 || Math.abs(p.y - drag.y) > 3)) drag.moved = true;
-        if (drag && drag.moved && !(this.tool && this.pending)) {
+        if (drag && drag.own) D().move(this, e, p, drag.own, drag.moved);
+        else if (drag && drag.moved) {
           const span = drag.view.end - drag.view.start, di = (p.x - drag.x) / this.L.W * span;
           this.view.start = drag.view.start - di; this.view.end = drag.view.end - di; this.clampView();
-        }
+        } else if (!drag && D()) D().hover(this, e, p);
         this.hover = { i: Math.round(this.iOf(Math.min(p.x, this.L.W))), x: p.x, y: p.y };
-        if (this.pending && this.pending.a && this.tool !== 'elliott') { const i = Math.round(this.iOf(p.x)); this.pending.preview = { kind: this.tool, a: this.pending.a, b: { t: this.tOf(i), p: this.snap(i, p.y) } }; }
         this.emit('crosshair', this.hoverInfo()); this.draw();
       });
       const up = e => {
         touches.delete(e.pointerId); if (touches.size < 2) pinch = null;
-        if (drag && !drag.moved) { const p = this.point(e); if (this.tool) toolClick(p.x, p.y); else { const i = Math.round(this.iOf(p.x)); this.emit('click', { i, price: this.pOf(p.y), x: p.x, y: p.y, bar: this.bars[i] }); } }
-        drag = null;
+        if (drag) {
+          const p = this.point(e);
+          if (drag.own) D().up(this, e, p, drag.own, drag.moved);
+          else if (!drag.moved) { const i = Math.round(this.iOf(p.x)); this.emit('click', { i, price: this.pOf(p.y), x: p.x, y: p.y, bar: this.bars[i] }); }
+        }
+        drag = null; this.draw();
       };
       cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
       cv.addEventListener('pointerleave', () => { if (!drag) { this.hover = null; this.emit('crosshair', null); this.draw(); } });
       cv.addEventListener('wheel', e => { e.preventDefault(); const p = this.point(e); const f = Math.exp(e.deltaY * (e.deltaMode ? 0.05 : 0.0016)); if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const span = this.view.end - this.view.start, di = (e.deltaX || e.deltaY) / this.L.W * span * 0.5; this.view.start += di; this.view.end += di; this.clampView(); this.draw(); } else this.zoomAt(p.x, f); }, { passive: false });
-      cv.addEventListener('dblclick', () => this.fit());
+      cv.addEventListener('dblclick', e => { if (D() && D().dblclick(this, this.point(e))) return; if (!this.tool) this.fit(); });
       cv.addEventListener('keydown', e => {
+        if (D() && D().key(this, e)) { e.preventDefault(); return; }
         const span = this.view.end - this.view.start;
         if (e.key === 'ArrowLeft') { this.view.start -= span * 0.1; this.view.end -= span * 0.1; }
         else if (e.key === 'ArrowRight') { this.view.start += span * 0.1; this.view.end += span * 0.1; }
         else if (e.key === '+' || e.key === '=') this.zoomAt(this.L.W / 2, 0.8);
         else if (e.key === '-') this.zoomAt(this.L.W / 2, 1.25);
-        else if (e.key === 'Escape' || e.key === 'Enter') { const pd = this.pending; this.pending = null; if (pd && pd.kind === 'elliott' && pd.points.length >= 2) this.addDrawing({ kind: 'elliott', points: pd.points }); this.emit('toolprogress', 0); this.draw(); }
         else return;
         e.preventDefault(); this.clampView(); this.draw();
       });
@@ -365,9 +357,11 @@
       this.view.start = at - frac * span; this.view.end = this.view.start + span; this.clampView(); this.draw();
     }
     clampView() { const n = this.bars.length, span = this.view.end - this.view.start; if (this.view.end > n - 1 + span * 0.7) { this.view.end = n - 1 + span * 0.7; this.view.start = this.view.end - span; } if (this.view.start < -span * 0.7) { this.view.start = -span * 0.7; this.view.end = this.view.start + span; } }
-    addDrawing(d) { d.id = Date.now() + Math.random(); this.drawings.push(d); this.emit('drawings', this.drawings); this.emit('toolprogress', 0); this.draw(); }
-    undoDrawing() { this.drawings.pop(); this.emit('drawings', this.drawings); this.draw(); }
-    clearDrawings() { this.drawings = []; this.pending = null; this.emit('drawings', this.drawings); this.draw(); }
+    addDrawing(d) { const D = G.Drawings; d = D ? D.normalize(d) : d; if (D) D.commit(this); d.id = Date.now() + Math.random(); this.drawings.push(d); if (D) D.changed(this); else this.draw(); }
+    undoDrawing() { if (G.Drawings) G.Drawings.undo(this); }
+    redoDrawing() { if (G.Drawings) G.Drawings.redo(this); }
+    deleteSelected() { if (G.Drawings && this.selId) G.Drawings.remove(this, this.selId); }
+    clearDrawings() { const D = G.Drawings; this.pending = null; if (!this.drawings.length) { this.draw(); return; } if (D) D.commit(this); this.drawings = []; this.selId = null; if (D) D.changed(this); else this.draw(); }
     hoverInfo() {
       if (!this.hover) return null; const i = Math.max(0, Math.min(this.bars.length - 1, this.hover.i));
       return { i, bar: this.bars[i], prev: this.bars[i - 1] };

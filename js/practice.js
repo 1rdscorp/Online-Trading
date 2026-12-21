@@ -121,7 +121,7 @@
     let bars = [];
     const paint = k => prog.replaceChildren(...['0', '1', '2', '3', '4', '5'].map((l, j) => h('span', { class: j < k ? 'on' : '' }, l)));
     chart.on('toolprogress', k => paint(k));
-    chart.on('drawings', d => { const e = d.find(x => x.kind === 'elliott'); if (!e) return; paint(6); grade(e.points); chart.setTool(null); });
+    chart.on('drawings', d => { const e = d.find(x => x.kind === 'elliott'); if (!e) return; paint(6); grade(e.pts); chart.setTool(null); });
     function newChart() { bars = S.scenario(Math.random() < 0.5 ? 'elliott' : 'elliott', (Math.random() * 1e6) | 0); chart.setData(bars); chart.fit(150); chart.setOverlays([]); chart.clearDrawings(); chart.setTool('elliott'); res.replaceChildren(); paint(0); }
     function grade(pts) {
       const p = pts.map(q => ({ i: chart.idxOfT(q.t), price: q.p })), up = p[1].price > p[0].price;

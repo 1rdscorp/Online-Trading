@@ -264,6 +264,37 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
 .studies .chip .lb { cursor: pointer; }
 .chart-legend { padding: 0 16px 4px; }
 .chart-box { position: relative; flex: 1; min-height: 300px; margin: 0 10px 10px; border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
+/* drawing tools rail + settings bar */
+.chart-row { display: flex; gap: 6px; flex: 1; min-height: 300px; margin: 0 10px 10px; }
+.chart-row .chart-box { margin: 0; min-width: 0; }
+.drail { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 3px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-m); overflow-y: auto; scrollbar-width: none; flex: none; }
+.rgrp { display: flex; align-items: stretch; flex: none; }
+.rb { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); cursor: pointer; flex: none; }
+.rb:hover { background: var(--raised); color: var(--ink); }
+.rb[aria-pressed=true] { background: #1f3a5c; color: #fff; }
+.rb-more { width: 10px; border: 0; background: transparent; padding: 0; cursor: pointer; border-radius: 4px; display: grid; place-items: end center; padding-bottom: 6px; }
+.rb-more span { width: 0; height: 0; border-left: 4px solid transparent; border-top: 4px solid var(--muted); transform: rotate(-45deg); }
+.rb-more:hover { background: var(--raised); } .rb-more:hover span { border-top-color: var(--ink); }
+.rb:focus-visible, .rb-more:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rsep { width: 22px; height: 1px; background: var(--line-2); margin: 4px 0; flex: none; }
+.tool-menu { min-width: 250px; }
+.tool-menu .mi { display: flex; align-items: center; gap: 10px; }
+.tool-menu .mi span { flex: 1; }
+.tool-menu .mi[aria-current=true] { color: #fff; background: #1f3a5c; }
+.tool-menu kbd { font: 500 11px/1 var(--font, inherit); color: var(--muted); border: 1px solid var(--line-2); border-radius: 4px; padding: 3px 5px; }
+.chart-hint { position: absolute; left: 8px; bottom: 30px; z-index: 3; max-width: min(560px, calc(100% - 90px)); padding: 5px 10px; border-radius: 8px; background: rgba(20,28,39,.92); border: 1px solid var(--line-2); color: var(--ink-2); font-size: 12.5px; line-height: 1.4; pointer-events: none; }
+.chart-hint[hidden] { display: none; }
+.dbar { position: absolute; top: 8px; left: 0; right: 0; margin-inline: auto; width: fit-content; z-index: 4; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 80px); padding: 3px 5px; background: rgba(20,28,39,.97); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.dbar[hidden] { display: none; }
+.dbar-name { font-size: 12px; color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.dbar-grp { display: flex; align-items: center; gap: 1px; padding-left: 4px; border-left: 1px solid var(--line); }
+.dbar > .dbar-grp:first-child { border-left: 0; padding-left: 0; }
+.dbar button { min-width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); cursor: pointer; padding: 0 3px; }
+.dbar button:hover { background: var(--raised); color: var(--ink); }
+.dbar button[aria-pressed=true] { background: #1f3a5c; color: #fff; }
+.dbar .sw { min-width: 0; width: 16px; height: 16px; margin: 0 2px; border-radius: 50%; padding: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
+.dbar .sw[aria-pressed=true] { box-shadow: 0 0 0 2px #0e141c, 0 0 0 4px #fff; }
+.dbar .sw:hover { background: inherit; }
 .pc-canvas { position: absolute; inset: 0; display: block; touch-action: none; cursor: crosshair; }
 .banner { margin: 0 10px 8px; padding: 9px 12px; border-radius: var(--r-s); font-size: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px solid; }
 .banner.warn { background: rgba(227,179,65,.09); border-color: rgba(227,179,65,.35); color: #f3dfa6; }
@@ -365,6 +396,10 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
   .mk-right { order: 3; border-left: 0; border-top: 1px solid var(--line); }
   .mk-center { order: 1; }
   .chart-box { height: 62vh; flex: none; }
+  .chart-row { flex-direction: column; flex: none; }
+  .drail { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 3px 4px; }
+  .rsep { width: 1px; height: 22px; margin: 0 4px; }
+  .dbar { max-width: calc(100% - 16px); top: 6px; }
   .wl { max-height: 360px; }
   .pane { overflow: visible; }
   .lesson { grid-template-columns: minmax(0,1fr); }

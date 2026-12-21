@@ -98,6 +98,7 @@
     if (cfg.types) ['candle', 'ohlc', 'line'].forEach(t => tools.append(h('button', { 'aria-pressed': String(t === 'candle'), onclick: e => { chart.setType(t); [...tools.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }, { candle: 'Candles', ohlc: 'Bars', line: 'Line' }[t])));
     if (cfg.tool) {
       const tb = h('button', { 'aria-pressed': 'false', onclick: () => { const on = chart.tool !== cfg.tool; chart.setTool(on ? cfg.tool : null); tb.setAttribute('aria-pressed', String(on)); } }, { trend: 'Draw trend line', fib: 'Draw Fibonacci', elliott: 'Label waves 1-5, A-B-C' }[cfg.tool]);
+      chart.on('tool', t => tb.setAttribute('aria-pressed', String(t === cfg.tool)));
       tools.append(tb, h('button', { onclick: () => chart.clearDrawings() }, 'Clear'));
     }
     if (tools.children.length) head.append(tools);

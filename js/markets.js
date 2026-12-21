@@ -52,11 +52,17 @@
     ui.legend = h('div', { class: 'legend chart-legend' });
     ui.banner = h('div');
     ui.box = h('div', { class: 'chart-box' });
-    center.append(ui.head, ui.toolbar, ui.chips, ui.legend, ui.banner, ui.box);
-    ui.chart = G.Demos.mkChart(ui.box, { type: st.ctype, log: st.log, fitBars: 180, label: 'Price chart', elliottLen: 9, textPrompt: () => { const t = window.__notePrompt || 'Note'; return t; } });
+    ui.rail = h('div', { class: 'drail', role: 'toolbar', 'aria-label': 'Drawing tools', 'aria-orientation': 'vertical' });
+    center.append(ui.head, ui.toolbar, ui.chips, ui.legend, ui.banner, h('div', { class: 'chart-row' }, ui.rail, ui.box));
+    ui.chart = G.Demos.mkChart(ui.box, { type: st.ctype, log: st.log, fitBars: 180, label: 'Price chart', elliottLen: 9, magnet: store.get('magnet', true) });
+    ui.chart.keepTool = store.get('drawKeep', false);
+    ui.toolHint = h('div', { class: 'chart-hint', hidden: true, 'aria-live': 'polite' }); ui.box.append(ui.toolHint);
     ui.chart.on('crosshair', hv => drawLegend(hv));
-    ui.chart.on('drawings', d => store.set('draw.' + keyOf(st.sym) + '.' + st.tf, d.map(({ id, ...x }) => x)));
-    ui.chart.on('toolprogress', n => { if (ui.toolHint) ui.toolHint.textContent = n ? `Point ${n + 1}…` : ''; });
+    // drawings belong to the symbol and show on every interval
+    ui.chart.on('drawings', d => store.set('draw.' + keyOf(st.sym), d.map(({ id, ...x }) => x)));
+    ui.chart.on('tool', t => { syncRail(t); toolHint(t, 0); });
+    ui.chart.on('toolprogress', n => toolHint(ui.chart.tool, n));
+    ui.keys = e => drawKeys(e); document.addEventListener('keydown', ui.keys);
     // right
     ui.tabs = h('div', { class: 'tabs', role: 'tablist' }); ui.pane = h('div', { class: 'pane' });
     right.append(ui.tabs, ui.pane);
@@ -66,7 +72,7 @@
     timers.push(setInterval(() => { if (document.visibilityState === 'visible' && ui && st.sym.type === 'crypto') load(st.sym, { quiet: true, force: true }); }, 20000));
     refreshQuotes();
   }
-  function stop() { timers.forEach(clearInterval); timers = []; ui = null; }
+  function stop() { timers.forEach(clearInterval); timers = []; if (ui && ui.keys) document.removeEventListener('keydown', ui.keys); ui = null; }
 
   function buildToolbar() {
     const tb = ui.toolbar; tb.replaceChildren();
@@ -79,17 +85,78 @@
     [['candle', 'Candles'], ['hollow', 'Hollow'], ['ohlc', 'Bars'], ['line', 'Line'], ['area', 'Area']].forEach(([k, l]) => types.append(h('button', { 'aria-pressed': String(st.ctype === k), onclick: () => { st.ctype = k; ui.chart.setOption('hollow', k === 'hollow'); ui.chart.setType(k === 'hollow' ? 'candle' : k); [...types.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === l))); } }, l)));
     ui.chart.setOption('hollow', st.ctype === 'hollow'); ui.chart.setType(st.ctype === 'hollow' ? 'candle' : st.ctype);
     const ind = h('button', { class: 'btn small', onclick: e => studyMenu(e.currentTarget) }, icon('chart', 16), 'Indicators');
-    const tools = h('div', { class: 'seg tools', role: 'group', 'aria-label': 'Drawing tools' });
-    [['trend', 'Trend line'], ['ray', 'Ray'], ['hline', 'Horizontal'], ['fib', 'Fib'], ['elliott', 'Elliott 0-5 ABC'], ['measure', 'Measure']].forEach(([k, l]) => tools.append(h('button', { 'aria-pressed': 'false', title: l, onclick: e => { const on = ui.chart.tool !== k; ui.chart.setTool(on ? k : null); [...tools.children].forEach(b => b.setAttribute('aria-pressed', 'false')); if (on) e.currentTarget.setAttribute('aria-pressed', 'true'); ui.toolHint.textContent = on ? (k === 'elliott' ? 'Click 0, 1 … 5, A, B, C. Points snap to nearby highs and lows. Press Enter to finish early.' : k === 'hline' ? 'Click a price' : 'Click two points') : ''; } }, l)));
-    ui.toolHint = h('span', { class: 'muted', style: { fontSize: '13px' } });
-    tb.append(tfs, types, ind, h('span', { class: 'sep' }), tools,
-      h('button', { class: 'btn small ghost', title: 'Undo last drawing', onclick: () => ui.chart.undoDrawing() }, 'Undo'),
-      h('button', { class: 'btn small ghost', title: 'Remove all drawings on this chart', onclick: () => ui.chart.clearDrawings() }, icon('trash', 16)),
-      h('span', { class: 'sep' }),
+    buildRail();
+    tb.append(tfs, types, ind, h('span', { class: 'sep' }),
       h('button', { class: 'btn small ghost', 'aria-pressed': String(st.log), title: 'Logarithmic price scale', onclick: e => { st.log = !st.log; e.currentTarget.setAttribute('aria-pressed', String(st.log)); ui.chart.setOption('log', st.log); } }, 'Log'),
       h('button', { class: 'btn small ghost', title: 'Fit chart', onclick: () => ui.chart.fit() }, 'Fit'),
-      h('button', { class: 'btn small ghost', title: 'Reload prices', onclick: () => load(st.sym, { force: true }) }, icon('refresh', 16)),
-      ui.toolHint);
+      h('button', { class: 'btn small ghost', title: 'Reload prices', onclick: () => load(st.sym, { force: true }) }, icon('refresh', 16)));
+  }
+  /* ---------- drawing tools rail ---------- */
+  function loadDrawings(sym) {
+    const k = 'draw.' + keyOf(sym); let d = store.get(k, null);
+    if (d == null) { // drawings used to be saved per interval: merge them once
+      d = []; try { Object.keys(localStorage).filter(x => x.startsWith('tl.' + k + '.')).forEach(x => { d = d.concat(JSON.parse(localStorage.getItem(x)) || []); }); } catch (e) { }
+      if (d.length) store.set(k, d);
+    }
+    return d;
+  }
+  function toolHint(t, n) {
+    if (!ui || !ui.toolHint) return; const T = G.Drawings.TOOLS[t];
+    ui.toolHint.textContent = !T ? '' : T.name + ': ' + T.hint + (n && T.n > 1 ? `  (point ${n + 1} of ${t === 'elliott' ? '6–9' : T.n})` : '') + '  Esc cancels.';
+    ui.toolHint.hidden = !T;
+  }
+  function railBtn(title, ic, onclick, extra) { return h('button', Object.assign({ type: 'button', class: 'rb', title, 'aria-label': title, onclick }, extra), icon(ic, 18)); }
+  function buildRail() {
+    const R = ui.rail, DR = G.Drawings, last = store.get('drawLast', {}); R.replaceChildren(); ui.railBtns = [];
+    const cur = railBtn('Cursor: select, move and edit drawings (Esc)', 'cursor', () => ui.chart.setTool(null), { 'aria-pressed': 'true', 'data-tool': '' });
+    R.append(cur); ui.railBtns.push(cur);
+    DR.GROUPS.forEach(([g, gname]) => {
+      const list = Object.keys(DR.TOOLS).filter(k => DR.TOOLS[k].group === g), k0 = list.includes(last[g]) ? last[g] : list[0];
+      const main = railBtn(DR.TOOLS[k0].name, 'd-' + k0, () => pickTool(main.dataset.tool), { 'aria-pressed': 'false', 'data-tool': k0 });
+      main.addEventListener('contextmenu', e => { e.preventDefault(); toolMenu(main, g, gname); });
+      const more = h('button', { type: 'button', class: 'rb-more', title: gname, 'aria-label': 'More ' + gname.toLowerCase(), 'aria-haspopup': 'menu', onclick: () => toolMenu(main, g, gname) }, h('span', { 'aria-hidden': 'true' }));
+      R.append(h('div', { class: 'rgrp' }, main, more)); ui.railBtns.push(main);
+    });
+    const tog = (title, ic, on, fn) => { const b = railBtn(title, ic, () => { const v = fn(); b.setAttribute('aria-pressed', String(v)); }, { 'aria-pressed': String(on) }); return b; };
+    const hide = railBtn('Hide all drawings', 'eye', () => { ui.chart.hideDrawings = !ui.chart.hideDrawings; hide.setAttribute('aria-pressed', String(ui.chart.hideDrawings)); hide.replaceChildren(icon(ui.chart.hideDrawings ? 'eyeoff' : 'eye', 18)); hide.title = ui.chart.hideDrawings ? 'Show drawings' : 'Hide all drawings'; ui.chart.selId = null; DR.showBar(ui.chart); ui.chart.draw(); }, { 'aria-pressed': 'false' });
+    R.append(h('span', { class: 'rsep' }),
+      tog('Magnet: snap points to open, high, low and close', 'magnet', ui.chart.opts.magnet !== false, () => { const v = ui.chart.opts.magnet === false; ui.chart.opts.magnet = v; store.set('magnet', v); return v; }),
+      tog('Keep drawing: stay in the tool after each drawing', 'pencil', ui.chart.keepTool, () => { ui.chart.keepTool = !ui.chart.keepTool; store.set('drawKeep', ui.chart.keepTool); return ui.chart.keepTool; }),
+      hide,
+      h('span', { class: 'rsep' }),
+      railBtn('Undo (Ctrl+Z)', 'undo', () => ui.chart.undoDrawing()),
+      railBtn('Redo (Ctrl+Shift+Z)', 'redo', () => ui.chart.redoDrawing()),
+      railBtn('Remove all drawings on this symbol', 'trash', () => { if (!ui.chart.drawings.length) return; ui.chart.clearDrawings(); toast('Drawings removed. Undo (Ctrl+Z) brings them back.'); }));
+  }
+  function pickTool(k) { if (!ui) return; ui.chart.setTool(ui.chart.tool === k ? null : k); ui.chart.canvas.focus({ preventScroll: true }); }
+  function syncRail(t) {
+    if (!ui || !ui.railBtns) return;
+    ui.railBtns.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.tool || null) === (t || null))));
+  }
+  function toolMenu(main, g, gname) {
+    document.querySelectorAll('.menu').forEach(m => m.remove());
+    const DR = G.Drawings, r = main.getBoundingClientRect(), narrow = innerWidth < 1000;
+    const menu = h('div', { class: 'menu tool-menu', role: 'menu', 'aria-label': gname, style: narrow ? { left: Math.max(8, Math.min(r.left, innerWidth - 280)) + 'px', top: (r.bottom + 6 + scrollY) + 'px' } : { left: (r.right + 22) + 'px', top: (r.top + scrollY) + 'px' } }, h('h5', null, gname));
+    Object.keys(DR.TOOLS).filter(k => DR.TOOLS[k].group === g).forEach(k => menu.append(h('button', { class: 'mi', role: 'menuitem', 'aria-current': String(ui.chart.tool === k), onclick: () => {
+      const last = store.get('drawLast', {}); last[g] = k; store.set('drawLast', last);
+      main.dataset.tool = k; main.title = DR.TOOLS[k].name; main.setAttribute('aria-label', DR.TOOLS[k].name); main.replaceChildren(icon('d-' + k, 18));
+      menu.remove(); ui.chart.setTool(k); ui.chart.canvas.focus({ preventScroll: true });
+    } }, icon('d-' + k, 18), h('span', null, DR.TOOLS[k].name), DR.TOOLS[k].key ? h('kbd', null, 'Alt+' + DR.TOOLS[k].key.toUpperCase()) : null)));
+    document.body.append(menu);
+    const fr = menu.getBoundingClientRect(); if (fr.bottom > innerHeight - 8) menu.style.top = Math.max(8 + scrollY, innerHeight - fr.height - 8 + scrollY) + 'px';
+    menu.querySelector('.mi').focus();
+    setTimeout(() => document.addEventListener('pointerdown', function off(e) { if (!menu.contains(e.target)) { menu.remove(); document.removeEventListener('pointerdown', off); } }));
+    menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.remove(); main.focus(); } });
+  }
+  function drawKeys(e) { // Alt+letter shortcuts for common tools; the chart itself handles Esc, Delete, Enter and undo
+    if (!ui || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector('.modal-bg')) return;
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {
+      const k = Object.keys(G.Drawings.TOOLS).find(x => G.Drawings.TOOLS[x].key === e.key.toLowerCase() || 'Key' + (G.Drawings.TOOLS[x].key || '').toUpperCase() === e.code);
+      if (k) { e.preventDefault(); ui.chart.setTool(k); ui.chart.canvas.focus({ preventScroll: true }); }
+      return;
+    }
+    if (e.target === ui.chart.canvas || e.target.closest('.menu, .dbar')) return; // the chart handles its own keys when focused
+    if (G.Drawings.key(ui.chart, e)) e.preventDefault();
   }
   function studyMenu(anchor) {
     document.querySelectorAll('.menu').forEach(m => m.remove());
@@ -142,7 +209,7 @@
       cur = { sym, tf: st.tf, data: d };
       ui.chart.setOption('intraday', d.intraday);
       ui.chart.setData(d.bars, { keepView: !changed });
-      if (changed) ui.chart.setDrawings((store.get('draw.' + keyOf(sym) + '.' + st.tf, []) || []).map(x => Object.assign({ id: Math.random() }, x)));
+      if (changed) ui.chart.setDrawings(loadDrawings(sym));
       refreshStudies(); renderHead(sym, d); renderBanner(d);
       checkAlerts(sym, d.bars[d.bars.length - 1].c, d.demo);
     } catch (e) { console.error(e); toast('Could not load ' + sym.symbol, 'warn'); }
@@ -283,5 +350,5 @@
   }
   function open(sym) { st.sym = sym; if (location.hash !== '#markets') location.hash = '#markets'; else load(sym); }
   function setStudies(list) { st.studies = list; }
-  G.Markets = { view, stop, open, addToList, removeFromList, newList, noteModal, alertModal, st, keyOf, setStudies, get quotes() { return quotes; } };
+  G.Markets = { view, stop, open, addToList, removeFromList, newList, noteModal, alertModal, st, keyOf, setStudies, get quotes() { return quotes; }, get chart() { return ui ? ui.chart : null; } };
 })(window);

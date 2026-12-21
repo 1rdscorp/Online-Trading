@@ -42,7 +42,16 @@ The lessons paraphrase and summarise the books; they do not reproduce them. A fe
 **Markets**: a charting terminal.
 - Charts: candles, hollow candles, OHLC bars, line or area; a time-interval dropdown from 5 minutes to 6 months (5m, 15m, 30m, 1H, 2H, 4H, 1D, 1W, 1M, 3M, 6M); zoom and pan by wheel, drag or pinch; log scale.
 - Indicators: SMA, EMA, WMA, MA ribbon, golden/death cross, Bollinger Bands with %b and BandWidth, Keltner, Donchian, Ichimoku, Parabolic SAR, VWAP, MIDAS (anchored VWAP), automatic Elliott wave count, Fibonacci retracements and extensions, auto support/resistance, ZigZag, pivots, RSI, MACD, Stochastic, Williams %R, CCI, ROC, ADX/DMI, ATR, OBV, MFI, A/D line and Value Charts. Click a chip to change its parameters.
-- Drawing tools: trend line, ray, horizontal line, Fibonacci, Elliott 0-5 ABC (points snap to highs and lows) and measure. Drawings are saved per symbol and timeframe.
+- Drawing tools (rail on the left of the chart, 30 tools in six groups):
+  - *Lines*: trend line, ray, extended line, arrow, horizontal line and ray, vertical line, parallel channel.
+  - *Fibonacci & Gann*: retracement, trend-based extension, time zones, speed fan, Andrews pitchfork, Gann fan.
+  - *Patterns*: Elliott impulse 0-5 (+ABC), Elliott ABC correction, head and shoulders with neckline and measured target.
+  - *Shapes*: rectangle, ellipse, triangle, brush, highlighter.
+  - *Text & marks*: text, callout, price label, up/down arrow marks.
+  - *Measure*: price & date range, and long/short position tools that show the risk:reward ratio and whether the target or the stop was hit first.
+  - Click a drawing to select it, drag it to move it, or drag its handles to reshape it. The bar above the chart changes colour, width and line style, and can lock, duplicate or delete the drawing.
+  - Magnet snapping to OHLC, keep-drawing mode, hide all, undo/redo (Ctrl+Z / Ctrl+Shift+Z) and Delete. Shortcuts: Alt+T trend, Alt+H horizontal, Alt+V vertical, Alt+F Fibonacci, Alt+R rectangle, Alt+M measure.
+  - Drawings are saved per symbol and appear on every interval.
 - An analysis panel scores trend, momentum, volatility and volume readings, and links each one to the lesson that explains it.
 
 **Saved**: several watchlists, notes per symbol, price alerts, saved lessons, recently viewed symbols, and copy/restore backup.
@@ -90,7 +99,8 @@ index.html            app shell
 css/style.css         all styles
 js/util.js            DOM helpers, storage, formatting, modal, toasts
 js/indicators.js      indicator maths (TA.*), Elliott wave counter, Fibonacci
-js/chart.js           canvas chart engine: panes, overlays, drawing tools
+js/chart.js           canvas chart engine: panes, overlays, pan/zoom
+js/drawings.js        drawing tools: registry, rendering, selection and editing
 js/studies.js         indicator catalogue → chart overlays + analysis panel
 js/synth.js           simulated price paths and chart patterns for drills
 js/data.js            market data providers, caching, search
