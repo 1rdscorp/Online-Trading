@@ -53,7 +53,9 @@
     ui.banner = h('div');
     ui.box = h('div', { class: 'chart-box' });
     ui.rail = h('div', { class: 'drail', role: 'toolbar', 'aria-label': 'Drawing tools', 'aria-orientation': 'vertical' });
-    center.append(ui.head, ui.toolbar, ui.chips, ui.legend, ui.banner, h('div', { class: 'chart-row' }, ui.rail, ui.box));
+    ui.ins = h('section', { class: 'ins', 'aria-label': 'Overview, news, health, technical and historical data' });
+    center.append(ui.head, ui.toolbar, ui.chips, ui.legend, ui.banner, h('div', { class: 'chart-row' }, ui.rail, ui.box), ui.ins);
+    G.Insights.mount(ui.ins);
     ui.chart = G.Demos.mkChart(ui.box, { type: st.ctype, log: st.log, fitBars: 180, label: 'Price chart', elliottLen: 9, magnet: store.get('magnet', true) });
     ui.chart.keepTool = store.get('drawKeep', false);
     ui.toolHint = h('div', { class: 'chart-hint', hidden: true, 'aria-live': 'polite' }); ui.box.append(ui.toolHint);
@@ -72,7 +74,7 @@
     timers.push(setInterval(() => { if (document.visibilityState === 'visible' && ui && st.sym.type === 'crypto') load(st.sym, { quiet: true, force: true }); }, 20000));
     refreshQuotes();
   }
-  function stop() { timers.forEach(clearInterval); timers = []; if (ui && ui.keys) document.removeEventListener('keydown', ui.keys); ui = null; }
+  function stop() { timers.forEach(clearInterval); timers = []; if (G.Insights) G.Insights.stop(); if (ui && ui.keys) document.removeEventListener('keydown', ui.keys); ui = null; }
 
   function buildToolbar() {
     const tb = ui.toolbar; tb.replaceChildren();
@@ -212,6 +214,7 @@
       if (changed) ui.chart.setDrawings(loadDrawings(sym));
       refreshStudies(); renderHead(sym, d); renderBanner(d);
       checkAlerts(sym, d.bars[d.bars.length - 1].c, d.demo);
+      if (!quiet) G.Insights.show(sym, { tf: st.tf, force });
     } catch (e) { console.error(e); toast('Could not load ' + sym.symbol, 'warn'); }
     finally { if (spin) spin.remove(); }
   }
@@ -302,7 +305,7 @@
   /* ---------- right tabs ---------- */
   function renderTabs(tab) {
     if (!ui) return; ui.tab = tab;
-    const T = [['analysis', 'Analysis'], ['waves', 'Elliott & Fib'], ['learn', 'Learn'], ['news', 'News']];
+    const T = [['analysis', 'Analysis'], ['waves', 'Elliott & Fib'], ['learn', 'Learn']];
     ui.tabs.replaceChildren(...T.map(([k, l]) => h('button', { role: 'tab', 'aria-selected': String(k === tab), onclick: () => renderTabs(k) }, l)));
     const p = ui.pane; p.replaceChildren();
     const bars = ui.chart.bars;
@@ -333,14 +336,6 @@
       const used = [...new Set(st.studies.map(s => G.Studies.byId[s.id] && G.Studies.byId[s.id].lesson).filter(Boolean))];
       const mods = (used.length ? used : ['dow-trends', 'moving-averages', 'bollinger', 'oscillators']).map(id => G.COURSE.modules.find(m => m.id === id)).filter(Boolean);
       p.append(h('p', { style: { marginTop: 0, color: 'var(--ink-2)', fontSize: '14px' } }, 'Lessons for the tools on this chart:'), h('div', { style: { display: 'grid', gap: '10px' } }, mods.map(m => G.Learn.moduleCard(m))));
-    } else if (tab === 'news') {
-      p.append(h('p', { class: 'muted' }, 'Loading headlines…'));
-      D.news(st.sym).then(list => {
-        if (!ui || ui.tab !== 'news') return; p.replaceChildren();
-        if (list == null) { p.append(h('div', { class: 'callout tip' }, h('p', null, 'Headlines come from Finnhub\'s free news API. Add a free Finnhub key in Settings to turn them on.')), h('button', { class: 'btn primary small', onclick: () => G.App.settings() }, 'Add API key')); return; }
-        if (!list.length) { p.append(h('p', { class: 'muted' }, 'No recent headlines.')); return; }
-        list.forEach(n => p.append(h('div', { class: 'news-i' }, h('a', { href: n.url, target: '_blank', rel: 'noopener' }, n.title), h('div', { class: 'm' }, `${n.source} · ${fmt.ago(n.t)}`))));
-      });
     }
   }
   function gauge(s) {
