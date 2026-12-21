@@ -1,0 +1,827 @@
+{
+  "id": "passive-etf",
+  "order": 3,
+  "title": "Passive Investing, Index Funds and ETFs",
+  "level": "Beginner",
+  "icon": "etf",
+  "summary": "Richard Ferri's evidence-based case for passive investing: why most active funds lose, how fees compound against you, how index funds and ETFs work, and how a fixed asset allocation with rebalancing and steady contributions beats the urge to time the market.",
+  "sources": [
+    {
+      "book": "The Power of Passive Investing",
+      "author": "Richard A. Ferri",
+      "year": 2010
+    },
+    {
+      "book": "The Intelligent Investor (Revised Edition, with commentary by Jason Zweig)",
+      "author": "Benjamin Graham",
+      "year": 2003
+    }
+  ],
+  "lessons": [
+    {
+      "id": "passive-evidence",
+      "title": "Active versus passive: what the evidence says",
+      "minutes": 11,
+      "source": "The Power of Passive Investing, ch. 1-3, 6 and 7",
+      "body": [
+        {
+          "type": "p",
+          "text": "Richard Ferri frames the debate as two rival camps. Active managers believe research and skill let them beat the market. Passive investors simply hold the market through index funds. Ferri's book reviews nearly a century of studies and concludes that, after costs, the active camp has lost in every category, style and continent he examined."
+        },
+        {
+          "type": "h",
+          "text": "The arithmetic comes first"
+        },
+        {
+          "type": "p",
+          "text": "Ferri leans on an argument from Nobel laureate William Sharpe. Before costs, all investors together **are** the market, so the average actively managed dollar earns the market return. Active management costs more than passive management. Therefore, after costs, the average active dollar must trail the average passive dollar. No study is needed to prove this; it is simple arithmetic."
+        },
+        {
+          "type": "h",
+          "text": "A century of studies"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Cowles, 1933**: Alfred Cowles tracked 16 financial services from 1928 to 1932. On average they trailed the Dow by 1.4% a year; 6 beat it and 10 lagged. Insurance company portfolios showed a similar result. Ferri notes the roughly **1-to-2 win-loss ratio** recurs throughout history.",
+            "**Vanguard 500, 1976-2009**: of about 260 active U.S. stock funds alive when the first index fund launched, roughly half had closed or merged by 2009. Among the 136 survivors, the index fund ranked in the 34th percentile, and only about 12% of funds beat it over 25 years once dead funds were counted.",
+            "**Carhart, 1997**: in a survivorship-free database of 1,892 funds (1962-1993), last year's winners tended to do well only for about one more year, and costs explained most of the predictable differences. Carhart found no evidence of skilled managers.",
+            "**Fama and French**: across 3,156 funds (1984-2006), the number of winners was about what luck alone would produce."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Low odds, low payout"
+        },
+        {
+          "type": "p",
+          "text": "Ferri's model of a typical five-year period has the index fund around the 30th percentile. Winning active funds beat it by about 1.1% a year on average, while losing funds trailed by about 1.7%, and there are roughly twice as many losers. Even when you win, the reward does not compensate for the risk of picking a loser."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Holding period",
+            "Chance one active fund beats its index fund (Roth's model)"
+          ],
+          "rows": [
+            [
+              "1 year",
+              "42%"
+            ],
+            [
+              "5 years",
+              "30%"
+            ],
+            [
+              "10 years",
+              "23%"
+            ],
+            [
+              "25 years",
+              "12%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The odds fall further when you own several active funds. Averaging Martin's and Roth's studies, a portfolio of five active funds had about a 15% chance of beating an all-index portfolio over five years and about 2% over 25 years. In Ferri's own simulation, only 8% of ten-fund active portfolios beat the index portfolio over five years."
+        },
+        {
+          "type": "h",
+          "text": "Can you pick the winners in advance?"
+        },
+        {
+          "type": "p",
+          "text": "Ferri found no method that works. The S&P Persistence Scorecard showed top-quartile funds were spread almost exactly at random afterwards. In Morningstar data, the top 10 large-blend funds of 2008 finished on average 458th out of 552 in 2009, and the number-one fund came dead last. Star ratings and qualitative factors did no better; the most useful predictor was low expenses, and that mainly helps you avoid losers."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Charles Ellis called active management a 'loser's game' in 1975. Ferri's point is not that managers are unintelligent. The industry attracts brilliant people; there are simply too many of them competing for too few opportunities, and they charge too much."
+        },
+        {
+          "type": "chart",
+          "demo": "diversification",
+          "caption": "Add holdings one at a time and watch individual-stock risk fall away. An index fund takes this to its limit by owning the whole market."
+        }
+      ],
+      "takeaways": [
+        "Sharpe's arithmetic: after costs the average active dollar must trail the average passive dollar.",
+        "Across studies since 1933, roughly one active manager wins for every two who lose.",
+        "Odds of beating an index fund fall the longer you hold and the more active funds you own.",
+        "Past performance and ratings do not identify future winners; low cost is the most reliable signal."
+      ],
+      "quiz": [
+        {
+          "q": "What is the basis of William Sharpe's argument, as Ferri presents it?",
+          "options": [
+            "Index funds hold better companies",
+            "Active managers trade too slowly",
+            "Before costs the average active dollar earns the market return, so after higher costs it must trail passive",
+            "Markets are always perfectly efficient"
+          ],
+          "answer": 2,
+          "explain": "It is arithmetic: all investors together earn the market return before costs, and active costs are higher."
+        },
+        {
+          "q": "What recurring win-loss ratio does Ferri find for active managers versus the market?",
+          "options": [
+            "About 1 to 2",
+            "About 1 to 1",
+            "About 2 to 1",
+            "About 1 to 10 in every period"
+          ],
+          "answer": 0,
+          "explain": "From Cowles's 1933 study onward, roughly one winner for every two losers appears again and again."
+        },
+        {
+          "q": "According to Roth's model cited by Ferri, the chance a single active fund beats its index fund over 25 years is about:",
+          "options": [
+            "42%",
+            "30%",
+            "23%",
+            "12%"
+          ],
+          "answer": 3,
+          "explain": "Roth's figures: 42% over 1 year, 30% over 5, 23% over 10 and 12% over 25 years."
+        },
+        {
+          "q": "What happened to the top 10 large-blend funds of 2008 in 2009, in Ferri's Morningstar example?",
+          "options": [
+            "They stayed in the top 10",
+            "They finished on average 458th of 552, and the top fund came last",
+            "They all closed",
+            "They matched the category average exactly"
+          ],
+          "answer": 1,
+          "explain": "The 2008 leaders collapsed in the rankings in 2009, illustrating the lack of persistence."
+        },
+        {
+          "q": "Adding more active funds to a portfolio makes beating an all-index portfolio:",
+          "options": [
+            "More likely, through diversification of managers",
+            "Less likely",
+            "Equally likely",
+            "Certain over 25 years"
+          ],
+          "answer": 1,
+          "explain": "Ferri, Martin and Roth all found the probability falls with each additional active fund and with longer holding periods."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "In Ferri's model, one-third of active funds beat the index fund by an average of 1.1% a year, and two-thirds trail it by an average of 1.7% a year. What is the expected annual excess return (in %) from picking an active fund at random? (Use a negative number for underperformance.)",
+          "answer": -0.77,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explain": "Expected excess = (1/3)(+1.1) + (2/3)(−1.7) = 0.367 − 1.133 = −0.77% a year. Ferri notes this is close to the average fee difference of about 0.9% between active funds and index funds."
+        }
+      ]
+    },
+    {
+      "id": "passive-costs",
+      "title": "Costs and the expense drag",
+      "minutes": 10,
+      "source": "The Power of Passive Investing, ch. 1, 6 and 7; The Intelligent Investor, Zweig's commentary on ch. 9",
+      "body": [
+        {
+          "type": "p",
+          "text": "There is only a finite amount of return earned in the markets each year, Ferri writes, so every dollar spent on management, trading and taxes comes straight out of investors' pockets. Costs are the one factor that reliably predicts fund results."
+        },
+        {
+          "type": "h",
+          "text": "Where the costs come from"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Cost",
+            "Typical active fund",
+            "Typical index fund",
+            "Notes from Ferri"
+          ],
+          "rows": [
+            [
+              "Expense ratio (stocks)",
+              "About 1.2% a year",
+              "About 0.2% a year",
+              "Index funds license an index cheaply; active funds pay economists and analysts"
+            ],
+            [
+              "Expense ratio (bonds)",
+              "About 0.9% a year",
+              "About 0.2% a year",
+              "Before any sales loads or commissions"
+            ],
+            [
+              "Trading inside the fund",
+              "High turnover",
+              "Low turnover",
+              "Active turnover is about 15 times higher than in the 1960s"
+            ],
+            [
+              "Taxes (taxable accounts)",
+              "More capital gains distributions",
+              "Fewer distributions",
+              "ETFs usually distribute even less"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Fees show up in results"
+        },
+        {
+          "type": "p",
+          "text": "Ferri notes it is widely documented that active funds as a group trail their benchmark by roughly the fees they charge. In his model, the average active fund's 1.1% expense ratio against the index fund's 0.2% produced almost exactly the 0.9% average return gap. He also cites Morningstar's Russell Kinnel, who found expense ratios predicted future performance better than Morningstar's own star ratings: the cheapest fifth of funds in every asset class beat the most expensive fifth."
+        },
+        {
+          "type": "p",
+          "text": "Zweig's commentary in *The Intelligent Investor* reaches the same conclusion from the research: the average fund does not pick stocks well enough to overcome its costs, the higher a fund's expenses the lower its returns, and the more a fund trades the less it tends to earn."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "A subtle point from Ferri: among active funds, low fees do not raise your odds of beating an index fund. Many of the cheapest active funds are 'closet indexers' that hug the index. Low fees matter most when you are buying the index itself."
+        },
+        {
+          "type": "h",
+          "text": "Why small percentages become large dollars"
+        },
+        {
+          "type": "p",
+          "text": "A fee is charged on your whole balance every year, so it compounds against you exactly as returns compound for you. The difference between 0.2% and 1.2% sounds like one percentage point, but over a working lifetime it consumes a large share of your ending wealth."
+        },
+        {
+          "type": "formula",
+          "text": "Ending value = Start × (1 + gross return − expense ratio)^years",
+          "note": "A simple approximation that treats the fee as a reduction in annual return."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Example: $100,000 for 30 years at a 7% gross return. At a 0.2% expense ratio it grows to about $719,700. At 1.2% it grows to about $542,700. The higher fee costs about $177,000, roughly a quarter of the low-cost result."
+        },
+        {
+          "type": "h",
+          "text": "The hidden costs"
+        },
+        {
+          "type": "p",
+          "text": "Ferri's Table 8.1 adds costs that never appear on a fee schedule: about **1% a year** lost by using active funds, and about another **1% a year** lost to tactical timing, for roughly 2% a year for investors who do both. Zweig adds sales loads, short-term redemption fees, and the drag of a hot fund swelling with new money until its manager can no longer buy what made it successful."
+        },
+        {
+          "type": "chart",
+          "demo": "expense-drag",
+          "caption": "Set two expense ratios and a time horizon. Watch the gap between the two lines widen every year; that gap is money that went to the fund company instead of you."
+        }
+      ],
+      "takeaways": [
+        "Typical index funds cost about 0.2% a year; typical active funds about 0.9% to 1.2%.",
+        "Active funds trail their benchmarks by roughly their fees; expenses predict performance better than star ratings.",
+        "Fees compound: one percentage point over 30 years can cost about a quarter of your ending wealth.",
+        "Trading, taxes and timing errors add hidden costs on top of the expense ratio."
+      ],
+      "quiz": [
+        {
+          "q": "According to Ferri, roughly how much do active funds underperform their benchmarks on average?",
+          "options": [
+            "By nothing; they match the benchmark",
+            "By about 5% a year",
+            "They outperform by about 1%",
+            "By about the fees they charge"
+          ],
+          "answer": 3,
+          "explain": "It is widely documented, and confirmed in Ferri's model, that active funds trail by close to their average costs."
+        },
+        {
+          "q": "What did Morningstar's Russell Kinnel find, as cited by Ferri?",
+          "options": [
+            "Expense ratios predicted future performance better than star ratings",
+            "Star ratings predict returns better than fees",
+            "Fees have no relationship with returns",
+            "Five-star funds always outperform"
+          ],
+          "answer": 0,
+          "explain": "Kinnel found that the cheapest quintile funds beat the most expensive in every asset class and that expenses beat star ratings as a predictor."
+        },
+        {
+          "q": "Why does Ferri say low fees do not help you pick an active fund that beats the index?",
+          "options": [
+            "Low-fee funds are illegal",
+            "Low-fee funds take more risk",
+            "Many low-fee active funds are closet index funds, so they rarely beat the index",
+            "Fees are refunded at year-end"
+          ],
+          "answer": 2,
+          "explain": "Cheap active funds tend to deliver near-index returns; the top performers had about average fees."
+        },
+        {
+          "q": "In Ferri's Table 8.1, an investor who uses active funds AND tactical timing should expect to trail an all-index strategic portfolio by about:",
+          "options": [
+            "0.2% a year",
+            "1% a year",
+            "2% a year",
+            "5% a year"
+          ],
+          "answer": 2,
+          "explain": "Roughly 1% for active funds plus 1% for timing, about 2 percentage points a year."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You invest $100,000 for 30 years. The market's gross return is 7% a year. Fund A charges 0.2% and Fund B charges 1.2% (treat each as a reduction in the annual return). How many more dollars does Fund A end with?",
+          "answer": 176964,
+          "tolerance": 150,
+          "unit": "$",
+          "explain": "Fund A: 100,000 × 1.068^30 ≈ $719,677. Fund B: 100,000 × 1.058^30 ≈ $542,713. Difference ≈ $176,964, about 25% of Fund A's ending value, all from a one-point fee gap."
+        },
+        {
+          "type": "calc",
+          "q": "Using the same numbers, what percentage of Fund A's ending value does Fund B's investor lose to the higher fee?",
+          "answer": 24.59,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "Loss share = 1 − (1.058 / 1.068)^30 = 1 − 542,713 / 719,677 = 0.2459, or about 24.6%."
+        }
+      ]
+    },
+    {
+      "id": "passive-index-funds-etfs",
+      "title": "Index funds, ETFs and benchmarks",
+      "minutes": 10,
+      "source": "The Power of Passive Investing, Preface and ch. 1, 3, 5 and 11; The Intelligent Investor, Zweig's commentary on ch. 1 and 14",
+      "body": [
+        {
+          "type": "p",
+          "text": "Passive investing, as Ferri defines it, means earning a market return through index funds and ETFs that track **benchmark** indexes. That definition is narrower than many products sold under the index label, so it is worth knowing how these funds came about and what to look for."
+        },
+        {
+          "type": "h",
+          "text": "A short history"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**1924**: the first U.S. open-end mutual fund, Massachusetts Investors' Trust, offers diversification ordinary savers could not afford alone.",
+            "**1971**: Wells Fargo builds the first private index portfolio, a $6 million account for the Samsonite pension fund; Batterymarch also starts indexing.",
+            "**1975**: fixed brokerage commissions are deregulated, making indexing practical.",
+            "**1976**: Vanguard launches the First Index Investment Trust (later the Vanguard 500 Index Fund). The offering raises only $11 million against a $150 million target; rivals call it 'Bogle's Folly'.",
+            "**1993**: the first U.S. exchange-traded fund, tracking the S&P 500, is launched by State Street."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Mutual fund or ETF?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Feature",
+            "Traditional index mutual fund",
+            "Index ETF"
+          ],
+          "rows": [
+            [
+              "How you trade",
+              "Once a day with the fund company at closing net asset value",
+              "All day on an exchange, like a stock, with a bid, ask and spread"
+            ],
+            [
+              "Costs",
+              "Low expense ratio; often no commission at the fund company",
+              "Low expense ratio; brokerage commission and spread per trade"
+            ],
+            [
+              "Taxes",
+              "Low turnover means few capital gains distributions",
+              "Structure lets the fund shed low-basis shares, so distributions are usually even lower"
+            ],
+            [
+              "Behavioural risk",
+              "Lower; harder to trade impulsively",
+              "Higher; Ferri notes ETF flows have been a contrary indicator, with money arriving near tops"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What makes a good benchmark"
+        },
+        {
+          "type": "p",
+          "text": "Ferri argues that passive investors should care only about **benchmark** indexes, which are capitalization weighted: each company counts in proportion to the total market value of its shares. That is the only weighting that represents the whole investable market, the opportunity set from which all active managers choose. He cites William Sharpe's criteria that a benchmark be a viable alternative, not easily beaten, low in cost, and identifiable in advance, plus Laurence Siegel's list: unambiguous, investable, measurable, appropriate, reflective of current options, and specified in advance."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Not all indexes are passive. Since 2003 many 'strategy index' products weight or select stocks by dividends, fundamentals or quantitative models. Ferri calls them active management in disguise, often at double or triple the fees of traditional index funds, and advises avoiding them in a low-cost passive portfolio."
+        },
+        {
+          "type": "h",
+          "text": "Choosing funds"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Pick the asset classes first (see the next lesson), then one broad fund for each.",
+            "Prefer funds tracking broad, cap-weighted benchmarks such as total U.S. market, total international and total bond market.",
+            "Compare expense ratios: two funds tracking the same index can differ because of fees and structure.",
+            "Check tracking error: Ferri recounts that Vanguard's Total Bond Market Index Fund lagged its index by 2 points in 2002 after its managers made a discretionary bet.",
+            "In taxable accounts, favour the most tax-efficient structure; hold less tax-efficient assets in retirement accounts."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Zweig's advice to Graham's defensive investor is the same in different words: a low-cost total stock market index fund is the best tool ever created for low-maintenance stock investing, because owning the whole haystack guarantees you own the few needles that become superstocks."
+        },
+        {
+          "type": "chart",
+          "demo": "diversification",
+          "caption": "Compare a handful of stocks with a broad index. The index cannot beat the market, but it cannot fall far behind it either."
+        }
+      ],
+      "takeaways": [
+        "Passive investing means tracking cap-weighted benchmark indexes at low cost.",
+        "ETFs trade intraday and are usually the most tax-efficient; mutual funds trade once a day and discourage impulsive trading.",
+        "Strategy or 'smart' indexes are active strategies with higher fees, not passive investing.",
+        "Choose by asset class, then by low cost, broad coverage, low tracking error and tax efficiency."
+      ],
+      "quiz": [
+        {
+          "q": "What weighting does Ferri say a proper benchmark index should use?",
+          "options": [
+            "Capitalization weighting",
+            "Price weighting, like the Dow",
+            "Equal weighting",
+            "Dividend weighting"
+          ],
+          "answer": 0,
+          "explain": "Cap weighting represents the entire investable market in dollar terms, the opportunity set for all investors."
+        },
+        {
+          "q": "When was the first publicly available index fund launched, and by whom?",
+          "options": [
+            "1924, Massachusetts Investors' Trust",
+            "1971, Wells Fargo",
+            "1976, Vanguard",
+            "1993, State Street"
+          ],
+          "answer": 2,
+          "explain": "Vanguard's First Index Investment Trust became available on August 31, 1976. Wells Fargo's 1971 portfolio was a private pension account; State Street launched the first ETF in 1993."
+        },
+        {
+          "q": "Why does Ferri say ETFs tend to be more tax-efficient than traditional index funds?",
+          "options": [
+            "They never hold stocks with gains",
+            "Their structure lets the manager rid the fund of shares with unrealized gains",
+            "They are exempt from all taxes",
+            "They distribute all gains monthly"
+          ],
+          "answer": 1,
+          "explain": "The ETF structure allows low-basis shares to be removed, which reduces or eliminates capital gains distributions."
+        },
+        {
+          "q": "How does Ferri classify a fund that tracks a 'strategy index' built from quantitative stock-selection rules?",
+          "options": [
+            "As pure passive investing",
+            "As active management in disguise",
+            "As a bond fund",
+            "As a benchmark"
+          ],
+          "answer": 1,
+          "explain": "He calls strategy indexes active management in drag, created to capitalise on indexing's popularity, usually with higher fees."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A tiny cap-weighted index holds three companies: A with a total market value of $300 billion, B with $120 billion and C with $80 billion. What percentage weight does company A have in the index?",
+          "answer": 60,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "Cap weighting gives each company its share of total market value: 300 / (300 + 120 + 80) = 300 / 500 = 60%. A price-weighted index like the Dow would instead weight by share price, which says nothing about company size."
+        }
+      ]
+    },
+    {
+      "id": "passive-allocation-rebalancing",
+      "title": "Asset allocation and rebalancing",
+      "minutes": 11,
+      "source": "The Power of Passive Investing, ch. 6, 8, 10 and 11; The Intelligent Investor, ch. 4",
+      "body": [
+        {
+          "type": "p",
+          "text": "Ferri splits every investor's choices into two decisions: **how to allocate** among asset classes and **which funds** to use. Each can be passive or active, giving four combinations. His recommendation is passive on both: a fixed strategic allocation implemented with low-cost index funds and ETFs, maintained by rebalancing. He calls it *buy, hold and rebalance*."
+        },
+        {
+          "type": "h",
+          "text": "Strategic versus tactical"
+        },
+        {
+          "type": "p",
+          "text": "A **strategic** allocation sets fixed weights from your personal needs and changes them only when your circumstances change. A **tactical** allocation shifts weights based on forecasts or price trends (market timing is its extreme form). Ferri points out that tactical moves are a zero-sum game: for every investor who shifts at the right moment, another must have shifted at the wrong one, before costs. He estimates tactical errors cost typical fund investors about 1% a year."
+        },
+        {
+          "type": "h",
+          "text": "Building the allocation: Ferri's five steps"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Define the objective: income needs, time horizon, taxes, ability to bear risk, special circumstances.",
+            "Study the asset classes: long-term risks, returns, correlations and tax efficiency.",
+            "Set a strategic asset allocation that fits the objective.",
+            "Pick low-cost index funds or ETFs to represent each asset class.",
+            "Implement fully and maintain the allocation through occasional rebalancing. Write it all down in an Investment Policy Statement."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ferri's live test portfolio was 45% total U.S. stock market, 15% total international stock and 40% total bond market. For an asset class to earn a place it should be fundamentally different from the others, be expected to beat inflation over time, and be available in a low-cost diversified fund. He excludes commodities because they produce no income or growth and have lagged inflation after costs."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Ferri on risk level: choose an allocation conservative enough that you will stick with it in a crash. If a bear market makes you desperate to act, make a small permanent cut to stocks, perhaps 10 percentage points, rather than selling everything."
+        },
+        {
+          "type": "h",
+          "text": "Rebalancing: selling high without predicting"
+        },
+        {
+          "type": "p",
+          "text": "Markets move, so a fixed allocation drifts. Rebalancing means periodically selling some of what has done best and buying what has done worst to return to target. Ferri writes that it is a natural way to **sell high and buy low without making a market prediction**. In his 2000-2009 example with a 45/15/40 portfolio, annual rebalancing added about 0.9 percentage points a year over a never-rebalanced portfolio because markets were so volatile; over the long run he puts the benefit nearer 0.3 points a year after trading costs."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Your IPS should say **when** to rebalance: on a calendar date (for example yearly) or when an asset class drifts beyond a set band.",
+            "Use new contributions and dividends to top up underweight assets first; it reduces trading and taxes.",
+            "Graham's version is the same idea: keep 50/50 and act when either side drifts to about 55%."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Ferri's 'Disciplined Diane' rebalanced at the start of 2009, moving about $10,000 from her bond ETF into her stock ETF at the bottom of the crash. Friends who sold stocks in fear (Panicky Pete, Nervous Nelly) ended 2009 well behind her."
+        },
+        {
+          "type": "chart",
+          "demo": "diversification",
+          "caption": "Set a 60/40 or 45/15/40 mix and compare the range of yearly results with an all-stock portfolio. The goal is a risk level you will actually hold through a bear market."
+        }
+      ],
+      "takeaways": [
+        "Two decisions: allocation and fund selection. Ferri recommends passive on both.",
+        "Strategic (fixed) allocation beats tactical shifting, which costs about 1% a year on average.",
+        "Write an Investment Policy Statement with targets and rebalancing rules.",
+        "Rebalancing sells high and buys low without forecasts: about 0.9 points a year in 2000-2009, about 0.3 long term."
+      ],
+      "quiz": [
+        {
+          "q": "Which of Ferri's four portfolio choices does he recommend?",
+          "options": [
+            "Active funds with tactical allocation",
+            "Index funds with tactical allocation",
+            "Active funds with a fixed allocation",
+            "Index funds with a fixed strategic allocation"
+          ],
+          "answer": 3,
+          "explain": "His 'shaded box' is passive funds plus passive (strategic) allocation, maintained by rebalancing."
+        },
+        {
+          "q": "Why does Ferri call tactical asset allocation a zero-sum game?",
+          "options": [
+            "Because markets earn the same total whether people shift or not, so one investor's well-timed move is another's badly timed one",
+            "Because it has no costs",
+            "Because it always breaks even",
+            "Because the government taxes all gains"
+          ],
+          "answer": 0,
+          "explain": "Shifting money does not change total market returns; gains from good timing come from someone else's poor timing, before costs."
+        },
+        {
+          "q": "How large did Ferri estimate the long-run benefit of rebalancing, net of trading costs?",
+          "options": [
+            "About 0.3 percentage points a year",
+            "About 3% a year",
+            "Zero",
+            "About 0.9% a year in every decade"
+          ],
+          "answer": 0,
+          "explain": "The 2000-2009 benefit was about 0.9 points because of high volatility; over the long term he puts it near 0.3 points."
+        },
+        {
+          "q": "Why does Ferri leave commodities out of his long-term allocations?",
+          "options": [
+            "They are too hard to buy",
+            "They are illegal in retirement accounts",
+            "They produce no income or growth and have lagged inflation after costs",
+            "They are perfectly correlated with bonds"
+          ],
+          "answer": 2,
+          "explain": "His asset-class tests include an expected return above inflation; commodities fail it after trading and storage costs."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A $100,000 portfolio starts at 60% stocks and 40% bonds. In a bad year stocks fall 30% and bonds rise 5%. How many dollars of stock must you buy to restore 60/40?",
+          "answer": 8400,
+          "tolerance": 1,
+          "unit": "$",
+          "explain": "Stocks: 60,000 × 0.70 = $42,000. Bonds: 40,000 × 1.05 = $42,000. Total $84,000; target stocks 60% × 84,000 = $50,400. Buy 50,400 − 42,000 = $8,400 of stock, funded by selling bonds. That is buying low, exactly what Disciplined Diane did."
+        },
+        {
+          "type": "calc",
+          "q": "Ferri's test portfolio is 45% U.S. stocks, 15% international stocks and 40% bonds. If you assume long-run returns of 7%, 7.5% and 4% respectively, what is the portfolio's expected return (weighted average, in %)?",
+          "answer": 5.875,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "0.45 × 7 + 0.15 × 7.5 + 0.40 × 4 = 3.15 + 1.125 + 1.6 = 5.875%. The return assumptions are illustrative; Ferri stresses that no one knows the next 30 years' returns."
+        }
+      ]
+    },
+    {
+      "id": "passive-behavior-dca",
+      "title": "Behavioral pitfalls, the timing gap and dollar-cost averaging",
+      "minutes": 11,
+      "source": "The Power of Passive Investing, ch. 8 and 9; The Intelligent Investor, ch. 5 and Zweig's commentary on ch. 8",
+      "body": [
+        {
+          "type": "p",
+          "text": "Ferri calls human behavior the biggest barrier to investment success. A passive plan is simple to design; the hard part is following it when markets are frightening or exhilarating."
+        },
+        {
+          "type": "h",
+          "text": "The timing gap"
+        },
+        {
+          "type": "p",
+          "text": "A fund's published return is **time-weighted**: it assumes you invested at the start and never added or withdrew. Your actual result is **dollar-weighted**: it depends on when your money went in and out. Investors chase recent winners, so they tend to add money after gains and pull it out after losses, and their dollar-weighted return falls short."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Ferri's illustration: you put $1,000 in a fund that gains 15% in year one, add another $1,000, and the fund loses 10% in year two. The fund reports about +1.7% a year. You end with $1,935 on $2,000 invested, a loss, or about −2.2% a year dollar-weighted. The gap is about 3.9 points a year."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**DALBAR** (20 years to 2009): equity fund investors earned about 3.2% a year while the S&P 500 averaged 8.2%; bond fund investors earned about 1.0% against 7.0% for the bond index.",
+            "**Morningstar** (10 years to 2009): the gap across all funds was about 1.5% a year; the average fund returned 3.18% but the average investor's dollars only 1.68%.",
+            "**Gallup, March 4, 2009**: days before the market bottom, only 18% of investors expected a recovery that year. The S&P 500 then rose 67% from its March 9 low by year-end."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Zweig shows the same reflex in Graham's Mr. Market terms: average 401(k) contributions were 8.6% of pay in 1999, near the peak, and had dropped to 7% by 2002 after a three-year decline. The cheaper stocks became, the less people wanted them."
+        },
+        {
+          "type": "h",
+          "text": "Biases Ferri highlights"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bias",
+            "What it looks like"
+          ],
+          "rows": [
+            [
+              "Overconfidence",
+              "Surveyed investors expected the market to return 10.3% and their own accounts 11.7%"
+            ],
+            [
+              "Winner's curse",
+              "A few lucky wins are mistaken for skill, so risk-taking increases"
+            ],
+            [
+              "Bad accounting",
+              "The Beardstown Ladies reported 23.4% a year; correctly measured it was 9.1%, below the S&P 500"
+            ],
+            [
+              "Selective memory",
+              "Investors overestimated last year's fund returns by 3.4 to 5.1 points"
+            ],
+            [
+              "Endowment effect",
+              "Holding losers too long and selling winners too soon (Odean's study of 10,000 accounts)"
+            ],
+            [
+              "Procrastination",
+              "Ferri estimates fewer than 10% of plans are fully implemented and kept for five years"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Dollar-cost averaging: automating good behavior"
+        },
+        {
+          "type": "p",
+          "text": "Graham recommended **dollar-cost averaging**: investing the same dollar amount at regular intervals. A fixed sum buys more shares when prices are low and fewer when they are high, so your average cost per share ends up below the average price paid over the period. Graham cites Lucile Tomlinson's study of 23 ten-year periods of buying the Dow stocks (ending 1929 to 1952): every one showed a profit at the end or within five years after, with an average gain of 21.5% before dividends."
+        },
+        {
+          "type": "formula",
+          "text": "Average cost per share = Total dollars invested / Total shares bought",
+          "note": "Because more shares are bought at low prices, this is lower than the simple average of the prices."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Bogle's phrase, which Ferri endorses: 'Stay the course.' Automatic contributions, a written policy and scheduled rebalancing remove most of the decisions that emotions can spoil."
+        },
+        {
+          "type": "chart",
+          "demo": "dca",
+          "caption": "Run a fixed monthly investment through a falling and then recovering market. Compare the average cost per share with the average price, and notice the shares accumulated near the low."
+        }
+      ],
+      "takeaways": [
+        "Investors' dollar-weighted returns trail their funds' time-weighted returns because of buy-high, sell-low timing.",
+        "DALBAR and Morningstar put the timing gap anywhere from about 1.5 to 5 points a year.",
+        "Overconfidence, bad accounting, selective memory and procrastination keep people from going passive.",
+        "Dollar-cost averaging and automatic rebalancing turn discipline into a routine."
+      ],
+      "quiz": [
+        {
+          "q": "What is the difference between time-weighted and dollar-weighted returns?",
+          "options": [
+            "Dollar-weighted reflects when your money was actually invested; time-weighted assumes a single initial investment",
+            "Time-weighted includes your deposits and withdrawals; dollar-weighted does not",
+            "They are always identical",
+            "Dollar-weighted ignores dividends"
+          ],
+          "answer": 0,
+          "explain": "A fund's published return is time-weighted; your personal dollar-weighted return depends on the timing of your cash flows."
+        },
+        {
+          "q": "In the DALBAR study Ferri cites (20 years to 2009), equity fund investors earned about:",
+          "options": [
+            "8.2% a year, matching the S&P 500",
+            "3.2% a year versus 8.2% for the S&P 500",
+            "12% a year",
+            "1% a year versus 7% for bonds"
+          ],
+          "answer": 1,
+          "explain": "The equity investor return was about 3.2% against 8.2% for the S&P 500, a gap of nearly 5 points."
+        },
+        {
+          "q": "Why did the Beardstown Ladies' reported return turn out to be wrong?",
+          "options": [
+            "They used leverage",
+            "Monthly dues were counted as investment gains",
+            "They held only bonds",
+            "Their broker stole funds"
+          ],
+          "answer": 1,
+          "explain": "Contributions were added as if they were returns, inflating a true 9.1% to a reported 23.4%."
+        },
+        {
+          "q": "With dollar-cost averaging, your average cost per share is usually:",
+          "options": [
+            "Higher than the average price",
+            "Lower than the simple average of the purchase prices",
+            "Exactly equal to the lowest price",
+            "Unrelated to the prices"
+          ],
+          "answer": 1,
+          "explain": "A fixed dollar amount buys more shares at low prices, which pulls the average cost below the average price."
+        },
+        {
+          "q": "What did Tomlinson's study, cited by Graham, find about dollar-cost averaging in the Dow stocks?",
+          "options": [
+            "Half the periods lost money",
+            "It underperformed lump-sum investing in every period",
+            "It only worked after 1949",
+            "Every one of 23 ten-year periods showed a profit at the end or within five years"
+          ],
+          "answer": 3,
+          "explain": "All 23 periods ending 1929-1952 were profitable at the end or within five years, with an average gain of 21.5% excluding dividends."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You invest $300 a month for five months in an ETF priced at $10, $12, $8, $6 and $10. What is your average cost per share? (The simple average price is $9.20.)",
+          "answer": 8.7,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Shares bought: 30 + 25 + 37.5 + 50 + 30 = 172.5. Total invested $1,500. Average cost = 1,500 / 172.5 = $8.70, below the $9.20 average price because the $6 month bought the most shares."
+        },
+        {
+          "type": "calc",
+          "q": "Ferri's timing-gap example: you invest $1,000, the fund gains 15%, you add another $1,000, and the fund then loses 10%. What is your account worth at the end?",
+          "answer": 1935,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "After year one: 1,000 × 1.15 = $1,150. Add $1,000 → $2,150. After year two: 2,150 × 0.90 = $1,935. You invested $2,000, so you lost $65 even though the fund's time-weighted return was about +1.7% a year."
+        }
+      ]
+    }
+  ]
+}

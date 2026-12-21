@@ -1,1 +1,107 @@
-# Online-Trading
+# TradeLearn: learn investing and trading
+
+A static website for learning investing and trading. It combines a course written from 20 classic books, practice drills, interactive indicator charts and a live markets terminal with real stock and crypto prices.
+
+No build step and no server code: open `index.html`, or host the folder on GitHub Pages.
+
+## What's inside
+
+**Learn**: 19 modules, 115 lessons, 489 quiz questions and 179 exercises. Many lessons contain a live chart demo: move a slider to change a moving-average length, Bollinger width, RSI period or Elliott threshold and watch the indicator redraw.
+
+| # | Module | Main sources |
+|---|--------|--------------|
+| 1 | Investing Foundations | Graham, Ferri |
+| 2 | Value Investing the Graham Way | Graham, *The Intelligent Investor* |
+| 3 | Passive Investing, Index Funds and ETFs | Ferri, *The Power of Passive Investing* |
+| 4 | Dow Theory, Trends & Support/Resistance | Edwards & Magee; Kirkpatrick & Dahlquist |
+| 5 | Japanese Candlesticks | Candlestick guide; Lim |
+| 6 | Chart Patterns | Bulkowski, *Encyclopedia of Chart Patterns* |
+| 7 | Price Gaps | Dahlquist & Bauer, *Technical Analysis of Gaps* |
+| 8 | Moving Averages & Trend-Strength Tools | Lim; Kirkpatrick & Dahlquist |
+| 9 | Bollinger Bands | Bollinger, *Bollinger on Bollinger Bands* |
+| 10 | Momentum Oscillators & Volatility | Lim; Helweg & Stendahl (Value Charts) |
+| 11 | Elliott Waves and Fibonacci | Brown, *Mastering Elliott Wave Principle* |
+| 12 | Volume, VWAP and MIDAS | Coles & Hawkins, *MIDAS Technical Analysis* |
+| 13 | Evidence-Based TA & Backtesting | Aronson, *Evidence-Based Technical Analysis* |
+| 14 | Algorithmic Trading | Chan, *Algorithmic Trading* |
+| 15 | Options Basics | Fontanills, *The Options Course* and workbook |
+| 16 | Options Strategies | Jabbour & Budwick; Izraylevich & Tsudikman |
+| 17 | Risk Management & Trading Psychology | Several |
+| 18 | Trading ETFs with Technical Analysis | Wagner, *Trading ETFs* |
+| 19 | Long-term charts, point & figure, intermarket and cycles | Murphy, *Technical Analysis of the Financial Markets* |
+
+The lessons paraphrase and summarise the books; they do not reproduce them. A few topics come from widely used practice rather than these books, and the lessons label them that way (for example the 4-9-18 moving-average system, and some Fibonacci channel techniques).
+
+**Practice**
+- *Trade the chart*: replay simulated or real BTC/ETH/SOL history bar by bar and go long, short or flat. Keys: B, S, C, →. Your result is compared with buy-and-hold.
+- *Spot the pattern* and *Spot the candlestick*: freshly generated charts every round, with streak tracking.
+- *Label Elliott waves*: click 0-5, then get your count checked against Elliott's hard rules and compared with the automatic count.
+- *Number drills*: position sizing, Fibonacci levels, option break-evens, Rule of 72 and more.
+- *Quiz review*: rounds of 10 questions, with the ones you missed earlier asked first.
+
+**Markets**: a charting terminal.
+- Charts: candles, hollow candles, OHLC bars, line or area; 15m to 1W timeframes; zoom and pan by wheel, drag or pinch; log scale.
+- Indicators: SMA, EMA, WMA, MA ribbon, golden/death cross, Bollinger Bands with %b and BandWidth, Keltner, Donchian, Ichimoku, Parabolic SAR, VWAP, MIDAS (anchored VWAP), automatic Elliott wave count, Fibonacci retracements and extensions, auto support/resistance, ZigZag, pivots, RSI, MACD, Stochastic, Williams %R, CCI, ROC, ADX/DMI, ATR, OBV, MFI, A/D line and Value Charts. Click a chip to change its parameters.
+- Drawing tools: trend line, ray, horizontal line, Fibonacci, Elliott 0-5 ABC (points snap to highs and lows) and measure. Drawings are saved per symbol and timeframe.
+- An analysis panel scores trend, momentum, volatility and volume readings, and links each one to the lesson that explains it.
+
+**Saved**: several watchlists, notes per symbol, price alerts, saved lessons, recently viewed symbols, and copy/restore backup.
+
+Everything you do is stored in your browser's `localStorage`. There are no accounts and no tracking.
+
+## Live data
+
+| Market | Source | Key needed? |
+|--------|--------|-------------|
+| Crypto | Binance public market data (`data-api.binance.vision`), with Coinbase Exchange as fallback | No |
+| US stocks & ETFs | Twelve Data | Free key (AAPL and QQQ work without one via the demo key) |
+| Stock quotes, search, news | Finnhub | Optional free key |
+| Daily/weekly fallback | Alpha Vantage | Optional free key |
+| Symbol search | Twelve Data and CoinGecko public search | No |
+
+Add keys with the ⚙ button. They are stored only in your browser and sent only to their own provider. When live data isn't available, the chart falls back to clearly labelled **simulated** prices, so the indicators and lessons still work.
+
+## Running it
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. Opening `index.html` directly from disk also works.
+
+### GitHub Pages
+
+Settings → Pages → *Deploy from a branch* → choose the branch and `/ (root)`.
+
+## Editing the course
+
+Lessons live in `content/modules/*.json` (the format is described in `content/SCHEMA.md`). After editing, rebuild the bundle the site loads:
+
+```bash
+node tools/build-content.js
+```
+
+This validates the files (duplicate ids, unknown demo ids, answer indexes) and writes `js/course-data.js`.
+
+## Code layout
+
+```
+index.html            app shell
+css/style.css         all styles
+js/util.js            DOM helpers, storage, formatting, modal, toasts
+js/indicators.js      indicator maths (TA.*), Elliott wave counter, Fibonacci
+js/chart.js           canvas chart engine: panes, overlays, drawing tools
+js/studies.js         indicator catalogue → chart overlays + analysis panel
+js/synth.js           simulated price paths and chart patterns for drills
+js/data.js            market data providers, caching, search
+js/demos.js           interactive lesson demos and calculators
+js/learn.js           course, lesson, quiz and progress
+js/markets.js         markets terminal
+js/practice.js        practice drills
+js/saved.js           watchlists, alerts, notes
+js/app.js             router, home page, search, settings
+```
+
+## Disclaimer
+
+Educational material only, not investment advice. Prices may be delayed. Statistics quoted in lessons are the authors' findings for the markets and periods they studied.

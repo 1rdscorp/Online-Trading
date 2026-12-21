@@ -1,0 +1,907 @@
+{
+  "id": "dow-trends",
+  "order": 4,
+  "title": "Dow Theory, Trends & Support/Resistance",
+  "level": "Beginner",
+  "icon": "trend",
+  "summary": "The foundations of chart reading: what technical analysis assumes, how charts and price scales work, Dow Theory, trendlines and channels, support and resistance, and how volume confirms a move.",
+  "sources": [
+    {
+      "book": "Technical Analysis of Stock Trends (9th ed.)",
+      "author": "Robert D. Edwards, John Magee & W.H.C. Bassetti",
+      "year": 2007
+    },
+    {
+      "book": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.)",
+      "author": "Charles D. Kirkpatrick II & Julie R. Dahlquist",
+      "year": 2010
+    }
+  ],
+  "lessons": [
+    {
+      "id": "dow-what-is-ta",
+      "title": "What technical analysis is, and what it assumes",
+      "minutes": 9,
+      "source": "Edwards, Magee & Bassetti, ch. 1; Kirkpatrick & Dahlquist, ch. 2",
+      "body": [
+        {
+          "type": "p",
+          "text": "Edwards and Magee open their classic by describing two schools of market thought. The **fundamentalist** studies balance sheets, earnings, dividends, management and the economy, estimates what a share is worth, and buys when the price is below that appraisal. The **technician** studies the record of trading itself (price changes and volume, usually drawn as a chart) and tries to deduce from that pictured history the *probable* future trend."
+        },
+        {
+          "type": "p",
+          "text": "Their argument for the technical approach rests on a striking example. One share of U.S. Steel sold for about $261 in the fall of 1929 and could be bought for about $22 in June 1932. It was back to $126 by March 1937 and down to $38 a year later. Meanwhile the book value per share drifted from roughly $204 to $187 to $151. Price and 'value' were far apart most of the time. For the technician, the real value at any moment is simply what buyers and sellers agree on, because that single number already blends the statistics, the hopes and fears, the needs and the guesses of everyone in the market."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Edwards and Magee note that even market professionals who scorn charts still respect the Dow Theory, which is purely technical: it uses nothing but the action of the market averages."
+        },
+        {
+          "type": "h",
+          "text": "The working assumptions"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist call the trend the one major assumption of technical analysis, and list several supporting beliefs:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Price is set by supply and demand.** Supply and demand in turn come from expectations, which are shaped by information, emotion (greed, fear, hope) and cognitive biases.",
+            "**Price discounts everything.** Echoing Dow and his successor Hamilton, the price already reflects known information *and* how people interpret it, rationally or not.",
+            "**Prices are not random; they trend.** Trends tend to persist until something changes the balance of supply and demand.",
+            "**History rhymes.** People behave similarly in similar situations, so recurring patterns appear. These are never identical, so reading them involves judgment.",
+            "**Patterns are fractal.** A trend on a five-minute chart behaves much like a trend on a monthly chart; only the time horizon of the participants differs."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How a technician actually makes money"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist boil the method down to three rules: play the trend, control the risk of losing capital, and manage money so as to avoid ruin. Every position involves an entry decision and two exit decisions: where to take profit if the move works, and where to admit the analysis was wrong. A great practical advantage of studying price is that you can name, **before you enter**, the price at which something is clearly wrong. That turns risk into a number you can control, which later modules on position sizing build on."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Neither book claims infallibility. Edwards and Magee say chart formations are 'not infallible' but the odds favor them; Kirkpatrick and Dahlquist stress that trends are obvious only in hindsight and that tools can fail under some market conditions. Technical analysis is a way to tilt probabilities and define risk, not a crystal ball."
+        },
+        {
+          "type": "p",
+          "text": "Finally, trends come in many lengths: primary (months to years), secondary or intermediate (weeks to months), short-term (days) and intraday. Whatever horizon you choose to trade, Kirkpatrick and Dahlquist advise also checking the next longer trend, which pushes on yours, and the next shorter trend, which often turns first and warns of change."
+        }
+      ],
+      "takeaways": [
+        "Technical analysis studies the market's own record (price and volume) to estimate the probable future trend.",
+        "Its core assumptions: supply and demand set price, price discounts everything, prices trend, and behavior repeats in fractal patterns.",
+        "Price and accounting value can diverge enormously, as the U.S. Steel example shows.",
+        "Because exits can be defined before entry, technical analysis makes risk measurable.",
+        "Always look at the trend one size larger and one size smaller than the one you trade."
+      ],
+      "quiz": [
+        {
+          "q": "According to Edwards and Magee, what does the technician study?",
+          "options": [
+            "Earnings reports and balance sheets",
+            "Interest rates and crop forecasts",
+            "The record of trading itself: price changes and volume",
+            "Management quality and plant capacity"
+          ],
+          "answer": 2,
+          "explain": "Technical analysis records the actual history of trading, usually in chart form, and deduces the probable trend from it. The other choices are the fundamentalist's raw material."
+        },
+        {
+          "q": "Which statement best captures 'price discounts everything' as Kirkpatrick and Dahlquist describe it?",
+          "options": [
+            "Price reflects known information plus how participants interpret it, including irrational expectations",
+            "Prices always equal intrinsic value",
+            "Only insider information matters",
+            "Prices ignore news until the close"
+          ],
+          "answer": 0,
+          "explain": "The technical version goes beyond the efficient-market idea: price includes information and the (possibly irrational) interpretation and expectations built on it."
+        },
+        {
+          "q": "Kirkpatrick and Dahlquist summarize how technicians make money with three rules. Which is NOT one of them?",
+          "options": [
+            "Play the trend",
+            "Control capital risk of loss",
+            "Manage your money to avoid ruin",
+            "Buy whenever a stock is below book value"
+          ],
+          "answer": 3,
+          "explain": "Buying below book value is a fundamental screen. The three technical rules are: play the trend, don't lose (control risk), and manage money to avoid ruin."
+        },
+        {
+          "q": "A trader focuses on 10-week trends. What else should she analyze, according to Kirkpatrick and Dahlquist?",
+          "options": [
+            "Nothing else; other trends are noise",
+            "The next longer trend and the next shorter trend",
+            "Only the intraday trend",
+            "Only fundamental data"
+          ],
+          "answer": 1,
+          "explain": "The longer trend influences the strength of the trend of interest, and the shorter trend often gives early warning of a turn."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Edwards and Magee's U.S. Steel example: about $261 per share in fall 1929 and about $22 in June 1932. What percentage decline is that? (one decimal)",
+          "answer": 91.6,
+          "tolerance": 0.2,
+          "unit": "%",
+          "explain": "Decline = (261 − 22) ÷ 261 = 239 ÷ 261 ≈ 0.916, or about 91.6%. The book value per share over the same period only fell from about $204 to $187, which is the point of the example."
+        }
+      ]
+    },
+    {
+      "id": "dow-charts-scales",
+      "title": "Line, bar and candlestick charts; arithmetic vs. log scales",
+      "minutes": 10,
+      "source": "Edwards, Magee & Bassetti, ch. 2; Kirkpatrick & Dahlquist, ch. 11",
+      "body": [
+        {
+          "type": "p",
+          "text": "Edwards and Magee call charts the technician's working tools, and add a Wall Street saying: there is nothing wrong with charts, the trouble is with the chartists. A chart is only a pictorial record of trading; its value lies in interpretation. Kirkpatrick and Dahlquist make the same point with a table of 19 closing prices for Alcoa: in table form you cannot tell the trend, while the same numbers drawn as a chart show it at a glance."
+        },
+        {
+          "type": "h",
+          "text": "The three common chart types"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Chart",
+            "What each period shows",
+            "Best for"
+          ],
+          "rows": [
+            [
+              "Line",
+              "One value, usually the close, joined by a line (the Japanese called it a 'tome' chart, from the word for close)",
+              "Long-term trends and comparing several markets on one graph"
+            ],
+            [
+              "Bar (OHLC)",
+              "A vertical line from low to high, a tick on the right for the close and optionally a tick on the left for the open",
+              "Seeing range, closes, and days that trade completely outside the prior range"
+            ],
+            [
+              "Candlestick",
+              "Same data as a bar, but the open-to-close span is drawn as a box (the real body) with thin shadows to the high and low",
+              "Seeing who controlled the session; short-term reversal patterns"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Edwards and Magee used daily bar charts with volume plotted underneath, and considered the opening price unimportant. Their editor, Bassetti, disagrees in a note: he finds the open useful, and in candlestick charting it is essential. Kirkpatrick and Dahlquist also describe point-and-figure charts, which record only price changes of a set box size and ignore time and volume."
+        },
+        {
+          "type": "p",
+          "text": "The time frame matters too. Kirkpatrick and Dahlquist show four years of Johnson & Johnson as daily, weekly and monthly line charts: the less frequent the data, the less clutter and the easier it is to see the broad move. Edwards and Magee used weekly and monthly charts mainly for locating major support and resistance and for marking long-term trends."
+        },
+        {
+          "type": "chart",
+          "demo": "line-vs-candle",
+          "caption": "Toggle between line and candlestick views of the same data. Notice how the line hides intraday ranges, while candles show where each period opened and closed."
+        },
+        {
+          "type": "h",
+          "text": "Arithmetic vs. semi-logarithmic scale"
+        },
+        {
+          "type": "p",
+          "text": "On an **arithmetic** scale, equal vertical distances mean equal dollar amounts: 10 to 20 looks the same as 30 to 40. On a **semi-logarithmic** (ratio) scale, equal distances mean equal *percentage* changes: 10 to 20, 20 to 40 and 40 to 80 are all the same height because each is a 100% gain."
+        },
+        {
+          "type": "formula",
+          "text": "Log-scale distance ∝ log(P₂ ÷ P₁)",
+          "note": "Two moves look identical on a log chart when their ratios are equal, whatever the price level."
+        },
+        {
+          "type": "p",
+          "text": "Edwards and Magee recommended semi-log paper because traders care about percentages: it lets you compare high- and low-priced stocks directly and makes stop placement easier, and some trendlines behave better on it. Kirkpatrick and Dahlquist illustrate with gold: in April 2001 a $42 rise was about a 10% gain on a price near $420, but by June 2010, with gold near $1,250, the same $42 was only about 3%. An arithmetic chart draws both moves the same size. Their rule of thumb: if the price range on the chart is more than about 20%, use a log scale, and truly long-term charts (more than a few years) should always be logarithmic."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Bassetti adds a caution for very long log charts: the upper part of the scale gets compressed. If a stock ran from 10 to 200 over five years, also look at it one year at a time."
+        },
+        {
+          "type": "p",
+          "text": "Scale choice affects trendlines. Points that form a straight line on an arithmetic chart curve over on a log chart, and vice versa. For short and normal intermediate moves the difference is small, but for long, strong trends the scale can change when and where a trendline is broken."
+        }
+      ],
+      "takeaways": [
+        "Line charts suit long-term views; bar and candlestick charts add range and open/close information.",
+        "Candles use the same data as bars but box the open-to-close span as a real body.",
+        "Arithmetic scales show equal dollar moves as equal heights; log scales show equal percentage moves as equal heights.",
+        "Use a log scale when the price range exceeds about 20%, and always for multi-year charts.",
+        "Longer time frames (weekly, monthly) cut noise and reveal major trends and levels."
+      ],
+      "quiz": [
+        {
+          "q": "On a semi-logarithmic chart, which move has the same vertical height as a rise from $10 to $20?",
+          "options": [
+            "$40 to $80",
+            "$20 to $30",
+            "$100 to $110",
+            "$5 to $15"
+          ],
+          "answer": 0,
+          "explain": "Both $10→$20 and $40→$80 are 100% gains, so they plot the same height on a ratio scale. $20→$30 is only +50%."
+        },
+        {
+          "q": "What does the right-hand tick on a standard bar chart represent?",
+          "options": [
+            "The open",
+            "The high",
+            "The close",
+            "The volume"
+          ],
+          "answer": 2,
+          "explain": "The vertical line spans low to high; the right tick marks the close and the optional left tick marks the open."
+        },
+        {
+          "q": "According to Kirkpatrick and Dahlquist, when should a log scale be preferred?",
+          "options": [
+            "Only for intraday charts",
+            "When the price range on the chart exceeds roughly 20%, and for long-term charts",
+            "Never; arithmetic is always more accurate",
+            "Only for commodities"
+          ],
+          "answer": 1,
+          "explain": "Their rule of thumb is that a range above about 20% calls for a log scale, and charts spanning more than a few years should always be logarithmic."
+        },
+        {
+          "q": "Why did Edwards and Magee favor semi-log paper?",
+          "options": [
+            "It hides volume",
+            "It is the only scale that shows the open",
+            "It removes the need for trendlines",
+            "It makes percentage comparisons between high- and low-priced stocks easy and helps with stop placement"
+          ],
+          "answer": 3,
+          "explain": "Percentages matter to traders. Ratio scales let you compare stocks at different price levels and judge stop distances as percentages."
+        },
+        {
+          "q": "Which statement about the opening price is accurate?",
+          "options": [
+            "Edwards considered it vital; candlestick users ignore it",
+            "No chart type uses it",
+            "Edwards considered it unimportant, while candlestick charting gives it great importance",
+            "It is only used on line charts"
+          ],
+          "answer": 2,
+          "explain": "Edwards wrote that the open seldom mattered, but the editor notes that in candlestick charts the open is essential, since the real body runs from open to close."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "On a log-scale chart, a stock's rise from $25 to $50 is drawn with a certain height. A second stock starts at $80. To what price must it rise to draw a move of exactly the same height?",
+          "answer": 160,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "Equal heights on a log scale mean equal ratios. $25 → $50 is a ratio of 2 (a 100% gain), so $80 × 2 = $160."
+        },
+        {
+          "type": "calc",
+          "q": "Kirkpatrick and Dahlquist's gold example: a $42 rise when gold trades near $1,250. What percentage gain is that? (two decimals)",
+          "answer": 3.36,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "42 ÷ 1,250 = 0.0336, or 3.36%. The same $42 at about $420 was a 10% gain, yet an arithmetic chart draws both moves the same height."
+        }
+      ]
+    },
+    {
+      "id": "dow-theory",
+      "title": "Dow Theory: tides, waves and ripples",
+      "minutes": 12,
+      "source": "Edwards, Magee & Bassetti, ch. 3-5; Kirkpatrick & Dahlquist, ch. 6",
+      "body": [
+        {
+          "type": "p",
+          "text": "Charles H. Dow founded the Dow Jones news service and the Wall Street Journal and created the first stock averages. He never laid out a formal theory. His successor as editor, William P. Hamilton, organized Dow's ideas over 27 years of editorials, and Robert Rhea codified them in 1932. Edwards and Magee call Dow Theory 'the granddaddy' of technical market studies, and say it should be studied first because it stresses the general market trend: most stocks move with the market most of the time."
+        },
+        {
+          "type": "h",
+          "text": "The core tenets"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**The averages discount everything** except true acts of God, because they combine the actions of thousands of investors, including the best informed.",
+            "**Three trends.** The *primary* trend is the major bull or bear market: it usually lasts a year or more and moves prices more than 20%. *Secondary* reactions run against it, normally last three weeks to several months, and retrace one third to two thirds of the preceding primary swing (often about half). *Minor* trends are day-to-day fluctuations, rarely three weeks long and usually under six days, and are meaningless on their own.",
+            "**Definition of the primary trend.** While each rally reaches a higher level than the last and each reaction stops above the previous reaction low, the primary trend is up. Lower highs and lower lows define a bear market.",
+            "**The two averages must confirm.** A change of trend signaled by the Industrials alone is not valid until the Rails (now the Transportation average) do the same, though not necessarily on the same day.",
+            "**Volume goes with the trend**: it expands on moves in the primary direction. It is only collateral evidence; the final signals come from price.",
+            "**Lines may substitute for secondaries.** A sideways range of about 5% or less lasting two or three weeks or more; a breakout from it is a signal, and the longer and tighter the line, the more significant.",
+            "**Only closing prices count.** Intraday extremes are ignored. Dow and Hamilton accepted any penetration of a prior closing level, even 0.01, as valid.",
+            "**A trend is assumed to continue until its reversal is definitely signaled.**"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Tide, wave and ripple: a beach dweller without a tide table drives a stake at the highest point reached by an incoming wave. If the next wave passes the stake, the tide is rising; when a wave falls short and recedes, the tide has turned. That is essentially how the Dow theorist reads the primary trend from successive highs and lows."
+        },
+        {
+          "type": "h",
+          "text": "Phases of bull and bear markets"
+        },
+        {
+          "type": "p",
+          "text": "Edwards and Magee describe three typical bull phases: **accumulation**, when farsighted investors buy from discouraged sellers while news is still bad; a **steady advance** as business improves, which they say is where the technical trader reaps his best harvest; and a final phase of **rampant speculation**, when the public floods in, all news is good and low-grade stocks soar. Bear markets have a **distribution** phase, a **panic** phase with near-vertical declines on climactic volume, and a long phase of **discouraged and distress selling** that ends when the worst is discounted, usually before all the bad news is out."
+        },
+        {
+          "type": "chart",
+          "demo": "dow-trend",
+          "caption": "Step through the swings and watch each peak and trough get labeled. The uptrend holds while each new high exceeds the last and each pullback stops above the prior low."
+        },
+        {
+          "type": "h",
+          "text": "Does it work?"
+        },
+        {
+          "type": "p",
+          "text": "The usual complaint is that Dow Theory is 'too late'. Edwards and Magee concede the 1942-1946 bull market ran from 92.92 to 212.50 on the Industrials, but strict Dow theorists could not buy until 125.88 and did not sell until 191.04, capturing roughly 65 of the 119.58 points. Their reply is a record computed by Richard Durant: $100 invested when the theory signaled a bull market in July 1897, switched to cash only on confirmed bear signals, grew to about $11,237 by 1956 with 15 purchases and 15 sales. Buying once at the all-time low in 1896 and selling at the 1956 high would have turned $100 into only about $1,758. (These figures ignore commissions and dividends.)"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist add the academic history: Alfred Cowles' 1934 test concluded that Hamilton's timing lagged the market, but a 1998 Journal of Finance study by Brown, Goetzmann and Kumar, adjusting for risk, found Hamilton's calls produced high Sharpe ratios and positive alphas from 1902 to 1929, especially in sharp declines."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Dow Theory tells you the primary trend, not which stock to buy, and gives little warning of intermediate turns. Bassetti also argues that today's market should be judged by several indexes (Dow, S&P 500, Nasdaq) moving in harmony, not by two averages alone."
+        }
+      ],
+      "takeaways": [
+        "Primary trends usually last a year or more and move prices over 20%; secondaries retrace one third to two thirds; minor swings are noise.",
+        "Higher highs and higher lows define a bull market; lower highs and lower lows a bear market.",
+        "Signals need confirmation from a second average, and only closing prices count.",
+        "Volume confirms but price decides; lines (tight ranges) can replace secondary reactions.",
+        "Dow Theory gives up the first and last part of a move in exchange for catching the reliable middle."
+      ],
+      "quiz": [
+        {
+          "q": "Under Dow Theory, which typically marks a secondary reaction?",
+          "options": [
+            "A one-day move of 1%",
+            "A countertrend move lasting at least three weeks and retracing at least one third of the prior primary swing",
+            "Any move that sets a new all-time high",
+            "A move that retraces 90% within two days"
+          ],
+          "answer": 1,
+          "explain": "Edwards and Magee give two criteria: duration of about three weeks or more and retracement of at least one third of the preceding primary move."
+        },
+        {
+          "q": "The Industrials make a higher high after a bear-market rally, but the Transports have not exceeded their prior rally high. What does Dow Theory conclude?",
+          "options": [
+            "The primary trend is still presumed down until the second average confirms",
+            "A new bull market is confirmed",
+            "Sell everything immediately",
+            "The theory no longer applies"
+          ],
+          "answer": 0,
+          "explain": "No valid change in trend comes from one average alone. Until the Transports confirm, the presumption stays with the existing bear trend."
+        },
+        {
+          "q": "An intermediate advance peaks intraday at 152.45 but closes at 150.70. What must the next advance do to reaffirm the uptrend?",
+          "options": [
+            "Trade above 152.45 intraday",
+            "Nothing; intraday highs are what count",
+            "Close above 155",
+            "Close above 150.70"
+          ],
+          "answer": 3,
+          "explain": "Dow Theory uses only closing prices. Any close above the prior closing peak of 150.70 counts; the intraday high is ignored."
+        },
+        {
+          "q": "In which bull-market phase did Edwards and Magee say the technical trader normally reaps his best harvest?",
+          "options": [
+            "Accumulation",
+            "The second phase of steady advance",
+            "The speculative third phase",
+            "The panic phase"
+          ],
+          "answer": 1,
+          "explain": "The middle phase of steady advance and rising activity offers the best risk/reward; the first phase is hard to recognize and the third is dangerous."
+        },
+        {
+          "q": "What was the main criticism of Dow Theory that Edwards and Magee address with the 1942-1946 example?",
+          "options": [
+            "It is too fast and causes whipsaws",
+            "It ignores price",
+            "It is 'too late': it misses the first and last parts of major moves",
+            "It only works on commodities"
+          ],
+          "answer": 2,
+          "explain": "Strict theorists bought at 125.88 and sold at 191.04 in a move from 92.92 to 212.50. The authors argue few real investors did better, and the long-term record supports the method."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "In a bull market the Industrial average rises from 100 to 160 before a secondary reaction starts. Using the Dow one-third/two-thirds guideline, what is the lowest level a normal secondary would be expected to reach?",
+          "answer": 120,
+          "tolerance": 0.5,
+          "unit": "",
+          "explain": "The primary swing is 60 points. A two-thirds retracement is 40 points, so 160 − 40 = 120. A one-third retracement would stop at 140, and a 50% retracement, which the book says is common, at 130."
+        },
+        {
+          "type": "calc",
+          "q": "Edwards and Magee's 1942-1946 example: the full bull move was 92.92 → 212.50, but Dow theorists bought at 125.88 and sold at 191.04. What percentage of the total point gain did they capture? (one decimal)",
+          "answer": 54.5,
+          "tolerance": 0.3,
+          "unit": "%",
+          "explain": "Captured = 191.04 − 125.88 = 65.16 points. Total = 212.50 − 92.92 = 119.58 points. 65.16 ÷ 119.58 ≈ 54.5%, a little more than half, which is the 'too late' criticism in numbers."
+        }
+      ]
+    },
+    {
+      "id": "dow-trendlines-channels",
+      "title": "Trendlines and channels",
+      "minutes": 11,
+      "source": "Edwards, Magee & Bassetti, ch. 14; Kirkpatrick & Dahlquist, ch. 2 and 12",
+      "body": [
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist define an uptrend as a series of **higher peaks and higher troughs**, a downtrend as lower peaks and lower troughs, and a sideways trend as peaks and troughs at roughly the same levels. If peaks and troughs are scattered, the trend is undeterminable. Edwards and Magee found that most minor and intermediate trends, and sometimes even multi-year primary swings, follow surprisingly straight lines, a phenomenon they call the most fascinating in chart study."
+        },
+        {
+          "type": "h",
+          "text": "Drawing the line"
+        },
+        {
+          "type": "p",
+          "text": "In an advance, the line that tends to be straight is the one along the **bottoms** of the minor dips; the tops are more ragged. In a decline, the straight line connects the **tops** of the rallies. You need two established reversal points: two rising lows for an up trendline, two falling highs for a down trendline. Edwards and Magee advise penciling in every line the chart suggests, erasing the ones that fail and darkening the ones that prove their authority. That habit, they say, is the fastest way to gain experience."
+        },
+        {
+          "type": "chart",
+          "demo": "trendline",
+          "caption": "Drag the anchor points onto two rising lows and extend the line. Watch how later dips touch it, and what happens when price closes clearly below it."
+        },
+        {
+          "type": "h",
+          "text": "How much authority does a line have?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Number of touches.** A third bottom that holds confirms the line; a fourth enhances it further.",
+            "**Length.** A line that has held longer matters more, but anchors less than about a week apart are error-prone (often too flat or too steep).",
+            "**Angle.** Very steep lines are easily broken by a brief sideways pause. The flatter the line, the more significant its break. On their semi-log chart paper, intermediate uptrends in average stocks often rose near 30 degrees, though the authors stress that this was a quirk of that paper's scaling."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "When is a break decisive?"
+        },
+        {
+          "type": "p",
+          "text": "Edwards and Magee use rules similar to pattern breakouts. Price should **close** beyond the line by about **3% of the stock's price**; this can happen over two or three days. Rising volume adds confirmation and can tip a borderline case (say a 2% close beyond the line near the day's low on heavy turnover). An intraday poke that closes back above the line can be ignored, and closing prices often make better trendlines than intraday lows. Kirkpatrick and Dahlquist agree that closing-price lines reduce false breakouts."
+        },
+        {
+          "type": "formula",
+          "text": "Decisive break level (uptrend) ≈ trendline value × (1 − 0.03)",
+          "note": "Edwards and Magee's 3% penetration guide, applied to the closing price."
+        },
+        {
+          "type": "p",
+          "text": "After a break, price frequently makes a **pullback** (throwback) to the underside of the old line, and Edwards and Magee observed that these pullbacks stop at the old line remarkably often. An intermediate trendline serves two purposes: its break tells the intermediate trader the advance has run out, and while it holds, a small top pattern forming well above it can often be ignored."
+        },
+        {
+          "type": "h",
+          "text": "Channels, fans and acceleration"
+        },
+        {
+          "type": "p",
+          "text": "In many trends the rally tops line up roughly parallel to the basic trendline. Edwards and Magee call this parallel the **return line**; together the two lines form a trend channel. Its most useful message is negative: when a rally fails to reach the return line, the trend is deteriorating, and the margin of the failure often equals the margin by which the next decline penetrates the basic line. Kirkpatrick and Dahlquist add that you can trade a channel only in its direction (buy near the lower line of a rising channel, never short the upper line)."
+        },
+        {
+          "type": "chart",
+          "demo": "channels",
+          "caption": "Add a return line parallel to the trendline through the first rally top. Look for a rally that stops short of the upper line before the break."
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist also describe **accelerating** trendlines, which must be redrawn steeper and steeper as in a bubble and are unsustainable, and **fan lines**, successive flatter lines drawn as a trend decelerates. Practitioners expect a reversal after the third fan line breaks. On charts covering a wide range (beyond roughly 20-40%), draw trendlines on a log scale."
+        }
+      ],
+      "takeaways": [
+        "Uptrend lines connect rising lows; downtrend lines connect falling highs; you need two reversal points.",
+        "A line's authority grows with touches, length and a modest angle; steep lines break easily.",
+        "A decisive break is a close about 3% beyond the line, ideally on expanding volume.",
+        "Pullbacks to a broken line are common and often stop right at it.",
+        "A rally that fails to reach the channel's return line is an early warning of trend weakness."
+      ],
+      "quiz": [
+        {
+          "q": "In a rising trend, which line do Edwards and Magee say is most often truly straight?",
+          "options": [
+            "The line across the rally tops",
+            "A line through the closing prices of up days only",
+            "A horizontal line at the first high",
+            "The line along the bottoms of the minor reactions"
+          ],
+          "answer": 3,
+          "explain": "In an advance, the minor bottoms line up neatly; the tops vary in amplitude. In a decline it is the reverse."
+        },
+        {
+          "q": "An uptrend line sits at $50. Which close is a decisive break under Edwards and Magee's guideline (ignoring volume)?",
+          "options": [
+            "A close at $48.40",
+            "A close at $49.60",
+            "An intraday low of $48 with a close at $50.20",
+            "A close at $49.90 on light volume"
+          ],
+          "answer": 0,
+          "explain": "3% of $50 is $1.50, so a decisive close is at or below about $48.50. $48.40 qualifies; the intraday dip that closed above the line does not count."
+        },
+        {
+          "q": "Which trendline is generally the most significant when broken?",
+          "options": [
+            "A very steep line from two bottoms two days apart",
+            "A line drawn through one bottom only",
+            "A flatter line that has been touched four times over several months",
+            "A line through random intraday spikes"
+          ],
+          "answer": 2,
+          "explain": "More touches, greater length and a flatter angle all add authority. Very steep, short lines are fragile and easily broken by a pause."
+        },
+        {
+          "q": "In an established rising channel, a rally turns down well short of the return line. What does this usually signal?",
+          "options": [
+            "Deterioration; the next decline may penetrate the basic trendline by a similar margin",
+            "Strengthening trend",
+            "A guaranteed new high",
+            "Nothing; return lines have no meaning"
+          ],
+          "answer": 0,
+          "explain": "Edwards and Magee treat a failure to reach the return line as a warning, and note the shortfall often matches the later penetration of the lower line."
+        },
+        {
+          "q": "According to Kirkpatrick and Dahlquist, how many fan lines are typically expected before a reversal?",
+          "options": [
+            "One",
+            "Two",
+            "Seven",
+            "Three"
+          ],
+          "answer": 3,
+          "explain": "Practitioners generally expect a reversal after about three successively flatter (decelerating) fan lines are broken."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An intermediate up trendline currently sits at $48.00. Using Edwards and Magee's 3% rule, at or below what closing price would the break be considered decisive?",
+          "answer": 46.56,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "3% of $48.00 is $1.44, so $48.00 − $1.44 = $46.56. A close at or below that level is decisive; a smaller penetration needs help from heavy volume or a close near the day's low."
+        }
+      ]
+    },
+    {
+      "id": "dow-support-resistance",
+      "title": "Support, resistance and role reversal",
+      "minutes": 11,
+      "source": "Edwards, Magee & Bassetti, ch. 13; Kirkpatrick & Dahlquist, ch. 12",
+      "body": [
+        {
+          "type": "p",
+          "text": "Edwards and Magee define **support** as buying, actual or potential, large enough to halt a downtrend for an appreciable time, and **resistance** as selling large enough to stop an advance for a while. A support level is a concentration of demand; a resistance zone is a concentration of supply. They note that some experienced traders built whole systems on support and resistance alone."
+        },
+        {
+          "type": "h",
+          "text": "Why old levels matter: role reversal"
+        },
+        {
+          "type": "p",
+          "text": "Trading tends to concentrate at price levels where large volume changed hands before, and those levels keep switching roles. A former top, once exceeded, becomes support on later declines; a former bottom, once broken, becomes resistance on later rallies. Edwards and Magee's examples: a stock rises from 12 to 24, reacts, then runs to 30; the next reaction should find support near 24, the old top. In a decline from 70 to 50, a rally to 60, then a drop to 42, the next recovery should meet resistance near 50, the old bottom."
+        },
+        {
+          "type": "p",
+          "text": "The explanation is psychological. People who bought at 50 thinking it was a bargain watch it fall to 42 and resolve to 'get out even' if it ever returns to 50. Traders who sold at 24 and watched it run to 30 want to 'reinstate' if it comes back to 24. Kirkpatrick and Dahlquist list the buyers waiting at a support level: shorts covering profits, buyers who missed it the first time, and sellers who regret selling at the low."
+        },
+        {
+          "type": "chart",
+          "demo": "support-resistance",
+          "caption": "Mark the prior swing highs and lows. When a resistance level breaks, watch whether the next pullback holds on it as support."
+        },
+        {
+          "type": "h",
+          "text": "Judging how strong a level is"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Volume at the level.** A selling-climax bottom where thousands of shares traded creates much more overhead supply than a quiet minor low.",
+            "**Distance price has moved away.** Owners must feel they made a mistake before they wait to sell. Edwards and Magee suggest not expecting much supply from a bottom in stocks priced around 20-35 unless price later falls more than about 10% below it; the rule does not fit very low-priced stocks.",
+            "**Number of tests.** Kirkpatrick and Dahlquist note the more often price halts at a zone, the stronger it is likely to be.",
+            "**Recency.** More recent reversals carry more weight; as they put it, human memory fades quickly.",
+            "**Round numbers** such as 20, 30, 50 or 100 often attract support or resistance, especially in new-high territory where there is no chart history."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Edwards and Magee observed that it is much easier for price to push through a former **top** than through the resistance left by a former high-volume **bottom**. In strong bull markets, reactions often stop at the upper edge of a support zone; in bear markets, rallies often stall at the lower edge of resistance."
+        },
+        {
+          "type": "h",
+          "text": "Drawing zones and finding reversal points"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist draw horizontal lines through each significant trough or peak (through lows or closes), extend them into the future and the past, and call the area where several lines bunch together a **zone**. To decide which turns are significant they cite three methods: a bar whose low has at least two higher lows on each side (DeMark/Williams); a minimum percentage swing into and out of the low; and Gann's rule that a low bar is a support point if the next two bars make higher highs. High-volume one- and two-day reversals also mark important levels."
+        },
+        {
+          "type": "p",
+          "text": "Trading back and forth inside a range is, in their view, nearly impossible for non-professionals once costs, fuzzy boundaries and stop placement are considered. The more reliable play is the **breakout**: once price leaves the zone, you know who won. They mention Richard Donchian's four-week rule (buy a break of the four-week high, sell a break of the four-week low), which a 2003 Active Trader study found still profitable, especially in futures."
+        }
+      ],
+      "takeaways": [
+        "Support is concentrated demand; resistance is concentrated supply.",
+        "Broken resistance tends to become support, and broken support becomes resistance.",
+        "A level is stronger with heavy volume, more tests, more recent activity and a larger move away from it.",
+        "Draw zones, not single lines, where several horizontal levels cluster.",
+        "Breakouts from ranges are generally more tradable than bouncing inside them."
+      ],
+      "quiz": [
+        {
+          "q": "A stock rallied to $40, fell to $33, then broke out to $47. Where would Edwards and Magee expect the next reaction to find support?",
+          "options": [
+            "Around $33",
+            "Around $40, the old top",
+            "Around $47",
+            "There will be no support"
+          ],
+          "answer": 1,
+          "explain": "Role reversal: the former top at $40, once surpassed, tends to act as support on the next decline."
+        },
+        {
+          "q": "Which old level should create the most overhead resistance?",
+          "options": [
+            "A high-volume selling-climax bottom that price later fell far below",
+            "A quiet minor low on light volume",
+            "A level price only touched intraday once",
+            "A level from 20 years ago with tiny volume"
+          ],
+          "answer": 0,
+          "explain": "Resistance depends on how many shares are 'trapped' there and how disappointed their owners are. Heavy volume plus a deep subsequent decline creates the most supply."
+        },
+        {
+          "q": "Why do Kirkpatrick and Dahlquist discourage range trading for non-professionals?",
+          "options": [
+            "Ranges never occur",
+            "Brokers forbid it",
+            "Ranges are recognized late, boundaries are zones, costs eat profits, and stops are hard to place",
+            "It works only in bear markets"
+          ],
+          "answer": 2,
+          "explain": "All of these practical problems shrink the profit potential relative to risk, so they recommend waiting for the breakout instead."
+        },
+        {
+          "q": "What does the Gann two-day rule use to confirm a support point?",
+          "options": [
+            "Two following bars with lower lows",
+            "Two following bars with higher highs than the low bar",
+            "Volume doubling on the low bar",
+            "A close above the 200-day average"
+          ],
+          "answer": 1,
+          "explain": "A low bar is a support point if the next two bars make higher highs. (Gann originally used three days.)"
+        },
+        {
+          "q": "Which statement about round numbers is consistent with both books?",
+          "options": [
+            "They never matter",
+            "They matter only below $5",
+            "They only matter for bonds",
+            "They can attract support and resistance, especially in new-high territory, though the effect is widely known"
+          ],
+          "answer": 3,
+          "explain": "Edwards and Magee note resistance at round figures when a stock reaches new highs; Kirkpatrick and Dahlquist add that because everyone knows this, entries are better based on the technical picture than on the round number itself."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock priced in the 20-35 range made a high-volume bottom at $30, then later declined. Using Edwards and Magee's 10% guideline, below what price must it fall before significant overhead supply is likely to build at $30?",
+          "answer": 27,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "10% below $30 is $30 × 0.90 = $27. Holders who bought near $30 generally need to see a loss of more than about 10% before they become anxious sellers on any return to their cost."
+        }
+      ]
+    },
+    {
+      "id": "dow-volume",
+      "title": "Volume: confirming the trend",
+      "minutes": 9,
+      "source": "Edwards, Magee & Bassetti, ch. 3, 14 and 28; Kirkpatrick & Dahlquist, ch. 18",
+      "body": [
+        {
+          "type": "p",
+          "text": "Volume is the number of shares or contracts traded in a period. Kirkpatrick and Dahlquist call it the classic confirming indicator: in the days when chart patterns were the only tool, volume was what analysts checked to see whether a price signal was genuine. Edwards and Magee compare daily volume to a nurse's thermometer: it reveals more about what is happening than price alone."
+        },
+        {
+          "type": "h",
+          "text": "Volume goes with the trend"
+        },
+        {
+          "type": "p",
+          "text": "Dow's ninth tenet, in Edwards and Magee's telling, is that activity tends to expand in the direction of the primary trend: in a bull market volume rises on advances and dries up on declines, and the reverse in a bear market. They add two caveats: conclusions from a few days, let alone one session, are seldom useful; and in Dow Theory the decisive signals come from price, with volume only as collateral evidence."
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist trace the classic interpretive rules back to H. M. Gartley in 1935:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Price action",
+            "Volume",
+            "Interpretation"
+          ],
+          "rows": [
+            [
+              "Rising",
+              "Increasing",
+              "Impressive (confirms)"
+            ],
+            [
+              "Rising",
+              "Decreasing",
+              "Questionable"
+            ],
+            [
+              "Declining",
+              "Increasing",
+              "Impressive (confirms the decline)"
+            ],
+            [
+              "Declining",
+              "Decreasing",
+              "Questionable"
+            ],
+            [
+              "Advance halts",
+              "High",
+              "Potential top"
+            ],
+            [
+              "Decline halts",
+              "High",
+              "Potential bottom"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "There is an asymmetry. Higher volume is usually needed for a valid advance or **upside** breakout, because it shows aggressive demand. A decline needs no special volume: prices can fall simply because buyers disappear. Edwards and Magee apply this to trendlines: a decisive close through an up trendline does not require heavy volume, though more often than not activity does pick up."
+        },
+        {
+          "type": "chart",
+          "demo": "volume",
+          "caption": "Compare the volume bars on the up legs and the pullbacks. Healthy uptrends show heavier volume on rallies; watch for a spike when the advance stalls."
+        },
+        {
+          "type": "h",
+          "text": "When to expect heavy volume"
+        },
+        {
+          "type": "list",
+          "items": [
+            "On the day of a breakout from a pattern or period of inaction, especially upward.",
+            "On the day price moves into new ground (above the last minor top in a bull move).",
+            "On the day a minor move completes, i.e. at the new minor top.",
+            "Extra-heavy volume on any other day of a move often means the move is ending."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These are Edwards and Magee's observations, and they stress that 'heavy' is relative to the stock's own recent volume: 1,000 shares may be heavy for a thin issue and 10,000 ordinary for an active one. Kirkpatrick and Dahlquist likewise say signals come from **changes** in volume, not its absolute level."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Kirkpatrick and Dahlquist list real limitations: program trading made up roughly 25-50% of NYSE volume around 2010, distorting volume in heavily traded index stocks; Bulkowski found many profitable patterns that broke out on low volume; and Kaufman and Chaikin showed rising volume in an advance is not always positive. Treat volume as secondary evidence and test any rule."
+        },
+        {
+          "type": "h",
+          "text": "A first volume index: On-Balance Volume"
+        },
+        {
+          "type": "p",
+          "text": "Joseph Granville's On-Balance Volume (1976) adds the day's volume to a running total when the close is up and subtracts it when the close is down. The level means nothing; its trend relative to price matters. A new price high without a new OBV high is a negative divergence, and an OBV break of its own range can hint at the direction of a coming price breakout. The volume module covers OBV and related tools in depth."
+        },
+        {
+          "type": "formula",
+          "text": "OBV(today) = OBV(yesterday) ± Volume(today)",
+          "note": "Add if the close is higher than yesterday's close, subtract if lower; unchanged closes add nothing."
+        }
+      ],
+      "takeaways": [
+        "Volume should expand in the direction of the main trend and contract on corrections.",
+        "Upside breakouts need volume; declines can happen on light volume.",
+        "Heavy volume after a long move, without new ground, often marks the end of the move.",
+        "Judge volume relative to the stock's own average, and treat it as secondary to price.",
+        "On-Balance Volume turns volume into a cumulative line for spotting divergences."
+      ],
+      "quiz": [
+        {
+          "q": "Prices rise to a new high but on steadily declining volume. Under Gartley's rules this is:",
+          "options": [
+            "Impressive",
+            "A guaranteed top",
+            "Questionable",
+            "Irrelevant"
+          ],
+          "answer": 2,
+          "explain": "Rising prices with decreasing volume are 'questionable': the advance lacks broad participation and deserves caution."
+        },
+        {
+          "q": "Which breakout most needs heavy volume to be trusted, according to both books?",
+          "options": [
+            "A downside break of support",
+            "An upside breakout",
+            "A break of a down trendline in a bear market rally",
+            "None ever need volume"
+          ],
+          "answer": 1,
+          "explain": "Upside moves require active demand, so expanding volume is expected. Downside breaks can occur simply from a lack of buyers."
+        },
+        {
+          "q": "A stock in a strong advance suddenly trades three times its normal volume but does not make a new high. What did Edwards and Magee suggest this often means?",
+          "options": [
+            "The minor move is likely ending",
+            "The move is accelerating",
+            "Volume is irrelevant here",
+            "A dividend is coming"
+          ],
+          "answer": 0,
+          "explain": "Extra-heavy volume on a day that does not break into new ground frequently marks the end of the move; they used it as the trigger to tighten stops."
+        },
+        {
+          "q": "Why do Kirkpatrick and Dahlquist warn about volume in heavily traded index stocks?",
+          "options": [
+            "Volume data is not published",
+            "Volume only matters for options",
+            "Index stocks never trend",
+            "Program trading and arbitrage inflate volume that has nothing to do with trend direction"
+          ],
+          "answer": 3,
+          "explain": "Arbitrage between stocks, futures, ETFs and options generates volume unrelated to the supply/demand trend, so readings can mislead."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "OBV starts at 0. Day 1 closes up on 1.0 million shares; Day 2 closes down on 0.6 million; Day 3 closes up on 0.9 million; Day 4 closes unchanged on 0.5 million. What is OBV after Day 4, in millions?",
+          "answer": 1.3,
+          "tolerance": 0.01,
+          "unit": "M",
+          "explain": "0 + 1.0 = 1.0; 1.0 − 0.6 = 0.4; 0.4 + 0.9 = 1.3; Day 4 is unchanged, so nothing is added. OBV = 1.3 million."
+        },
+        {
+          "type": "calc",
+          "q": "A stock averages 1.4 million shares a day over the past 50 days. On a breakout day it trades 4.2 million. How many times its average volume is that?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "×",
+          "explain": "4.2 ÷ 1.4 = 3.0. Measuring volume relative to the stock's own average is how Edwards and Magee and Kirkpatrick and Dahlquist suggest judging 'heavy' volume."
+        }
+      ]
+    }
+  ]
+}

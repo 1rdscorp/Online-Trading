@@ -1,0 +1,824 @@
+{
+  "id": "etf-trading",
+  "order": 18,
+  "title": "Trading ETFs with Technical Analysis",
+  "level": "Intermediate",
+  "icon": "etf",
+  "summary": "Deron Wagner's top-down method for trading ETFs: read the broad market trend, find the sectors and ETF families with the most relative strength, time entries on breakouts and pullbacks, and manage stops, position size and short trades.",
+  "sources": [
+    {
+      "book": "Trading ETFs: Gaining an Edge with Technical Analysis, 2nd ed.",
+      "author": "Deron Wagner",
+      "year": 2012
+    }
+  ],
+  "lessons": [
+    {
+      "id": "etf-how-they-trade",
+      "title": "What ETFs are and how they trade",
+      "minutes": 10,
+      "source": "Trading ETFs (2nd ed.), ch. 1 (Why Use Technical Analysis with ETFs?) and ch. 2 (Major Types and Families of ETFs)",
+      "body": [
+        {
+          "type": "p",
+          "text": "An exchange-traded fund (ETF) is a basket of securities that trades on an exchange like a single stock. With one order you can buy or sell short a whole stock index, a sector, a bond portfolio, a commodity or a currency. The first US ETF, the S&P 500 SPDR (ticker SPY), was launched on the American Stock Exchange in 1993. By 2010 the book counts more than 900 US ETFs, with assets growing roughly 50% a year since 2000."
+        },
+        {
+          "type": "p",
+          "text": "Deron Wagner, a hedge fund manager, trades ETFs with **technical rather than fundamental analysis**. His reasoning: fundamentals drive a stock's long-term direction, but over the short and intermediate term the link between an ETF's price and the fundamentals of its many holdings is weak. Price and volume already show what institutions are doing."
+        },
+        {
+          "type": "h",
+          "text": "Why trade ETFs instead of single stocks"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Diversification.** A bad surprise at one company barely moves a diversified ETF. In the semiconductor ETF PSI (mid-2011), the largest holding was only about 5% of the fund, so overnight-gap risk is much lower than in a single stock.",
+            "**Access.** Treasuries, foreign markets, commodities and currencies trade with the same ease and commission as a stock.",
+            "**Liquidity is not the ETF's own volume.** Market makers create and redeem shares at net asset value (NAV), so the bid and ask keep tracking the underlying basket even when few shares trade. Low-volume ETFs can have wider spreads; use limit orders there.",
+            "**One commission for a whole sector**, and **better follow-through**: if you are right about the sector, you are less likely to be stuck in the one stock that does not move."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Main types"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "Examples from the book",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Broad-based",
+              "SPY, DIA, QQQ",
+              "Track the major indexes; best when the market trends."
+            ],
+            [
+              "Market segment",
+              "growth, value, dividend",
+              "Can outperform in range-bound markets."
+            ],
+            [
+              "Industry sector",
+              "SMH, OIH, IBB, XLB, PSI",
+              "Wagner's main vehicle: some sector is always showing relative strength."
+            ],
+            [
+              "Fixed income",
+              "iShares bond ETFs (from 2002)",
+              "Intraday pricing, can be shorted, monthly distributions."
+            ],
+            [
+              "International",
+              "FXI (China), EWJ (Japan), EWH, EWS",
+              "Country and region exposure without buying foreign shares."
+            ],
+            [
+              "Commodity",
+              "GLD, SLV, USO, UNG, DBA",
+              "Some hold the physical metal; others hold futures contracts."
+            ],
+            [
+              "Currency",
+              "Rydex CurrencyShares",
+              "Currency exposure without a forex account."
+            ],
+            [
+              "Inverse and leveraged",
+              "ProShares (2x), Direxion (3x), SDS, RWM",
+              "Daily reset: built for very short holding periods."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Know what is inside. Older HOLDRs held a fixed list of about 20 stocks, so a few names could grow to dominate the fund; PowerShares used \"dynamic indexing\" that rotated holdings quarterly. Composition explains why two ETFs on the same sector can perform very differently."
+        },
+        {
+          "type": "h",
+          "text": "Commodity ETFs and contango"
+        },
+        {
+          "type": "p",
+          "text": "Funds that hold futures must sell the expiring contract and buy the next one every month. When the market is in **contango** (the next month costs more), each roll locks in a loss; in **backwardation** the roll helps. The book shows USO falling about 48% from its 2006 launch to mid-2011 while the continuous crude oil futures contract fell about 30%, and a similar gap for the natural gas fund UNG. Wagner therefore considers long-term holding of futures-based commodity ETFs ill-advised. Physically backed funds such as GLD (each share roughly one-tenth of an ounce of gold) track spot much better."
+        },
+        {
+          "type": "h",
+          "text": "Inverse and leveraged ETFs: the daily reset"
+        },
+        {
+          "type": "p",
+          "text": "These funds aim to deliver a multiple (−1x, 2x, 3x, −2x...) of the index's return **for a single day**, and reset their exposure at each close. Over longer periods compounding makes results drift away from the \"naive\" multiple. In the first half of 2009 the S&P 500 rose about 3.2%, yet the 2x long fund lost 0.68%, the −1x fund lost 8.91% and the −2x fund lost 21.68%. Each fund still did its stated daily job."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Wagner's rule: leveraged and inverse ETFs are short-term trading tools (typically a day, perhaps a few), not buy-and-hold investments."
+        }
+      ],
+      "takeaways": [
+        "An ETF trades like a stock but holds a basket; SPY (1993) was the first US ETF.",
+        "ETF liquidity comes from creation/redemption at NAV, not from the ETF's own daily volume.",
+        "Sector, international, commodity, bond, currency, inverse and leveraged ETFs let you trade almost any market.",
+        "Futures-based commodity ETFs lose money on each roll in contango; physically backed funds track spot better.",
+        "Leveraged and inverse ETFs reset daily and drift from their multiple over time: use them short term only."
+      ],
+      "quiz": [
+        {
+          "q": "Why does Wagner say an ETF with low average daily volume is still not illiquid?",
+          "options": [
+            "Because exchanges guarantee a minimum volume",
+            "Because market makers create and redeem shares at NAV, so quotes keep tracking the underlying basket",
+            "Because low-volume ETFs never have spreads",
+            "Because ETFs only trade at the close"
+          ],
+          "answer": 1,
+          "explain": "The bid and ask follow the fair value of the holdings even if no one trades for hours. The practical cost is a sometimes wider spread, which a limit order handles."
+        },
+        {
+          "q": "A futures-based oil ETF must buy next month's contract at a higher price than the expiring one, every month. What is this condition called and what does it do to long-term holders?",
+          "options": [
+            "Contango; it creates a loss at each roll",
+            "Backwardation; it adds to returns",
+            "Contango; it has no effect on returns",
+            "Backwardation; it removes all volatility"
+          ],
+          "answer": 0,
+          "explain": "In contango the forward contract costs more, so rolling repeatedly sells low and buys high. That is why USO lagged crude oil futures by about 18 points over five years in the book's example."
+        },
+        {
+          "q": "In the first half of 2009 the S&P 500 rose about 3%. What happened to a 2x leveraged S&P 500 ETF?",
+          "options": [
+            "It rose about 6%",
+            "It rose about 3%",
+            "It lost slightly (about −0.7%)",
+            "It lost about 22%"
+          ],
+          "answer": 2,
+          "explain": "Because of the daily reset and compounding in a volatile market, it lost 0.68%. The −2x fund lost 21.68%. They met their one-day objectives but not the naive six-month expectation."
+        },
+        {
+          "q": "What is the main reason Wagner prefers sector ETFs over individual stocks for expressing a sector view?",
+          "options": [
+            "Sector ETFs pay higher dividends",
+            "Sector ETFs cannot be sold short",
+            "Diversification lowers single-stock risk and you participate in the whole group's move with one commission",
+            "Sector ETFs are exempt from technical analysis"
+          ],
+          "answer": 2,
+          "explain": "One position captures the sector's money flow without betting on a single company that might lag or gap down on its own news."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An index rises 10% on day 1 and falls 9.0909% on day 2, ending where it started. A 2x daily-leveraged ETF starts at $100. What is its value after day 2?",
+          "answer": 98.18,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "Day 1: +20% → $120. Day 2: 2 × −9.0909% = −18.18% → $120 × 0.81818 = $98.18. The index is flat but the leveraged fund lost 1.82%: the daily reset at work."
+        },
+        {
+          "type": "calc",
+          "q": "A commodity fund's expiring contract is priced at $20.00 and the next month's contract at $21.00. What percentage roll cost does the fund incur that month (as in Wagner's contango illustration)?",
+          "answer": 5,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Roll cost = (21 − 20) / 20 = 5%. Repeated every month in a persistent contango, this drag explains why futures-based funds lag spot prices."
+        }
+      ]
+    },
+    {
+      "id": "etf-top-down-market",
+      "title": "Top-down step 1: reading the broad market trend",
+      "minutes": 10,
+      "source": "Trading ETFs (2nd ed.), ch. 3 (The Top-Down Strategy)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Wagner warns against \"analysis paralysis\": piling on Bollinger Bands, oscillators and MACD in search of the perfect setup. His method uses a few basic tools (price, volume, trendlines, moving averages, relative strength, support and resistance) applied in a fixed **top-down** order:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Broad market**: is the trend of the major indexes up, down, or range-bound?",
+            "**Sectors**: which sector and specialty indexes show the most relative strength (or weakness) against the major indexes?",
+            "**ETF family**: within that sector, which ETF is strongest (or weakest) relative to its index, with volume confirming?",
+            "**Select** the long or short ETF most likely to outperform.",
+            "**Time** the entry, plan the exit, handle overnight gaps, and trail stops."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Step 1 is the most important. Wagner estimates that 85-90% of stocks and ETFs move in the same general direction as the S&P 500 and the Nasdaq Composite, so trading against the broad trend fights the odds. First choose your time frame: day traders watch intraday charts, position traders weekly charts, and swing traders (holding days to weeks) decide mainly on daily charts, confirm on weekly charts and fine-tune entries on intraday charts. The examples below use daily charts (intermediate-term trends)."
+        },
+        {
+          "type": "h",
+          "text": "Test 1: the trendline test"
+        },
+        {
+          "type": "list",
+          "items": [
+            "For an uptrend, draw a line from the last major low through the swing lows of each pullback.",
+            "A **confirmed uptrend** needs at least **two higher highs and two higher lows**, giving three anchor points on the trendline.",
+            "A downtrend is the mirror image: at least two lower highs and two lower lows, starting from the last major high.",
+            "With only one higher low, the young trend is more likely to fail. The uptrend ends when a lower low is set.",
+            "Check the S&P 500, the Nasdaq Composite and the Dow. The more of them pass, the more aggressive you can be."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "trendline",
+          "caption": "Connect the swing lows of an uptrend. Count the anchor points: Wagner wants three, made by two higher lows and two higher highs, before calling the trend confirmed."
+        },
+        {
+          "type": "h",
+          "text": "Test 2: moving-average confirmation"
+        },
+        {
+          "type": "p",
+          "text": "If an index passes the trendline test, confirm it with the **20-day and 50-day moving averages**. Wagner finds little practical difference between simple and exponential averages; it is personal preference. In a steady uptrend the order from top to bottom is: **price, 20-day MA, 50-day MA**. In a steady downtrend it is the reverse: 50-day on top, then the 20-day, then price."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Warning signs of a choppy, range-bound market: several recent crossovers of the 20- and 50-day MAs, or the 50-day MA sitting closer to price than the 20-day MA. One crossover is normal when a trend begins or reverses; repeated crossovers in a short period are not."
+        },
+        {
+          "type": "chart",
+          "demo": "ma-crossover",
+          "caption": "Watch the 20- and 50-day averages. In a healthy uptrend price stays above the 20-day, the 20-day stays above the 50-day, and the averages do not keep crossing."
+        },
+        {
+          "type": "h",
+          "text": "What to do with each answer"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Broad market",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Steady uptrend",
+              "Buy ETFs with the most relative strength; almost any ETF type works."
+            ],
+            [
+              "Steady downtrend",
+              "Sell short (or use inverse ETFs on) the ETFs with the most relative weakness."
+            ],
+            [
+              "Range-bound",
+              "Avoid broad-based ETFs. Look for sectors or specialty indexes (international, commodity, currency) still trending on their own; consider both long and short positions."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trading broad-based ETFs in a sideways market tends to produce many small stop-outs, often followed by the move you expected: your account is \"chopped up\" by a high percentage of losing trades even though each loss is small."
+        }
+      ],
+      "takeaways": [
+        "Work top-down: broad market, then sector, then ETF family, then timing.",
+        "Roughly 85-90% of stocks and ETFs follow the broad market, so define its trend first.",
+        "A confirmed trend needs two higher highs and two higher lows (three trendline anchor points).",
+        "Confirm with the 20- and 50-day MAs: price above the 20-day, 20-day above the 50-day, no repeated crossovers.",
+        "In range-bound markets avoid broad-based ETFs and look for sectors trending independently."
+      ],
+      "quiz": [
+        {
+          "q": "What does Wagner require before calling an uptrend confirmed?",
+          "options": [
+            "One higher high",
+            "Two higher highs and two higher lows, giving three anchor points",
+            "Price above the 200-day MA",
+            "An RSI reading above 70"
+          ],
+          "answer": 1,
+          "explain": "With only one higher low, the trend has not been established long enough and fails more often."
+        },
+        {
+          "q": "The S&P 500 is above its trendline, but over the last five weeks the 20- and 50-day MAs crossed three times and the 50-day is now closer to price. What does this suggest?",
+          "options": [
+            "A strong, steady uptrend",
+            "A confirmed downtrend",
+            "An imminent breakout to new highs",
+            "A choppy, range-bound market: avoid broad-based ETFs"
+          ],
+          "answer": 3,
+          "explain": "Multiple recent crossovers and a 50-day MA closer to price than the 20-day are Wagner's warning signs of a market that is not trending steadily."
+        },
+        {
+          "q": "In a steady downtrend, what is the order from top to bottom?",
+          "options": [
+            "Price, 20-day MA, 50-day MA",
+            "20-day MA, price, 50-day MA",
+            "50-day MA, 20-day MA, price",
+            "50-day MA, price, 20-day MA"
+          ],
+          "answer": 2,
+          "explain": "It mirrors the uptrend: price at the bottom, the faster 20-day in the middle, the slower 50-day on top."
+        },
+        {
+          "q": "Why is the broad-market step the most important in Wagner's process?",
+          "options": [
+            "Because sector ETFs do not trade when the market is closed",
+            "Because about 85-90% of stocks and ETFs move in the same general direction as the major indexes",
+            "Because broad-based ETFs have the lowest fees",
+            "Because the Dow sets the price of all ETFs"
+          ],
+          "answer": 1,
+          "explain": "Fighting the broad trend lowers your odds on almost every trade, whichever sector you pick."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "ma-crossover-choppy",
+          "q": "The major indexes have moved sideways for two months; the 20- and 50-day MAs have crossed back and forth several times. Following the top-down strategy, what should you do?",
+          "options": [
+            "Buy SPY on each crossover",
+            "Avoid broad-based ETFs and look for sector or specialty ETFs trending on their own",
+            "Short every index ETF",
+            "Stop trading until the 200-day MA is crossed"
+          ],
+          "answer": 1,
+          "explain": "In a range-bound market, broad-based ETFs chop traders up. Wagner looks for sectors or specialty indexes (international, commodity, currency) with relative strength or weakness instead."
+        }
+      ]
+    },
+    {
+      "id": "etf-relative-strength",
+      "title": "Relative strength: the strongest sector and the strongest ETF",
+      "minutes": 11,
+      "source": "Trading ETFs (2nd ed.), ch. 4 (Finding Indexes with the Most Relative Strength), ch. 5 (Selecting the Best ETFs) and ch. 6 (Typical Inverse Sector Relationships)",
+      "body": [
+        {
+          "type": "p",
+          "text": "In Wagner's book, **relative strength** is not the RSI oscillator. It means how one index or ETF performs compared with another. It appears because institutions are constantly rotating money from one sector to another. Mutual funds and pension funds must stay largely invested, so they keep moving their buying power into the groups they expect to do best. As a result, on almost any day at least one or two sectors are moving independently of the major indexes. Why the money is flowing does not matter; your job is to find it."
+        },
+        {
+          "type": "p",
+          "text": "A sector with relative strength rises faster than the market in rallies and falls less in declines. If it only moves sideways while the market drops, it is usually the first to make a new high when the market bounces, and the last to fall if a new decline starts. A sector moving in lockstep with the S&P 500 has no relative strength and is less attractive."
+        },
+        {
+          "type": "h",
+          "text": "Two ways to find it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Graphical: percentage-change charts.** Overlay the percentage change (not price) of a sector index on the closest broad index: the Dow Transports against the S&P 500, the Semiconductor Index against the Nasdaq Composite. Use a separate line chart for each sector. Hourly bars over five days suit trades held a few weeks; daily bars suit longer trades.",
+            "**Numerical: a sorted watch list.** Track 20-25 main sector indexes (plus specialty lists for commodities, currencies and foreign markets) and sort them by percentage change. Add a \"% Range\" column showing where each closed within its daily range."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "% Range = (Close − Low) / (High − Low) × 100",
+          "note": "Wagner wants a long candidate to close in the upper 30% of its range (above 70%) and a short candidate in the lower 30%: strength relative to itself, not only to the market."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "In one week of September 2007 the S&P 500 lost about 1.17% while the Amex Biotech Index ($BTK) gained 2.62%. The first sign came when the S&P 500 sold off in an afternoon and $BTK merely went sideways, closing near its high. In June-July 2006 the Semiconductor Index kept making lower highs and lower lows while the S&P 500 rose about 3.5%, then dropped roughly 7% in four days: relative weakness to sell short."
+        },
+        {
+          "type": "h",
+          "text": "Step 3: pick the strongest ETF in the sector"
+        },
+        {
+          "type": "p",
+          "text": "An index cannot be traded, so overlay every ETF that tracks the sector on the index itself and buy the one outperforming it. In the book's biotech example, the index gained about 16% in a month; First Trust's FBT matched it (+16.5%) and PowerShares PBE followed (+14.3%), while the oldest and best-known fund, the Biotech HOLDR (BBH), gained only 7.8% because it was concentrated in a few lagging large companies. Buying the famous name would have meant buying relative weakness."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "**Buy the leaders, not the laggards.** Wagner learned this the hard way: he skipped drug stocks already up 3% for a second-tier stock up 0.4%, expecting it to \"catch up.\" The leaders finished up 5-6%; his stock closed up 0.2%. Laggards usually stay laggards."
+        },
+        {
+          "type": "h",
+          "text": "Volume: the institutional footprint"
+        },
+        {
+          "type": "p",
+          "text": "After price, Wagner calls volume the most reliable indicator. Institutions generate more than half of daily volume, so heavy volume shows where big money is acting. Rallies should come with rising volume; a rally on declining volume, driven mainly by retail buying, can be erased by a day or two of institutional selling. Falling prices on high volume mean institutions are heading for the exits."
+        },
+        {
+          "type": "chart",
+          "demo": "volume",
+          "caption": "Compare volume on up days and down days. A healthy advance shows bigger volume on the rally days; a rise on shrinking volume is suspect."
+        },
+        {
+          "type": "p",
+          "text": "Money that flows into one sector comes out of another, and Wagner lists common inverse pairs: oil versus transportation, technology (semiconductors, software, internet) versus pharmaceuticals, bonds versus gold and foreign currencies. In a broad sense, strength in technology usually means weakness or flat trading in defensive sectors such as utilities. Knowing the pairs lets you buy the strong side and short the weak side at the same time."
+        }
+      ],
+      "takeaways": [
+        "Relative strength compares one index or ETF with another; it is created by institutional sector rotation.",
+        "Find it with percentage-change overlay charts or a watch list sorted by % change and % range.",
+        "Strong sectors fall less in declines and lead when the market recovers.",
+        "Within the sector, buy the ETF family that outperforms its index; avoid laggards, even famous ones.",
+        "Volume confirms: rallies need rising volume; sell-offs on heavy volume signal institutional selling."
+      ],
+      "quiz": [
+        {
+          "q": "In Wagner's book, what does \"relative strength\" mean?",
+          "options": [
+            "How an index or ETF performs compared with another, such as a sector versus the S&P 500",
+            "A reading above 70 on the RSI",
+            "The ratio of buyers to sellers in a stock",
+            "The strength of a support level"
+          ],
+          "answer": 0,
+          "explain": "He explicitly distinguishes it from the RSI oscillator. It is a comparison of performance, typically shown on a percentage-change overlay chart."
+        },
+        {
+          "q": "The S&P 500 drops 1% today while a sector index finishes flat and closes near its high. What does this indicate?",
+          "options": [
+            "Relative weakness in the sector",
+            "Nothing; only up days matter",
+            "The sector is about to collapse",
+            "Relative strength in the sector"
+          ],
+          "answer": 3,
+          "explain": "Holding firm while the market falls is classic relative strength. Such sectors are usually first to new highs when the market bounces."
+        },
+        {
+          "q": "The biotech index rose 16% in a month. Among its ETFs, FBT rose 16.5% and BBH rose 7.8%. Which does Wagner's method favor for a long trade?",
+          "options": [
+            "BBH, because it is cheaper relative to the index and should catch up",
+            "FBT, because it shows strength relative to the index",
+            "Neither; buy the index directly",
+            "Both equally"
+          ],
+          "answer": 1,
+          "explain": "Buy the leader within the strongest sector. Expecting the laggard to catch up is the mistake Wagner describes from his own early trading."
+        },
+        {
+          "q": "An ETF rallies for three weeks on steadily declining volume. How does Wagner interpret this?",
+          "options": [
+            "Very bullish: sellers have disappeared",
+            "Irrelevant: volume does not matter for ETFs",
+            "Suspect: the rally lacks institutional support and can be erased quickly",
+            "A guaranteed reversal the next day"
+          ],
+          "answer": 2,
+          "explain": "Sustainable rallies need institutional buying, which shows up as volume. Light-volume gains can vanish in a day or two of institutional selling."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A sector ETF traded between a low of $50.00 and a high of $52.00 today and closed at $51.60. What is its % Range?",
+          "answer": 80,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explain": "% Range = (51.60 − 50.00) / (52.00 − 50.00) = 1.60 / 2.00 = 80%. That is in the upper 30% of the range, which Wagner wants to see in a long candidate."
+        },
+        {
+          "type": "calc",
+          "q": "Over a week the S&P 500 lost 1.17% and the Biotech Index gained 2.62%. By how many percentage points did biotech outperform?",
+          "answer": 3.79,
+          "tolerance": 0.01,
+          "unit": "pct pts",
+          "explain": "2.62 − (−1.17) = 3.79 percentage points of relative strength."
+        }
+      ]
+    },
+    {
+      "id": "etf-entry-setups",
+      "title": "Entry setups: breakouts and pullbacks",
+      "minutes": 12,
+      "source": "Trading ETFs (2nd ed.), ch. 6 (Supplementing the Basics) and ch. 7 (Strategies for Entry)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Once the right ETF is selected, Wagner uses two kinds of entry. A **breakout entry** buys a rally above significant resistance: a new high, a consolidation, or a downtrend line. A **pullback entry** buys a steadily trending ETF when it retraces to major support. For shorts the mirror images are *breakdowns* and *rallies into resistance*."
+        },
+        {
+          "type": "h",
+          "text": "Why resistance exists, and why new highs run"
+        },
+        {
+          "type": "p",
+          "text": "Resistance is created by trapped buyers. If an ETF sat near $80 for weeks and then fell to $72, many who bought at $80 slip into \"hope mode\" and sell as soon as price returns to their entry. That **overhead supply** must be absorbed before price can rise further. At a 52-week or multiyear high nobody is trapped above, so price often runs much further than expected. The book's Oil Services HOLDR (OIH) example went nowhere from 2002 to mid-2004, then broke to a new high in September 2004 and gained about 86% before breaking its 40-week MA in mid-2006."
+        },
+        {
+          "type": "chart",
+          "demo": "support-resistance",
+          "caption": "Mark the horizontal resistance where earlier buyers are trapped. After a breakout, old resistance tends to become new support, the most basic tenet of TA that Wagner uses for stop placement."
+        },
+        {
+          "type": "h",
+          "text": "Breakout rules"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**New highs:** buy 10-20 cents above the prior high (or the high of a bullish consolidation), not a penny above, to avoid stop hunts by market makers.",
+            "**Consolidations:** a tight range near the top of a trading range is bullish, near the bottom bearish. The longer the consolidation, the stronger the eventual breakout. A *correction by time* (sideways drift near the highs) is more bullish than a *correction by price* (a pullback).",
+            "**Downtrend-line breaks:** less upside than new highs (overhead supply remains) but often a better reward/risk ratio, sometimes three or four to one. Wait for the first minor pullback after the break; if it holds above the old downtrend line, buy when price trades above the prior day's high, with a stop just below the line."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "trendline",
+          "caption": "Draw a downtrend line across the lower highs. A close above it, followed by a pullback that holds the line, is Wagner's lower-risk reversal entry."
+        },
+        {
+          "type": "h",
+          "text": "Pullback rules"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Only buy pullbacks in a **clearly established trend**: two higher highs, two higher lows, three anchor points. The longer a trend has lasted, the more likely it continues.",
+            "Do not buy blindly on the first touch of support. Drop to a shorter time frame and wait for it to break its own downtrend line (for a daily pullback, the hourly downtrend line).",
+            "The **20-day MA** often catches pullbacks in strong trends; the best trenders may not touch the 50-day for months. A firm close below the 20-day often precedes a deeper correction.",
+            "In very strong trends, opening dips to the **10-day MA** can be bought (Wagner's examples include FXI and India ETFs in fall 2007).",
+            "The **200-day MA acts like a brick wall**: price rarely goes through it on the first test, from above or below. Once broken, it tends to flip from resistance to support.",
+            "**Fibonacci retracements** (38.2%, 50%, 61.8%) help: a quick recovery to the 61.8% level of a decline suggests good odds of retesting the high; stalling at 38.2% or 50% argues for tightening stops."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "sma",
+          "caption": "Add a 20-day simple moving average to an uptrending chart and mark each pullback that touched it and held. Those are Wagner's pullback entries, valid until price closes firmly below the average."
+        },
+        {
+          "type": "h",
+          "text": "Opening-gap rules"
+        },
+        {
+          "type": "p",
+          "text": "If a gap open jumps over your trigger price, do not buy on the open. Wait until the ETF trades above its **first 20-minute high**, then raise the stop to about 20 cents below the morning low. Gaps that cannot exceed the 20-minute high often mark the day's high. If a position you hold gaps 2% or more in your favor, sell half on the open and tighten the stop on the rest."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Breakouts work best in bull markets and fail often in choppy ones; pullback entries work in almost any trending market. Also check multiple time frames: when they disagree, the longer time frame carries more weight."
+        }
+      ],
+      "takeaways": [
+        "Breakouts buy strength above resistance; pullbacks buy retracements to support in established trends.",
+        "New highs have no overhead supply; enter 10-20 cents above the high to avoid stop hunts.",
+        "After a downtrend-line break, buy the first pullback that holds the line, above the prior day's high.",
+        "The 20-day MA catches pullbacks in strong trends; the 200-day MA acts like a brick wall on the first test.",
+        "On gap opens through the trigger, wait for a break of the first 20-minute high."
+      ],
+      "quiz": [
+        {
+          "q": "Why do ETFs breaking out to new 52-week highs often run further than expected?",
+          "options": [
+            "Because they become oversold",
+            "Because their moving averages turn down",
+            "Because market makers must buy them",
+            "Because there is no overhead supply from trapped buyers waiting to sell at breakeven"
+          ],
+          "answer": 3,
+          "explain": "Resistance comes from investors who bought higher and want out at breakeven. At a new high there are none, so modest demand can push price much higher."
+        },
+        {
+          "q": "An ETF breaks above its downtrend line. What entry does Wagner prefer?",
+          "options": [
+            "Wait for the first minor pullback; if it holds above the old line, buy when price trades above the prior day's high",
+            "Buy immediately on the first tick above the line",
+            "Wait until the ETF reaches a new 52-week high",
+            "Sell short, because breakouts usually fail"
+          ],
+          "answer": 0,
+          "explain": "The pullback test confirms that old resistance has become support; entering above the prior day's high then gives a low-risk entry with a stop just below the line."
+        },
+        {
+          "q": "You planned to buy above $24.55. The ETF gaps open at $24.67 and makes a high of $24.79 in the first 20 minutes. According to the opening-gap rules, when do you buy?",
+          "options": [
+            "At the open, $24.67",
+            "When it falls back to $24.55",
+            "Only if it trades above $24.79 after the first 20 minutes",
+            "At the close"
+          ],
+          "answer": 2,
+          "explain": "Gaps through the trigger are entered only on a break of the 20-minute high; otherwise the opening gap often marks the high of the day."
+        },
+        {
+          "q": "How does Wagner describe the 200-day moving average?",
+          "options": [
+            "A brick wall that price rarely penetrates on the first test, and which flips from resistance to support once broken",
+            "An unreliable indicator for ETFs",
+            "A signal to buy whenever touched from above in a downtrend",
+            "Relevant only on intraday charts"
+          ],
+          "answer": 0,
+          "explain": "Many institutions act around the 200-day MA, so the first test usually holds; once broken, old resistance tends to become new support."
+        },
+        {
+          "q": "Which kind of consolidation is most bullish in Wagner's view?",
+          "options": [
+            "A wide, volatile range near the lows",
+            "A gap down below support",
+            "A sharp pullback to the 50-day MA",
+            "A tight, lengthy consolidation near the top of the range (a correction by time)"
+          ],
+          "answer": 3,
+          "explain": "When an ETF digests gains by moving sideways near the highs instead of pulling back, demand is strong and supply is not increasing. The longer it lasts, the stronger the breakout tends to be."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An ETF fell from $80 to $60 and is now bouncing. What price marks the 61.8% Fibonacci retracement of the decline?",
+          "answer": 72.36,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Retracement = low + 0.618 × (high − low) = 60 + 0.618 × 20 = 60 + 12.36 = $72.36. A quick move through this level suggests good odds of retesting the prior high."
+        },
+        {
+          "type": "calc",
+          "q": "You buy a downtrend-line breakout at $50.00 with a stop just below the line at $48.50. The prior high (target) is $56.00. What is the reward/risk ratio?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": ":1",
+          "explain": "Reward = 56.00 − 50.00 = 6.00; risk = 50.00 − 48.50 = 1.50; ratio = 6.00 / 1.50 = 4 to 1, the kind of ratio Wagner says these setups often offer."
+        }
+      ]
+    },
+    {
+      "id": "etf-exits-sizing-shorts",
+      "title": "Exits, stops, position size and the short side",
+      "minutes": 12,
+      "source": "Trading ETFs (2nd ed.), ch. 8 (Strategies for Exit), ch. 10 (Ten ETFs Sold Short), ch. 11 (Tailoring Your Approach) and ch. 12 (Additional Pointers)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Wagner expects 30-40% of trades to lose. Profitability comes from making the average winner larger than the average loser, which requires objective exit rules for both. The aim is to take a big chunk out of the **middle** of a move, not to call tops and bottoms."
+        },
+        {
+          "type": "h",
+          "text": "Exiting winners"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Below a prior high:** before entering, list every overhead resistance level (prior highs, 20- and 50-day MAs, downtrend lines, 50% and 61.8% Fibonacci levels) on several time frames. Where several converge, resistance is strongest. Prior highs built from weeks of consolidation are \"thicker\" than brief spikes. Treat the target as a zone and sell into strength there.",
+            "**Near the target:** a large opening gap up is a gift; consider selling on the open. Otherwise switch to a stop just below the prior day's low.",
+            "**At new 52-week highs:** there is no resistance to aim at, so use a **trailing stop**, raising it as the trend makes higher swing lows.",
+            "**Parabolic moves:** when price probes above the upper channel line of its uptrend on surging volume, sell into strength rather than wait for the stop."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Cutting losers"
+        },
+        {
+          "type": "p",
+          "text": "Every trade needs a predetermined stop, placed just beyond support (below prior lows, moving averages or trendlines, ideally where several converge). Rule number one is to exit promptly when it is hit. A useful refinement for **failed breakouts**: if on the day of entry the ETF is about to close back below its breakout level, exit before the close. Failed breakouts reverse fast because every breakout buyer is trapped. If it breaks out properly the next day, simply re-enter above that day's high, even at a higher price."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "**Trailing stops:** after each new swing high in a long trade (or swing low in a short), move the stop to just beyond the latest swing low (or high). Set it 15-20 cents beyond the level on intraday charts, or about a point on daily charts, so routine stop hunts do not trigger it. Use real (mechanical) stop orders rather than mental ones."
+        },
+        {
+          "type": "h",
+          "text": "Position sizing with the Size Ratio"
+        },
+        {
+          "type": "p",
+          "text": "Wagner suggests a common rule of thumb of risking no more than **2% of capital** on any trade, with share size set so that a hit stop costs no more than that. He then adjusts exposure for volatility relative to price:"
+        },
+        {
+          "type": "formula",
+          "text": "Size Ratio = 10-day average close ÷ 50-day ATR",
+          "note": "Usually between 30 and 100. Lower = more volatile relative to price. Book example: SMH, 10-day average $38.14, 50-day ATR 0.78 → 48.9."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Size Ratio",
+            "Adjustment (baseline e.g. 5% of capital per position)"
+          ],
+          "rows": [
+            [
+              "Below 50",
+              "Cut position size by 25% (5% → 3.75%) and widen the stop by 25% (e.g., 4% → 5%). Typical: FXI, OIH, most leveraged ETFs."
+            ],
+            [
+              "50 to 75",
+              "No adjustment. Typical: SPY, QQQ."
+            ],
+            [
+              "Above 75",
+              "Increase size by 25% (5% → 6.25%) and tighten the stop by 25%. Typical: bond ETFs."
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "atr",
+          "caption": "The average true range measures how far an ETF moves in a typical day, including gaps. Divide price by ATR to see volatility relative to price, the basis of Wagner's Size Ratio."
+        },
+        {
+          "type": "h",
+          "text": "The short side"
+        },
+        {
+          "type": "p",
+          "text": "Short setups mirror long ones: sell short rallies into resistance of downtrend lines and moving averages (in steep declines, the hourly 20- or 40-period MA), breakdowns below consolidations, failed breakouts, head-and-shoulders tops, and breaks below the 200-day MA, ideally where resistance converges on several time frames. Down moves tend to be faster and more violent, so Wagner holds shorts for shorter periods and does not get greedy: the market's long-term tendency is up. Shorting ETFs is not hampered by an uptick rule, and **inverse ETFs** such as the UltraShort S&P 500 (SDS) or Short Russell 2000 (RWM) let you profit from declines by buying, which works in accounts that cannot short. Because they reset daily, keep holding periods short."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Judge trades by process, not outcome. Wagner's test after every trade: \"Would I do the same thing again, knowing what I now know?\" A disciplined loss passes; a profit made by ignoring your stop does not, because it reinforces bad habits."
+        }
+      ],
+      "takeaways": [
+        "Sell into resistance zones below prior highs; trail stops on ETFs at new highs.",
+        "Exit failed breakouts the same day if the close will be back below the breakout level; re-enter if it recovers.",
+        "Trail stops to just beyond each new swing low (or high for shorts), with a small buffer against stop hunts.",
+        "Risk about 2% of capital per trade and adjust size with the Size Ratio (price ÷ 50-day ATR).",
+        "Short setups mirror long ones; inverse ETFs offer short exposure but must be held briefly."
+      ],
+      "quiz": [
+        {
+          "q": "An ETF you bought is breaking out to fresh 52-week highs. How does Wagner manage the exit?",
+          "options": [
+            "Sell at the nearest prior high",
+            "Use a trailing stop raised below each new swing low",
+            "Hold until the next earnings report",
+            "Sell immediately to lock in profit"
+          ],
+          "answer": 1,
+          "explain": "New highs have no overhead resistance to target, so a trailing stop lets the trend run while protecting profits."
+        },
+        {
+          "q": "On the day you buy a breakout, the ETF pushes above resistance but late in the afternoon looks set to close below it. What does Wagner advise?",
+          "options": [
+            "Exit the same day before the close",
+            "Hold and check again tomorrow",
+            "Buy more at the lower price",
+            "Move the stop further away"
+          ],
+          "answer": 0,
+          "explain": "A failed intraday breakout often marks a short-term top, and trapped breakout buyers fuel a fast reversal. If it breaks out properly the next day, re-enter above that day's high."
+        },
+        {
+          "q": "An ETF has a Size Ratio of 40. With a baseline exposure of 5% of capital, what does Wagner's guideline suggest?",
+          "options": [
+            "Increase exposure to 6.25% and tighten the stop",
+            "Keep 5% exposure",
+            "Reduce exposure to 3.75% and widen the stop by 25%",
+            "Avoid the ETF entirely"
+          ],
+          "answer": 2,
+          "explain": "Below 50 means high volatility relative to price, so position size is cut 25% while the stop gets 25% more room, keeping overall risk similar."
+        },
+        {
+          "q": "Why does Wagner tend to hold short positions for shorter periods than longs?",
+          "options": [
+            "Short positions cannot be held overnight",
+            "Declines tend to be faster and more violent, and the market's long-term bias is upward",
+            "Inverse ETFs expire weekly",
+            "Brokers charge more for shorts after a week"
+          ],
+          "answer": 1,
+          "explain": "Down moves deliver similar profit potential in less time, and staying short too long fights the market's natural upward drift."
+        },
+        {
+          "q": "After a trade, what question does Wagner ask to judge whether it was a good trade?",
+          "options": [
+            "\"Did I make money?\"",
+            "\"Did I buy at the low of the day?\"",
+            "\"Did the market go up?\"",
+            "\"Would I do the same thing again, knowing what I now know?\""
+          ],
+          "answer": 3,
+          "explain": "Good trades follow the plan; profits from breaking the rules reinforce bad habits, while disciplined losses are part of the numbers game."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An ETF's average close over the last 10 days is $38.14 and its 50-day average true range is 0.78. What is Wagner's Size Ratio?",
+          "answer": 48.9,
+          "tolerance": 0.1,
+          "unit": "",
+          "explain": "Size Ratio = 38.14 / 0.78 = 48.9 (the book's SMH example). Being just under 50, it calls for a 25% smaller position and a 25% wider stop."
+        },
+        {
+          "type": "calc",
+          "q": "Your account is $50,000 and you risk 2% per trade. You buy an ETF at $40.00 with a stop at $38.00. How many shares can you buy?",
+          "answer": 500,
+          "tolerance": 0.5,
+          "unit": "shares",
+          "explain": "Dollar risk = 2% × $50,000 = $1,000. Risk per share = $40.00 − $38.00 = $2.00. Shares = $1,000 / $2.00 = 500."
+        }
+      ]
+    }
+  ]
+}

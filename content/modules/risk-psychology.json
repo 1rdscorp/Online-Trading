@@ -1,0 +1,1010 @@
+{
+  "id": "risk-psychology",
+  "order": 17,
+  "title": "Risk Management & Trading Psychology",
+  "level": "Intermediate",
+  "icon": "brain",
+  "summary": "The part of trading that decides whether you survive: position sizing, stop placement, reward-to-risk and expectancy, drawdown math, a written plan and journal, and the behavioral traps that break discipline.",
+  "sources": [
+    {
+      "book": "Technical Analysis of Stock Trends (9th ed.)",
+      "author": "Robert D. Edwards, John Magee & W.H.C. Bassetti",
+      "year": 2007
+    },
+    {
+      "book": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.)",
+      "author": "Charles D. Kirkpatrick II & Julie R. Dahlquist",
+      "year": 2010
+    },
+    {
+      "book": "The Handbook of Technical Analysis",
+      "author": "Mark Andrew Lim",
+      "year": 2015
+    }
+  ],
+  "lessons": [
+    {
+      "id": "risk-position-sizing",
+      "title": "Position sizing: risk a fixed fraction, not a feeling",
+      "minutes": 11,
+      "source": "Edwards, Magee & Bassetti, ch. 40-42; Kirkpatrick & Dahlquist, ch. 13 and 23; Lim, ch. 28",
+      "body": [
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist call position size the most important aspect of money management after deciding where to put stops, and the one most traders neglect. Too large a position invites ruin; too small a one cannot earn more than a risk-free bill. Their key insight is that with a stop in place, the whole position is not at risk, only the distance from entry to stop."
+        },
+        {
+          "type": "h",
+          "text": "The basic formula"
+        },
+        {
+          "type": "formula",
+          "text": "Shares = (Account equity × Risk %) ÷ (Entry − Stop)",
+          "note": "The numerator is your dollar risk per trade; the denominator is your risk per share."
+        },
+        {
+          "type": "p",
+          "text": "Bassetti, the editor of Edwards and Magee, gives the same procedure in three steps: entry price minus stop price gives the dollar risk per share; a risk-control factor (the percentage of total capital you will venture) times total capital gives the risk per trade; risk per trade divided by risk per share gives the trade size. His example uses 3% of $100,000. Lim's version is a strict sequence decided before any trade: capital size → risk per trade → stop size → trade size → reward size → reward-to-risk ratio."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Kirkpatrick and Dahlquist's example: you can risk $500, a breakout system buys at $50, and the protective stop is at $45. Risk per share is $5, so you buy 100 shares. If the stop were $47.50, you could buy 200 shares for the same $500, but read the next section before you do."
+        },
+        {
+          "type": "h",
+          "text": "Stop first, size second"
+        },
+        {
+          "type": "p",
+          "text": "The two positions above have the same dollar risk but not the same odds. A stop at $47.50 is more likely to be hit than one at $45. If there is strong support at $46, Kirkpatrick and Dahlquist prefer the $45 stop with fewer shares: if $46 breaks, you don't want to own the stock anyway, whereas at $47.50 the market is telling you nothing. **Choose the stop from the chart, then let the formula set the size.** Never move the stop to fit the size you wanted."
+        },
+        {
+          "type": "h",
+          "text": "How big a fraction?"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist describe three ways to estimate the safe fraction (a risk-of-ruin formula, the theory of runs, and Kelly's optimal f) and advise using whichever gives the smallest number. Because runs of losses are inevitable, the theory of runs usually caps risk at around **2% of capital per trade**, which they say most professionals use as a maximum. Kelly's optimal f maximizes growth in theory but produces extraordinary drawdowns, so traders usually take only a fraction of it (around 0.8 f or less)."
+        },
+        {
+          "type": "p",
+          "text": "Lim frames the same idea as **trade units**. Risking 20% per trade gives you five chances to be right; risking 1% gives you 100. An edge only shows up over many trades (his simulations of a typical 2:1, 40%-win system needed 300 to 600 trades), so small risk per trade buys the time your edge needs. He flags habitually risking 2-5% per trade as a warning sign for eventual risk of ruin."
+        },
+        {
+          "type": "chart",
+          "demo": "position-size",
+          "caption": "Change the account size, risk percentage, entry and stop. Watch how a wider stop automatically shrinks the share count while dollar risk stays fixed."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Fixed fractional** (Kirkpatrick and Dahlquist): risk a constant percentage of *current* capital, so size grows with profits and shrinks during losses.",
+            "**Fixed sizing** (Lim): risk a constant percentage of *original* capital; simpler, and it avoids the asymmetry explored in the drawdown lesson.",
+            "**Cap the position value too:** the formula can call for more shares than your cash allows when the stop is very tight."
+          ]
+        }
+      ],
+      "takeaways": [
+        "Shares = dollar risk ÷ (entry − stop); dollar risk = equity × risk %.",
+        "Place the stop at a logical chart level first, then size the position to it.",
+        "Most professionals cap risk at about 2% of capital per trade, often less.",
+        "Smaller risk per trade means more trade units for your edge to work.",
+        "Equal dollar risk does not mean equal odds: tighter stops are hit more often."
+      ],
+      "quiz": [
+        {
+          "q": "In the position-sizing formula, what is the denominator?",
+          "options": [
+            "Account equity",
+            "Risk percentage",
+            "Entry price minus stop price",
+            "Target price minus entry"
+          ],
+          "answer": 2,
+          "explain": "The denominator is risk per share (entry − stop). The numerator, equity × risk %, is the dollar risk per trade."
+        },
+        {
+          "q": "Support sits at $46. You can buy at $50 with a stop at $45 (100 shares) or a stop at $47.50 (200 shares), risking $500 either way. Which do Kirkpatrick and Dahlquist prefer, and why?",
+          "options": [
+            "$45, because the stop sits beyond a real support level and is less likely to be hit by noise",
+            "$47.50, because you get more shares",
+            "Either; the risk is identical",
+            "Neither; never use stops"
+          ],
+          "answer": 0,
+          "explain": "Dollar risk is equal, but the probability of being stopped is not. The $45 stop sits below support, where a break actually means something."
+        },
+        {
+          "q": "Why does the theory of runs push most professionals toward risking about 2% or less per trade?",
+          "options": [
+            "Brokers require it",
+            "It guarantees a 50% win rate",
+            "It maximizes Kelly growth",
+            "Long strings of losses happen, and small risk per trade lets you survive them"
+          ],
+          "answer": 3,
+          "explain": "The probability of a run of losses is never zero. Keeping each loss small means even a long losing streak leaves capital to recover."
+        },
+        {
+          "q": "Lim says a trader risking 20% per trade has how many 'trade units'?",
+          "options": [
+            "2",
+            "5",
+            "20",
+            "100"
+          ],
+          "answer": 1,
+          "explain": "100% ÷ 20% = 5 trade opportunities. At 1% risk there are 100, giving any edge far more room to show up."
+        },
+        {
+          "q": "Why do traders usually use only a fraction of Kelly's optimal f?",
+          "options": [
+            "Full optimal f tends to produce extraordinary drawdowns",
+            "Optimal f is always too small",
+            "It ignores the win rate",
+            "It is illegal"
+          ],
+          "answer": 0,
+          "explain": "Kirkpatrick and Dahlquist note optimal f does not account for maximum drawdown, so practitioners limit it, for example to 0.8 f or less."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Your account is $50,000 and you risk 1% per trade. You plan to buy at $80 with a stop at $76. How many shares should you buy?",
+          "answer": 125,
+          "tolerance": 0.5,
+          "unit": "shares",
+          "explain": "Dollar risk = 1% × $50,000 = $500. Risk per share = 80 − 76 = $4. Shares = 500 ÷ 4 = 125. Position value is $10,000, well within the account."
+        },
+        {
+          "type": "calc",
+          "q": "A $40,000 account risks 1.5% per trade. Entry is $50 and the chart puts the stop at $45, just below support at $46. How many shares?",
+          "answer": 120,
+          "tolerance": 0.5,
+          "unit": "shares",
+          "explain": "Dollar risk = 0.015 × $40,000 = $600. Risk per share = 50 − 45 = $5. Shares = 600 ÷ 5 = 120. The stop came from the chart; the size followed from it."
+        }
+      ]
+    },
+    {
+      "id": "risk-stops",
+      "title": "Where to put the stop: chart levels, Magee's table and ATR",
+      "minutes": 12,
+      "source": "Edwards, Magee & Bassetti, ch. 27-28; Kirkpatrick & Dahlquist, ch. 13 and 23; Lim, ch. 21",
+      "body": [
+        {
+          "type": "p",
+          "text": "Edwards and Magee compare protective stops to fire extinguishers: nobody enjoys using them, and wherever you set one it will sometimes be hit at what feels like the worst moment. Still, being out at a small loss beats hoping day after day for a rally that never comes while a trivial loss grows into a catastrophe. Set too close, stops cause needless losses; set too wide, they allow bigger losses than necessary."
+        },
+        {
+          "type": "h",
+          "text": "Magee's stop distance table"
+        },
+        {
+          "type": "p",
+          "text": "Magee scaled the stop to the stock's price and its habits. Low-priced stocks make larger percentage swings, and more volatile stocks (his 'Sensitivity Index', roughly what we now call beta or volatility) need more room. Starting from 5% for an average stock at $25, he computed the stop distance as (normal range for the price ÷ 15.5) × sensitivity × 5%. For an average stock at $5 that gives about 7.5-7.7%; with sensitivity 1.33 at $25 it gives about 10%. His simplified table, as printed in the 9th edition:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Price",
+            "Conservative",
+            "Median",
+            "Speculative"
+          ],
+          "rows": [
+            [
+              "Over 100",
+              "5%",
+              "5%",
+              "5%"
+            ],
+            [
+              "40 to 100",
+              "5%",
+              "5%",
+              "6%"
+            ],
+            [
+              "20 to 40",
+              "5%",
+              "5%",
+              "8%"
+            ],
+            [
+              "10 to 20",
+              "5%",
+              "6%",
+              "10%"
+            ],
+            [
+              "5 to 10",
+              "5%",
+              "7%",
+              "12%"
+            ],
+            [
+              "Under 5",
+              "5%",
+              "10%",
+              "15%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The percentage is applied **below the last minor bottom** (for longs), not below the entry, and Magee never used less than 5%. A minor bottom counts once price has moved 'three days away': three full sessions trading entirely above the high of the low day. Each time a new bottom is confirmed this way, the stop moves up beneath it. Stops on longs only move up, never down."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Magee also used a progressive stop: after a day of exceptionally heavy volume (other than the breakout day into new highs), set a one-day stop just below that day's close, in his era 1/8 point. It protects a runaway gain while still allowing a further climb."
+        },
+        {
+          "type": "h",
+          "text": "Logical levels and volatility"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist insist that stops belong at **logical price levels**: beyond support or resistance, trendlines, patterns or volatility bands. Fixed percentages or point amounts from entry are arbitrary and ignore the chart, so they get hit before the crucial level or long after it has broken. To account for volatility they use Wilder's **Average True Range**."
+        },
+        {
+          "type": "formula",
+          "text": "True Range = max(High − Low, |High − Prior close|, |Low − Prior close|)",
+          "note": "Including the prior close captures gaps. ATR is the average of TR, classically over 14 periods; Lim gives Wilder's smoothing as ATR = (Prior ATR × 13 + TR) ÷ 14."
+        },
+        {
+          "type": "chart",
+          "demo": "atr",
+          "caption": "Watch the ATR line widen during volatile stretches and narrow in quiet ones, and see how a stop set at a multiple of ATR moves with it."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Chandelier exit:** trail the stop a multiple of ATR below the highest high since entry; usually 2.5 to 4 × ATR (Kirkpatrick and Dahlquist).",
+            "**Breakeven stop:** once the gain reaches, say, 3 × ATR, move the stop to the entry price; or sell half and move the rest to breakeven.",
+            "**Trendline stop:** trail the stop a filter distance (for example 3%) below a rising trendline.",
+            "**Time stop:** exit if the trade has not worked within a set time, since risk grows with time while reward does not.",
+            "**Maximum adverse excursion:** study how far your *winning* trades went against you before working; place the stop just beyond that limit."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Expect slippage. Stops in the direction of a short-term move rarely fill at the exact price, especially when many orders cluster at an obvious level. Kirkpatrick and Dahlquist note that trendline stops suffer less from this crowding than stops at well-known support levels."
+        }
+      ],
+      "takeaways": [
+        "Every position needs a protective stop decided before entry, and it should never be loosened.",
+        "Magee scaled stops to price and volatility and placed them below the last confirmed minor bottom.",
+        "Place stops at logical chart levels, not arbitrary percentages from entry.",
+        "ATR measures volatility including gaps; chandelier stops trail 2.5-4 ATR below the high.",
+        "Stops on longs move only up; breakeven and trailing stops lock in gains."
+      ],
+      "quiz": [
+        {
+          "q": "Under Magee's method, where is the stop distance measured from on a long position?",
+          "options": [
+            "The entry price",
+            "The 52-week high",
+            "The last minor bottom (basing point)",
+            "Yesterday's close"
+          ],
+          "answer": 2,
+          "explain": "Magee measured the percentage from the last confirmed minor bottom, so the stop sits under a level the market itself has defined."
+        },
+        {
+          "q": "What is the minimum stop distance Magee would ever use?",
+          "options": [
+            "1%",
+            "5%",
+            "3%",
+            "10%"
+          ],
+          "answer": 1,
+          "explain": "He wrote that no protective stop should be set at less than a 5% interval, even for the most conservative, high-priced stocks."
+        },
+        {
+          "q": "Why does True Range include the prior close?",
+          "options": [
+            "To ignore gaps",
+            "To make ATR smaller",
+            "Because the open is unreliable",
+            "So that overnight gaps count toward volatility"
+          ],
+          "answer": 3,
+          "explain": "If a stock gaps, the high-low range alone understates the move. Comparing with the prior close captures the gap."
+        },
+        {
+          "q": "A stock's highest high since entry is $50 and its 14-day ATR is $2.50. Where is a 3 × ATR chandelier stop?",
+          "options": [
+            "$47.50",
+            "$45.00",
+            "$42.50",
+            "$40.00"
+          ],
+          "answer": 2,
+          "explain": "3 × $2.50 = $7.50, so the stop is $50 − $7.50 = $42.50, which is Kirkpatrick and Dahlquist's own example."
+        },
+        {
+          "q": "Why do Kirkpatrick and Dahlquist dislike fixed-percentage stops from the entry price?",
+          "options": [
+            "They are too complex",
+            "They ignore the price action, so they trigger before key levels or long after they break",
+            "Brokers don't accept them",
+            "They are always too wide"
+          ],
+          "answer": 1,
+          "explain": "A percentage chosen without reference to the chart has no market meaning. Stops should sit where the trade idea is clearly wrong."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Yesterday's close was $20.00. Today's high is $21.50 and low is $20.60. What is today's True Range?",
+          "answer": 1.5,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "High − low = 0.90; |high − prior close| = |21.50 − 20.00| = 1.50; |low − prior close| = 0.60. The largest is $1.50. The gap above yesterday's close is why TR exceeds the day's range."
+        },
+        {
+          "type": "calc",
+          "q": "You are long a stock whose highest high since entry is $50.00 and whose 14-day ATR is $2.50. Where is a chandelier stop at 3 × ATR?",
+          "answer": 42.5,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Stop = highest high − 3 × ATR = 50.00 − 7.50 = $42.50. If the stock makes a new high, recompute from the new high and current ATR; never lower the stop."
+        }
+      ]
+    },
+    {
+      "id": "risk-reward-expectancy",
+      "title": "Reward-to-risk, R-multiples and expectancy",
+      "minutes": 11,
+      "source": "Lim, ch. 28; Kirkpatrick & Dahlquist, ch. 23; Edwards, Magee & Bassetti, ch. 42",
+      "body": [
+        {
+          "type": "p",
+          "text": "Lim says the trader's real job is to control what can be controlled: not the market and not the profit, but the risk taken to pursue a profit. It is the market's job to make the money. Two numbers describe every setup: the reward (distance to the target) and the risk (distance to the stop)."
+        },
+        {
+          "type": "h",
+          "text": "Reward-to-risk and R-multiples"
+        },
+        {
+          "type": "p",
+          "text": "With a 100-pip stop and a 200-pip target, the reward-to-risk ratio (R/r) is 2:1. Lim points out that position size cancels out of the ratio, so you can judge R/r just by measuring distances on the chart. Following Van Tharp, he expresses rewards as multiples of risk: a 3:2 setup is 1.5R. The R-multiple of a finished trade is its profit divided by the initial risk per share."
+        },
+        {
+          "type": "formula",
+          "text": "R-multiple = (Exit − Entry) ÷ (Entry − Initial stop)",
+          "note": "For a long trade. A trade stopped out exactly at the stop is −1R."
+        },
+        {
+          "type": "h",
+          "text": "Expectancy"
+        },
+        {
+          "type": "formula",
+          "text": "Expectancy = (Win% × Average win) − (Loss% × Average loss)",
+          "note": "The average profit or loss per trade. Divide by average loss to express it in R."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Lim's example: a system wins 40% of the time with a 2:1 setup ($2 reward for $1 risk). Expectancy = 0.4 × $2 − 0.6 × $1 = $0.20 per trade per $1 risked. But if the first ten trades all lose, expectancy so far is −$1 per trade, and at +$0.20 per trade it takes 50 average trades to earn the $10 back."
+        },
+        {
+          "type": "h",
+          "text": "The minimum winning percentage"
+        },
+        {
+          "type": "p",
+          "text": "Setting expectancy to zero gives the break-even win rate for any reward ratio R (reward expressed per 1 unit of risk):"
+        },
+        {
+          "type": "formula",
+          "text": "Minimum win ratio w = 1 ÷ (1 + R)",
+          "note": "Lim, ch. 28."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Reward : risk",
+            "Break-even win rate"
+          ],
+          "rows": [
+            [
+              "1 : 1",
+              "50%"
+            ],
+            [
+              "1.5 : 1",
+              "40%"
+            ],
+            [
+              "2 : 1",
+              "33.3%"
+            ],
+            [
+              "3 : 1",
+              "25%"
+            ],
+            [
+              "4 : 1",
+              "20%"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Higher R/r is not free. Lim shows that in a purely random market the chance of the stop being hit is R ÷ (R + r): 50% for 1:1, about 67% for 2:1 and 75% for 3:1. Expectancy comes out to zero in every case. A big ratio lowers the win rate you need, but it does not create an edge; only a real edge in entries and exits does."
+        },
+        {
+          "type": "p",
+          "text": "Lim stresses that two things are not under your control: the win percentage and the order in which wins and losses arrive. You fully control the R/r. That is why expectancy is a historical performance measure, not a promise, and why risk per trade must be small enough to survive a bad sequence."
+        },
+        {
+          "type": "h",
+          "text": "Other report-card ratios"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist list the measures used to judge a system: the **payoff ratio** (average winning trade ÷ average losing trade), the **profit factor** (gross profits ÷ gross losses), percent winners, the Sharpe ratio and the **Sterling ratio** (return on investment ÷ maximum drawdown). They also dispel a myth: a larger maximum drawdown does not imply a higher return. Bassetti's review list in Edwards and Magee adds original risk per trade, average profit versus average loss, and the time spent in winning versus losing trades; long holding periods combined with oversized losses are an ominous sign."
+        }
+      ],
+      "takeaways": [
+        "Reward-to-risk is measured from the chart and does not depend on position size.",
+        "Expectancy = win% × average win − loss% × average loss.",
+        "Break-even win rate = 1 ÷ (1 + R): 50% at 1:1, 33% at 2:1, 25% at 3:1.",
+        "A high R/r lowers the required win rate but does not by itself create an edge.",
+        "Track payoff ratio, profit factor and drawdown alongside win rate."
+      ],
+      "quiz": [
+        {
+          "q": "A system wins 40% of the time with an average win of $2 and an average loss of $1. What is its expectancy per trade?",
+          "options": [
+            "+$0.20",
+            "$0",
+            "−$0.20",
+            "+$0.80"
+          ],
+          "answer": 0,
+          "explain": "0.4 × $2 − 0.6 × $1 = $0.80 − $0.60 = +$0.20, which is Lim's example."
+        },
+        {
+          "q": "What is the break-even win rate for a 3:1 reward-to-risk setup?",
+          "options": [
+            "75%",
+            "50%",
+            "33.3%",
+            "25%"
+          ],
+          "answer": 3,
+          "explain": "w = 1 ÷ (1 + 3) = 0.25, or 25%. You can lose three trades out of four and still break even, before costs."
+        },
+        {
+          "q": "You buy at $40 with a stop at $38 and sell at $45. What is the trade's R-multiple?",
+          "options": [
+            "1.25R",
+            "2.5R",
+            "5R",
+            "−1R"
+          ],
+          "answer": 1,
+          "explain": "Risk per share = 40 − 38 = $2. Profit = 45 − 40 = $5. 5 ÷ 2 = 2.5R."
+        },
+        {
+          "q": "According to Lim, in a purely random market what happens to expectancy as you raise the reward-to-risk ratio?",
+          "options": [
+            "It rises steadily",
+            "It becomes negative",
+            "It stays at zero because the stop is hit more often",
+            "It doubles with each step"
+          ],
+          "answer": 2,
+          "explain": "The probability of hitting the stop rises to R ÷ (R + r), exactly offsetting the bigger reward. Without a real edge, expectancy stays zero."
+        },
+        {
+          "q": "Which of these does Lim say a trader CANNOT control?",
+          "options": [
+            "Position size",
+            "The reward-to-risk ratio",
+            "Where the stop is placed",
+            "The sequence of wins and losses"
+          ],
+          "answer": 3,
+          "explain": "Win percentage and the win-loss distribution are outside your control. Size, stop and target placement, and hence R/r, are fully yours."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Your journal shows a 45% win rate, an average win of $600 and an average loss of $300. What is your expectancy per trade?",
+          "answer": 105,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "Expectancy = 0.45 × 600 − 0.55 × 300 = 270 − 165 = $105 per trade. In R terms that is 105 ÷ 300 = 0.35R per trade."
+        },
+        {
+          "type": "calc",
+          "q": "You bought at $50 with an initial stop at $48 and exited at $56. What R-multiple did the trade earn?",
+          "answer": 3,
+          "tolerance": 0.01,
+          "unit": "R",
+          "explain": "Initial risk = 50 − 48 = $2 per share. Profit = 56 − 50 = $6. R-multiple = 6 ÷ 2 = 3R."
+        }
+      ]
+    },
+    {
+      "id": "risk-drawdowns",
+      "title": "Drawdowns, recovery math and the risk of ruin",
+      "minutes": 11,
+      "source": "Edwards, Magee & Bassetti, ch. 41-42; Kirkpatrick & Dahlquist, ch. 23; Lim, ch. 28",
+      "body": [
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist define risk, for practical purposes, as loss of capital, and use **drawdown** as its best measure: the decline from an equity peak to a subsequent trough. The largest such decline is the **maximum drawdown (MDD)**. Stops can limit the loss on a single trade, but nothing can stop a series of losses; you can only estimate the odds and hold enough capital to survive them."
+        },
+        {
+          "type": "h",
+          "text": "Losses and gains are not symmetrical"
+        },
+        {
+          "type": "formula",
+          "text": "Gain needed to recover = L ÷ (1 − L)",
+          "note": "L is the drawdown as a decimal. A 50% loss needs a 100% gain to get back to even."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Drawdown",
+            "Gain needed to recover"
+          ],
+          "rows": [
+            [
+              "10%",
+              "11.1%"
+            ],
+            [
+              "20%",
+              "25%"
+            ],
+            [
+              "25%",
+              "33.3%"
+            ],
+            [
+              "33%",
+              "49%"
+            ],
+            [
+              "50%",
+              "100%"
+            ],
+            [
+              "75%",
+              "300%"
+            ],
+            [
+              "90%",
+              "900%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Magee illustrated this with two hypothetical traders who each have ten gains and ten losses, in any order. One risks enough to gain or lose 40% each time: ten 40% losses shrink $1,000 to about $6, and ten 40% gains only bring it back to about $175. The other gains or loses 8% each time and ends with about $938, roughly 94% of the start. Even a ten-trade losing streak at 8% leaves about $434, from which ten wins rebuild to $938. Over-extension, not bad analysis, sank the first trader."
+        },
+        {
+          "type": "p",
+          "text": "Lim calls this asymmetry. Under dynamic sizing (risking a fixed percentage of *current* capital), five 10% wins and five 10% losses turn $100 into about $95, and if you risk 50% per trade, just four losses wipe out seven wins. The cure, he says, is to reduce the risk per trade and the number of trades compounded at high risk."
+        },
+        {
+          "type": "h",
+          "text": "How likely is a losing streak?"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist use the theory of runs: the probability of independent events in a row is the product of their probabilities. With a 40% losing rate, five straight losses have about a 1% chance (0.4⁵); with a 60% losing rate, about 8% (0.6⁵). Most analysts assume at least ten consecutive losses as a baseline when planning. They add that even when streaks don't ruin a system, they can destroy the trader's confidence and cause abandonment just before it turns profitable."
+        },
+        {
+          "type": "formula",
+          "text": "P(n losses in a row) = (Loss rate)ⁿ",
+          "note": "Assumes independent trades; real streaks can cluster when markets change."
+        },
+        {
+          "type": "h",
+          "text": "Capital rules of thumb"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Kirkpatrick and Dahlquist: start with at least **two times the MDD** plus initial margin, and double or triple whatever a Monte Carlo simulation suggests as a precaution.",
+            "Lim's minimum initial capital rule: capital must at least equal, and preferably exceed, the largest historical drawdown, measured on the **equity** curve (including open trades), not just closed-trade balance.",
+            "Bassetti: for a system without real-market experience, multiply the maximum drawdown by 3 or 4 to estimate the capital needed.",
+            "To cut portfolio drawdown, mix in risk-free assets: if a model's MDD is 40% and you accept only 20%, put about half the money in Treasury bills (Kirkpatrick and Dahlquist)."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Bassetti suggests a personal circuit breaker: decide in advance that if you lose 50% of your trading capital you will stop trading and hand the money to an advisor or a fund. Given the table above, waiting longer only makes recovery harder."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Kirkpatrick and Dahlquist on the martingale (doubling after each loss): after five straight $100 losses you have lost $3,100 and must bet $3,200 more, $6,300 committed in total, to net $100. Doubling down needs unlimited capital to survive the long streak that eventually comes."
+        }
+      ],
+      "takeaways": [
+        "Drawdown is the practical measure of risk; plan for the maximum drawdown, not the average.",
+        "Recovery needs grow non-linearly: a 50% loss needs a 100% gain.",
+        "Big bets per trade destroy capital through asymmetry even with equal wins and losses.",
+        "Losing streaks are normal: P(n losses) = loss rateⁿ, and ten in a row is a sensible planning baseline.",
+        "Hold capital well beyond the historical maximum drawdown, and set a personal stop-trading limit."
+      ],
+      "quiz": [
+        {
+          "q": "An account falls 25%. What gain is needed to return to breakeven?",
+          "options": [
+            "33.3%",
+            "30%",
+            "25%",
+            "50%"
+          ],
+          "answer": 0,
+          "explain": "0.25 ÷ 0.75 = 0.333, or 33.3%. Losses always require a larger percentage gain to recover."
+        },
+        {
+          "q": "In Magee's illustration, why does the trader risking 40% per trade end far below the 8% trader despite the same number of wins and losses?",
+          "options": [
+            "He had worse analysis",
+            "He paid more commissions",
+            "Large percentage swings compound asymmetrically, so equal wins cannot repair equal losses",
+            "He traded fewer stocks"
+          ],
+          "answer": 2,
+          "explain": "With ±40% swings, ten losses and ten wins multiply capital by (0.6 × 1.4)¹⁰ ≈ 0.17. With ±8% the factor is about 0.94."
+        },
+        {
+          "q": "A system loses 60% of its trades. Using the theory of runs, what is the chance of five losses in a row?",
+          "options": [
+            "About 8%",
+            "About 1%",
+            "About 30%",
+            "About 60%"
+          ],
+          "answer": 0,
+          "explain": "0.6⁵ ≈ 0.078, about 8%. With a 40% losing rate it would be about 1%."
+        },
+        {
+          "q": "What does Lim's minimum initial capital rule require?",
+          "options": [
+            "At least $25,000",
+            "Enough for one trade",
+            "Twice the average trade size",
+            "Capital at least equal to (preferably more than) the largest historical drawdown on the equity curve"
+          ],
+          "answer": 3,
+          "explain": "If the worst drawdown arrives early, an account smaller than that drawdown is wiped out even if the system is profitable in the long run."
+        },
+        {
+          "q": "A model's expected MDD is 40% but you accept only 20%. What do Kirkpatrick and Dahlquist suggest?",
+          "options": [
+            "Double the position sizes",
+            "Put about 50% of capital in risk-free assets and run the model with the rest",
+            "Remove all stops",
+            "Use a martingale"
+          ],
+          "answer": 1,
+          "explain": "Risk is proportional to leverage; halving exposure roughly halves the drawdown."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An account suffers a 50% drawdown. What percentage gain is required to get back to the original value?",
+          "answer": 100,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "Gain needed = L ÷ (1 − L) = 0.50 ÷ 0.50 = 1.00, or 100%. $10,000 falls to $5,000, and $5,000 must double to return to $10,000."
+        },
+        {
+          "type": "calc",
+          "q": "A trend-following system loses 55% of its trades. Assuming independent trades, what is the probability of five losses in a row? (two decimals)",
+          "answer": 5.03,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "0.55⁵ = 0.55 × 0.55 × 0.55 × 0.55 × 0.55 ≈ 0.0503, about 5%. Over hundreds of trades, a five-loss streak is close to certain, so size positions to survive it."
+        }
+      ]
+    },
+    {
+      "id": "risk-plan-journal",
+      "title": "The trading plan and the trading journal",
+      "minutes": 10,
+      "source": "Edwards, Magee & Bassetti, ch. 40, 42 and 43; Kirkpatrick & Dahlquist, ch. 12 and 23; Lim, ch. 28",
+      "body": [
+        {
+          "type": "p",
+          "text": "Lim observes that real traders do most of their work before entering the market. The passive parts of money management (capital, risk per trade, stop, size, target and reward-to-risk) are all decided long before the order is placed, guided by what he calls the worst-case scenario principle: plan for what you will do if the worst happens. A written plan is simply that work put on paper."
+        },
+        {
+          "type": "h",
+          "text": "Start the right way"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Use money you can afford to lose.** Edwards and Magee tell readers to budget their living expenses entirely outside their trading funds, so no bill forces a premature sale. Bassetti adds bluntly: trading with the milk money or the mortgage payment almost guarantees failure.",
+            "**Serve an apprenticeship.** They cite the common view that it takes about two years to gain enough experience; many newcomers lose their capital in that period. Do most early experimenting on paper and with small amounts.",
+            "**Paper-trade first.** Kirkpatrick and Dahlquist recommend trading on paper, then with small amounts, and testing any method before trusting it with real money.",
+            "**Think in percentages.** Edwards and Magee: at the start, what matters is not how many dollars you make but what percentage return you can average on the capital used."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What the plan should contain"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Markets and time frame you trade, and how much total capital is allocated.",
+            "Setup criteria: the trend, pattern or indicator conditions that must be present.",
+            "Entry trigger: the exact event (for example a close above resistance) that puts you in.",
+            "Initial stop: where the idea is proven wrong, chosen from the chart.",
+            "Position size: risk % of equity ÷ (entry − stop).",
+            "Exits: target, trailing-stop method, breakeven rule and time stop.",
+            "Portfolio limits: the maximum total open risk ('heat') and maximum correlated exposure.",
+            "Review rules: when you will evaluate results and what would make you stop or change the plan."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Portfolio risk factor = Σ (Price − Stop) × Shares ÷ Total capital",
+          "note": "Bassetti's 'ordinary' or operational risk for a day: the loss if every open position hit its stop. If it is too high, hedge or close positions, starting with the weakest."
+        },
+        {
+          "type": "h",
+          "text": "Adding to winners, never to losers"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist's pyramiding rules: never add until the position is profitable; move stops to breakeven as size increases; make the first position the largest and later additions smaller; and keep total risk within the plan's limits. Bassetti calls mechanical pyramiding plans and averaging down in a falling market 'invitations to disaster'."
+        },
+        {
+          "type": "h",
+          "text": "The journal: your own data"
+        },
+        {
+          "type": "p",
+          "text": "Bassetti recommends a regular review of portfolio statistics so you are never taking excessive risk without noticing. His list makes a ready-made journal template:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Original risk per trade.",
+            "Average profit and average loss per trade, and their ratio.",
+            "Number of winners and losers and their ratio.",
+            "Time spent in winning versus losing trades.",
+            "Equity swings: average and maximum drawdown.",
+            "Costs and expenses, in total and per trade."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Lim warns that every withdrawal of profit reduces the account's buffer against future losses. Write down in the plan when and how much you may withdraw, for example only above a cushion equal to the system's largest expected drawdown."
+        }
+      ],
+      "takeaways": [
+        "Decide capital, risk, stop, size and exits before the trade, not during it.",
+        "Trade only money you can afford to lose, and expect a long apprenticeship.",
+        "Cap total open risk across all positions, not just per trade.",
+        "Add only to profitable positions, with stops at breakeven; never average down.",
+        "Keep a journal of risk, payoff, win rate, holding time, drawdown and costs, and review it regularly."
+      ],
+      "quiz": [
+        {
+          "q": "Why do Edwards and Magee insist that living expenses be budgeted outside the trading account?",
+          "options": [
+            "So no outside need forces premature selling or reckless risk-taking",
+            "For tax reasons",
+            "Brokers require it",
+            "To increase leverage"
+          ],
+          "answer": 0,
+          "explain": "If you depend on trading returns to pay bills, you will be pushed into unnecessary risks and forced sales at bad times."
+        },
+        {
+          "q": "Which pyramiding practice do Kirkpatrick and Dahlquist recommend?",
+          "options": [
+            "Add to losing positions to lower the average cost",
+            "Make each addition larger than the last",
+            "Add only to profitable positions, with smaller additions and stops raised to breakeven",
+            "Pyramid without stops"
+          ],
+          "answer": 2,
+          "explain": "Add only to winners, largest position first, stops at breakeven, and stay within the plan's risk limits."
+        },
+        {
+          "q": "What does Bassetti's portfolio risk factor measure?",
+          "options": [
+            "Expected return",
+            "The total loss if every open position hit its stop, as a fraction of capital",
+            "Average daily volume",
+            "The Sharpe ratio"
+          ],
+          "answer": 1,
+          "explain": "Summing (price − stop) × shares over all positions and dividing by capital gives your 'heat': the worst normal-day loss if every stop were hit."
+        },
+        {
+          "q": "Which item is NOT on Bassetti's list of statistics to review?",
+          "options": [
+            "Average profit versus average loss",
+            "Time spent in winning versus losing trades",
+            "Maximum drawdown",
+            "The number of news articles read"
+          ],
+          "answer": 3,
+          "explain": "His list covers risk per trade, payoff, win/loss counts, holding times, drawdowns and costs, all measurable from your own records."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An $85,000 account holds three positions: 200 shares at $50 with a stop at $47; 100 shares at $120 with a stop at $112; 300 shares at $20 with a stop at $19. What is the total open risk as a percentage of capital?",
+          "answer": 2,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explain": "Risks: 200 × 3 = $600; 100 × 8 = $800; 300 × 1 = $300. Total = $1,700. 1,700 ÷ 85,000 = 0.02, or 2.0% portfolio heat."
+        },
+        {
+          "type": "calc",
+          "q": "Lim's scale-out rule for freeing a position from risk: lots to sell = stop size ÷ (stop size + reward size) × total lots. You hold 100 lots with a 10-point stop and price is now 90 points in profit. How many lots must you sell so that a stop-out on the rest breaks even?",
+          "answer": 10,
+          "tolerance": 0.01,
+          "unit": "lots",
+          "explain": "10 ÷ (10 + 90) × 100 = 10 lots. Selling 10 lots at +90 locks in 900 points; if the other 90 lots are stopped at −10 they lose 900 points, so the trade cannot lose money."
+        }
+      ]
+    },
+    {
+      "id": "risk-psychology-biases",
+      "title": "Behavioral biases and the discipline to follow your rules",
+      "minutes": 10,
+      "source": "Kirkpatrick & Dahlquist, ch. 4 and 23; Lim, ch. 25 and 28; Edwards, Magee & Bassetti, ch. 13 and 43",
+      "body": [
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist describe trading as a constant battle between the psyche and the markets. Some writers claim psychology accounts for more than 70% of trading success; the authors think that is likely true, though impossible to measure. A perfect system will not protect you from your own nature."
+        },
+        {
+          "type": "h",
+          "text": "The biases that cost traders money"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Loss aversion and the disposition effect.** Kahneman and Tversky's 1979 experiments found people avoid risk when facing gains and seek risk when facing losses. In markets this means selling winners too early and holding losers too long.",
+            "**'Getting out even'.** Edwards and Magee describe buyers who watch a 'bargain' fall and resolve to sell the moment it returns to their cost. Their collective wish is what creates resistance at old bottoms.",
+            "**Herding.** Comfort in crowds (Huberman and Regev, cited by Kirkpatrick and Dahlquist). Lim adds that the under-informed public's combined money drives trends to extremes, while well-informed participants act as contrarians only at tops and bottoms.",
+            "**Overconfidence, overreaction, mental accounting and regret** round out Kirkpatrick and Dahlquist's list of documented biases.",
+            "**Cognitive dissonance and selective perception.** Lim: once committed to a view, traders filter out contradicting evidence and trade what they expect to see rather than what is actually happening.",
+            "**Magical thinking.** Lim notes traders come to believe price must bounce off every trendline or barrier; professionals exploit this with false breakouts that run the stops clustered just beyond obvious levels."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How discipline breaks down"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist note that a run of losses erodes confidence, and lack of confidence causes more errors. Often the damage comes from tiny, unnoticed overrides: changing an order, waiting a bit after a breakout, skipping one signal. Trend-following systems naturally have long losing streaks, and many traders abandon them just before the profitable trend arrives. Lim describes the novice's response to drawdowns: constantly re-optimizing indicator settings to chase a market whose behavior keeps changing. Professionals instead tighten their money-management rules and keep the method."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Edwards and Magee's closing chapter, 'Stick to Your Guns', describes the trader with no plan: at the mercy of every rumor and tip, shaken out of good positions on a dip, letting losses run past the red light while hoping to get out even, and either taking profits too soon or overstaying. Their prescription is to follow your chosen rules to the letter."
+        },
+        {
+          "type": "p",
+          "text": "They list what you gain from doing so: no single stock can wipe out your capital; you are never frozen in a losing position with your money tied up when the trend reverses; and you can make decisions calmly, knowing in advance the signal for taking profits and the limit on any loss. Bassetti adds a test of whether you can safely trade without stops: look at your record. If you have ever let a loss run or let a large profit slip away, you are not yet a proven trader."
+        },
+        {
+          "type": "h",
+          "text": "Practical defenses"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Write the exit, both stop and target, before entering, while you are still objective.",
+            "Place the stop order with the entry order so hope cannot delay it.",
+            "Size positions small enough that a ten-trade losing streak is uncomfortable but survivable.",
+            "Log every trade, including the reason for entry and your emotional state, and review the journal for overrides.",
+            "Expect losing streaks; calculate their probability so they don't surprise you.",
+            "When results lag, review risk management before you touch the entry rules."
+          ]
+        }
+      ],
+      "takeaways": [
+        "People take risks to avoid realizing losses and play safe with gains; this leads to cutting winners and riding losers.",
+        "The urge to 'get out even' is a bias, and it is also what creates resistance on the chart.",
+        "Confirmation bias and selective perception make traders ignore evidence against their position.",
+        "Small, unnoticed overrides of the rules do as much damage as big mistakes.",
+        "Pre-commitment (written exits, resting stop orders, small size) is the best defense."
+      ],
+      "quiz": [
+        {
+          "q": "What did Kahneman and Tversky's experiments imply for traders?",
+          "options": [
+            "People hold winners too long and cut losers quickly",
+            "People are perfectly rational",
+            "People tend to sell winners early and hold losers, being risk-averse with gains and risk-seeking with losses",
+            "Emotions only affect professionals"
+          ],
+          "answer": 2,
+          "explain": "Risk aversion in gains and risk seeking in losses produce the disposition effect: cutting profits short and letting losses run."
+        },
+        {
+          "q": "According to Lim, when are well-informed participants typically contrarian?",
+          "options": [
+            "Throughout every trend",
+            "Mainly at tops and bottoms; during a strong trend they are often trend followers",
+            "Never",
+            "Only in sideways markets"
+          ],
+          "answer": 1,
+          "explain": "Taking a contrary position during a strong, prolonged trend would be financial suicide, Lim says; contrarianism pays at extremes."
+        },
+        {
+          "q": "A trader in a drawdown keeps changing indicator settings after every few losses. How does Lim characterize this?",
+          "options": [
+            "A novice response to a market-methodology mismatch; professionals tighten money management instead",
+            "Good adaptation",
+            "Required by most systems",
+            "The fastest route to profits"
+          ],
+          "answer": 0,
+          "explain": "Markets cycle through many behaviors; chasing each one with new settings is endless. Stricter money management lets a sound method survive the mismatch."
+        },
+        {
+          "q": "Which advantage do Edwards and Magee attribute to following fixed rules?",
+          "options": [
+            "Every trade becomes profitable",
+            "You can ignore the trend",
+            "You no longer need stops",
+            "No single commitment can wipe out your capital, and decisions can be made calmly"
+          ],
+          "answer": 3,
+          "explain": "Rules with defined loss limits prevent ruinous positions and remove the agonizing over every rumor, though they do not make every trade a winner."
+        },
+        {
+          "q": "Bassetti's test for whether you can trade without stop orders is:",
+          "options": [
+            "Having traded for one month",
+            "Never having let a loss run or a significant profit slip away",
+            "Owning a fast computer",
+            "Having a 50% win rate"
+          ],
+          "answer": 1,
+          "explain": "If your record shows a loss allowed to run or a big profit given back, you are not yet 'proven' and should use stops."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A trend-following system wins only 35% of its trades. Assuming independence, what is the probability of eight losses in a row? (two decimals)",
+          "answer": 3.19,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Loss rate = 0.65. 0.65⁸ ≈ 0.0319, or about 3.2%. Over 200 trades, a streak like this is very likely to happen at some point. Knowing that in advance helps you avoid abandoning a valid system in the middle of a normal drawdown."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,961 @@
+{
+  "id": "value-investing",
+  "order": 2,
+  "title": "Value Investing the Graham Way",
+  "level": "Beginner",
+  "icon": "shield",
+  "summary": "Benjamin Graham's toolkit: treat Mr. Market as a servant, demand a margin of safety, read the key numbers in a financial statement, and screen stocks with the defensive and enterprising criteria, including the 22.5 rule and net-current-asset bargains.",
+  "sources": [
+    {
+      "book": "The Intelligent Investor (Revised Edition, with commentary by Jason Zweig)",
+      "author": "Benjamin Graham",
+      "year": 2003
+    }
+  ],
+  "lessons": [
+    {
+      "id": "value-mr-market",
+      "title": "Mr. Market and market fluctuations",
+      "minutes": 9,
+      "source": "The Intelligent Investor, ch. 8 and Zweig's commentary on ch. 8",
+      "body": [
+        {
+          "type": "p",
+          "text": "Warren Buffett, in his preface to the book, singles out Chapters 8 and 20 as the most valuable. Chapter 8 is about how an investor should think about price swings, and it contains the most famous parable in investing."
+        },
+        {
+          "type": "h",
+          "text": "The parable"
+        },
+        {
+          "type": "p",
+          "text": "Imagine you own a small share of a private business that cost you $1,000. One of your partners, Mr. Market, is very obliging. Every day he tells you what he thinks your share is worth and offers either to buy you out or to sell you more at that price. Sometimes his figure is sensible. Often his enthusiasm or his fear runs away with him and the price he names is close to silly."
+        },
+        {
+          "type": "p",
+          "text": "Graham's question: would a sensible business owner let Mr. Market's daily note decide what the stake is worth? Only when it suits you. You can happily sell to him when he quotes a ridiculously high price and buy from him when the price is low. The rest of the time you are better off forming your own view from the company's reports on its operations and finances."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Graham's key point: price swings have only one significant meaning for the true investor. They create the chance to buy wisely when prices fall sharply and to sell wisely when they rise a great deal. At other times, pay attention to your dividends and the operating results of your companies."
+        },
+        {
+          "type": "h",
+          "text": "Timing versus pricing"
+        },
+        {
+          "type": "p",
+          "text": "Graham described two ways to try to profit from fluctuations. **Timing** means forecasting the market's direction and acting on it. **Pricing** means buying when shares are quoted below fair value and selling when they are well above it; its modest form is simply making sure you do not overpay. He was convinced that pricing can give satisfactory results and equally sure that relying on timing turns an investor into a speculator with a speculator's results."
+        },
+        {
+          "type": "h",
+          "text": "The investor's great advantage"
+        },
+        {
+          "type": "p",
+          "text": "The true investor is almost never forced to sell, so he is free to ignore the current quote. Graham argued that someone who lets unjustified declines stampede him has turned his basic advantage into a disadvantage; he would be better off if his shares had no quote at all. Zweig calls this passage perhaps the single most important paragraph in the book."
+        },
+        {
+          "type": "h",
+          "text": "Mr. Market is still around"
+        },
+        {
+          "type": "p",
+          "text": "Zweig's modern example is Inktomi. In March 2000 the internet software company, which had never earned a profit, was valued at about $25 billion, around 250 times its revenues. By September 2002 the stock had fallen from $231.625 to 25 cents, valuing the company at under $40 million, or 0.35 times a revenue base that had actually grown. Months later Yahoo! agreed to buy it for $1.65 a share, almost seven times that low. The business had changed far less than Mr. Market's mood."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Never buy a stock **because** it has gone up or sell it **because** it has gone down.",
+            "Graham's simpler motto: never buy immediately after a substantial rise or sell immediately after a substantial drop.",
+            "Zweig: Mr. Market's job is to provide prices; your job is to decide whether acting on them is to your advantage."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "support-resistance",
+          "caption": "Watch the price swing above and below a steady line. Imagine the line is the business's value and the price is Mr. Market's daily quote: which days would you want to trade with him?"
+        }
+      ],
+      "takeaways": [
+        "Mr. Market offers a price every day; you are free to accept or ignore it.",
+        "Pricing (buy below value, sell well above) is sound; timing (forecasting moves) is speculation.",
+        "The investor's edge is never being forced to sell.",
+        "Large price swings often reflect mood, not changes in the underlying business."
+      ],
+      "quiz": [
+        {
+          "q": "In Graham's parable, what should you do when Mr. Market quotes a ridiculously low price for a sound business?",
+          "options": [
+            "Sell before it falls further",
+            "Wait for the price to rise before buying",
+            "Consider buying from him",
+            "Ask him for a quote tomorrow instead"
+          ],
+          "answer": 2,
+          "explain": "Graham says you can be happy to buy from Mr. Market when his price is low and to sell to him when it is ridiculously high."
+        },
+        {
+          "q": "Graham distinguished 'timing' from 'pricing'. Pricing means:",
+          "options": [
+            "Buying below fair value and selling well above it",
+            "Forecasting where the market index will go",
+            "Buying only stocks under $10",
+            "Setting limit orders at round numbers"
+          ],
+          "answer": 0,
+          "explain": "Pricing is the attempt to buy when stocks are below fair value and sell when they are above it; timing is forecasting."
+        },
+        {
+          "q": "Why does Graham say the true investor has a basic advantage?",
+          "options": [
+            "He has better information than professionals",
+            "He trades more often than others",
+            "He can borrow cheaply",
+            "He is scarcely ever forced to sell and can ignore quotes"
+          ],
+          "answer": 3,
+          "explain": "Because he is not forced to sell, the investor can disregard prices and act only when they suit him."
+        },
+        {
+          "q": "What does Zweig's Inktomi example show?",
+          "options": [
+            "Internet stocks are always overpriced",
+            "Mr. Market can swing from extreme euphoria to extreme despair about the same business",
+            "Revenues collapsed, justifying the price fall",
+            "Acquirers always overpay"
+          ],
+          "answer": 1,
+          "explain": "Inktomi's revenues actually grew while its valuation went from 250 times to 0.35 times revenue; only Mr. Market's mood changed."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Inktomi's stock fell from $231.625 in March 2000 to $0.25 in September 2002. What percentage decline is that?",
+          "answer": 99.89,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explain": "Decline = (231.625 − 0.25) / 231.625 = 0.99892, or 99.89%. A buyer at the peak lost almost everything even though the business still had growing revenues."
+        }
+      ]
+    },
+    {
+      "id": "value-margin-of-safety",
+      "title": "Margin of safety",
+      "minutes": 10,
+      "source": "The Intelligent Investor, ch. 20 and ch. 7",
+      "body": [
+        {
+          "type": "p",
+          "text": "Asked to compress the secret of sound investment into three words, Graham chose **margin of safety**. He called it the thread running through the whole book."
+        },
+        {
+          "type": "h",
+          "text": "Where the idea comes from: bonds"
+        },
+        {
+          "type": "p",
+          "text": "For bonds the concept is familiar. Graham's example: a railroad should have earned its total fixed charges more than five times over (before tax), across a period of years, for its bonds to be investment grade. That excess earning power protects the bondholder if income falls. The margin can also be measured by comparing the value of the whole enterprise with its debt: a business owing $10 million and fairly worth $30 million could, in theory, lose two-thirds of its value before bondholders lost anything."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Graham: the function of the margin of safety is, in essence, to make an accurate estimate of the future unnecessary. If the margin is large, you only need to assume future earnings will not fall far below the past."
+        },
+        {
+          "type": "h",
+          "text": "Applying it to stocks"
+        },
+        {
+          "type": "p",
+          "text": "For an ordinary stock bought at a normal price, Graham found the margin in **earning power well above the bond rate**. In his earlier editions he assumed earnings of 9% on the price versus 4% on bonds, giving the stock buyer about 5% a year in his favour; over ten years that excess could total around 50% of the price paid. Zweig notes that earning power is roughly the inverse of the P/E ratio (the earnings yield): a P/E of 11 means about 9%."
+        },
+        {
+          "type": "p",
+          "text": "By 1972 he was worried. A defensive investor buying large companies at 12 times earnings got an earnings yield of 8.33%, while good bonds paid about 7.5%. That thin gap, he wrote, was too small to be an adequate margin of safety."
+        },
+        {
+          "type": "h",
+          "text": "Bargains make the margin obvious"
+        },
+        {
+          "type": "p",
+          "text": "The concept is clearest with undervalued securities, where the margin is simply the gap between price and appraised value. In Chapter 7 Graham suggested a stock is not a true bargain unless its indicated value is **at least 50% more than the price**. That gap is what absorbs miscalculations or worse than average luck."
+        },
+        {
+          "type": "formula",
+          "text": "Margin of safety (%) = (Intrinsic value − Price) / Intrinsic value × 100",
+          "note": "Value 50% above price (value = 1.5 × price) means a margin of about 33%."
+        },
+        {
+          "type": "h",
+          "text": "The margin depends on the price you pay"
+        },
+        {
+          "type": "p",
+          "text": "Graham stressed that the margin of safety is always dependent on the price paid: large at one price, small at a higher one, gone at a higher one still. This is why growth stocks trouble him. Their buyers rely on projected earnings, and the market tends to price them above what a conservative projection supports. He also noted that the biggest losses come not from overpaying for quality but from buying **low-quality securities in good times**, when a few strong years are mistaken for durable earning power."
+        },
+        {
+          "type": "h",
+          "text": "Margin of safety and diversification"
+        },
+        {
+          "type": "p",
+          "text": "A margin guarantees only better odds, not success in each case. Graham compared a diversified list of stocks each bought with a margin to an insurance business: individual policies lose, but the aggregate is profitable. Diversification is the companion of the margin of safety."
+        },
+        {
+          "type": "chart",
+          "demo": "margin-of-safety",
+          "caption": "Enter an estimated value and a price. Lower the price and watch the margin widen; then lower your value estimate by 20% and see whether the margin still protects you."
+        }
+      ],
+      "takeaways": [
+        "Margin of safety is Graham's three-word summary of sound investing.",
+        "For bonds it is earnings coverage or enterprise value well above debt; for stocks, earnings yield well above the bond rate or price well below value.",
+        "Graham's bargain test: indicated value at least 50% above price (about a one-third margin).",
+        "The margin depends entirely on the price you pay; diversification is its companion."
+      ],
+      "quiz": [
+        {
+          "q": "What three words did Graham choose to summarise sound investment?",
+          "options": [
+            "Buy low, sell high",
+            "Margin of safety",
+            "Time in market",
+            "Diversify, diversify, diversify"
+          ],
+          "answer": 1,
+          "explain": "Graham's motto for the central concept of investment is 'margin of safety'."
+        },
+        {
+          "q": "A stock trades at a P/E of 12 and high-grade bonds yield 7.5%. What is its earnings yield, and what did Graham conclude about such a gap in 1972?",
+          "options": [
+            "12%; a large margin",
+            "8.33%; too small to be an adequate margin",
+            "7.5%; exactly fair",
+            "4%; a negative margin"
+          ],
+          "answer": 1,
+          "explain": "Earnings yield = 1/12 = 8.33%. Graham judged the gap over a 7.5% bond rate too small to be an adequate margin of safety."
+        },
+        {
+          "q": "Graham's suggested minimum for calling a stock a true bargain is that its indicated value is at least:",
+          "options": [
+            "10% above the price",
+            "25% above the price",
+            "50% above the price",
+            "Double the price"
+          ],
+          "answer": 2,
+          "explain": "In Chapter 7 he says an issue is not a true bargain unless the indicated value is at least 50% more than the price."
+        },
+        {
+          "q": "According to Graham, where do the chief losses to investors usually come from?",
+          "options": [
+            "Buying high-quality stocks in bear markets",
+            "Holding too many bonds",
+            "Buying low-quality securities during favourable business conditions",
+            "Diversifying too widely"
+          ],
+          "answer": 2,
+          "explain": "He wrote that most losses come from buying low-quality securities in good times, when current earnings are mistaken for lasting earning power."
+        },
+        {
+          "q": "How does Graham connect margin of safety with diversification?",
+          "options": [
+            "They are opposites",
+            "Diversification replaces the need for a margin",
+            "A margin only improves the odds, so spreading over many holdings makes the aggregate result more certain",
+            "Only bonds need diversification"
+          ],
+          "answer": 2,
+          "explain": "Like insurance underwriting, many positions each with favourable odds make an overall profit far more likely."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You estimate a company's intrinsic value at $60 a share. The stock trades at $40. What is your margin of safety as a percentage of value?",
+          "answer": 33.33,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "MoS = (60 − 40) / 60 = 0.3333, or 33.3%. Equivalently, value is 50% above price (60 / 40 = 1.5), which just meets Graham's bargain threshold."
+        },
+        {
+          "type": "calc",
+          "q": "Graham's older example: a stock earns 9% on its price and bonds yield 4%. If that excess persisted, roughly what total excess (as % of the price paid) would accumulate over ten years, ignoring compounding?",
+          "answer": 50,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explain": "Excess per year = 9% − 4% = 5%. Over 10 years, 5% × 10 = 50% of the price paid, the figure Graham called a very real margin of safety."
+        }
+      ]
+    },
+    {
+      "id": "value-financial-statements",
+      "title": "Reading the numbers: EPS, book value and the current ratio",
+      "minutes": 10,
+      "source": "The Intelligent Investor, ch. 11, 12 and 14; Zweig's commentary on ch. 12 and 14",
+      "body": [
+        {
+          "type": "p",
+          "text": "Graham's screens use only a handful of figures from a company's financial statements. You need to know where each one comes from and how it can mislead."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Figure",
+            "How it is calculated",
+            "Comes from"
+          ],
+          "rows": [
+            [
+              "Earnings per share (EPS)",
+              "(Net income − preferred dividends) / shares outstanding",
+              "Income statement"
+            ],
+            [
+              "P/E ratio",
+              "Price / EPS (Graham: use average EPS of the past 3 years)",
+              "Price and income statement"
+            ],
+            [
+              "Earnings yield",
+              "EPS / Price, the inverse of P/E",
+              "Price and income statement"
+            ],
+            [
+              "Book value per share (BVPS)",
+              "Shareholders' equity / shares (Graham preferred tangible equity, excluding goodwill)",
+              "Balance sheet"
+            ],
+            [
+              "Current ratio",
+              "Current assets / current liabilities",
+              "Balance sheet"
+            ],
+            [
+              "Working capital (net current assets)",
+              "Current assets − current liabilities",
+              "Balance sheet"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Don't take a single year's earnings seriously"
+        },
+        {
+          "type": "p",
+          "text": "Chapter 12 opens with two pieces of advice: do not take one year's earnings seriously, and if you do look at short-term earnings, watch for booby traps. Graham's example is ALCOA's 1970 report, which actually showed **four** different EPS figures: primary earnings of $5.20, net income after special charges of $4.32, and fully diluted figures of $5.01 and $4.19. Using the fourth quarter's after-charge figure, the stock at 62 looked like 22 times earnings instead of the 10 times a casual reader saw."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Dilution**: convertible bonds and warrants can add shares later; use fully diluted EPS.",
+            "**Special charges**: one-off write-offs can be used to flatter future earnings.",
+            "**Averages**: Graham's P/E test uses average earnings over several years to smooth booms and busts."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Zweig's commentary catalogues how far this went around 2000: 'pro forma' earnings that pretended large costs had not happened, revenue booked before it was collected, and expenses recorded as assets. His advice: ignore pro forma figures and read at least five years of annual reports on the SEC's EDGAR database."
+        },
+        {
+          "type": "h",
+          "text": "Book value"
+        },
+        {
+          "type": "p",
+          "text": "Book value is what shareholders' equity is worth on the balance sheet: assets minus liabilities. Price-to-book (P/B) compares the market's valuation with that figure. Zweig cautions that more and more corporate value now comes from intangibles (brands, patents, franchises) that standard book value leaves out, so modern companies generally trade at higher P/B ratios than in Graham's day."
+        },
+        {
+          "type": "h",
+          "text": "The current ratio and working capital"
+        },
+        {
+          "type": "p",
+          "text": "Current assets (cash, receivables, inventories) are what a company expects to turn into cash within a year; current liabilities are bills due within a year. Graham wanted industrial companies to have a current ratio of **at least 2 to 1** and long-term debt no greater than working capital. Zweig reports that in early 2003 about 120 of the S&P 500 companies met the 2-to-1 test, and many were technology firms that had become cash-rich after the bubble burst."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Worked example: a company has shareholders' equity of $900 million and 50 million shares, so BVPS = $18. At a share price of $36, P/B = 36 / 18 = 2.0."
+        },
+        {
+          "type": "chart",
+          "demo": "margin-of-safety",
+          "caption": "Use the EPS and book value you calculate here as inputs for a value estimate, then see how much margin the current price leaves."
+        }
+      ],
+      "takeaways": [
+        "EPS, P/E, book value per share and the current ratio are the core inputs to Graham's screens.",
+        "Use multi-year average, fully diluted earnings; never trust one year or 'pro forma' figures.",
+        "Graham wanted a current ratio of at least 2 and long-term debt no larger than working capital.",
+        "Book value understates companies rich in intangibles, so interpret P/B with care."
+      ],
+      "quiz": [
+        {
+          "q": "Graham's suggested P/E calculation for the defensive investor divides the price by:",
+          "options": [
+            "Average EPS over the past three years",
+            "The latest quarter's EPS × 4",
+            "Next year's forecast EPS",
+            "Book value per share"
+          ],
+          "answer": 0,
+          "explain": "His criterion uses current price over average earnings of the past three years; Zweig repeats this and warns against relying on forecasts."
+        },
+        {
+          "q": "Why did ALCOA's 1970 report illustrate Graham's warning about per-share earnings?",
+          "options": [
+            "It reported no earnings",
+            "It paid no dividend",
+            "It was audited by an unknown firm",
+            "It showed four different EPS figures, and the choice changed the apparent P/E from about 10 to 22"
+          ],
+          "answer": 3,
+          "explain": "Primary, after-charge and fully diluted figures differed widely; using the quarter's after-charge number made the stock look like 22 times earnings."
+        },
+        {
+          "q": "A company has current assets of $500M and current liabilities of $400M. Does it pass Graham's defensive test for financial condition?",
+          "options": [
+            "Yes, the ratio is above 1",
+            "No, the current ratio is 1.25, below the required 2",
+            "Yes, because working capital is positive",
+            "It depends only on the P/E"
+          ],
+          "answer": 1,
+          "explain": "500 / 400 = 1.25. Graham required at least 2 to 1 for industrial companies."
+        },
+        {
+          "q": "Zweig's caution about book value today is that:",
+          "options": [
+            "It is always overstated by inflation",
+            "Intangibles such as brands and patents are largely excluded, so P/B ratios run higher than in Graham's day",
+            "Companies no longer report it",
+            "It equals market value for most companies"
+          ],
+          "answer": 1,
+          "explain": "Much modern value is intangible and not captured in standard book value."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A manufacturer reports current assets of $840 million and current liabilities of $400 million. What is its current ratio?",
+          "answer": 2.1,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Current ratio = 840 / 400 = 2.1. That passes Graham's 2-to-1 minimum for industrial companies; working capital is $440 million, so long-term debt should not exceed that."
+        },
+        {
+          "type": "calc",
+          "q": "A stock trades at $36. Its EPS for the last three years was $2.10, $2.40 and $2.70. What is the P/E on Graham's three-year average basis?",
+          "answer": 15,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "Average EPS = (2.10 + 2.40 + 2.70) / 3 = $2.40. P/E = 36 / 2.40 = 15, exactly at Graham's defensive ceiling. Using only the latest $2.70 would give 13.3 and make the stock look cheaper."
+        }
+      ]
+    },
+    {
+      "id": "value-defensive-criteria",
+      "title": "Graham's seven criteria for the defensive investor",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 14 (with ch. 5) and Zweig's commentary on ch. 14",
+      "body": [
+        {
+          "type": "p",
+          "text": "Graham offered the defensive investor two routes. The first is to buy a cross-section of leading stocks, which in his day meant equal amounts of all 30 Dow stocks and today, Zweig says, means a low-cost total market index fund. The second is to apply a set of minimum standards to every purchase, demanding a minimum of **quality** in the record and finances and a minimum of **quantity** in earnings and assets per dollar of price."
+        },
+        {
+          "type": "table",
+          "head": [
+            "#",
+            "Criterion",
+            "Graham's standard (1972)"
+          ],
+          "rows": [
+            [
+              "1",
+              "Adequate size",
+              "At least $100 million of annual sales (industrial) or $50 million of total assets (utility)"
+            ],
+            [
+              "2",
+              "Strong financial condition",
+              "Current ratio at least 2; long-term debt no more than net current assets. Utilities: debt no more than twice equity"
+            ],
+            [
+              "3",
+              "Earnings stability",
+              "Some earnings in each of the past 10 years"
+            ],
+            [
+              "4",
+              "Dividend record",
+              "Uninterrupted payments for at least 20 years"
+            ],
+            [
+              "5",
+              "Earnings growth",
+              "Per-share earnings up at least one-third over 10 years, using 3-year averages at each end"
+            ],
+            [
+              "6",
+              "Moderate P/E",
+              "Price no more than 15 × average earnings of the past 3 years"
+            ],
+            [
+              "7",
+              "Moderate price to assets",
+              "Price no more than 1.5 × book value, or P/E × P/B no more than 22.5"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The 22.5 rule"
+        },
+        {
+          "type": "p",
+          "text": "Graham allowed a trade-off between the last two tests. A stock with a P/E below 15 could justify a correspondingly higher price-to-book. His rule of thumb: the product of the P/E and the P/B should not exceed **22.5**, which corresponds to 15 times earnings and 1.5 times book. It would admit, for example, a stock at 9 times earnings and 2.5 times book value."
+        },
+        {
+          "type": "formula",
+          "text": "P/E × P/B ≤ 22.5",
+          "note": "15 × 1.5 = 22.5. A stock at P/E 10 can have P/B up to 2.25; at P/E 18 the P/B must be 1.25 or lower."
+        },
+        {
+          "type": "h",
+          "text": "What the criteria do"
+        },
+        {
+          "type": "p",
+          "text": "Graham said the tests eliminate most stocks from two directions. The first five remove companies that are too small, financially weak, have a loss year in the decade, or lack a long dividend history; he found the financial-strength tests the hardest to pass. The last two remove popular stocks by demanding more earnings and assets per dollar of price than glamour issues offer. He accepted that most analysts disagreed, but his reasoning was that too much of a growth stock's price depends on ever-rising future earnings, leaving no margin of safety."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "A portfolio-level check from the same chapter: the overall earnings yield (inverse of the average P/E) should be at least as high as the current high-grade bond yield. With AA bonds at 7.5%, that meant a P/E no higher than about 13.3."
+        },
+        {
+          "type": "h",
+          "text": "Updating the numbers"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Size**: Zweig suggests avoiding companies with a total market value under about $2 billion, while noting small-company index funds give defensive investors that exposure safely.",
+            "**Dividends**: Zweig suggests at least 10 years of uninterrupted dividends; even 20 years left 255 S&P 500 companies at the end of 2002.",
+            "**P/E**: 185 S&P 500 companies passed the 15× three-year-average test in early 2003.",
+            "**22.5 rule**: at least 142 S&P 500 stocks passed in early 2003, so Zweig says the blended multiplier still works as an initial screen."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Graham's earlier Chapter 5 rules for the stock component also apply: hold between 10 and 30 different issues, choose large, prominent, conservatively financed companies, and avoid paying more than 25 times seven-year average earnings or 20 times the latest year."
+        },
+        {
+          "type": "chart",
+          "demo": "margin-of-safety",
+          "caption": "Try a stock with P/E 12 and P/B 2.0 (product 24, fails) and then P/E 10 and P/B 2.0 (product 20, passes). Notice how the 22.5 rule trades earnings value against asset value."
+        }
+      ],
+      "takeaways": [
+        "Seven tests: size, financial strength, 10 years of earnings, 20 years of dividends, one-third growth, P/E ≤ 15, P/B ≤ 1.5.",
+        "P/E × P/B ≤ 22.5 lets a lower P/E offset a higher P/B and vice versa.",
+        "The criteria screen out both weak companies and overpriced popular ones.",
+        "Graham's default alternative, and Zweig's first choice for most people, is simply owning the index."
+      ],
+      "quiz": [
+        {
+          "q": "Which pair of values passes Graham's P/E × P/B ≤ 22.5 test?",
+          "options": [
+            "P/E 16, P/B 1.5",
+            "P/E 12, P/B 2.0",
+            "P/E 20, P/B 1.2",
+            "P/E 9, P/B 2.5"
+          ],
+          "answer": 3,
+          "explain": "9 × 2.5 = 22.5 passes (Graham's own example). 16 × 1.5 = 24, 12 × 2 = 24 and 20 × 1.2 = 24 all fail."
+        },
+        {
+          "q": "Graham's dividend criterion for the defensive investor required:",
+          "options": [
+            "Uninterrupted payments for at least 20 years",
+            "A dividend yield above 5%",
+            "Dividends increased every year",
+            "Any dividend in the last year"
+          ],
+          "answer": 0,
+          "explain": "He asked for uninterrupted dividend payments for at least the past 20 years."
+        },
+        {
+          "q": "How did Graham measure earnings growth for this test?",
+          "options": [
+            "Last year versus this year",
+            "Analysts' five-year forecast",
+            "At least a one-third increase over 10 years using three-year averages at each end",
+            "Doubling every seven years"
+          ],
+          "answer": 2,
+          "explain": "He required per-share earnings to rise at least one-third over ten years, comparing three-year averages at the start and end."
+        },
+        {
+          "q": "Which criteria did Graham say were hardest for companies to meet in his day?",
+          "options": [
+            "The size tests",
+            "The dividend tests",
+            "The financial strength tests",
+            "The P/E tests"
+          ],
+          "answer": 2,
+          "explain": "He noted that many large companies had weakened their current ratios or overexpanded debt, making financial strength the most severe test."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock trades at $45, with average EPS over three years of $3.75 and book value per share of $25. Compute P/E × P/B. (Graham's limit is 22.5.)",
+          "answer": 21.6,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "P/E = 45 / 3.75 = 12. P/B = 45 / 25 = 1.8. Product = 12 × 1.8 = 21.6, which is under 22.5, so the stock passes the blended test even though its P/B is above 1.5."
+        },
+        {
+          "type": "calc",
+          "q": "A company's EPS averaged $1.50 in its first three years of a ten-year period. What is the minimum average EPS it needs in the last three years to pass Graham's growth test?",
+          "answer": 2,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Graham required at least a one-third increase: 1.50 × (1 + 1/3) = $2.00."
+        }
+      ]
+    },
+    {
+      "id": "value-graham-number",
+      "title": "The Graham number",
+      "minutes": 9,
+      "source": "The Intelligent Investor, ch. 14 (derived from the 22.5 rule) and Zweig's commentary on ch. 14",
+      "body": [
+        {
+          "type": "p",
+          "text": "The phrase *Graham number* does not appear in *The Intelligent Investor*. It is simple algebra applied to Graham's 22.5 rule from Chapter 14, and investors use it as a quick ceiling price for a defensive stock."
+        },
+        {
+          "type": "h",
+          "text": "Deriving it"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Start with the rule: (P / EPS) × (P / BVPS) ≤ 22.5.",
+            "Multiply out: P² / (EPS × BVPS) ≤ 22.5.",
+            "Rearrange: P² ≤ 22.5 × EPS × BVPS.",
+            "Take the square root: P ≤ √(22.5 × EPS × BVPS). That maximum price is the Graham number."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Graham number = √(22.5 × EPS × BVPS)",
+          "note": "To stay faithful to Graham, use average EPS of the past three years and tangible book value per share."
+        },
+        {
+          "type": "p",
+          "text": "A price at or below the Graham number satisfies the blended 15-times-earnings and 1.5-times-book standard. A price far below it suggests a margin of safety on these two measures; a price above it fails the defensive test."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Example: three-year average EPS $3.00, book value per share $20. Graham number = √(22.5 × 3 × 20) = √1,350 = $36.74. At a price of $30 the stock is about 18% below the ceiling."
+        },
+        {
+          "type": "h",
+          "text": "What the Graham number is not"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**It is not intrinsic value.** It is a price ceiling built from Graham's tests, not an appraisal of the business.",
+            "**It ignores five of the seven criteria.** A company can be under its Graham number and still be too small, too indebted, or lack earnings and dividend history. Apply all the tests.",
+            "**It cannot handle losses or negative book value.** If EPS or BVPS is zero or negative the formula has no meaning, and Graham would have excluded the stock anyway.",
+            "**It penalises intangible-heavy businesses.** Zweig points out that brands, patents and goodwill are left out of book value, so many fine modern companies sit above their Graham number."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How many stocks pass?"
+        },
+        {
+          "type": "p",
+          "text": "Zweig's update, based on Morgan Stanley data, found at least 142 S&P 500 stocks passing the 22.5 test in early 2003, and 273 (55% of the index) with a price-to-book below 2.5. He concluded that the blended multiplier still works as a first screen to find reasonably priced stocks, followed by real homework: reading five years of annual reports and proxy statements."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "On this site you can look up a stock's EPS and book value, compute its Graham number, and save it to your watchlist with a note. Treat a pass as a reason to research, not a reason to buy."
+        },
+        {
+          "type": "chart",
+          "demo": "margin-of-safety",
+          "caption": "Enter the Graham number as the value and today's price as the price. The margin shown is your cushion on Graham's two valuation tests only."
+        }
+      ],
+      "takeaways": [
+        "Graham number = √(22.5 × EPS × BVPS), derived from P/E × P/B ≤ 22.5.",
+        "Use three-year average EPS and tangible book value to stay true to Graham.",
+        "It is a price ceiling, not intrinsic value; apply the other five criteria too.",
+        "Meaningless with losses or negative equity, and harsh on intangible-rich firms."
+      ],
+      "quiz": [
+        {
+          "q": "The Graham number is derived from which rule in The Intelligent Investor?",
+          "options": [
+            "P/E × P/B ≤ 22.5",
+            "Current ratio of at least 2",
+            "Price below net current asset value",
+            "Dividend yield above the bond yield"
+          ],
+          "answer": 0,
+          "explain": "Rearranging P/E × P/B ≤ 22.5 gives P ≤ √(22.5 × EPS × BVPS)."
+        },
+        {
+          "q": "A stock's price is well below its Graham number. What can you conclude?",
+          "options": [
+            "It is a guaranteed bargain",
+            "It will rise to the Graham number within a year",
+            "Its intrinsic value equals the Graham number",
+            "It passes Graham's two valuation tests, but you must still check size, finances, earnings record and dividends"
+          ],
+          "answer": 3,
+          "explain": "The number covers only the P/E and P/B criteria; the other five tests and real analysis still apply."
+        },
+        {
+          "q": "Why does the Graham number break down for a company with losses?",
+          "options": [
+            "Losses make the number too high",
+            "The square root of a negative product is not meaningful, and Graham's earnings test would exclude it anyway",
+            "It switches to using revenue",
+            "It doubles the book value"
+          ],
+          "answer": 1,
+          "explain": "With negative EPS the product is negative; besides, Graham required earnings in each of the past ten years."
+        },
+        {
+          "q": "Why might a high-quality modern software company trade far above its Graham number?",
+          "options": [
+            "Its EPS is always negative",
+            "Much of its value is intangible and missing from book value",
+            "It pays too many dividends",
+            "The formula only works for utilities"
+          ],
+          "answer": 1,
+          "explain": "Zweig notes that brands, patents and similar intangibles are excluded from book value, which pushes P/B higher."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A company has three-year average EPS of $3.00 and book value per share of $20. What is its Graham number?",
+          "answer": 36.74,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "√(22.5 × 3.00 × 20) = √1,350 = $36.74. Check: at $36.74, P/E = 12.25 and P/B = 1.837; 12.25 × 1.837 ≈ 22.5."
+        },
+        {
+          "type": "calc",
+          "q": "The same stock trades at $30. By what percentage is the price below the Graham number of $36.74 (margin relative to the Graham number)?",
+          "answer": 18.35,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "(36.74 − 30) / 36.74 = 0.1835, or about 18.4%. That is a cushion on Graham's valuation tests, smaller than the one-third margin he wanted for true bargains."
+        }
+      ]
+    },
+    {
+      "id": "value-enterprising-ncav",
+      "title": "The enterprising investor and net-current-asset bargains",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 7 and 15 (with ch. 1)",
+      "body": [
+        {
+          "type": "p",
+          "text": "For investors willing to do more work, Graham described where better than average results might be found. His common thread: buy what is unpopular or neglected, but only when the numbers show real value behind the price."
+        },
+        {
+          "type": "h",
+          "text": "Why bargains exist"
+        },
+        {
+          "type": "p",
+          "text": "Graham named two main sources of undervaluation: **currently disappointing results** and **protracted neglect or unpopularity**. A third is the market failing to see a company's true earnings, as with Northern Pacific Railway in 1946-47, whose real earnings were hidden by railroad accounting. He warned that a fall in earnings and price alone is not enough: Anaconda Wire and Cable fell from 85 to 23½ and never recovered before being absorbed. He wanted reasonable earnings stability over a decade, plus enough size and financial strength to survive setbacks."
+        },
+        {
+          "type": "h",
+          "text": "Criteria for the enterprising investor"
+        },
+        {
+          "type": "p",
+          "text": "In Chapter 15 Graham ran through the Standard & Poor's *Stock Guide*, first picking stocks at no more than 9 times recent earnings, then applying tests similar to the defensive ones but less strict:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Financial condition**: current assets at least 1.5 × current liabilities, and debt no more than 110% of net current assets (industrials).",
+            "**Earnings stability**: no deficit in the last five years.",
+            "**Dividend record**: some current dividend.",
+            "**Earnings growth**: last year's earnings higher than those of five years earlier (1966 in his test).",
+            "**Price**: less than 120% of net tangible assets."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Notice there is no minimum size: Graham said small companies can be safe enough if bought carefully and as a group. He estimated about 150 of the 4,500 companies in the Guide would pass all six tests at the end of 1970."
+        },
+        {
+          "type": "h",
+          "text": "Net-current-asset (net-net) stocks"
+        },
+        {
+          "type": "p",
+          "text": "The easiest bargain to identify is a stock selling for **less than its net current assets alone**, after deducting every liability ahead of the common stock and counting the plant, equipment and goodwill as zero. The buyer pays nothing for the fixed assets. Graham said such issues, bought as a diversified group, gave satisfactory results in his experience for over 30 years, roughly 1923 to 1957, apart from the trial of 1930-1932."
+        },
+        {
+          "type": "formula",
+          "text": "NCAV per share = (Current assets − Total liabilities − Preferred stock) / Common shares",
+          "note": "Zweig's footnote: Graham means current assets minus ALL liabilities, including long-term debt and preferred stock."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Graham's 1957 test: buying one share of each of 85 companies selling below net current assets on December 31, 1957 and holding for two years produced a gain of 75%, versus 50% for Standard & Poor's 425 industrials. None showed a significant loss; 78 showed appreciable gains."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Company (1970)",
+            "Price",
+            "NCAV per share",
+            "Book value per share"
+          ],
+          "rows": [
+            [
+              "Cone Mills",
+              "13",
+              "$18",
+              "$39.3"
+            ],
+            [
+              "Jantzen",
+              "11⅛",
+              "$12",
+              "$16.3"
+            ],
+            [
+              "National Presto",
+              "21½",
+              "$27",
+              "$31.7"
+            ],
+            [
+              "Parker Pen",
+              "9¼",
+              "$9½",
+              "$16.6"
+            ],
+            [
+              "West Point Pepperell",
+              "16¼",
+              "$20½",
+              "$39.4"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These were household brands, and Graham marvelled that the market valued their trade names, factories and land at nothing. He also warned that such opportunities come and go: plentiful in 1957 and 1970, scarce in the late 1960s. Zweig adds that very low-priced shares are costly to trade and prone to failure, so only a diversified basket makes sense."
+        },
+        {
+          "type": "chart",
+          "demo": "margin-of-safety",
+          "caption": "Enter NCAV per share as the value and the market price as the price. A net-net trades with a margin even before counting any fixed assets."
+        }
+      ],
+      "takeaways": [
+        "Bargains arise from disappointing results, neglect, or hidden earnings, but a falling price alone is not enough.",
+        "Enterprising tests: current ratio ≥ 1.5, debt ≤ 110% of NCA, no deficit in 5 years, a current dividend, growth, price < 120% of net tangible assets.",
+        "NCAV = current assets − all liabilities and preferred stock; buying below it means paying nothing for fixed assets.",
+        "Net-nets work as a diversified group, not as single bets."
+      ],
+      "quiz": [
+        {
+          "q": "How does Graham's financial-condition test for the enterprising investor differ from the defensive one?",
+          "options": [
+            "It requires a current ratio of 3",
+            "It requires zero debt",
+            "It ignores the balance sheet entirely",
+            "It relaxes the current ratio to 1.5 and allows debt up to 110% of net current assets"
+          ],
+          "answer": 3,
+          "explain": "The defensive test is a 2-to-1 current ratio with debt no more than net current assets; the enterprising test loosens both."
+        },
+        {
+          "q": "When calculating net current asset value, which items are subtracted from current assets?",
+          "options": [
+            "All liabilities, including long-term debt, plus preferred stock",
+            "Only current liabilities",
+            "Only long-term debt",
+            "Fixed assets and goodwill"
+          ],
+          "answer": 0,
+          "explain": "Graham deducted all prior claims ahead of the common stock; fixed assets are counted as zero, not subtracted."
+        },
+        {
+          "q": "In Graham's 1957-59 test of 85 stocks bought below net current assets, the group gained:",
+          "options": [
+            "About 20%, matching the market",
+            "About 75%, versus 50% for the S&P 425 industrials",
+            "Nothing; most went bankrupt",
+            "About 200%"
+          ],
+          "answer": 1,
+          "explain": "The portfolio gained 75% in two years against 50% for the index, with no significant individual losses."
+        },
+        {
+          "q": "Which did Graham NOT list as a cause of undervaluation?",
+          "options": [
+            "Currently disappointing results",
+            "Protracted neglect or unpopularity",
+            "A rising share price",
+            "The market failing to recognise true earnings"
+          ],
+          "answer": 2,
+          "explain": "A rising price is the opposite of neglect. The three causes he described are disappointing results, neglect, and hidden earnings."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A company has current assets of $300 million, total liabilities of $180 million, preferred stock of $20 million and 5 million common shares. What is its NCAV per share?",
+          "answer": 20,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "NCAV = (300 − 180 − 20) / 5 = 100 / 5 = $20 per share. If the stock traded at $14, you would be paying 70% of net current assets and nothing for plant, equipment or goodwill."
+        },
+        {
+          "type": "calc",
+          "q": "In 1970 Cone Mills traded at $13 with net current asset value of $18 a share. What was the discount to NCAV, in percent?",
+          "answer": 27.78,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Discount = (18 − 13) / 18 = 0.2778, or about 27.8%. Book value was $39.3, so the market was ignoring more than half the balance sheet."
+        }
+      ]
+    }
+  ]
+}

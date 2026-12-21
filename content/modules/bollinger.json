@@ -1,0 +1,1096 @@
+{
+  "id": "bollinger",
+  "order": 9,
+  "title": "Bollinger Bands",
+  "level": "Intermediate",
+  "icon": "bands",
+  "summary": "John Bollinger's own method: how the bands are built, what %b and BandWidth tell you, the Squeeze, walking the bands, M tops and W bottoms, and his three trading methods that pair the bands with volume indicators.",
+  "sources": [
+    {
+      "book": "Bollinger on Bollinger Bands",
+      "author": "John Bollinger",
+      "year": 2002
+    }
+  ],
+  "lessons": [
+    {
+      "id": "bollinger-construction",
+      "title": "How the bands are built",
+      "minutes": 9,
+      "source": "Bollinger on Bollinger Bands, ch. 6-7 (History, Construction) and ch. 9 (Statistics)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Trading bands are lines drawn above and below some measure of central tendency. Bollinger distinguishes them from **envelopes** (drawn around the price structure, e.g. averages of highs and lows, often asymmetric) and **channels** (parallel lines touching key points). The history he traces is a search for the right *width*: Chester Keltner's 1960 Ten-Day Moving Average Rule (a 10-day average of the typical price plus/minus a 10-day average of the daily range), the fixed-percentage bands of the 1970s (e.g. a 21-day average × 1.05 and ÷ 1.05), and Marc Chaikin and Bob Brogan's Bomar Bands, which shifted the average so the bands held 85% of the past year's data."
+        },
+        {
+          "type": "p",
+          "text": "Percentage bands had two problems: the width had to be found by trial for every issue, and even then it drifted out of date. Coming from the options world, Bollinger concluded that the key to width was **volatility**. After testing several volatility measures he chose the standard deviation, calculated in a *moving* window just like the average. He first used the bands in 1983; they got their name live on air at the Financial News Network."
+        },
+        {
+          "type": "h",
+          "text": "The recipe"
+        },
+        {
+          "type": "formula",
+          "text": "Middle band = SMA(20) of the close",
+          "note": "A simple moving average, about one trading month."
+        },
+        {
+          "type": "formula",
+          "text": "Upper band = SMA(20) + 2 × σ(20)     Lower band = SMA(20) − 2 × σ(20)",
+          "note": "σ is the standard deviation of the same 20 closes around the same SMA."
+        },
+        {
+          "type": "p",
+          "text": "**Why standard deviation?** Each deviation from the average is *squared* before averaging. Squaring magnifies large deviations far more than small ones, so when price surges or collapses the bands widen quickly, almost chasing price. That responsiveness is what keeps the bands' definition of high and low useful in every market regime."
+        },
+        {
+          "type": "p",
+          "text": "**Why the population formula?** Bollinger divides the summed squared deviations by N (the population formula), not N−1 (the sample formula). The population version gives slightly tighter bands. He notes this is one reason 2σ bands contain about **88-89%** of closes rather than the 95% a textbook would predict; the other reason is that price changes have fat tails (too many large moves)."
+        },
+        {
+          "type": "p",
+          "text": "**Why a simple average?** The standard deviation is measured around a simple average, so using the same SMA for the middle band is internally consistent. An exponential or front-weighted average will work, but in his tests it added no clear advantage and introduced an extra variable."
+        },
+        {
+          "type": "h",
+          "text": "Changing the length"
+        },
+        {
+          "type": "p",
+          "text": "Shorter windows need slightly narrower bands and longer windows slightly wider ones to keep containment constant. Older guidance scaled from 1.5σ to 2.5σ; Bollinger's retest for the book (six markets including IBM, the S&P 500, Nikkei 225, gold, DM/USD and the NASDAQ, about ten years of data) found much smaller adjustments are needed today:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Periods",
+            "Multiplier"
+          ],
+          "rows": [
+            [
+              "10",
+              "1.9 σ"
+            ],
+            [
+              "20",
+              "2.0 σ"
+            ],
+            [
+              "50",
+              "2.1 σ"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Below 10 or above 50 periods, change the bar interval instead (use hourly bars rather than a 5-day window; an NYSE day is about 7 hourly bars, so 35 hours ≈ 5 days). Try to stay near 20-30 periods, where experience is deepest."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Bollinger's advice on variations (multiple widths, a 50-period average with 20-period volatility, stacked 20/2 and 50/2.1 sets): interesting once you have mastered the basics, but keep it simple until then."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Don't treat the bands as a precise statistical confidence interval. Samples of 20 are small and price distributions are not normal. The statistics hold in a general way only."
+        },
+        {
+          "type": "chart",
+          "demo": "bollinger",
+          "caption": "Change the period and multiplier. Watch how 10/1.9, 20/2.0 and 50/2.1 contain roughly the same share of closes, and how the bands balloon after a sharp move."
+        },
+        {
+          "type": "chart",
+          "demo": "keltner",
+          "caption": "Compare with Keltner-style bands built from average range: the ancestor Bollinger cites. Range-based width reacts more slowly than standard deviation."
+        }
+      ],
+      "takeaways": [
+        "Default Bollinger Bands are a 20-period SMA with bands 2 standard deviations above and below.",
+        "Standard deviation squares deviations, so the bands adapt quickly to big moves.",
+        "Bollinger uses the population formula; 20/2 bands contain about 88-89% of closes, not 95%.",
+        "Shorten to 10 periods with 1.9σ, lengthen to 50 with 2.1σ; outside 10-50, change the bar interval instead.",
+        "A simple average is used because the volatility is measured around a simple average."
+      ],
+      "quiz": [
+        {
+          "q": "Why did Bollinger choose standard deviation over other volatility measures?",
+          "options": [
+            "It is the easiest to compute by hand",
+            "Squaring deviations magnifies large moves, so the bands adapt quickly",
+            "It is bounded between 0 and 100",
+            "It ignores outliers"
+          ],
+          "answer": 1,
+          "explain": "Squaring makes large deviations count disproportionately, so the bands respond fast when price surges or collapses. Mean absolute deviation was considered and rejected because it is less adaptive."
+        },
+        {
+          "q": "According to the book, roughly what share of closes do 20-period, 2σ bands contain?",
+          "options": [
+            "68%",
+            "95%",
+            "88-89%",
+            "99.7%"
+          ],
+          "answer": 2,
+          "explain": "His tests found about 88-89% containment. The textbook 95% does not hold because of the population formula and the fat tails of price distributions."
+        },
+        {
+          "q": "You switch from 20-period to 50-period bands. What multiplier does Bollinger recommend?",
+          "options": [
+            "2.1",
+            "1.9",
+            "2.5",
+            "2.0, it never changes"
+          ],
+          "answer": 0,
+          "explain": "Table 7.2: 10 periods → 1.9, 20 → 2.0, 50 → 2.1. The older 1.5-2.5 range was found to overstate the needed adjustment."
+        },
+        {
+          "q": "You want a 6-period calculation for short-term trading. What does Bollinger suggest instead?",
+          "options": [
+            "Use 6 periods with 1.5σ",
+            "Use an exponential average",
+            "Switch to a shorter bar interval (e.g. hourly bars) and keep the period near 20",
+            "Use percentage bands"
+          ],
+          "answer": 2,
+          "explain": "Below 10 periods he recommends changing the bar interval rather than squeezing the calculation period."
+        },
+        {
+          "q": "Which statement about the middle band is consistent with the book?",
+          "options": [
+            "An EMA is required for accuracy",
+            "A simple average is used because the standard deviation is computed around a simple average",
+            "The middle band should be the best crossover average",
+            "The middle band should be a 200-day average"
+          ],
+          "answer": 1,
+          "explain": "Internal consistency: σ is measured around an SMA, so the SMA is the logical center. An EMA works but adds a variable with no proven benefit."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock's 20-day SMA is $50.00 and its 20-day (population) standard deviation is $1.50. What is the upper Bollinger Band with the default multiplier?",
+          "answer": 53,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Upper = SMA + 2σ = 50 + 2 × 1.50 = $53.00. (The lower band would be 50 − 3 = $47.00.)"
+        },
+        {
+          "type": "calc",
+          "q": "Using 10-period bands, the 10-day SMA is $100 and σ(10) is $2.50. Using Bollinger's recommended multiplier for 10 periods, what is the lower band?",
+          "answer": 95.25,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "For 10 periods the multiplier is 1.9. Lower = 100 − 1.9 × 2.50 = 100 − 4.75 = $95.25."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-percent-b-bandwidth",
+      "title": "%b and BandWidth",
+      "minutes": 8,
+      "source": "Bollinger on Bollinger Bands, ch. 8 (Bollinger Band Indicators) and ch. 9 (Statistics)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Two indicators fall straight out of the bands. **%b** tells you *where* the last price is relative to the bands. **BandWidth** tells you *how wide* the bands are relative to the middle band. Together they let you turn band behaviour into numbers you can screen, test and program."
+        },
+        {
+          "type": "h",
+          "text": "%b: position inside the bands"
+        },
+        {
+          "type": "formula",
+          "text": "%b = (Last − Lower band) / (Upper band − Lower band)",
+          "note": "1.0 at the upper band, 0.5 at the middle band, 0.0 at the lower band."
+        },
+        {
+          "type": "p",
+          "text": "%b is **not bounded**. A reading of 1.10 means price is 10% of the band's width *above* the upper band; −0.15 means 15% below the lower band. Because it is purely relative, %b lets you write rules that would be awkward in price terms. Bollinger's examples:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A sell rule: close outside the upper band while 21-day Intraday Intensity is negative becomes *%b > 1 and II(21) < 0*.",
+            "A W-bottom rule: the first low has %b < 0, the retest has %b > 0 (a lower price can still be a *higher* relative low), then buy the next up day on above-average volume and range.",
+            "Comparing price with an indicator that has its own bands: *%b(price) > 0.9 and %b(indicator) < 0.3* flags unconfirmed strength."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "percent-b",
+          "caption": "Drag through the chart and watch %b cross 1.0 and 0.0. Notice that a new price low can coincide with a higher %b low."
+        },
+        {
+          "type": "h",
+          "text": "BandWidth: how wide the bands are"
+        },
+        {
+          "type": "formula",
+          "text": "BandWidth = (Upper band − Lower band) / Middle band",
+          "note": "With 2σ bands this equals 4σ / SMA, so it is volatility expressed relative to price and comparable across securities and time."
+        },
+        {
+          "type": "p",
+          "text": "BandWidth has three jobs in the book:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Spotting the Squeeze.** When BandWidth falls to its lowest level in about six months, volatility is so low that the lowness itself forecasts an expansion.",
+            "**Marking the birth of trends.** Many trends start in narrow ranges; a breakout accompanied by a sharp BandWidth expansion often begins a sustainable move.",
+            "**Marking the end of trends.** A strong trend can expand volatility so much that the band on the *opposite* side turns against the trend (the lower band falls during a rally). When that band reverses, the leg is likely over."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "bandwidth",
+          "caption": "Find the six-month BandWidth low, then see how quickly BandWidth rises once price breaks out."
+        },
+        {
+          "type": "h",
+          "text": "What the statistics really support"
+        },
+        {
+          "type": "p",
+          "text": "Bollinger is careful here. Regression to the mean (the idea behind overbought and oversold) does exist in markets but is weaker than theory would suggest, so **band tags are not automatic buys or sells**. That is why he insists on confirming tags with indicators. What *is* robust is that volatility is cyclical even when price is not: low volatility begets high volatility and vice versa. In the bond market he shows a fairly regular 19-day volatility cycle; most markets are far less regular, but the alternation holds."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "%b is the key to systems; BandWidth is the key to the Squeeze. Learn to read both before adding anything else."
+        }
+      ],
+      "takeaways": [
+        "%b = (last − lower) / (upper − lower): 1 at the upper band, 0.5 at the middle, 0 at the lower; it can go above 1 or below 0.",
+        "BandWidth = (upper − lower) / middle measures volatility relative to price.",
+        "A six-month BandWidth low defines the Squeeze.",
+        "When the opposite band reverses after a big expansion, the current trend leg is probably ending.",
+        "Regression to the mean is weak, so tags need indicator confirmation."
+      ],
+      "quiz": [
+        {
+          "q": "Price closes exactly on the middle band. What is %b?",
+          "options": [
+            "0",
+            "1",
+            "0.5",
+            "50"
+          ],
+          "answer": 2,
+          "explain": "The middle band is halfway between the bands, so %b = 0.5."
+        },
+        {
+          "q": "A stock makes a lower absolute low than last month, but %b at the new low is +0.2 while %b at the earlier low was −0.1. How does Bollinger read this?",
+          "options": [
+            "A new relative low: bearish",
+            "A higher relative low: a potential W bottom",
+            "Meaningless, because %b is bounded",
+            "A Squeeze"
+          ],
+          "answer": 1,
+          "explain": "Highs and lows are judged relative to the bands. The first low was outside the lower band, the second inside it, so the second is relatively higher."
+        },
+        {
+          "q": "What does BandWidth measure?",
+          "options": [
+            "Trend direction",
+            "Volume relative to its average",
+            "Where price sits inside the bands",
+            "The width of the bands relative to the middle band"
+          ],
+          "answer": 3,
+          "explain": "BandWidth = (upper − lower)/middle. Where price sits is %b."
+        },
+        {
+          "q": "In a strong rally the lower band has been falling. It now turns back up. What does the book suggest?",
+          "options": [
+            "The current leg of the trend is likely ending",
+            "A Squeeze is beginning",
+            "Buy more, the trend is accelerating",
+            "Nothing: the lower band is irrelevant in uptrends"
+          ],
+          "answer": 0,
+          "explain": "This reversal of an Expansion marks the likely end of the leg. It does not have to end the whole move, but expect consolidation or reversal."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "The upper band is $54, the lower band is $46 and the last price is $52. What is %b?",
+          "answer": 0.75,
+          "tolerance": 0.005,
+          "unit": "",
+          "explain": "%b = (52 − 46) / (54 − 46) = 6 / 8 = 0.75. Price is three-quarters of the way up from the lower band."
+        },
+        {
+          "type": "calc",
+          "q": "With an upper band of $54, a lower band of $46 and a middle band of $50, what is BandWidth (as a decimal)?",
+          "answer": 0.16,
+          "tolerance": 0.001,
+          "unit": "",
+          "explain": "BandWidth = (54 − 46) / 50 = 8 / 50 = 0.16, often quoted as 16%."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-squeeze-method-1",
+      "title": "The Squeeze and Method I (volatility breakout)",
+      "minutes": 9,
+      "source": "Bollinger on Bollinger Bands, ch. 15 (The Squeeze) and ch. 16 (Method I: Volatility Breakout)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The Squeeze is the most asked-about part of Bollinger's work. It rests on one observation: **low volatility begets high volatility, and high volatility begets low volatility**. If the market is quiet, expect a storm; if it is stormy, expect quiet. Because BandWidth expresses volatility relative to price, it is the natural gauge."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Simplest definition used in the book: a Squeeze is triggered when BandWidth drops to its lowest level in six months."
+        },
+        {
+          "type": "p",
+          "text": "Note what the definition does *not* say: there is no absolute threshold. In his examples a 2% BandWidth is a dramatic Squeeze in one stock, while 10% still counts in another, because it is the lowest reading in six months for that stock. A Squeeze can also occur high or low on the chart."
+        },
+        {
+          "type": "h",
+          "text": "What a Squeeze looks like"
+        },
+        {
+          "type": "p",
+          "text": "A consolidation begins, the range narrows, the average flattens and runs down the middle of the price action, and the bands tighten. The Squeeze tells you an expansion is likely, not its direction. For direction, Bollinger looks at the evidence: is volume rising on up days? Is Accumulation Distribution turning up? Does the range narrow on down days? Where do closes sit relative to opens? News is often the catalyst."
+        },
+        {
+          "type": "h",
+          "text": "The head fake"
+        },
+        {
+          "type": "p",
+          "text": "Near the end of a Squeeze, price often makes a short move in the wrong direction, tags a band, and then reverses sharply into the real trend. Bollinger first saw this in S&P 500 futures. Two ways to cope: wait until the new trend is unambiguous, or take a small initial position in the direction of the fake with a trailing stop (Wilder's Parabolic) that can reverse you if it proves false. Some stocks are more prone to head fakes than others, so study their past Squeezes."
+        },
+        {
+          "type": "h",
+          "text": "Method I: the volatility breakout"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Setup:** a Squeeze (BandWidth at a six-month low).",
+            "**Entry:** go with the breakout, buying a close above the upper band or shorting a close below the lower band.",
+            "**Exit, conservative:** a Parabolic stop started just beyond the breakout formation and tightened each day.",
+            "**Exit, patient:** a tag of the *opposite* band (exit a long on a lower-band tag), which allows corrections and lets trades run longer."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Standard 20/2 bands work because in a Squeeze the triggers are already close together. Some short-term traders shorten to about 15 periods and 1.5σ. The other lever is the look-back: a longer look-back than six months gives fewer but more explosive setups. For discretionary traders facing a head fake, Bollinger suggests trading half a position on the first strong day *against* the fake and adding on the breakout. Volume indicators (Intraday Intensity, Accumulation Distribution, Money Flow Index) during the Squeeze can hint at the eventual direction."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Bollinger notes that Bruce Babcock, who rigorously tested a huge number of commodity systems, named the volatility breakout as his favourite approach, matching Bollinger's own conclusion."
+        },
+        {
+          "type": "h",
+          "text": "The Expansion"
+        },
+        {
+          "type": "p",
+          "text": "The mirror of the Squeeze: when a powerful trend is born, volatility expands so much that the lower band turns *down* in an uptrend (or the upper band turns *up* in a downtrend). When that Expansion reverses, the current leg is most likely over. This is also, he notes, a time when option premiums are high."
+        },
+        {
+          "type": "chart",
+          "demo": "bollinger-squeeze",
+          "caption": "Locate the six-month BandWidth low, mark any head fake, and see where a Method I entry and an opposite-band exit would have been."
+        }
+      ],
+      "takeaways": [
+        "Low volatility begets high volatility: a six-month BandWidth low is the Squeeze.",
+        "The Squeeze predicts expansion, not direction; use volume indicators and price action for direction.",
+        "Beware the head fake: a false move just before the real breakout.",
+        "Method I buys upside breakouts and shorts downside breakouts after a Squeeze, exiting on a Parabolic stop or an opposite-band tag.",
+        "When an Expansion reverses, the trend leg is probably over."
+      ],
+      "quiz": [
+        {
+          "q": "Stock A has BandWidth of 10%, its lowest in six months. Stock B has BandWidth of 4%, but it was 3% two months ago. Which is in a Squeeze by the book's simple definition?",
+          "options": [
+            "Only B, because 4% is lower",
+            "Both",
+            "Only A",
+            "Neither, because a Squeeze needs BandWidth below 2%"
+          ],
+          "answer": 2,
+          "explain": "The definition is relative: the lowest BandWidth in six months for that security. B is not at its six-month low."
+        },
+        {
+          "q": "In Method I, what action does a close above the upper band after a Squeeze call for?",
+          "options": [
+            "Buy (go with the breakout)",
+            "Sell short, since price is overbought",
+            "Do nothing until %b returns to 0.5",
+            "Buy puts"
+          ],
+          "answer": 0,
+          "explain": "Method I explicitly buys strength: it is the opposite of the popular 'sell the upper band' myth."
+        },
+        {
+          "q": "What is a head fake?",
+          "options": [
+            "A gap that is filled the same day",
+            "A brief move in the wrong direction at the end of a Squeeze before the real move",
+            "A band tag confirmed by volume",
+            "A false MFI reading"
+          ],
+          "answer": 1,
+          "explain": "Price feints one way, often tagging a band, and then surges the other way."
+        },
+        {
+          "q": "Which exit lets a Method I trade run longest?",
+          "options": [
+            "A fixed 2% stop",
+            "A Parabolic stop",
+            "Exiting at the middle band",
+            "A tag of the opposite band"
+          ],
+          "answer": 3,
+          "explain": "Bollinger calls the opposite-band exit the choice for those pursuing larger profits; it tolerates corrections at the cost of a wider stop."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "bollinger-squeeze",
+          "q": "BandWidth just hit a six-month low. Price ticks down to the lower band for one day on light volume while Accumulation Distribution keeps rising, then closes above the upper band on heavy volume. What does the book suggest?",
+          "options": [
+            "The dip was likely a head fake; the upside breakout is the real move under Method I",
+            "Short the lower-band tag immediately",
+            "Ignore the breakout because the Squeeze is over",
+            "Sell the upper-band close as overbought"
+          ],
+          "answer": 0,
+          "explain": "A brief move against rising volume evidence followed by an upside breakout is the classic head-fake sequence. Method I goes with the breakout, using a Parabolic or opposite-band exit."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-walking-bands",
+      "title": "Walking the bands: tags are not signals",
+      "minutes": 7,
+      "source": "Bollinger on Bollinger Bands, ch. 14 (Walking the Bands)",
+      "body": [
+        {
+          "type": "p",
+          "text": "According to Bollinger, the most common mistake with any band, envelope or channel is to sell every tag of the upper band and buy every tag of the lower band blindly. A tag is just a tag. **Nothing about touching a band is, by itself, a buy or sell signal.** A tag only becomes meaningful as part of a larger pattern or when an indicator confirms or contradicts it."
+        },
+        {
+          "type": "h",
+          "text": "What a walk looks like"
+        },
+        {
+          "type": "p",
+          "text": "His example is the S&P 500 after the October 1998 low. A W bottom completed, and the index rallied well into 1999 with tag after tag of the upper band, the first just eight days off the low, while the lower band was never touched. For an intermediate-term investor, none of those tags was a sell. In an advance, a walk shows repeated upper-band tags and frequent closes *outside* the band. In a decline, the lower band is tagged or undercut repeatedly."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Closes outside the bands are usually continuation signals, not reversal signals. A reversal signal more often appears later as an unconfirmed high or low made inside the bands."
+        },
+        {
+          "type": "h",
+          "text": "Using volume indicators during a walk"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Open (cumulative) forms** of Intraday Intensity or Accumulation Distribution behave like trend lines and can be compared directly with price; plot them on the price chart with their own scale.",
+            "**Closed (oscillator) forms**, such as 21-day II% or 10-day AD%, should agree with each tag. A tag accompanied by an opposing indicator reading is an action signal associated with the end of a trend.",
+            "**Small divergences are warnings, not sells.** If 21-day II% has reached the low 20s on each leg and now reaches only 19-20%, be alert; the decisive divergence usually comes later."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If the middle band is well chosen, meaning it describes the intermediate trend, it tends to act as support on pullbacks during a walk up (resistance during a walk down). These pullbacks offer good entry, add-on or re-entry points because you find out quickly if you are wrong."
+        },
+        {
+          "type": "h",
+          "text": "Counting legs, carefully"
+        },
+        {
+          "type": "p",
+          "text": "Many disciplines, including Elliott's wave theory, say a trend usually has three legs interrupted by two corrections. Bollinger accepts this as a useful guideline but warns that trends often have more legs. When price starts to struggle to get outside the bands, the move is probably in its waning days, whatever the count. He adds a broader caution: Elliott and Gann contain real wisdom, but markets don't know the rules, and dogmatic adherence can do serious damage. Prefer setups where risk and reward can be quantified."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Strong stocks are hard to hold. With indicator confirmation, give a stock walking the upper band the benefit of the doubt."
+        },
+        {
+          "type": "chart",
+          "demo": "bollinger",
+          "caption": "Find a stretch where price walks the upper band. Count closes outside the band, and look for the point where a rally finally fails to reach the band."
+        }
+      ],
+      "takeaways": [
+        "A band tag is not a signal by itself.",
+        "During trends price can walk the band; closes outside the band usually signal continuation.",
+        "Confirm walks with Intraday Intensity or Accumulation Distribution in open and closed forms.",
+        "The middle band often supports pullbacks in a walk up, giving low-risk entries.",
+        "Waning ability to close outside the band warns that the trend is tiring."
+      ],
+      "quiz": [
+        {
+          "q": "Price closes above the upper band for the third time in two weeks, and 21-day II% is strongly positive. How does Bollinger interpret this?",
+          "options": [
+            "Sell: three tags make a top",
+            "Continuation: a confirmed walk up the band",
+            "Reversal: II% always lags",
+            "A Squeeze"
+          ],
+          "answer": 1,
+          "explain": "Confirmed closes outside the band are continuation signals. A sell needs a non-confirmation."
+        },
+        {
+          "q": "Where does support often come from during a walk up the band?",
+          "options": [
+            "The lower band",
+            "The 200-day average",
+            "The middle band, if it describes the intermediate trend",
+            "Round numbers"
+          ],
+          "answer": 2,
+          "explain": "A well-chosen average tends to hold pullbacks, offering entries with good risk/reward."
+        },
+        {
+          "q": "An upper-band tag is accompanied by a negative 21-day II% reading. What is this?",
+          "options": [
+            "An action signal associated with the end of a trend",
+            "A continuation signal",
+            "A buy signal",
+            "An irrelevant reading"
+          ],
+          "answer": 0,
+          "explain": "An opposing indicator reading at a tag is a non-confirmation, which is a warning or sell condition."
+        },
+        {
+          "q": "What does Bollinger say about counting three legs in a trend?",
+          "options": [
+            "It is a law: always exit after the third leg",
+            "It is a useful guideline, but trends often have more legs, so watch for price failing to reach the bands",
+            "It applies only to downtrends",
+            "It replaces the need for indicators"
+          ],
+          "answer": 1,
+          "explain": "He treats Elliott-style counts as guidelines and warns against dogmatism."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-tops-bottoms",
+      "title": "W bottoms, M tops and Merrill's patterns",
+      "minutes": 9,
+      "source": "Bollinger on Bollinger Bands, ch. 10-13 (Pattern Recognition, Five-Point Patterns, W-Type Bottoms, M-Type Tops)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Bollinger uses the bands to clarify classic price patterns by judging highs and lows *relative* to the bands instead of in absolute price. That is how the bands can warn of danger at a new high or show opportunity at a new low."
+        },
+        {
+          "type": "h",
+          "text": "Arthur Merrill's M and W patterns"
+        },
+        {
+          "type": "p",
+          "text": "In 1971 Robert Levy classified price action into five-point patterns using volatility-based swings. In the early 1980s Arthur Merrill refined the idea using an 8% filter and ordered the patterns into **16 M shapes and 16 W shapes**, ranked by the sequence of the five points from high to low. M1 is strongly falling, M8/M9 are flat, and M16 is strongly rising; likewise for W1 to W16. Merrill mapped traditional names onto them:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Classic pattern",
+            "Merrill's patterns"
+          ],
+          "rows": [
+            [
+              "Uptrends",
+              "M15, M16, W14, W16"
+            ],
+            [
+              "Downtrends",
+              "M1, M3, W1, W2"
+            ],
+            [
+              "Head and shoulders",
+              "W6, W7, W9, W11, W13, W15"
+            ],
+            [
+              "Inverted head and shoulders",
+              "M2, M4, M6, M8, M10, M11"
+            ],
+            [
+              "Triangle",
+              "M13, W4"
+            ],
+            [
+              "Broadening",
+              "M5, W12"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The point for practice: *any* price pattern can be broken down into a series of Ms and Ws, and smaller pieces are easier to diagnose than one big formation."
+        },
+        {
+          "type": "h",
+          "text": "W bottoms"
+        },
+        {
+          "type": "p",
+          "text": "The most common bottom is a W: a low, a reaction rally, and a retest. Typically the first low touches or pierces the lower band, the rally carries back inside and often to the middle band, and the retest holds **inside** the lower band. Even if the retest is lower in price, it is higher *relative* to the bands, so an absolute W2 (a lower right side, the shake-out Wyckoff called a spring) can be a relative W4. A W can also form entirely inside the bands; all that is needed is a relatively higher second low, which %b measures. A retest that breaks outside the lower band does not qualify."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Find a W that meets the relative-low rule.",
+            "Wait for a sign of strength: a rally day with above-average range and above-average volume, then buy.",
+            "Place the stop below the right-hand low and trail it upward (Parabolic-style or by eye under each consolidation).",
+            "Start with relatively wide stops and tighten slowly until the risk/reward suits you."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-double-bottom",
+          "caption": "Check whether the second low holds inside the lower band and whether %b is higher at the retest."
+        },
+        {
+          "type": "h",
+          "text": "M tops"
+        },
+        {
+          "type": "p",
+          "text": "Tops are not mirror images of bottoms. Greed is a slower emotion than panic, so tops take longer and are more complex. The most common top is a triple top, often a **head-and-shoulders**. Bollinger's ideal version: left shoulder outside the upper band, head tagging the band, right shoulder failing well short of it; neckline near the middle band; a throwback rally to the middle band; then the first leg down breaking the lower band. A frequent variation is **three pushes to a high**: the first outside the band, the second a new high that just tags it, the third failing to tag at all, with volume shrinking throughout."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "A high made outside the bands followed by a new high made inside the bands is always suspect, especially if the second high fails to tag the upper band."
+        },
+        {
+          "type": "p",
+          "text": "Entry: wait for a sign of weakness, a down day with above-average range and volume. Then be patient: a countertrend rally, such as the throwback to the neckline, often gives the best low-risk entry because the stop can sit just above it."
+        }
+      ],
+      "takeaways": [
+        "Judge highs and lows relative to the bands, not just in absolute price.",
+        "Merrill classified five-point swings into 16 M and 16 W patterns; any pattern is a chain of Ms and Ws.",
+        "A valid W retest holds inside the lower band even if it makes a lower price low.",
+        "Buy strength after a W (wide-range, high-volume up day); sell weakness after an M, ideally on a throwback rally.",
+        "A new high inside the bands after a high outside them is a warning."
+      ],
+      "quiz": [
+        {
+          "q": "The first low of a potential W closes below the lower band. The retest makes a slightly lower price low but stays above the lower band. How does the book classify it?",
+          "options": [
+            "Invalid: the price low is lower",
+            "A relatively higher low that can be a valid W bottom",
+            "A head-and-shoulders top",
+            "A Squeeze"
+          ],
+          "answer": 1,
+          "explain": "Relative to the bands, the second low is higher. An absolute W2 can be a relative W4."
+        },
+        {
+          "q": "What filter did Arthur Merrill use to define his five-point M and W patterns?",
+          "options": [
+            "A 2σ volatility filter",
+            "Bollinger Boxes",
+            "A 5% filter",
+            "An 8% filter"
+          ],
+          "answer": 3,
+          "explain": "Merrill used a fixed 8% filter; Levy had used volatility. Bollinger prefers a combination."
+        },
+        {
+          "q": "After identifying a valid W, what entry trigger does Bollinger recommend?",
+          "options": [
+            "Buy the next tag of the lower band",
+            "A rally day with greater-than-average range and volume",
+            "Wait for %b to exceed 1.2",
+            "Buy when BandWidth hits a six-month low"
+          ],
+          "answer": 1,
+          "explain": "'Buy strength': an expansion day confirms the diagnosis."
+        },
+        {
+          "q": "In the three-pushes-to-a-high pattern, what typically happens on the third push?",
+          "options": [
+            "It makes a big new high outside the upper band",
+            "It fails to tag the upper band, with diminishing volume",
+            "Volume surges",
+            "It breaks the lower band"
+          ],
+          "answer": 1,
+          "explain": "Each push is weaker: outside the band, then a tag, then a failure to reach it, portraying waning momentum."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "double-bottom",
+          "q": "The first low pierces the lower band, a rally reaches the middle band, and a retest holds inside the lower band. Which pattern is forming?",
+          "options": [
+            "Head and shoulders",
+            "Double bottom (W)",
+            "Flag",
+            "Triangle"
+          ],
+          "answer": 1,
+          "explain": "This is the W bottom Bollinger describes: a low outside the band, a rally to the middle band, then a relatively higher retest."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-volume-indicators",
+      "title": "Confirming the bands with volume indicators",
+      "minutes": 9,
+      "source": "Bollinger on Bollinger Bands, ch. 17 (Bollinger Bands and Indicators) and ch. 18 (Volume Indicators)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The real power of the bands, says Bollinger, appears when price action within the bands is compared with an indicator. He prefers **volume indicators**, because volume is an *independent* variable: momentum and trend indicators are derived from price, which the bands already use."
+        },
+        {
+          "type": "h",
+          "text": "Confirmation and non-confirmation"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Confirmation:** upper-band tag + strong indicator. If you are long, the tag supports holding. A weaker reading than at the last tag is an early warning.",
+            "**Non-confirmation:** lower-band tag + positive indicator. This is a classic buy setup, especially at the second low of a W.",
+            "**Neutral:** a tag with a neutral reading. If long at the upper band, tighten stops; if the reading turns negative, sell."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Avoid the two indicator traps"
+        },
+        {
+          "type": "p",
+          "text": "**Multicollinearity:** three momentum indicators are one opinion counted three times. Use one indicator per category, like ordering from a menu: one from column A, one from column B."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Category",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Momentum",
+              "Rate of change, stochastics"
+            ],
+            [
+              "Trend",
+              "Linear regression, MACD"
+            ],
+            [
+              "Sentiment",
+              "Surveys, put-call ratio"
+            ],
+            [
+              "Volume (open)",
+              "Intraday Intensity, Accumulation Distribution"
+            ],
+            [
+              "Volume (closed)",
+              "Money Flow Index, Volume-Weighted MACD"
+            ],
+            [
+              "Overbought/oversold",
+              "CCI, RSI"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Sycophantism:** scrolling through indicators until one agrees with what you already want to do. Choose your indicators and build an analysis template *before* you look for trades. His sample template: log-scaled candlesticks with Bollinger Bands and a 50-day average, relative strength versus the S&P 500, 21-day AD as an oscillator, and volume shown relative to its 50-day average."
+        },
+        {
+          "type": "h",
+          "text": "Four volume indicators to know"
+        },
+        {
+          "type": "formula",
+          "text": "Intraday Intensity (II) = (2 × Close − High − Low) / (High − Low) × Volume",
+          "note": "Developed by David Bostian. The factor runs from +1 (close at the high) to −1 (close at the low): traders tip their hand into the close."
+        },
+        {
+          "type": "formula",
+          "text": "Accumulation Distribution (AD) = (Close − Open) / (High − Low) × Volume",
+          "note": "Bollinger's version, credited to Larry Williams, is close-versus-open, the same idea as a candlestick's body."
+        },
+        {
+          "type": "formula",
+          "text": "MFI = 100 − 100 / (1 + positive price×volume sum / negative price×volume sum)",
+          "note": "Gene Quong and Avram Soudek: RSI with volume. Use 80/20 as benchmarks (not 70/30) because MFI swings more widely. Common lengths: 9 or 14."
+        },
+        {
+          "type": "p",
+          "text": "The fourth is **Volume-Weighted MACD** (Buff Dormeier), with volume-weighted averages replacing MACD's exponential ones; it asks whether volume supports the trend. II and AD can be shown open (a running total) or closed (an n-period sum, typically 10 or 20). Dividing the sum by total volume over the period normalizes them, giving II% and AD%, which are comparable across stocks."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Bollinger groups volume indicators into four calculation families: period price change (OBV, Volume-Price Trend), period volume change (Positive and Negative Volume Index), intraperiod structure (II, AD) and volume weighting (MFI, VWMACD). He finds the last two most useful today."
+        },
+        {
+          "type": "h",
+          "text": "If you test, test robustly"
+        },
+        {
+          "type": "p",
+          "text": "Optimization turns into curve-fitting quickly. Varying an average from 10 to 50 by 2s, an indicator from 4 to 20 by 2s, and two thresholds three ways each already makes 1,701 runs. Defend against this by **sectioning** the history and checking each section for similar results, testing on different groups of stocks, and making sure nearby parameters (18 and 22 if 20 is best) perform about as well."
+        },
+        {
+          "type": "chart",
+          "demo": "mfi",
+          "caption": "Compare MFI readings at successive upper-band tags. Weaker readings at each tag are the cautions that come before an outright sell."
+        }
+      ],
+      "takeaways": [
+        "Compare band tags with an indicator: confirmed tags suggest continuation, unconfirmed tags suggest reversal.",
+        "Prefer volume indicators, since volume is independent of the price used to build the bands.",
+        "Avoid multicollinearity (one indicator per category) and sycophantism (choose tools before trading).",
+        "Know II, AD, MFI (80/20) and VWMACD, plus their normalized II%/AD% forms.",
+        "Test robustly: section your data and check that nearby parameters work too."
+      ],
+      "quiz": [
+        {
+          "q": "Why does Bollinger prefer volume indicators for confirming band tags?",
+          "options": [
+            "They are always leading",
+            "Volume adds an independent variable; momentum and trend indicators reuse price information",
+            "They are bounded 0-100",
+            "They work only on daily charts"
+          ],
+          "answer": 1,
+          "explain": "Using price-derived indicators duplicates what the eye already sees on the chart, and the bands already contain trend and volatility."
+        },
+        {
+          "q": "You confirm a signal with RSI, stochastics and rate of change. What trap have you fallen into?",
+          "options": [
+            "Sycophantism",
+            "Overfitting",
+            "The head fake",
+            "Multicollinearity"
+          ],
+          "answer": 3,
+          "explain": "All three are momentum indicators that tell the same story from the same data."
+        },
+        {
+          "q": "What benchmark levels does the book use for MFI?",
+          "options": [
+            "80 and 20",
+            "70 and 30",
+            "60 and 40",
+            "90 and 10"
+          ],
+          "answer": 0,
+          "explain": "MFI is more volatile than RSI, so 80/20 give signals roughly equivalent to RSI 70/30."
+        },
+        {
+          "q": "A day closes exactly at its high. What is the Intraday Intensity factor before multiplying by volume?",
+          "options": [
+            "0",
+            "0.5",
+            "−1",
+            "+1"
+          ],
+          "answer": 3,
+          "explain": "(2C − H − L)/(H − L) with C = H gives (H − L)/(H − L) = +1."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A day has High $52, Low $48, Close $51 and volume of 10,000 shares. What is that day's Intraday Intensity?",
+          "answer": 5000,
+          "tolerance": 1,
+          "unit": "shares",
+          "explain": "II = (2×51 − 52 − 48)/(52 − 48) × 10,000 = (102 − 100)/4 × 10,000 = 0.5 × 10,000 = 5,000."
+        },
+        {
+          "type": "calc",
+          "q": "Over 14 days the sum of positive money flow (typical price × volume on up days) is $6,000,000 and negative money flow is $2,000,000. What is the MFI?",
+          "answer": 75,
+          "tolerance": 0.1,
+          "unit": "",
+          "explain": "Money ratio = 6/2 = 3. MFI = 100 − 100/(1 + 3) = 100 − 25 = 75. That is below the 80 benchmark Bollinger uses for strength."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-methods-rules",
+      "title": "Methods II and III, and the 15 basic rules",
+      "minutes": 9,
+      "source": "Bollinger on Bollinger Bands, ch. 19 (Method II), ch. 20 (Method III), ch. 21 (Normalizing Indicators), ch. 22 (15 Basic Rules)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The greatest myth about Bollinger Bands, according to their creator, is that you are supposed to sell the upper band and buy the lower band. His three methods take three different approaches: Method I buys breakouts after a Squeeze; Method II buys *confirmed strength*; Method III buys or sells *reversals* clarified by indicators."
+        },
+        {
+          "type": "h",
+          "text": "Method II: trend following"
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Buy when %b > 0.8 and MFI(10) > 80. Sell (short) when %b < 0.2 and MFI(10) < 20. Bands at 20/2."
+        },
+        {
+          "type": "p",
+          "text": "The MFI length is about half the band length: an old rule of thumb that indicator periods should be roughly half the band period (quarter-length was too short in his tests). Exits are the same as Method I: a Parabolic stop or a tag of the opposite band. A neat variation is starting the Parabolic under the most recent significant low rather than the entry day. The main risk is **late entry**, so one fix is to treat the signal as an *alert* and buy the first up day after a pullback. Volume-Weighted MACD can replace MFI, and the thresholds can be raised for volatile growth stocks. Bollinger also recommends **Rational Analysis**: pre-sort candidates by fundamentals and take buys only from a buy list and sells only from a sell list."
+        },
+        {
+          "type": "h",
+          "text": "Method III: reversals"
+        },
+        {
+          "type": "p",
+          "text": "Method III compares band tags with indicator action. At bottoms: a W whose retest has a higher %b, confirmed by a volume oscillator (MFI or VWMACD) making the same pattern, then buy the first strong up day. At tops, be more patient: look for three or more pushes with lower %b and weaker Accumulation Distribution on each, then sell a down day with above-average volume and range. The systematic version looks for isolated tags with an opposite indicator reading:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Go long if %b < 0.05 and 21-day II% > 0 (lower-band tag, positive indicator).",
+            "Go short if %b > 0.95 and 20-day AD% < 0 (upper-band tag, negative indicator)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For market timing, he describes an older approach that compared the Dow inside 4% bands around a 21-day average with breadth oscillators. His upgrade: replace the percentage bands with Bollinger Bands and build the breadth oscillators as departures (21-day minus 100-day average) of advances-declines and up-minus-down volume. MACD set to 21, 100, 9 does this. His own example of a Method III buy had about 2.5 points of risk against a 10-point target at the upper band, roughly 4 to 1."
+        },
+        {
+          "type": "h",
+          "text": "Bands on indicators"
+        },
+        {
+          "type": "p",
+          "text": "Bands can be drawn on any series, including RSI or MFI, replacing fixed 70/30 levels with adaptive ones. A setup that works well: 14-day RSI with 50-period, 2.1σ bands. Choose an average that stays in the middle of the indicator's range and set the width so that 85-90% of readings fall inside."
+        },
+        {
+          "type": "h",
+          "text": "The 15 basic rules (paraphrased)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Bollinger Bands give a relative definition of high and low.",
+            "That definition lets you compare price action and indicator action for rigorous decisions.",
+            "Confirming indicators can come from momentum, volume, sentiment, open interest or intermarket data.",
+            "Volatility and trend are already built into the bands, so don't use them to confirm.",
+            "Confirming indicators should not be related to each other: avoid collinearity.",
+            "The bands clarify pure price patterns such as M tops, W bottoms and momentum shifts.",
+            "Price can and does walk up the upper band and down the lower band.",
+            "Closes outside the bands can be continuation signals, not reversals.",
+            "20 periods and 2σ are defaults, not laws; markets and tasks may need others.",
+            "The average should describe the intermediate trend, not be the best crossover average.",
+            "Lengthen the average and you widen the bands (2.1σ at 50); shorten it and you narrow them (1.9σ at 10).",
+            "The bands use a simple average for consistency with the standard deviation calculation.",
+            "Be careful with statistical assumptions: samples are small and distributions are rarely normal.",
+            "Indicators can be normalized with %b, removing fixed thresholds.",
+            "Tags are tags, not signals."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "mfi",
+          "caption": "Mark the bars where %b > 0.8 and MFI > 80 (Method II) and those where %b < 0.05 with a positive volume oscillator (Method III)."
+        }
+      ],
+      "takeaways": [
+        "Method II buys %b > 0.8 with MFI(10) > 80 and sells %b < 0.2 with MFI(10) < 20.",
+        "Indicator length of about half the band length is a good starting point.",
+        "Method III buys lower-band tags with positive volume oscillators and sells upper-band tags with negative ones.",
+        "Bands on indicators replace fixed overbought/oversold levels with adaptive ones.",
+        "Tags are not signals; choose, test and template your tools before trading."
+      ],
+      "quiz": [
+        {
+          "q": "Which condition is a Method II buy signal?",
+          "options": [
+            "%b < 0.05 and II% > 0",
+            "%b > 0.8 and MFI(10) > 80",
+            "BandWidth at a six-month low",
+            "%b > 1 and II < 0"
+          ],
+          "answer": 1,
+          "explain": "Method II buys confirmed strength. %b < 0.05 with positive II% is a Method III buy; %b > 1 with negative II is a sell."
+        },
+        {
+          "q": "Using 20-period bands, what MFI length does the half-length rule suggest?",
+          "options": [
+            "5",
+            "40",
+            "10",
+            "20"
+          ],
+          "answer": 2,
+          "explain": "Half of 20 is 10, hence MFI(10)."
+        },
+        {
+          "q": "Price tags the upper band (%b = 0.97) while 20-day AD% is −8%. Under systematic Method III, what is the setup?",
+          "options": [
+            "A short setup: upper-band tag with a negative indicator",
+            "A Method II buy",
+            "A continuation signal",
+            "No setup: AD% must be below −20%"
+          ],
+          "answer": 0,
+          "explain": "%b > 0.95 with AD% < 0 is the systematic Method III sell."
+        },
+        {
+          "q": "Why does rule 4 advise against confirming band signals with a trend or volatility indicator?",
+          "options": [
+            "They are too slow",
+            "They are illegal in some markets",
+            "They do not work on stocks",
+            "The bands already contain trend (the average) and volatility (σ)"
+          ],
+          "answer": 3,
+          "explain": "Using them again duplicates information already in the bands."
+        },
+        {
+          "q": "What is the main practical weakness of Method II, and Bollinger's fix?",
+          "options": [
+            "Too many whipsaws; use wider bands",
+            "Late entry; treat signals as alerts and buy the first pullback",
+            "It only works on weekly charts; use daily",
+            "It needs a Squeeze; wait for one"
+          ],
+          "answer": 1,
+          "explain": "Much of the move may be used up by the time both thresholds are hit. Entering on the first pullback after the alert improves risk/reward."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A Method III long is entered at $40 with a stop at $37.50 just below the new low. The logical target is the upper band at $50. What is the reward-to-risk ratio?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": ":1",
+          "explain": "Risk = 40 − 37.50 = $2.50. Reward = 50 − 40 = $10. Ratio = 10 / 2.5 = 4 to 1, the kind of setup Bollinger highlights."
+        }
+      ]
+    }
+  ]
+}
