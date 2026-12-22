@@ -4,7 +4,7 @@
   "title": "Options Strategies",
   "level": "Advanced",
   "icon": "option",
-  "summary": "From covered calls and vertical spreads to straddles, condors, calendars and ratio spreads: how to build, adjust and choose option strategies, manage their risk, and evaluate them systematically.",
+  "summary": "From covered calls, collars and vertical spreads to straddles, butterflies, condors, calendars and backspreads: how to build and price each strategy, choose between them, manage their risk, and evaluate them systematically.",
   "sources": [
     {
       "book": "The Options Course: High Profit & Low Stress Trading Methods, 2nd Ed.",
@@ -32,7 +32,7 @@
       "id": "os-covered-call-protective-put",
       "title": "Covered calls, protective puts and collars",
       "minutes": 10,
-      "source": "Fontanills, The Options Course, ch. 4 (Covered Call) and Appendix C; Jabbour & Budwick, The Option Trader Handbook, ch. 3 (Protective Put; Sell Covered Calls; Collars)",
+      "source": "Fontanills, The Options Course, ch. 4 (Covered Call), ch. 10 (Collar Spread) and Appendix C; Jabbour & Budwick, The Option Trader Handbook, ch. 3 (Protective Put; Sell Covered Calls; Collars)",
       "body": [
         {
           "type": "p",
@@ -113,7 +113,7 @@
         },
         {
           "type": "p",
-          "text": "Own the stock, buy a protective put and sell an OTM call. The call premium pays for some or all of the put, so the position is bounded on both sides: a floor at the put strike and a ceiling at the call strike. Fontanills's strategy table lists it as limited profit, limited risk; the Handbook presents it as a natural adjustment once a stock has risen and you want to protect the gain cheaply."
+          "text": "Own the stock, buy a protective put and sell an OTM call. The call premium pays for some or all of the put, so the position is bounded on both sides: a floor at the put strike and a ceiling at the call strike. Fontanills's strategy table lists it as limited profit, limited risk; the Handbook presents it as a natural adjustment once a stock has risen and you want to protect the gain cheaply. The next lesson works through the numbers."
         }
       ],
       "takeaways": [
@@ -189,6 +189,208 @@
       ]
     },
     {
+      "id": "os-collars-by-the-numbers",
+      "title": "Collars by the numbers",
+      "minutes": 9,
+      "source": "Jabbour & Budwick, The Option Trader Handbook, ch. 3 (Collars); Fontanills, The Options Course, ch. 10 (Collar Spread; Collar Case Study)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A collar puts a floor and a ceiling around stock you own: long 100 shares, long one put, short one call with the same expiration. The strikes you choose decide everything, so this lesson works through the numbers."
+        },
+        {
+          "type": "h",
+          "text": "The arithmetic"
+        },
+        {
+          "type": "formula",
+          "text": "Max loss = stock cost − put strike + net debit   Max gain = call strike − stock cost − net debit",
+          "note": "Per share. A net credit counts as a negative debit. Breakeven = stock cost + net debit (or − net credit)."
+        },
+        {
+          "type": "p",
+          "text": "Fontanills's case study is AIG at $50.18 in 2003. He buys the August 45 put at 3.30 and sells the August 55 call at 3.00, a net debit of 0.30. Breakeven is 50.48, the largest loss 50.18 − 45 + 0.30 = 5.48 ($548) and the largest gain 55 − 50.18 − 0.30 = 4.52 ($452). About three months later the position was closed for a profit of $312."
+        },
+        {
+          "type": "h",
+          "text": "Moving the strikes"
+        },
+        {
+          "type": "p",
+          "text": "The Handbook uses EBAY at $100. Compare an ordinary collar with one that keeps the put at the money:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "95 put / 105 call",
+            "100 put / 105 call"
+          ],
+          "rows": [
+            [
+              "Put paid",
+              "2.75",
+              "3.75"
+            ],
+            [
+              "Call received",
+              "3.00",
+              "2.50"
+            ],
+            [
+              "Net",
+              "0.25 credit",
+              "1.25 debit"
+            ],
+            [
+              "Breakeven",
+              "99.75",
+              "101.25"
+            ],
+            [
+              "Max gain",
+              "$525",
+              "$375"
+            ],
+            [
+              "Max loss",
+              "$475",
+              "$125"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The second collar risks far less and gives up some of the gain. The premiums come from separate examples in the book, so compare the shape, not the cents. The general rule holds: a tighter floor must be paid for, with cash or with a lower ceiling."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "'Zero-cost collar' means no net premium. It is not free: you pay with every dollar of gain above the call strike, and you still carry the loss down to the put."
+        },
+        {
+          "type": "h",
+          "text": "Collaring a profit"
+        },
+        {
+          "type": "p",
+          "text": "Collars are at their best after a stock has already risen. You bought at $100 and it is now $110. Buy the 105 put at 5.00 and sell the 115 call at 5.50. The credit is 0.50, and the result at expiration lies between:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Below 105: 105 − 100 + 0.50 = **+$550**",
+            "Above 115: 115 − 100 + 0.50 = **+$1,550**"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "With the 110 put at 7.50 instead, the net debit is 2.00 and the range becomes +$800 to +$1,300. In both cases the trade can no longer lose."
+        },
+        {
+          "type": "p",
+          "text": "The Handbook advises against collaring a stock that has already **fallen**. The floor then sits below your cost and locks in a loss, while the ceiling blocks the recovery. If you no longer believe in the stock, sell it."
+        },
+        {
+          "type": "h",
+          "text": "At and before expiration"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Stock above the call strike**: the shares are called away at the maximum gain. To keep the shares, buy the call back first.",
+            "**Stock between the strikes**: both options expire worthless and you can build a new collar.",
+            "**Stock below the put strike**: exercise the put, or sell it and keep the shares.",
+            "**If you sell the shares or exercise the put early, close the short call as well.** Otherwise it is left uncovered, with unlimited risk."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Fontanills also describes **rebracketing**. When the stock reaches the call strike, close both options and set a new collar around the higher price. That lifts the floor, but costs two more bid-ask spreads each time."
+        },
+        {
+          "type": "p",
+          "text": "Two practical points. The short call can be assigned early, usually just before an ex-dividend date. And in some countries, including the US, a tight collar on shares with a large gain can have tax consequences, so ask before you build one for that purpose."
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-collar",
+          "caption": "Enter the AIG trade: stock 50.18, put 45 at 3.30, call 55 at 3.00. Then raise the put strike and see what the smaller loss costs you."
+        }
+      ],
+      "takeaways": [
+        "A collar is long stock, long put and short call.",
+        "Max loss = cost − put strike + net debit; max gain = call strike − cost − net debit.",
+        "'Zero-cost' collars are paid for with lost upside.",
+        "Collars suit protecting a gain; on a losing stock they lock in the loss.",
+        "Never leave the short call behind when the shares are gone."
+      ],
+      "quiz": [
+        {
+          "q": "You buy stock at $60, buy the 55 put at 2.00 and sell the 65 call at 1.50. What is the most you can lose per share?",
+          "options": [
+            "$5.00",
+            "$4.50",
+            "$5.50",
+            "$7.00"
+          ],
+          "answer": 2,
+          "explain": "60 − 55 = 5, plus the net debit of 0.50 = 5.50."
+        },
+        {
+          "q": "What does the owner of a zero-cost collar give up?",
+          "options": [
+            "Gains above the call strike",
+            "Protection below the put strike",
+            "Dividends on the shares",
+            "The right to sell the shares"
+          ],
+          "answer": 0,
+          "explain": "The call premium pays for the put, and the price of that premium is the capped upside."
+        },
+        {
+          "q": "The stock falls and you exercise the put, delivering your shares. What must you do about the short call?",
+          "options": [
+            "Nothing, it expired with the put",
+            "Exercise it",
+            "Buy more shares",
+            "Buy it back"
+          ],
+          "answer": 3,
+          "explain": "Without shares the call is naked. You cannot exercise an option you are short."
+        },
+        {
+          "q": "Why does the Handbook advise against collaring a stock that has already dropped well below your cost?",
+          "options": [
+            "Puts cannot be bought on falling stocks",
+            "The strikes lock in a loss and block the recovery",
+            "The call premium would be zero",
+            "The margin requirement doubles"
+          ],
+          "answer": 1,
+          "explain": "With the floor and ceiling both near the new lower price, the best result may still be a loss."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Stock bought at $100 now trades at $110. You buy the 105 put at 5.00 and sell the 115 call at 5.50. What is the smallest possible profit in dollars at expiration for 100 shares?",
+          "answer": 550,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "Below 105: (105 − 100 + 0.50) × 100 = $550."
+        },
+        {
+          "type": "calc",
+          "q": "AIG: stock 50.18, long 45 put at 3.30, short 55 call at 3.00. What is the maximum gain in dollars per 100 shares?",
+          "answer": 452,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "(55 − 50.18 − 0.30) × 100 = $452."
+        }
+      ]
+    },
+    {
       "id": "os-vertical-spreads",
       "title": "Vertical spreads: bull call, bear put and credit spreads",
       "minutes": 11,
@@ -257,7 +459,7 @@
         },
         {
           "type": "p",
-          "text": "Book example: XYZ at 44, sell the June 50 put at 7.50 and buy the June 45 put at 3.00 for a 4.50 credit. Max profit $450 if XYZ closes at or above 50, breakeven **45.50**, max risk only (5 − 4.50) × 100 = $50. Because a credit spread wins when the options expire worthless, credit traders often avoid paying a second commission to close."
+          "text": "Book example: XYZ at 44, sell the June 50 put at 7.50 and buy the June 45 put at 3.00 for a 4.50 credit. Max profit $450 if XYZ closes at or above 50, breakeven **45.50**, max risk only (5 − 4.50) × 100 = $50. Do not mistake this for a free lunch: with XYZ at 44 both puts are in the money, the stock must **rise** above 45.50 before you profit, and the deep short put can be assigned early. It also breaks the book's own guideline below to avoid selling in-the-money options. Because a credit spread wins when the options expire worthless, credit traders often avoid paying a second commission to close."
         },
         {
           "type": "h",
@@ -279,7 +481,7 @@
         {
           "type": "chart",
           "demo": "payoff-spread",
-          "caption": "Set long and short strikes and the net debit or credit. The flat line on the left is the maximum loss, the flat line on the right the maximum profit; the breakeven sits between the strikes."
+          "caption": "The bull call spread. Set the two strikes and the two premiums. The flat line on the left is the maximum loss, the flat line on the right the maximum profit; the breakeven sits between the strikes."
         },
         {
           "type": "callout",
@@ -321,9 +523,9 @@
           "q": "Why does Fontanills prefer 45 days or less for credit spreads?",
           "options": [
             "Commissions are lower on short-dated options",
-            "Short-dated options have higher vega",
-            "Less time for the stock to move against the short strike and faster time decay",
-            "Exchanges do not list longer credit spreads"
+            "Short-dated options react more to volatility",
+            "Faster time decay, and less time to go wrong",
+            "Exchanges list few credit spreads beyond that"
           ],
           "answer": 2,
           "explain": "Credit spreads profit when the options expire worthless, so short time frames limit adverse moves and harvest decay faster."
@@ -426,7 +628,7 @@
         {
           "type": "chart",
           "demo": "payoff-straddle",
-          "caption": "Compare a straddle with a strangle and switch long to short. Watch how the 'today' curve sags toward the V as days to expiry fall: that sag is time decay."
+          "caption": "The V at expiration: the deepest loss is at the strike, where both premiums are gone. Raise either premium and both breakevens move outward. Before expiration the position loses less than the V shows near the strike; that cushion is the time value that decays away."
         }
       ],
       "takeaways": [
@@ -502,6 +704,232 @@
       ]
     },
     {
+      "id": "os-strangles-straps-synthetic-straddles",
+      "title": "Strangles, straps and synthetic straddles by the numbers",
+      "minutes": 10,
+      "source": "Fontanills, The Options Course, ch. 8 (Straddles, Strangles, and Synthetics); Jabbour & Budwick, The Option Trader Handbook, ch. 7 (Combinations); Options Course Workbook, ch. 8",
+      "body": [
+        {
+          "type": "p",
+          "text": "All the trades in this lesson bet that a stock will move and do not say where. They differ in cost, in how far the stock must travel, and in whether they lean one way."
+        },
+        {
+          "type": "h",
+          "text": "Strangle against straddle"
+        },
+        {
+          "type": "p",
+          "text": "With Cisco at $23.75 in December 2003, Fontanills buys five 25-call / 22.50-put strangles at 1.05 per option. Each strangle costs 2.10, so five cost $1,050. Breakevens are 25 + 2.10 = **27.10** and 22.50 − 2.10 = **20.40**."
+        },
+        {
+          "type": "p",
+          "text": "The workbook prices both trades on Dell at about $35. Note what cheapness buys:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "35 straddle",
+            "40/30 strangle"
+          ],
+          "rows": [
+            [
+              "Cost",
+              "2.45 + 2.20 = 4.65",
+              "0.65 + 0.70 = 1.35"
+            ],
+            [
+              "Max loss",
+              "$465, only at exactly 35",
+              "$135, anywhere from 30 to 40"
+            ],
+            [
+              "Breakevens",
+              "30.35 and 39.65",
+              "28.65 and 41.35"
+            ],
+            [
+              "Move needed",
+              "about 13%",
+              "about 18%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The strangle risks less but loses **everything** over a ten-point range. The straddle almost always returns something at expiration."
+        },
+        {
+          "type": "h",
+          "text": "Straps and strips: leaning one way"
+        },
+        {
+          "type": "p",
+          "text": "The Handbook starts from a COST 35 straddle at 3.00 plus 3.00 and doubles one side:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Trade",
+            "Buys",
+            "Cost",
+            "Breakevens",
+            "Leans"
+          ],
+          "rows": [
+            [
+              "Straddle",
+              "1 call, 1 put",
+              "6.00",
+              "29 / 41",
+              "Neutral"
+            ],
+            [
+              "Strap",
+              "2 calls, 1 put",
+              "9.00",
+              "26 / 39.50",
+              "Up"
+            ],
+            [
+              "Strip",
+              "1 call, 2 puts",
+              "9.00",
+              "30.50 / 44",
+              "Down"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Strap breakevens: strike + cost ÷ 2 and strike − cost",
+          "note": "A strip is the mirror image: strike + cost and strike − cost ÷ 2."
+        },
+        {
+          "type": "h",
+          "text": "Synthetic straddles"
+        },
+        {
+          "type": "p",
+          "text": "From put-call parity, one put plus 100 shares is a call. So 100 shares plus **two** puts is one call plus one put: a straddle. Fontanills likes this form because shares are easy to adjust. Stock at $50, two 50 puts at 2.50:"
+        },
+        {
+          "type": "formula",
+          "text": "Long synthetic straddle: upper breakeven = stock cost + premium paid; lower = 2 × strike − stock cost − premium paid",
+          "note": "Premium paid is for both puts together. Max loss = stock cost − strike + premium paid, at the strike."
+        },
+        {
+          "type": "p",
+          "text": "That gives 55 and 45 with $500 at risk. When the stock is not at the strike the formulas matter more. SMH at $26.50 with two 25 puts at 3.20 costs 6.40 in premium. Maximum loss is 1.50 + 6.40 = 7.90 ($790) at 25, and breakevens are 32.90 and 17.10."
+        },
+        {
+          "type": "p",
+          "text": "The short version is 100 shares sold short plus two calls. OIH at $56 with two 55 calls at 5.70: maximum loss 55 − 56 + 11.40 = 10.40 ($1,040) at 55, breakevens 65.40 and 44.60. Besides the premium you may owe stock-borrowing fees and any dividend."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "A synthetic straddle has the same payoff as the ordinary one but ties up much more capital. Use it if you plan to adjust with shares. If not, buy the straddle."
+        },
+        {
+          "type": "h",
+          "text": "Turning it round: short, and capped"
+        },
+        {
+          "type": "p",
+          "text": "Selling a straddle keeps the premium if the stock stays put. Home Depot 37.50 straddle, 2.45 received: breakevens 35.05 and 39.95, with unlimited risk above. The Handbook caps it by buying a strangle outside. For COST it sells the 35 straddle at 3.25 and buys the 30/40 strangle at 0.50. The credit falls to 2.75, but the loss can never exceed (5 − 2.75) × 100 = $225. That is a short iron butterfly."
+        },
+        {
+          "type": "h",
+          "text": "Which one, and when out?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Buy when IV is low against its own range, and compare the breakevens with moves the stock has really made in that time.",
+            "Before earnings the premium already contains the expected move. You win only if the stock moves **more** than that.",
+            "Fontanills closes well before expiration, 30 days or more, because decay is fastest at the end."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-strangle",
+          "caption": "Enter Cisco: put 22.50 at 1.05, call 25 at 1.05, stock 23.75. Bring the strikes together and watch the flat bottom shrink into the V of a straddle."
+        }
+      ],
+      "takeaways": [
+        "A strangle is cheaper than a straddle but needs a bigger move and loses fully over a wider range.",
+        "Straps lean up, strips lean down.",
+        "100 shares plus two puts, or short 100 shares plus two calls, is a synthetic straddle.",
+        "Buying a strangle outside a short straddle caps its risk.",
+        "Before news, you need a larger move than the one already priced in."
+      ],
+      "quiz": [
+        {
+          "q": "You buy a 60 call at 2 and a 50 put at 1.50. What are the breakevens?",
+          "options": [
+            "58 and 51.50",
+            "62 and 48.50",
+            "60 and 50",
+            "63.50 and 46.50"
+          ],
+          "answer": 3,
+          "explain": "Total premium 3.50: 60 + 3.50 = 63.50 and 50 − 3.50 = 46.50. Both premiums count on each side."
+        },
+        {
+          "q": "Which trade gains from a move either way but favours a rise?",
+          "options": [
+            "Strap",
+            "Strip",
+            "Short straddle",
+            "Covered call"
+          ],
+          "answer": 0,
+          "explain": "A strap holds two calls and one put."
+        },
+        {
+          "q": "You own 100 shares and buy two at-the-money puts. This is the same as:",
+          "options": [
+            "A covered call",
+            "A long put",
+            "A long straddle",
+            "A collar"
+          ],
+          "answer": 2,
+          "explain": "Stock plus one put is a call; with the second put you hold a call and a put."
+        },
+        {
+          "q": "The stock closes midway between the strikes of a long strangle at expiration. What do you lose?",
+          "options": [
+            "Half the premium",
+            "The whole premium",
+            "Nothing",
+            "The distance to the nearer strike"
+          ],
+          "answer": 1,
+          "explain": "Both options finish out of the money, so everything paid is lost."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "SMH: buy 100 shares at 26.50 and two 25 puts at 3.20. What is the maximum loss in dollars at expiration?",
+          "answer": 790,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "At 25: stock −1.50, puts −6.40. Total 7.90 × 100 = $790."
+        },
+        {
+          "type": "calc",
+          "q": "A strap buys two 35 calls and one 35 put at 3.00 each. What is the upside breakeven?",
+          "answer": 39.5,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Cost 9.00, two calls: 35 + 9 ÷ 2 = 39.50."
+        }
+      ]
+    },
+    {
       "id": "os-butterflies-condors-calendars",
       "title": "Range-bound trades: butterflies, condors, iron condors and calendars",
       "minutes": 12,
@@ -538,7 +966,7 @@
         },
         {
           "type": "p",
-          "text": "The 'iron' versions are built for a credit from a put spread and a call spread. Fontanills's long iron butterfly sells an ATM call and ATM put and buys an OTM call and OTM put; maximum profit is the credit, maximum risk is the strike width minus the credit. Jabbour and Budwick show the iron condor as a capped short strangle: with COST at $35, sell the 2-month 30 put/40 call strangle for 0.95 and buy the 25 put/45 call for 0.20."
+          "text": "The 'iron' versions are built for a credit from a put spread and a call spread. Fontanills's long iron butterfly sells an ATM call and ATM put and buys an OTM call and OTM put (most brokers now call this position a *short* iron butterfly); maximum profit is the credit, maximum risk is the strike width minus the credit. Jabbour and Budwick show the iron condor as a capped short strangle: with COST at $35, sell the 2-month 30 put/40 call strangle for 0.95 and buy the 25 put/45 call for 0.20."
         },
         {
           "type": "table",
@@ -578,7 +1006,7 @@
         {
           "type": "chart",
           "demo": "payoff-iron-condor",
-          "caption": "Move the short strikes closer together and see the credit rise while the profit zone narrows; move the long wings further out and the maximum loss grows."
+          "caption": "Enter the COST trade: 25, 30, 40 and 45 with a credit of 0.75. The credit is something you type in, so when you move the strikes use realistic prices: short strikes closer to the stock bring a larger credit, and wider wings a larger maximum loss."
         },
         {
           "type": "h",
@@ -671,6 +1099,416 @@
       ]
     },
     {
+      "id": "os-butterflies-condors-by-the-numbers",
+      "title": "Butterflies and condors by the numbers",
+      "minutes": 10,
+      "source": "Fontanills, The Options Course, ch. 10 (Long Butterfly; Long Condor; Long Iron Butterfly); Options Course Workbook, ch. 10; Jabbour & Budwick, The Option Trader Handbook, ch. 7 (Combinations)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The last lesson introduced the range-bound trades. Here we price them, compare them and look at what is hard about them in practice."
+        },
+        {
+          "type": "h",
+          "text": "One butterfly from start to finish"
+        },
+        {
+          "type": "p",
+          "text": "In 2003 IBM traded at $89.28. Fontanills bought one 85 call at 5.20, sold two 90 calls at 2.00 and bought one 95 call at 0.60. Net debit: 5.20 − 4.00 + 0.60 = **1.80**."
+        },
+        {
+          "type": "table",
+          "head": [
+            "IBM at expiration",
+            "85 call",
+            "Two short 90s",
+            "95 call",
+            "Less debit",
+            "Profit or loss"
+          ],
+          "rows": [
+            [
+              "85 or lower",
+              "0",
+              "0",
+              "0",
+              "−1.80",
+              "−$180"
+            ],
+            [
+              "88.63 (actual close)",
+              "3.63",
+              "0",
+              "0",
+              "−1.80",
+              "+$183"
+            ],
+            [
+              "90",
+              "5",
+              "0",
+              "0",
+              "−1.80",
+              "+$320"
+            ],
+            [
+              "93.20",
+              "8.20",
+              "−6.40",
+              "0",
+              "−1.80",
+              "$0"
+            ],
+            [
+              "95 or higher",
+              "10+",
+              "−10 or more",
+              "0+",
+              "−1.80",
+              "−$180"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Breakevens are 85 + 1.80 = 86.80 and 95 − 1.80 = 93.20. The trade risks $180 to make $320, but the full $320 needs a close at exactly 90. In practice you get part of it."
+        },
+        {
+          "type": "h",
+          "text": "Wider body: the condor"
+        },
+        {
+          "type": "p",
+          "text": "With IBM puts he shows a condor: buy the 80 put at 0.30, sell the 85 at 0.90, sell the 90 at 2.80, buy the 95 at 6.50. The debit is 3.10. Maximum profit is (5 − 3.10) × 100 = $190, anywhere between 85 and 90, and maximum loss $310. Breakevens are 83.10 and 91.90."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Butterfly 85/90/95",
+            "Condor 80/85/90/95"
+          ],
+          "rows": [
+            [
+              "Risk",
+              "$180",
+              "$310"
+            ],
+            [
+              "Best result",
+              "$320, at one price",
+              "$190, across five points"
+            ],
+            [
+              "Profitable zone",
+              "6.40 points wide",
+              "8.80 points wide"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This is the usual trade: a wider profit zone means a poorer payoff. No choice of strikes escapes it."
+        },
+        {
+          "type": "h",
+          "text": "The iron versions"
+        },
+        {
+          "type": "p",
+          "text": "Built from a put spread and a call spread sold together, the same shapes bring in a credit. Fontanills's example sells the 85 put at 0.95 and 90 call at 2.00 and buys the 80 put at 0.35 and 95 call at 0.60: credit 2.00, risk (5 − 2) × 100 = $300, breakevens 83 and 92."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Names have shifted. Fontanills calls that four-strike trade a 'long iron butterfly'. Today most brokers call it a short **iron condor**, and keep 'iron butterfly' for the version whose short put and short call share one strike."
+        },
+        {
+          "type": "p",
+          "text": "Put-call parity says an iron butterfly and an ordinary butterfly on the same strikes have the same payoff. If the butterfly costs 1.80 with five-point wings, the iron version should bring in about 3.20, apart from a little interest. Receiving a credit does not make it a better trade. Choose whichever fills closer to the midpoint, usually the one built from out-of-the-money options."
+        },
+        {
+          "type": "h",
+          "text": "A quick test of the price"
+        },
+        {
+          "type": "formula",
+          "text": "Break-even win rate = max loss ÷ (max loss + max profit)",
+          "note": "For trades that end at one extreme or the other. Results in between move it."
+        },
+        {
+          "type": "p",
+          "text": "An iron condor with a $75 credit and $425 risk needs 425 ÷ 500 = **85 percent** full winners just to break even. A high win rate is therefore no proof of a good trade. One full loss cancels more than five wins."
+        },
+        {
+          "type": "h",
+          "text": "Entry and exit"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fontanills uses front-month options, looks for about 2-to-1 reward to risk on butterflies, and likes to enter when implied volatility is high after a sharp drop.",
+            "Enter all legs as one order. Three or four bid-ask spreads can eat much of a small profit.",
+            "Profit builds slowly and mostly in the last weeks. That is also when gamma is highest, so a two-point move near expiration can turn a winner into a loser.",
+            "Many traders close once they have a good part of the maximum profit instead of waiting for the last few dollars."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-butterfly",
+          "caption": "Enter the IBM trade: 85 at 5.20, 90 at 2.00, 95 at 0.60. Widen the wings and watch both the debit and the breakevens move."
+        }
+      ],
+      "takeaways": [
+        "Butterfly risk is the debit; the best result occurs only at the middle strike.",
+        "A condor has a wider profit zone and a poorer reward-to-risk ratio.",
+        "An iron butterfly and a butterfly on the same strikes have the same payoff.",
+        "Break-even win rate = max loss ÷ (max loss + max profit)."
+      ],
+      "quiz": [
+        {
+          "q": "Buy the 65 call at 8, sell two 70 calls at 4.50, buy the 75 call at 2. What is the maximum profit?",
+          "options": [
+            "$100",
+            "$400",
+            "$500",
+            "$300"
+          ],
+          "answer": 1,
+          "explain": "Debit = 8 − 9 + 2 = 1. Max profit = (5 − 1) × 100 = $400 at 70."
+        },
+        {
+          "q": "Compared with a butterfly on the same stock, a condor usually has:",
+          "options": [
+            "A wider profit zone and lower reward relative to risk",
+            "A wider profit zone and higher reward relative to risk",
+            "A narrower profit zone and lower risk",
+            "Unlimited risk on one side"
+          ],
+          "answer": 0,
+          "explain": "Spreading the short strikes widens the zone, and you pay for that with a larger debit."
+        },
+        {
+          "q": "An iron condor collects $100 and risks $400. About what share of full wins does it need to break even?",
+          "options": [
+            "20%",
+            "50%",
+            "75%",
+            "80%"
+          ],
+          "answer": 3,
+          "explain": "400 ÷ (400 + 100) = 80%."
+        },
+        {
+          "q": "An iron butterfly brings in a credit while the matching call butterfly costs a debit. Which is better?",
+          "options": [
+            "The iron, because you are paid",
+            "The call version, because risk is lower",
+            "Neither: the payoffs match, so compare fills",
+            "The iron, because it cannot be assigned"
+          ],
+          "answer": 2,
+          "explain": "Parity makes the two equal apart from interest and trading costs. The short legs of the iron version can be assigned as well."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Workbook-style: buy the IBM 80 call at 7.50, sell two 85 calls at 5.00, buy the 90 call at 3.00. What is the upside breakeven?",
+          "answer": 89.5,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Debit = 7.50 − 10 + 3 = 0.50. Upside breakeven = 90 − 0.50 = 89.50."
+        },
+        {
+          "type": "calc",
+          "q": "EBAY: sell a 65 put and 70 call, buy a 60 put and 75 call, net credit 3.50. What is the maximum risk in dollars?",
+          "answer": 150,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "(5 − 3.50) × 100 = $150. Breakevens are 61.50 and 73.50."
+        }
+      ]
+    },
+    {
+      "id": "os-calendars-diagonals",
+      "title": "Calendar and diagonal spreads in depth",
+      "minutes": 10,
+      "source": "Fontanills, The Options Course, ch. 9 (Volatility Skews) and ch. 10 (Calendar Spread; Diagonal Spread); Jabbour & Budwick, The Option Trader Handbook, ch. 6 (Calendar Spreads). Black-Scholes figures computed by the course",
+      "body": [
+        {
+          "type": "p",
+          "text": "A calendar spread sells a near-term option and buys a longer-term one at the same strike. It looks like a range trade, but it has a second engine, implied volatility, and that is the one that surprises people."
+        },
+        {
+          "type": "h",
+          "text": "The payoff cannot be read off the premiums"
+        },
+        {
+          "type": "p",
+          "text": "When the near option expires, the far one is still alive. Its value depends on volatility, so maximum profit and breakevens are estimates. Take a stock at $100 and 30 percent volatility, with no interest or dividend. Sell the 30-day 100 call at 3.43 and buy the 90-day 100 call at 5.94. The debit is **2.51**. On the day the near call expires:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Stock",
+            "90",
+            "94.62",
+            "100",
+            "106.17",
+            "110"
+          ],
+          "rows": [
+            [
+              "Profit or loss",
+              "−$128",
+              "$0",
+              "+$234",
+              "$0",
+              "−$93"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The best case is the stock sitting at the strike. The loss grows on **both** sides, toward the full debit of $251, because a call far in or far out of the money has almost no time value left to own."
+        },
+        {
+          "type": "h",
+          "text": "The second engine: implied volatility"
+        },
+        {
+          "type": "p",
+          "text": "The long option has the larger vega, so a calendar is **long volatility**. Suppose nothing changes except that IV falls from 30 to 22 percent. The best result drops from $234 to $105, and the breakevens close in to about 97.75 and 102.45. This is the opposite of a butterfly or iron condor, which gain when IV falls. It gives a simple rule:"
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Quiet stock with **low** IV: calendar. Quiet stock with **high** IV: iron condor or butterfly."
+        },
+        {
+          "type": "p",
+          "text": "Fontanills looks for **time skew**, where the near option has the higher IV, so you sell dear and buy cheap. Find out why it is dear. If earnings fall inside the near month, the stock may jump out of your range on that day."
+        },
+        {
+          "type": "h",
+          "text": "A real example"
+        },
+        {
+          "type": "p",
+          "text": "In February 2003 Johnson & Johnson traded at $51.75. Fontanills bought the January 2005 60 call at 4 and sold the April 2003 60 call at 1: a $300 debit, which is the maximum risk. His software put the best result at about $570 with the stock at 60. When the stock reached $55.35 the position showed a profit of $210."
+        },
+        {
+          "type": "h",
+          "text": "Rolling the short leg"
+        },
+        {
+          "type": "p",
+          "text": "After the near option expires you can sell another. Each sale lowers the cost of the long option. The Handbook prefers to keep the opening debit modest, no more than about 2.00 to 2.50. Do not count on the same premium each time: if the stock has moved away from the strike, or IV has dropped, the next sale brings less."
+        },
+        {
+          "type": "h",
+          "text": "Diagonal spreads"
+        },
+        {
+          "type": "p",
+          "text": "Change the strike as well as the month and you have a diagonal. A popular form buys a deep in-the-money long-dated call and sells a near-term out-of-the-money call. It behaves like a covered call with less capital. Fontanills's XYZ example buys a December 50 call at 6.50 and sells a March 55 call at 1.50, for a debit of $500."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "For calls, the debit is the maximum risk only when the long strike is **at or below** the short strike. Buy the 60 and sell the 55, and a rally can cost you the five-point difference on top of any debit. For puts the rule is reversed."
+        },
+        {
+          "type": "h",
+          "text": "What can go wrong"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The stock runs away early: close the spread while the long option still has time value.",
+            "Assignment on the short call: you are short stock and still hold the long call. Sell the long call and buy shares to cover. Do not exercise it, because that throws away its time value.",
+            "The long option expires later than the short one. Never the other way round, or the short option is left uncovered."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-calendar",
+          "caption": "Enter strike 100, near premium 3.43, far premium 5.94, 60 days left and 30% volatility. Then lower the volatility to 22% and watch the profit zone shrink."
+        }
+      ],
+      "takeaways": [
+        "A calendar earns most when the stock sits at the strike as the near option expires.",
+        "Maximum risk is the debit; maximum profit and breakevens are model estimates.",
+        "Calendars gain from rising IV; butterflies and iron condors gain from falling IV.",
+        "In a call diagonal, risk is limited to the debit only if the long strike is not above the short strike."
+      ],
+      "quiz": [
+        {
+          "q": "IV falls sharply after you open a calendar spread and the stock has not moved. What happens?",
+          "options": [
+            "The spread gains, because options got cheaper",
+            "Nothing, the two legs cancel exactly",
+            "The spread loses, because the long leg has more vega",
+            "The debit is refunded"
+          ],
+          "answer": 2,
+          "explain": "Both options lose value, but the longer-dated one loses more."
+        },
+        {
+          "q": "Where does a call calendar with a 50 strike make the most on the near expiration date?",
+          "options": [
+            "Stock near 50",
+            "Stock far above 50",
+            "Stock far below 50",
+            "Anywhere above 50"
+          ],
+          "answer": 0,
+          "explain": "At the strike the short call expires worthless while the long call keeps the most time value."
+        },
+        {
+          "q": "Which diagonal can lose more than the debit paid?",
+          "options": [
+            "Long 50 call, short nearer 55 call",
+            "Long 55 put, short nearer 50 put",
+            "Long 50 call, short nearer 50 call",
+            "Long 60 call, short nearer 55 call"
+          ],
+          "answer": 3,
+          "explain": "The short call has the lower strike, so on a strong rally the difference of 5 is owed on top."
+        },
+        {
+          "q": "A stock is quiet and its IV is near the top of its yearly range. Which trade fits better?",
+          "options": [
+            "Long calendar",
+            "Iron condor",
+            "Long straddle",
+            "Long strangle"
+          ],
+          "answer": 1,
+          "explain": "The iron condor gains if IV falls. A calendar would lose from that, and long straddles pay high prices for a quiet stock."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You buy a January 2005 60 call at 4 and sell an April 2003 60 call at 1. What is the maximum risk in dollars per spread?",
+          "answer": 300,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "The debit: (4 − 1) × 100 = $300."
+        },
+        {
+          "type": "calc",
+          "q": "You open a calendar for a 2.50 debit. The near call expires worthless and the far call is then worth 3.90. What is your profit in dollars if you sell it?",
+          "answer": 140,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "(3.90 − 2.50) × 100 = $140."
+        }
+      ]
+    },
+    {
       "id": "os-ratio-spreads-delta-neutral",
       "title": "Ratio spreads, delta neutral trading and adjustments",
       "minutes": 12,
@@ -703,8 +1541,8 @@
         },
         {
           "type": "formula",
-          "text": "Ratio call spread upside breakeven = lower strike + (strike width × short calls) ÷ (short calls − long calls) + net credit",
-          "note": "Subtract instead of add if the spread was opened for a net debit."
+          "text": "Ratio call spread upside breakeven = lower strike + (strike width × short calls + net credit) ÷ (short calls − long calls)",
+          "note": "Net credit for the whole position, per share. Subtract it if the spread was opened for a net debit. With one extra short call, as here, the divisor is 1."
         },
         {
           "type": "p",
@@ -712,8 +1550,8 @@
         },
         {
           "type": "chart",
-          "demo": "payoff-straddle",
-          "caption": "A long straddle starts delta neutral. Move the stock and watch the slope (position delta) turn positive or negative: that drift is what an adjustment corrects."
+          "demo": "option-pricer",
+          "caption": "Why a neutral position drifts. At the strike a call has a delta near 0.5 and a put near −0.5. Move the stock $5 and read the deltas again: multiply the change by 100 and by the number of contracts to see how far from neutral you are."
         },
         {
           "type": "h",
@@ -780,9 +1618,9 @@
           "q": "Why does a ratio call spread carry unlimited risk?",
           "options": [
             "It buys more calls than it sells",
-            "It uses puts",
-            "It sells more calls than it buys, leaving one uncovered",
-            "It is always opened for a debit"
+            "It pairs the calls with short puts",
+            "It sells more calls than it buys",
+            "It is always opened for a net debit"
           ],
           "answer": 2,
           "explain": "One short call is covered by the long call; the extra short call is naked, so losses grow without limit as the stock rises past the breakeven."
@@ -815,6 +1653,212 @@
           "tolerance": 0,
           "unit": "shares",
           "explain": "Calls: 10 × 70 = +700; stock: −500; position = +200 deltas. Selling 200 more shares (−200) restores zero and locks in part of the gain."
+        }
+      ]
+    },
+    {
+      "id": "os-backspreads-in-depth",
+      "title": "Ratio backspreads in depth",
+      "minutes": 10,
+      "source": "Fontanills, The Options Course, ch. 9 (Call and Put Ratio Backspreads); Options Course Workbook, ch. 9. Formulas and two breakevens corrected by the course",
+      "body": [
+        {
+          "type": "p",
+          "text": "Backspreads are Fontanills's favourite trade for volatile markets. You sell a few options near the money and buy **more** options further out, ideally for a credit. A big move in your direction pays without limit, and a move the wrong way costs nothing or even earns the credit. The catch sits in the middle."
+        },
+        {
+          "type": "h",
+          "text": "A call backspread by the numbers"
+        },
+        {
+          "type": "p",
+          "text": "Sell two 50 calls at 8.50 and buy three 60 calls at 4.25. The credit is 17.00 − 12.75 = 4.25, or **$425**. At expiration:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Stock",
+            "Two short 50 calls",
+            "Three long 60 calls",
+            "Credit",
+            "Total"
+          ],
+          "rows": [
+            [
+              "50 or lower",
+              "0",
+              "0",
+              "+4.25",
+              "+$425"
+            ],
+            [
+              "52.125",
+              "−4.25",
+              "0",
+              "+4.25",
+              "$0"
+            ],
+            [
+              "60",
+              "−20",
+              "0",
+              "+4.25",
+              "**−$1,575**"
+            ],
+            [
+              "75.75",
+              "−51.50",
+              "+47.25",
+              "+4.25",
+              "$0"
+            ],
+            [
+              "90",
+              "−80",
+              "+90",
+              "+4.25",
+              "+$1,425"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The worst place is exactly the long strike: the calls you sold are 10 points in the money and those you bought are worthless. The stock must then travel another 15.75 points before the third call pays for the damage."
+        },
+        {
+          "type": "h",
+          "text": "The formulas"
+        },
+        {
+          "type": "formula",
+          "text": "Max loss = strike width × short contracts − credit   (at the long strike)",
+          "note": "Per share, for the whole position. Here 10 × 2 − 4.25 = 15.75."
+        },
+        {
+          "type": "formula",
+          "text": "Upper breakeven = long strike + max loss ÷ (long − short contracts)",
+          "note": "Here 60 + 15.75 ÷ (3 − 2) = 75.75."
+        },
+        {
+          "type": "formula",
+          "text": "Lower breakeven = short strike + credit ÷ short contracts",
+          "note": "Here 50 + 4.25 ÷ 2 = 52.125. It exists only if the trade was opened for a credit."
+        },
+        {
+          "type": "h",
+          "text": "The put version"
+        },
+        {
+          "type": "p",
+          "text": "Mirror everything: sell the higher-strike puts and buy more of the lower ones. Fontanills's Intel example sells one 30 put at 3.50 and buys two 25 puts at 1.50, a $50 credit. Maximum loss is (5 × 1 − 0.50) × 100 = $450 at 25. Breakevens are 30 − 0.50 = 29.50 and 25 − 4.50 ÷ 1 = 20.50. The maximum profit, with the stock at zero, is $2,050."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Check the arithmetic in your source. The workbook sells two 35 calls at 4 and buys three 38 calls at 2.25 for a $125 credit, and prints a lower breakeven of 36.25. But two calls were sold, so the 1.25 credit is spread over both: 35 + 1.25 ÷ 2 = **35.625**. The matching put trade has the same slip: 34.375, not 33.75."
+        },
+        {
+          "type": "h",
+          "text": "Fontanills's conditions"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Volatility should be expected to rise in the direction of the trade. Avoid markets that never move.",
+            "Use at least 90 days, the longer the better. The middle zone hurts most at expiration, so exit well before it.",
+            "Keep short ÷ long at 0.67 or less: 1 by 2, or 2 by 3.",
+            "Look for medium-priced stocks. He names $25 to $75 (in 2005 money).",
+            "Avoid opening for a debit unless you can afford to lose it.",
+            "For calls, look for a **reverse** skew, for puts a **forward** skew, so that the options you sell carry the higher IV."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The last condition deserves a warning. A put backspread on a stock index runs straight into the normal index skew: the low-strike puts you want to buy are the expensive ones. That is one reason a credit is hard to get there."
+        },
+        {
+          "type": "h",
+          "text": "What it feels like"
+        },
+        {
+          "type": "p",
+          "text": "At the start the position is roughly delta neutral, with positive gamma and positive vega. A fast move or a jump in IV helps. The losing scenario is a **slow drift** to the long strike. In Fontanills's EBAY example, two 80 calls sold at 11 and three 90 calls bought at 6.50 with the stock at $75.25 gave a $250 credit, $1,750 of risk at 90 and an upper breakeven of 107.50. The stock had to rise 43 percent to break even at expiration, although an earlier exit needs less because the long calls still hold time value."
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-backspread",
+          "caption": "This demo uses a 1 by 2 ratio. Move the stock price to the long strike to find the worst case, then see how far it must go before the extra call pays."
+        }
+      ],
+      "takeaways": [
+        "A backspread sells fewer options than it buys, ideally for a credit.",
+        "The worst loss falls exactly at the long strike.",
+        "Upper breakeven (calls) = long strike + max loss ÷ extra long contracts.",
+        "Divide the credit by the number of short contracts to find the near breakeven.",
+        "It needs a large or fast move; a slow drift is the enemy."
+      ],
+      "quiz": [
+        {
+          "q": "Sell one 40 call at 6, buy two 45 calls at 2.75. Where is the largest loss at expiration?",
+          "options": [
+            "At 40",
+            "At 45",
+            "Above 50",
+            "At zero"
+          ],
+          "answer": 1,
+          "explain": "At 45 the short call costs 5 and the long calls are worthless. Loss = 5 − 0.50 credit = 4.50."
+        },
+        {
+          "q": "What hurts a call backspread most?",
+          "options": [
+            "A crash in the stock",
+            "A sudden jump far above both strikes",
+            "A rise in implied volatility",
+            "A slow drift up to the long strike"
+          ],
+          "answer": 3,
+          "explain": "A crash leaves the credit, a jump pays through the extra call, and rising IV helps the net long options."
+        },
+        {
+          "q": "You sell two 35 calls and buy three 38 calls for a total credit of 1.25. What is the lower breakeven?",
+          "options": [
+            "35.625",
+            "36.25",
+            "33.75",
+            "38.00"
+          ],
+          "answer": 0,
+          "explain": "Two calls were sold, so 35 + 1.25 ÷ 2 = 35.625."
+        },
+        {
+          "q": "Why does Fontanills look for a reverse skew when trading call backspreads?",
+          "options": [
+            "It lowers the margin the broker requires",
+            "It removes the loss at the long strike",
+            "The calls he sells then carry higher IV",
+            "It guarantees a credit at the opening"
+          ],
+          "answer": 2,
+          "explain": "In a reverse skew lower strikes have the higher IV, so the options sold are relatively dear."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Sell two 80 calls at 11 and buy three 90 calls at 6.50. What is the maximum loss in dollars at expiration?",
+          "answer": 1750,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "Credit = 22 − 19.50 = 2.50. Max loss = (10 × 2 − 2.50) × 100 = $1,750, at 90."
+        },
+        {
+          "type": "calc",
+          "q": "For the same trade, what is the upper breakeven at expiration?",
+          "answer": 107.5,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "90 + 17.50 ÷ (3 − 2) = 107.50."
         }
       ]
     },
@@ -882,8 +1926,8 @@
         },
         {
           "type": "chart",
-          "demo": "payoff-spread",
-          "caption": "Compare a debit spread and a credit spread on the same stock: same directional bias, opposite relationship to time decay and implied volatility."
+          "demo": "payoff-bull-put-spread",
+          "caption": "A bullish credit spread. Compare it with the bull call spread of the earlier lesson: same direction and almost the same shape, but here you are paid first and keep the credit if the stock stays above the short strike. With the same strikes and expiration the two would have nearly equal payoffs."
         },
         {
           "type": "h",
@@ -920,10 +1964,10 @@
         {
           "q": "What is the first step under 'Choose the best strategy' in SCORE?",
           "options": [
-            "Pick the cheapest option",
-            "Check the implied volatility of the underlying's options",
-            "Calculate the commission",
-            "Decide how many contracts to buy"
+            "Pick the cheapest option in the chain",
+            "Check the options' implied volatility",
+            "Calculate the commission on each leg",
+            "Decide how many contracts to trade"
           ],
           "answer": 1,
           "explain": "The Handbook says to analyse IV first so you do not buy overpriced options; strategy and time frame follow."
@@ -953,10 +1997,10 @@
         {
           "q": "According to the Handbook, when should you change your trading plan mid-trade?",
           "options": [
-            "Whenever the trade becomes uncomfortable",
-            "Never under any circumstances",
-            "Only with a sound reason such as new analysis or a change in the underlying's circumstances",
-            "When a friend suggests it"
+            "Whenever the open position starts to feel uncomfortable",
+            "Never, whatever happens to the stock or the market",
+            "Only for a sound reason, such as new analysis of the stock",
+            "When most other traders have changed their opinion"
           ],
           "answer": 2,
           "explain": "The authors believe in flexibility but only for good cause; emotional changes violate risk and trade management."
@@ -1000,7 +2044,7 @@
           "items": [
             "**Nonlinearity**: signals come from criteria that compare two uncertainties, the market's (implied in the price) and the developer's own estimate. If your estimate of future movement is well above the market's, options look underpriced; if well below, overpriced.",
             "**Limited life**: positions may have no closing signal at all (held to expiration), but expiration also gives a definitive test of whether the fair-value estimate was right.",
-            "**Diversity**: each option can be long, short or absent, so one underlying with s strikes and e expirations allows 3^(s×e) combinations. With 100 stocks and about ten options each, the system faces millions of candidates before filtering by liquidity, spread and events."
+            "**Diversity**: each option can be long, short or absent, so one underlying with s strikes and e expirations allows 3^(s×e) combinations (counting the empty one, and calls only; with puts as well the exponent doubles). With 100 stocks and about ten options each, the system faces millions of candidates before filtering by liquidity, spread and events."
           ]
         },
         {
@@ -1009,7 +2053,7 @@
         },
         {
           "type": "p",
-          "text": "Their reference strategy trades straddles and strangles on S&P 500 stocks. It opens a position when an 'expected profit on the basis of lognormal distribution' criterion exceeds an optimized threshold, using historical volatility (fixed at a 120-day window in the example) for the distribution, restricts strikes to within 50 percent of the stock price and expirations to 120 working days, sizes positions by 'stock equivalency', and keeps the portfolio's index delta near zero."
+          "text": "Their reference strategy trades straddles and strangles on S&P 500 stocks. It opens a position when an 'expected profit on the basis of lognormal distribution' criterion exceeds an optimized threshold, using historical volatility (fixed at a 120-day window in the example) for the distribution, allows strikes at most 50 percent away from the stock price and expirations of at most 120 working days (outer limits; the exact values are found by optimization), sizes positions by 'stock equivalency', and keeps the portfolio's index delta near zero."
         },
         {
           "type": "h",
@@ -1094,10 +2138,10 @@
         {
           "q": "In Izraylevich and Tsudikman's framework, what do option-specific entry criteria compare?",
           "options": [
-            "The market's uncertainty implied in the option price with the developer's own estimate",
-            "Two moving averages",
-            "Volume and open interest",
-            "Last price and previous close"
+            "The option's implied uncertainty with your own estimate",
+            "The underlying's fast and slow moving averages",
+            "The option's daily volume with its open interest",
+            "The option's last price with its previous close"
           ],
           "answer": 0,
           "explain": "The core principle is the relationship between two uncertainties; a large divergence flags over- or underpricing."
@@ -1127,10 +2171,10 @@
         {
           "q": "Why is overfitting risk higher for option strategies than for stock strategies?",
           "options": [
-            "Options trade less often",
-            "Option systems add extra parameters such as strike range, days to expiration and volatility window",
-            "Options cannot be backtested",
-            "Options have no commissions"
+            "Options trade less often, so results take longer",
+            "They add parameters, such as strikes and expirations",
+            "Option prices are not recorded and cannot be tested",
+            "Option tests leave commissions out of the results"
           ],
           "answer": 1,
           "explain": "Option-specific construction parameters add degrees of freedom on top of the trading rules themselves."
@@ -1150,7 +2194,7 @@
       "exercises": [
         {
           "type": "calc",
-          "q": "One underlying has 3 strike prices and 2 expiration series. If each option can be long, short or absent, how many option combinations can be formed?",
+          "q": "One underlying has 3 strike prices and 2 expiration series. Counting calls only, if each option can be long, short or absent, how many combinations can be formed (including the empty one)?",
           "answer": 729,
           "tolerance": 0,
           "unit": "",

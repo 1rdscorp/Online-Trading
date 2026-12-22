@@ -52,15 +52,16 @@
     modal('Rename list', h('div', { class: 'fld' }, h('label', { for: 'renameList' }, 'Name'), inp), close => [h('button', { class: 'btn ghost', onclick: close }, 'Cancel'), h('button', { class: 'btn primary', onclick: () => { const st = G.Markets.st, lists = st.lists; lists.find(x => x.id === l.id).name = inp.value.trim() || l.name; st.lists = lists; close(); draw(); } }, 'Save')]);
   }
   const KEYS = ['lists', 'listId', 'notes', 'alerts', 'studies', 'progress', 'bookmarks', 'best'];
+  const drawKeys = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('tl.draw.')) out.push(k.slice(3)); } } catch (e) { } return out; }; // chart drawings, one key per symbol
   function exportData() {
-    const data = {}; KEYS.forEach(k => data[k] = store.get(k, null));
+    const data = {}; KEYS.concat(drawKeys()).forEach(k => data[k] = store.get(k, null));
     const txt = JSON.stringify(data);
     const ta = h('textarea', { id: 'backupOut', rows: 6, readOnly: true, style: { width: '100%' } }); ta.value = txt;
-    modal('Backup', h('div', null, h('p', { class: 'lead' }, 'Your watchlists, notes, alerts and course progress. Keep this text somewhere safe and paste it into Restore on another browser.'), ta), close => [h('button', { class: 'btn primary', onclick: async () => { try { await navigator.clipboard.writeText(txt); toast('Copied', 'good'); } catch (e) { ta.select(); toast('Select the text and copy it', 'warn'); } } }, 'Copy'), h('button', { class: 'btn ghost', onclick: close }, 'Close')]);
+    modal('Backup', h('div', null, h('p', { class: 'lead' }, 'Your watchlists, notes, alerts, chart drawings and course progress. Keep this text somewhere safe and paste it into Restore on another browser.'), ta), close => [h('button', { class: 'btn primary', onclick: async () => { try { await navigator.clipboard.writeText(txt); toast('Copied', 'good'); } catch (e) { ta.select(); toast('Select the text and copy it', 'warn'); } } }, 'Copy'), h('button', { class: 'btn ghost', onclick: close }, 'Close')]);
   }
   function importData() {
     const ta = h('textarea', { id: 'backupIn', rows: 6, style: { width: '100%' }, placeholder: 'Paste backup text' });
-    modal('Restore backup', h('div', null, h('p', { class: 'lead' }, 'This replaces the saved data in this browser.'), ta), close => [h('button', { class: 'btn ghost', onclick: close }, 'Cancel'), h('button', { class: 'btn primary', onclick: () => { try { const d = JSON.parse(ta.value); KEYS.forEach(k => { if (d[k] != null) store.set(k, d[k]); }); close(); toast('Restored', 'good'); draw(); } catch (e) { toast('That is not a valid backup', 'warn'); } } }, 'Restore')]);
+    modal('Restore backup', h('div', null, h('p', { class: 'lead' }, 'This replaces the saved data in this browser.'), ta), close => [h('button', { class: 'btn ghost', onclick: close }, 'Cancel'), h('button', { class: 'btn primary', onclick: () => { try { const d = JSON.parse(ta.value); KEYS.concat(Object.keys(d).filter(k => k.startsWith('draw.'))).forEach(k => { if (d[k] != null) store.set(k, d[k]); }); close(); toast('Restored', 'good'); draw(); } catch (e) { toast('That is not a valid backup', 'warn'); } } }, 'Restore')]);
   }
   G.Saved = { view, refresh };
 })(window);

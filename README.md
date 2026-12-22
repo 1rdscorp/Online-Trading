@@ -6,42 +6,44 @@ No build step and no server code: open `index.html`, or host the folder on GitHu
 
 ## What's inside
 
-**Learn**: 19 modules, 115 lessons, 489 quiz questions and 179 exercises. Many lessons contain a live chart demo: move a slider to change a moving-average length, Bollinger width, RSI period or Elliott threshold and watch the indicator redraw.
+**Learn**: 21 modules, 254 lessons, 1,046 quiz questions and 485 exercises, a search box over every lesson, and a glossary of 456 terms. Every lesson has at least one exercise, and most contain an interactive widget: move a slider to change a moving-average length, Bollinger width, option price or risk per trade and watch the result redraw.
 
-| # | Module | Main sources |
-|---|--------|--------------|
-| 1 | Investing Foundations | Graham, Ferri |
-| 2 | Value Investing the Graham Way | Graham, *The Intelligent Investor* |
-| 3 | Passive Investing, Index Funds and ETFs | Ferri, *The Power of Passive Investing* |
-| 4 | Dow Theory, Trends & Support/Resistance | Edwards & Magee; Kirkpatrick & Dahlquist |
-| 5 | Japanese Candlesticks | Candlestick guide; Lim |
-| 6 | Chart Patterns | Bulkowski, *Encyclopedia of Chart Patterns* |
-| 7 | Price Gaps | Dahlquist & Bauer, *Technical Analysis of Gaps* |
-| 8 | Moving Averages & Trend-Strength Tools | Lim; Kirkpatrick & Dahlquist |
-| 9 | Bollinger Bands | Bollinger, *Bollinger on Bollinger Bands* |
-| 10 | Momentum Oscillators & Volatility | Lim; Helweg & Stendahl (Value Charts) |
-| 11 | Elliott Waves and Fibonacci | Brown, *Mastering Elliott Wave Principle* |
-| 12 | Volume, VWAP and MIDAS | Coles & Hawkins, *MIDAS Technical Analysis* |
-| 13 | Evidence-Based TA & Backtesting | Aronson, *Evidence-Based Technical Analysis* |
-| 14 | Algorithmic Trading | Chan, *Algorithmic Trading* |
-| 15 | Options Basics | Fontanills, *The Options Course* and workbook |
-| 16 | Options Strategies | Jabbour & Budwick; Izraylevich & Tsudikman |
-| 17 | Risk Management & Trading Psychology | Several |
-| 18 | Trading ETFs with Technical Analysis | Wagner, *Trading ETFs* |
-| 19 | Long-term charts, point & figure, intermarket and cycles | Murphy, *Technical Analysis of the Financial Markets* |
+| # | Module | Lessons | Main sources |
+|---|--------|---------|--------------|
+| 1 | Investing Foundations | 11 | Graham, Ferri |
+| 2 | Value Investing the Graham Way | 16 | Graham, *The Intelligent Investor* |
+| 3 | Passive Investing, Index Funds and ETFs | 13 | Ferri, *The Power of Passive Investing* |
+| 4 | Dow Theory, Trends & Support/Resistance | 15 | Edwards & Magee; Kirkpatrick & Dahlquist; Lim |
+| 5 | Japanese Candlesticks | 10 | Candlestick guide; Lim; Kirkpatrick & Dahlquist |
+| 6 | Chart Patterns | 20 | Bulkowski, *Encyclopedia of Chart Patterns*; Edwards & Magee |
+| 7 | Price Gaps | 9 | Dahlquist & Bauer, *Technical Analysis of Gaps* |
+| 8 | Moving Averages & Trend-Strength Tools | 12 | Lim; Kirkpatrick & Dahlquist; Murphy |
+| 9 | Bollinger Bands | 13 | Bollinger, *Bollinger on Bollinger Bands* |
+| 10 | Momentum Oscillators & Volatility | 14 | Lim; Helweg & Stendahl, *Dynamic Trading Indicators* |
+| 11 | Elliott Waves and Fibonacci | 11 | Brown, *Mastering Elliott Wave Principle* |
+| 12 | Volume, VWAP and MIDAS | 11 | Coles & Hawkins, *MIDAS Technical Analysis* |
+| 13 | Evidence-Based TA & Backtesting | 15 | Aronson, *Evidence-Based Technical Analysis* |
+| 14 | Algorithmic Trading: Mean Reversion, Momentum & Risk | 14 | Chan, *Algorithmic Trading* |
+| 15 | Options Basics | 12 | Fontanills, *The Options Course* and workbook |
+| 16 | Options Strategies | 12 | Fontanills; Jabbour & Budwick |
+| 17 | Advanced Options: Adjustment, Repair and Portfolios | 9 | Jabbour & Budwick; Izraylevich & Tsudikman |
+| 18 | Risk Management & Trading Psychology | 10 | Several |
+| 19 | Trading ETFs with Technical Analysis | 8 | Wagner, *Trading ETFs* |
+| 20 | Murphy's toolkit: long-term charts, point & figure, intermarket and cycles | 10 | Murphy, *Technical Analysis of the Financial Markets* |
+| 21 | Market breadth, sentiment and seasonality | 9 | Murphy; Kirkpatrick & Dahlquist; Lim |
 
-The lessons paraphrase and summarise the books; they do not reproduce them. A few topics come from widely used practice rather than these books, and the lessons label them that way (for example the 4-9-18 moving-average system, and some Fibonacci channel techniques).
+The lessons paraphrase and summarise the books; they do not reproduce them. A few topics come from widely used practice rather than these books, and the lessons label them that way (for example the TRIX and KST formulas, and rules that changed after the books were printed).
 
 **Practice**
 - *Trade the chart*: replay simulated or real BTC/ETH/SOL history bar by bar and go long, short or flat. Keys: B, S, C, →. Your result is compared with buy-and-hold.
-- *Spot the pattern* and *Spot the candlestick*: freshly generated charts every round, with streak tracking.
+- *Spot the pattern* (26 formations) and *Spot the candlestick* (15 signals): freshly generated charts every round, with streak tracking.
 - *Label Elliott waves*: click 0-5, then get your count checked against Elliott's hard rules and compared with the automatic count.
-- *Number drills*: position sizing, Fibonacci levels, option break-evens, Rule of 72 and more.
+- *Number drills*: position sizing, Fibonacci levels, option break-evens, Kelly, Sharpe, z-scores, pivots, margin of safety and more.
 - *Quiz review*: rounds of 10 questions, with the ones you missed earlier asked first.
 
 **Markets**: a charting terminal.
-- Charts: candles, hollow candles, OHLC bars, line or area; a time-interval dropdown from 5 minutes to 6 months (5m, 15m, 30m, 1H, 2H, 4H, 1D, 1W, 1M, 3M, 6M); zoom and pan by wheel, drag or pinch; log scale.
-- Indicators: SMA, EMA, WMA, MA ribbon, golden/death cross, Bollinger Bands with %b and BandWidth, Keltner, Donchian, Ichimoku, Parabolic SAR, VWAP, MIDAS (anchored VWAP), automatic Elliott wave count, Fibonacci retracements and extensions, auto support/resistance, ZigZag, pivots, RSI, MACD, Stochastic, Williams %R, CCI, ROC, ADX/DMI, ATR, OBV, MFI, A/D line and Value Charts. Click a chip to change its parameters.
+- Charts: candles, hollow candles, Heikin-Ashi, OHLC bars, line or area; a time-interval dropdown from 5 minutes to 6 months (5m, 15m, 30m, 1H, 2H, 4H, 1D, 1W, 1M, 3M, 6M); zoom and pan by wheel, drag or pinch; log scale.
+- Indicators (40): SMA, EMA, WMA, volume-weighted and Kaufman adaptive averages, MA ribbon, golden/death cross, Bollinger Bands with %b and BandWidth, Keltner, Donchian, linear regression channel, Ichimoku, Parabolic SAR, VWAP, MIDAS (anchored VWAP) with optional deviation bands, automatic Elliott wave count, Fibonacci retracements, auto support/resistance, ZigZag, pivots, RSI, MACD, Stochastic, Williams %R, CCI, ROC, TRIX, detrended price oscillator, Ultimate Oscillator, ADX/DMI, ATR, OBV, MFI, A/D line, Chaikin money flow, Intraday Intensity and Value Charts. Click a chip to change its parameters.
 - Drawing tools (rail on the left of the chart, 30 tools in six groups):
   - *Lines*: trend line, ray, extended line, arrow, horizontal line and ray, vertical line, parallel channel.
   - *Fibonacci & Gann*: retracement, trend-based extension, time zones, speed fan, Andrews pitchfork, Gann fan.
@@ -99,7 +101,7 @@ Lessons live in `content/modules/*.json` (the format is described in `content/SC
 node tools/build-content.js
 ```
 
-This validates the files (duplicate ids, unknown demo ids, answer indexes) and writes `js/course-data.js`.
+This validates the files (duplicate ids, unknown widget or picture ids, answer indexes, missing exercises or sources) and writes `js/course-data.js`.
 
 ## Code layout
 
@@ -114,6 +116,7 @@ js/studies.js         indicator catalogue → chart overlays + analysis panel
 js/synth.js           simulated price paths and chart patterns for drills
 js/data.js            market data, fundamentals, coin info and news providers, caching, search
 js/demos.js           interactive lesson demos and calculators
+js/labs.js            lesson widgets with their own maths: point and figure, breadth, option pricer, Kelly, pairs, simulators
 js/learn.js           course, lesson, quiz and progress
 js/insights.js        Overview, News, Health, Technical and Historical tabs under the chart
 js/markets.js         markets terminal

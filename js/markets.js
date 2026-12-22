@@ -84,7 +84,7 @@
       [...groups].map(([g, list]) => h('optgroup', { label: g }, list.map(([k, v]) => h('option', { value: k, selected: st.tf === k }, v.name)))));
     const tfs = h('label', { class: 'tf-select' }, icon('clock', 16), tfSel);
     const types = h('div', { class: 'seg', role: 'group', 'aria-label': 'Chart type' });
-    [['candle', 'Candles'], ['hollow', 'Hollow'], ['ohlc', 'Bars'], ['line', 'Line'], ['area', 'Area']].forEach(([k, l]) => types.append(h('button', { 'aria-pressed': String(st.ctype === k), onclick: () => { st.ctype = k; ui.chart.setOption('hollow', k === 'hollow'); ui.chart.setType(k === 'hollow' ? 'candle' : k); [...types.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === l))); } }, l)));
+    [['candle', 'Candles'], ['hollow', 'Hollow'], ['heikin', 'Heikin-Ashi'], ['ohlc', 'Bars'], ['line', 'Line'], ['area', 'Area']].forEach(([k, l]) => types.append(h('button', { 'aria-pressed': String(st.ctype === k), onclick: () => { st.ctype = k; ui.chart.setOption('hollow', k === 'hollow'); ui.chart.setType(k === 'hollow' ? 'candle' : k); [...types.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === l))); } }, l)));
     ui.chart.setOption('hollow', st.ctype === 'hollow'); ui.chart.setType(st.ctype === 'hollow' ? 'candle' : st.ctype);
     const ind = h('button', { class: 'btn small', onclick: e => studyMenu(e.currentTarget) }, icon('chart', 16), 'Indicators');
     buildRail();
@@ -324,14 +324,14 @@
       if (!e) p.append(h('div', { class: 'callout warn' }, h('p', null, 'No valid impulse found on this timeframe. Try another timeframe.')));
       else {
         p.append(h('h4', { style: { margin: '6px 0' } }, `${e.up ? 'Upward' : 'Downward'} impulse · ${e.pct}% swings`));
-        p.append(h('div', { class: 'tbl' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Wave'), h('th', { class: 'r' }, 'Ends at'), h('th', { class: 'r' }, 'Date'))), h('tbody', null, e.points.slice(1).map((q, j) => h('tr', null, h('td', null, String(j + 1)), h('td', { class: 'r' }, fmt.price(q.price)), h('td', { class: 'r' }, fmt.date(bars[q.i].t))))))));
+        p.append(h('div', { class: 'tbl' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Wave'), h('th', { class: 'r' }, 'Ends at'), h('th', { class: 'r' }, 'Date'))), h('tbody', null, e.points.slice(1).map((q, j) => h('tr', null, h('td', null, String(j + 1)), h('td', { class: 'r' }, fmt.price(q.price)), h('td', { class: 'r' }, ui.chart.dateStr(bars[q.i].t))))))));
         p.append(h('ul', { class: 'rules' }, e.rules.map(r => h('li', { class: r.ok ? 'ok' : 'bad' }, (r.ok ? '✓ ' : '✗ ') + r.rule + (r.soft ? ' (guideline)' : '')))));
         p.append(h('p', { style: { fontSize: '14px' } }, `Wave 2 retraced ${(e.r2 * 100).toFixed(0)}% of wave 1 (typical: 50–61.8%). Wave 4 retraced ${(e.r4 * 100).toFixed(0)}% of wave 3 (typical: 38.2%). Wave 3 was ${e.w3w1.toFixed(2)}× wave 1 (often 1.618×).`));
         const fl = G.TA.fibLevels(e.points[0].price, e.points[5].price);
         p.append(h('h4', { style: { margin: '10px 0 4px' } }, 'Fibonacci retracements of waves 1–5'), h('div', { class: 'tbl' }, h('table', null, h('tbody', null, fl.slice(1, 6).map(l => h('tr', null, h('td', null, (l.r * 100).toFixed(1) + '%'), h('td', { class: 'r' }, fmt.price(l.price))))))));
         p.append(h('button', { class: 'btn small', onclick: () => { if (!st.studies.some(s => s.id === 'elliott')) { st.studies = st.studies.concat({ id: 'elliott', p: { pct: 0 } }); refreshStudies(); } } }, 'Draw the count on the chart'));
       }
-      p.append(h('p', { class: 'disc' }, 'Wave counts are interpretations; Elliott practitioners keep an alternate count and an invalidation level for each.'));
+      p.append(h('p', { class: 'disc' }, 'The search counts swings only: it does not check that waves 1, 3 and 5 divide into five smaller waves, and the latest turn can still move. Wave counts are interpretations, so keep an alternate count and an invalidation level.'));
     } else if (tab === 'learn') {
       const used = [...new Set(st.studies.map(s => G.Studies.byId[s.id] && G.Studies.byId[s.id].lesson).filter(Boolean))];
       const mods = (used.length ? used : ['dow-trends', 'moving-averages', 'bollinger', 'oscillators']).map(id => G.COURSE.modules.find(m => m.id === id)).filter(Boolean);

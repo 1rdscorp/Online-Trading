@@ -4,7 +4,7 @@
   "title": "Risk Management & Trading Psychology",
   "level": "Intermediate",
   "icon": "brain",
-  "summary": "The part of trading that decides whether you survive: position sizing, stop placement, reward-to-risk and expectancy, drawdown math, a written plan and journal, and the behavioral traps that break discipline.",
+  "summary": "The part of trading that decides whether you survive: position sizing, stop placement and exits, reward-to-risk and expectancy, drawdown math, risk of ruin and the Kelly fraction, total portfolio risk, a written plan and journal, and the biases that break discipline in you and in the crowd.",
   "sources": [
     {
       "book": "Technical Analysis of Stock Trends (9th ed.)",
@@ -99,7 +99,7 @@
             "Account equity",
             "Risk percentage",
             "Entry price minus stop price",
-            "Target price minus entry"
+            "Target price minus entry price"
           ],
           "answer": 2,
           "explain": "The denominator is risk per share (entry − stop). The numerator, equity × risk %, is the dollar risk per trade."
@@ -107,8 +107,8 @@
         {
           "q": "Support sits at $46. You can buy at $50 with a stop at $45 (100 shares) or a stop at $47.50 (200 shares), risking $500 either way. Which do Kirkpatrick and Dahlquist prefer, and why?",
           "options": [
-            "$45, because the stop sits beyond a real support level and is less likely to be hit by noise",
-            "$47.50, because you get more shares",
+            "$45, because it sits below real support and is less likely to be hit by noise",
+            "$47.50, because twice as many shares earn twice as much for the same money at risk",
             "Either; the risk is identical",
             "Neither; never use stops"
           ],
@@ -118,10 +118,10 @@
         {
           "q": "Why does the theory of runs push most professionals toward risking about 2% or less per trade?",
           "options": [
-            "Brokers require it",
+            "Brokers and regulators require it from anyone who trades on margin or in futures",
             "It guarantees a 50% win rate",
             "It maximizes Kelly growth",
-            "Long strings of losses happen, and small risk per trade lets you survive them"
+            "Long losing runs happen, and small risk lets you survive them"
           ],
           "answer": 3,
           "explain": "The probability of a run of losses is never zero. Keeping each loss small means even a long losing streak leaves capital to recover."
@@ -141,9 +141,9 @@
           "q": "Why do traders usually use only a fraction of Kelly's optimal f?",
           "options": [
             "Full optimal f tends to produce extraordinary drawdowns",
-            "Optimal f is always too small",
+            "The formula always gives a figure that is too small to be useful",
             "It ignores the win rate",
-            "It is illegal"
+            "It can be calculated only for futures contracts"
           ],
           "answer": 0,
           "explain": "Kirkpatrick and Dahlquist note optimal f does not account for maximum drawdown, so practitioners limit it, for example to 0.8 f or less."
@@ -184,7 +184,7 @@
         },
         {
           "type": "p",
-          "text": "Magee scaled the stop to the stock's price and its habits. Low-priced stocks make larger percentage swings, and more volatile stocks (his 'Sensitivity Index', roughly what we now call beta or volatility) need more room. Starting from 5% for an average stock at $25, he computed the stop distance as (normal range for the price ÷ 15.5) × sensitivity × 5%. For an average stock at $5 that gives about 7.5-7.7%; with sensitivity 1.33 at $25 it gives about 10%. His simplified table, as printed in the 9th edition:"
+          "text": "Magee scaled the stop to the stock's price and its habits. Low-priced stocks make larger percentage swings, and more volatile stocks (his 'Sensitivity Index', roughly what we now call beta or volatility) need more room. Starting from 5% for an average stock at $25, he computed the stop distance as (normal range for the price ÷ 15.5) × sensitivity × 5%. For an average stock at $5 that gives about 7.5-7.7%. A $5 stock with sensitivity 1.33 needs about 10%, and with sensitivity 2.00 about 15%. The same 1.33 at $25 gives only 5% × 1.33 = 6.7%. His simplified table, as printed in the 9th edition:"
         },
         {
           "type": "table",
@@ -235,7 +235,7 @@
         },
         {
           "type": "p",
-          "text": "The percentage is applied **below the last minor bottom** (for longs), not below the entry, and Magee never used less than 5%. A minor bottom counts once price has moved 'three days away': three full sessions trading entirely above the high of the low day. Each time a new bottom is confirmed this way, the stop moves up beneath it. Stops on longs only move up, never down."
+          "text": "The percentage is applied **below the last minor bottom** (for longs), not below the entry, and Magee never used less than 5%. A minor bottom counts once price has moved 'three days away': three full sessions trading entirely above the high of the low day. Each time a new bottom is confirmed this way, the stop moves up beneath it. Stops on longs only move up, never down. The single exception: on the ex-dividend date the stop may be lowered by the amount of the dividend."
         },
         {
           "type": "callout",
@@ -288,7 +288,7 @@
           "q": "Under Magee's method, where is the stop distance measured from on a long position?",
           "options": [
             "The entry price",
-            "The 52-week high",
+            "The highest closing price since entry",
             "The last minor bottom (basing point)",
             "Yesterday's close"
           ],
@@ -304,13 +304,13 @@
             "10%"
           ],
           "answer": 1,
-          "explain": "He wrote that no protective stop should be set at less than a 5% interval, even for the most conservative, high-priced stocks."
+          "explain": "His floor was 5%: he would not place a stop closer than that, however steady and expensive the stock."
         },
         {
           "q": "Why does True Range include the prior close?",
           "options": [
             "To ignore gaps",
-            "To make ATR smaller",
+            "To smooth the ATR line and make it less jumpy from day to day",
             "Because the open is unreliable",
             "So that overnight gaps count toward volatility"
           ],
@@ -332,9 +332,9 @@
           "q": "Why do Kirkpatrick and Dahlquist dislike fixed-percentage stops from the entry price?",
           "options": [
             "They are too complex",
-            "They ignore the price action, so they trigger before key levels or long after they break",
+            "They ignore the chart, so they trigger before key levels or long after",
             "Brokers don't accept them",
-            "They are always too wide"
+            "They are always too wide, which makes the reward-to-risk ratio of every trade too low"
           ],
           "answer": 1,
           "explain": "A percentage chosen without reference to the chart has no market meaning. Stops should sit where the trade idea is clearly wrong."
@@ -356,6 +356,183 @@
           "tolerance": 0.01,
           "unit": "$",
           "explain": "Stop = highest high − 3 × ATR = 50.00 − 7.50 = $42.50. If the stock makes a new high, recompute from the new high and current ATR; never lower the stop."
+        }
+      ]
+    },
+    {
+      "id": "risk-managing-open-trades",
+      "title": "After the entry: breakeven stops, scaling out and time limits",
+      "minutes": 11,
+      "source": "Lim, ch. 28; Kirkpatrick & Dahlquist, ch. 13 and 23",
+      "body": [
+        {
+          "type": "p",
+          "text": "The initial stop answers one question: where is my idea wrong? Once a trade is moving, new questions appear. When may the stop move? Should you take part of the profit? What if nothing happens? Decide the answers *before* the trade, because a profit on the screen changes how you think."
+        },
+        {
+          "type": "h",
+          "text": "Two ways to choose the first stop"
+        },
+        {
+          "type": "p",
+          "text": "A **money stop** starts from what you want to lose: \"I will risk $500\". A **technical stop** starts from the chart: \"Below $46 the idea is wrong\". Kirkpatrick and Dahlquist prefer the second, since the market does not know your budget. Your budget still matters, but it sets the *number of shares*, not the price of the stop."
+        },
+        {
+          "type": "p",
+          "text": "Your own records can improve the choice. **Maximum adverse excursion** (MAE) is how far a trade went against you before it was closed. List it for all past *winning* trades."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Suppose that of 40 past winners, 36 were never more than $1.80 below the entry, and the other four went between $2 and $5 below it. A stop at about $1.90 would have kept 36 of the 40 winners and cut every loser at $1.90 or so. A stop at $1.00 might have thrown out half of the winners."
+        },
+        {
+          "type": "h",
+          "text": "Lim's four ways to free a trade from risk"
+        },
+        {
+          "type": "p",
+          "text": "Lim calls these \"stochastic exits\". In each one the trade can no longer lose money if the stop is filled at its price."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "What you do",
+            "Condition"
+          ],
+          "rows": [
+            [
+              "1",
+              "Move the stop to the entry price",
+              "Price has moved well away from entry"
+            ],
+            [
+              "2",
+              "Sell just enough to pay for the possible loss on the rest; leave the stop where it is",
+              "Lots to sell = stop ÷ (stop + profit) × lots"
+            ],
+            [
+              "3",
+              "Add a second equal unit and put both stops midway between the two entries",
+              "The gain on one unit pays for the loss on the other"
+            ],
+            [
+              "4",
+              "Move the stop to breakeven *and* sell part",
+              "Combines 1 and 2"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Set the breakeven stop slightly beyond the entry, so that it also covers costs and slippage. And note the words \"if filled at its price\". An overnight gap ignores all of this."
+        },
+        {
+          "type": "h",
+          "text": "The price of safety"
+        },
+        {
+          "type": "p",
+          "text": "Moving a stop to breakeven early feels good and often costs money. Prices commonly return to a breakout level before the move continues, so a stop placed exactly there is hit often. Kirkpatrick and Dahlquist describe waiting until the gain is about **three times the ATR**. With an entry at $50 and an ATR of $1.50, that means waiting for $54.50."
+        },
+        {
+          "type": "p",
+          "text": "Selling a part has a price as well. It raises the share of winning trades and lowers the average win. Compare the results in your journal with and without the partial sale. Many traders find that they pay for comfort."
+        },
+        {
+          "type": "h",
+          "text": "Targets, time and signals"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Target exit:** sell at a level chosen beforehand. Best in ranges, where the other side of the range is a natural goal. In strong trends it cuts winners short.",
+            "**Time stop:** leave if the trade has done nothing after a set number of days. Money in a dead trade cannot be used elsewhere, and a setup that has not worked soon has often failed.",
+            "**Signal exit:** leave when the system gives the opposite signal. A pure trend system may use nothing else, though a protective stop for disasters is still needed.",
+            "**Trailing stop:** follow the trend with a chart level or a multiple of ATR, as in the previous lesson."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "atr",
+          "caption": "Pick a rally and mark an entry. Then test two rules on it: a stop moved to breakeven after one ATR of gain, and another after three. Which one is still in the trade at the end?"
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "A stop may move only towards less risk. Moving it further away, \"just for today\", turns a planned loss into an unplanned one. Magee allowed one technical exception: lower it by the amount of a dividend on the ex-dividend date."
+        }
+      ],
+      "takeaways": [
+        "Let the chart choose the stop and let the budget choose the number of shares.",
+        "MAE data from your own winners show how much room a good trade normally needs.",
+        "A trade can be freed from risk by a breakeven stop, a partial sale or a well-placed second unit, but never from gap risk.",
+        "Breakeven stops set too early throw away good trades; one guideline is to wait for a gain of three ATR.",
+        "Decide on targets, time limits and partial sales before entry and check them against your journal."
+      ],
+      "quiz": [
+        {
+          "q": "You bought one unit at $50 and a second equal unit at $56. Where do both stops go in Lim's Type 3 exit?",
+          "options": [
+            "$50",
+            "$56",
+            "$47",
+            "$53"
+          ],
+          "answer": 3,
+          "explain": "Midway between 50 and 56 is 53. If hit, the first unit gains $3 and the second loses $3, so the trade breaks even before costs."
+        },
+        {
+          "q": "What does maximum adverse excursion measure?",
+          "options": [
+            "How far a trade moved against you before it closed",
+            "The largest loss your broker allows",
+            "How much of the best open profit was given back before the exit",
+            "The distance between entry and target"
+          ],
+          "answer": 0,
+          "explain": "Studied for winning trades, it shows how much room they needed. A stop just beyond that keeps most winners."
+        },
+        {
+          "q": "Why can moving a stop to breakeven very early reduce profits?",
+          "options": [
+            "Brokers charge for each change",
+            "Breakeven stops are always filled late",
+            "Normal pullbacks to the entry close trades that would have worked",
+            "It increases the size of the average loss, because gaps become more likely"
+          ],
+          "answer": 2,
+          "explain": "Retests of a breakout level are common. A tight breakeven stop turns many of them into scratches."
+        },
+        {
+          "q": "When does a fixed target exit usually do the most harm?",
+          "options": [
+            "In a sideways range with clear edges",
+            "In a long, strong trend",
+            "When volume is low",
+            "When the stop is wide"
+          ],
+          "answer": 1,
+          "explain": "Trend methods earn their money from a few very large winners. A target removes exactly those."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You buy at $50.00 and the ATR is $1.50. Your rule moves the stop to breakeven after a gain of 3 × ATR. At what price does the rule take effect?",
+          "answer": 54.5,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "50.00 + 3 × 1.50 = $54.50, the example given by Kirkpatrick and Dahlquist."
+        },
+        {
+          "type": "calc",
+          "q": "You hold 300 shares with a stop $4 below your entry. Price is now $8 above your entry. How many shares must you sell here so that a stop-out on the rest leaves you at breakeven?",
+          "answer": 100,
+          "tolerance": 0.5,
+          "unit": "shares",
+          "explain": "4 ÷ (4 + 8) × 300 = 100 shares. Selling 100 at +$8 earns $800. The other 200 lose 200 × $4 = $800 at the stop."
         }
       ]
     },
@@ -500,7 +677,7 @@
         {
           "q": "According to Lim, in a purely random market what happens to expectancy as you raise the reward-to-risk ratio?",
           "options": [
-            "It rises steadily",
+            "It rises steadily, because each win pays for more losses",
             "It becomes negative",
             "It stays at zero because the stop is hit more often",
             "It doubles with each step"
@@ -512,7 +689,7 @@
           "q": "Which of these does Lim say a trader CANNOT control?",
           "options": [
             "Position size",
-            "The reward-to-risk ratio",
+            "The reward-to-risk ratio of the setup",
             "Where the stop is placed",
             "The sequence of wins and losses"
           ],
@@ -601,7 +778,7 @@
         },
         {
           "type": "p",
-          "text": "Lim calls this asymmetry. Under dynamic sizing (risking a fixed percentage of *current* capital), five 10% wins and five 10% losses turn $100 into about $95, and if you risk 50% per trade, just four losses wipe out seven wins. The cure, he says, is to reduce the risk per trade and the number of trades compounded at high risk."
+          "text": "Lim calls this asymmetry. Under dynamic sizing (risking a fixed percentage of *current* capital), five 10% wins and five 10% losses turn $100 into about $95, and if you risk 50% per trade, just four losses all but wipe out seven wins (1.5⁷ × 0.5⁴ = 1.07). The cure, he says, is to reduce the risk per trade and the number of trades compounded at high risk."
         },
         {
           "type": "h",
@@ -662,9 +839,9 @@
         {
           "q": "In Magee's illustration, why does the trader risking 40% per trade end far below the 8% trader despite the same number of wins and losses?",
           "options": [
-            "He had worse analysis",
+            "His analysis was worse, so his ten losing trades came before the ten winning ones and could not be repaired",
             "He paid more commissions",
-            "Large percentage swings compound asymmetrically, so equal wins cannot repair equal losses",
+            "Large swings compound asymmetrically, so equal wins cannot repair equal losses",
             "He traded fewer stocks"
           ],
           "answer": 2,
@@ -686,8 +863,8 @@
           "options": [
             "At least $25,000",
             "Enough for one trade",
-            "Twice the average trade size",
-            "Capital at least equal to (preferably more than) the largest historical drawdown on the equity curve"
+            "Twice the average trade size, plus the initial margin for every market that is traded",
+            "At least the largest historical drawdown on the equity curve"
           ],
           "answer": 3,
           "explain": "If the worst drawdown arrives early, an account smaller than that drawdown is wiped out even if the system is profitable in the long run."
@@ -695,7 +872,7 @@
         {
           "q": "A model's expected MDD is 40% but you accept only 20%. What do Kirkpatrick and Dahlquist suggest?",
           "options": [
-            "Double the position sizes",
+            "Double the position sizes, so that the drawdown is recovered in half the time",
             "Put about 50% of capital in risk-free assets and run the model with the rest",
             "Remove all stops",
             "Use a martingale"
@@ -720,6 +897,407 @@
           "tolerance": 0.05,
           "unit": "%",
           "explain": "0.55⁵ = 0.55 × 0.55 × 0.55 × 0.55 × 0.55 ≈ 0.0503, about 5%. Over hundreds of trades, a five-loss streak is close to certain, so size positions to survive it."
+        }
+      ]
+    },
+    {
+      "id": "risk-growth-ruin-kelly",
+      "title": "How much is too much? Risk of ruin, Kelly and growth",
+      "minutes": 12,
+      "source": "Lim, ch. 28; Kirkpatrick & Dahlquist, ch. 23; growth table computed for this lesson",
+      "body": [
+        {
+          "type": "p",
+          "text": "With a losing method, no bet size will save you. With a *winning* method, a size that is too large will still ruin you. This lesson shows how the same edge produces a fortune, a scratch or a disaster depending only on the fraction you risk."
+        },
+        {
+          "type": "h",
+          "text": "One edge, five sizes"
+        },
+        {
+          "type": "p",
+          "text": "Take a method that wins 40% of its trades, with winners twice the size of losers. Its expectancy is 0.4 × 2 − 0.6 × 1 = +0.20 for each unit risked, which is good. Now make 100 trades with exactly 40 wins and 60 losses, always risking the same share of *current* capital."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Risk per trade",
+            "$10,000 becomes",
+            "After ten losses in a row you have lost"
+          ],
+          "rows": [
+            [
+              "1%",
+              "$12,080",
+              "10%"
+            ],
+            [
+              "5%",
+              "$20,850",
+              "40%"
+            ],
+            [
+              "10%",
+              "$26,410",
+              "65%"
+            ],
+            [
+              "20%",
+              "$10,730",
+              "89%"
+            ],
+            [
+              "25%",
+              "$3,530",
+              "94%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Between 1% and 10%, a larger bet brings more growth. Beyond that, growth *falls*, although each trade has the same edge. At 20% a hundred good trades earn almost nothing. At 25% you lose two thirds of the account with a winning method. Lim makes the same point with 26 wins and 49 losses at 2:1. At 1% risk the account ends 2% higher. At 5% it ends 3% lower."
+        },
+        {
+          "type": "h",
+          "text": "The peak has a name: Kelly"
+        },
+        {
+          "type": "formula",
+          "text": "Kelly fraction f = p − (1 − p) ÷ R",
+          "note": "p is the share of winning trades and R the payoff ratio (average win ÷ average loss). It is the fraction to *risk*, meaning what you lose if the stop is hit. Here f = 0.40 − 0.60 ÷ 2 = 0.10, or 10%."
+        },
+        {
+          "type": "chart",
+          "demo": "kelly",
+          "caption": "Set 40% wins and a payoff of 2. Growth peaks at 10% and is back near zero at about twice that. Now lower the win rate by five points and see where the peak goes."
+        },
+        {
+          "type": "p",
+          "text": "Why does almost nobody trade at full Kelly?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Drawdowns are brutal.** At 10% risk, ten losses in a row cost 65%.",
+            "**The inputs are guesses.** If the true win rate is 35% and not 40%, Kelly drops from 10% to 2.5%, and a trader who still risks 10% is losing money.",
+            "**The penalty is lopsided.** Half of Kelly keeps about three quarters of the growth with much smaller swings. Twice Kelly gives no growth at all."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist cap it at 0.8 of the calculated value or 25%, whichever is less, and note that most professionals end up near 2% or lower. Their own worked example shows why a cap is needed: a system with 82% winners gives an optimal figure of 69% of capital. The algorithmic trading module covers a different form of Kelly for portfolios."
+        },
+        {
+          "type": "h",
+          "text": "Risk of ruin"
+        },
+        {
+          "type": "formula",
+          "text": "Risk of ruin = [(1 − A) ÷ (1 + A)]^N",
+          "note": "A is the trading advantage (share of wins minus share of losses) and N the number of units your capital is divided into. Valid only if wins and losses are the same size."
+        },
+        {
+          "type": "p",
+          "text": "With 55% wins, A is 0.10. Divide the capital into 10 units, so 10% risk per trade, and the risk of ruin is (0.9 ÷ 1.1)^10 = 13%. With 20 units it is under 2%. With 50 units it is practically zero. Halving the bet helps survival about as much as raising the win rate from 55% to 60%, which gives 1.7% with 10 units, and it is far easier to do."
+        },
+        {
+          "type": "p",
+          "text": "The formula ignores winners that are larger than losers, so it wrongly condemns most trend-following systems. Lim therefore prefers **Monte Carlo simulation**: shuffle the results of your real trades thousands of times and count how often the account falls below a level you would call ruin. Pick that level yourself. For most people a loss of 50% is ruin enough."
+        },
+        {
+          "type": "chart",
+          "demo": "equity-sim",
+          "caption": "Each line is one possible future of the same method. Raise the risk per trade and watch the lines spread, and the worst ones collapse, although the edge does not change."
+        },
+        {
+          "type": "h",
+          "text": "Sizing rules in practice"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Fixed sizing:** always risk the same amount, for example 1% of the *starting* capital. Easy to recover from, slow to grow.",
+            "**Fixed fractional:** risk 1% of *current* capital. Grows faster and shrinks by itself in bad times.",
+            "**Two-tier (Lim):** keep the amount fixed for a batch of trades, then recalculate it from the new balance."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Do not raise the size after losses to \"win it back\". Do not raise it after a lucky month either. Change the size only by a rule you wrote when you were calm."
+        }
+      ],
+      "takeaways": [
+        "Bet size can turn a winning method into a losing one.",
+        "Growth rises with risk up to the Kelly fraction, then falls, and is gone at about twice Kelly.",
+        "Kelly = p − (1 − p) ÷ R. Real traders use a small part of it, because the inputs are uncertain.",
+        "Dividing capital into more units lowers the risk of ruin very quickly.",
+        "Simulation handles unequal wins and losses, which the simple ruin formula does not."
+      ],
+      "quiz": [
+        {
+          "q": "A method wins 40% of trades at 2:1. What happens when risk per trade goes from 10% to 25% of capital?",
+          "options": [
+            "Growth increases by two and a half times",
+            "Nothing much, because the expectancy of each trade is the same",
+            "The win rate falls",
+            "The account shrinks although the method has an edge"
+          ],
+          "answer": 3,
+          "explain": "25% is more than twice the Kelly fraction of 10%. Large losses then need larger gains to repair than the method can supply."
+        },
+        {
+          "q": "What is the Kelly fraction for a method that wins half of its trades with a payoff ratio of 2?",
+          "options": [
+            "50%",
+            "25%",
+            "10%",
+            "2%"
+          ],
+          "answer": 1,
+          "explain": "0.50 − 0.50 ÷ 2 = 0.25. It is an upper limit for growth in theory, not a recommendation."
+        },
+        {
+          "q": "Why is it dangerous to trade at exactly the calculated Kelly fraction?",
+          "options": [
+            "The inputs are uncertain, and overbetting is punished heavily",
+            "The formula leaves out brokerage fees, which are always larger than the edge",
+            "Kelly works only with stocks",
+            "The fraction is always below 1%"
+          ],
+          "answer": 0,
+          "explain": "A small overestimate of your edge puts you on the wrong side of the peak, where more risk gives less growth and deeper drawdowns."
+        },
+        {
+          "q": "The simple ruin formula says a trend system with 40% winners must fail. What is wrong?",
+          "options": [
+            "Trend systems do always fail",
+            "The number of units is too small to allow for a run of ten losses",
+            "It ignores that the winners are larger than the losers",
+            "The formula works only for day trading"
+          ],
+          "answer": 2,
+          "explain": "The formula assumes equal wins and losses. With a payoff of 2 or 3 to 1, a 40% win rate can be profitable, so use simulation."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A method wins 45% of its trades and its average win is 2 times its average loss. What is the Kelly fraction, in percent?",
+          "answer": 17.5,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "f = 0.45 − 0.55 ÷ 2 = 0.45 − 0.275 = 0.175, or 17.5%. Half Kelly would be 8.75%, still far more than most professionals risk."
+        },
+        {
+          "type": "calc",
+          "q": "With equal-sized wins and losses and 55% winners, the trading advantage is 0.10. Capital is divided into 20 units. What is the risk of ruin, in percent?",
+          "answer": 1.81,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "(0.90 ÷ 1.10)^20 = 0.8182^20 = 0.0181, or 1.8%. With only 10 units it would be 13.4%."
+        }
+      ]
+    },
+    {
+      "id": "risk-portfolio-heat",
+      "title": "Portfolio heat, correlation and the day the stops do not work",
+      "minutes": 11,
+      "source": "Edwards, Magee & Bassetti, ch. 41-42; Kirkpatrick & Dahlquist, ch. 23; correlation formula added",
+      "body": [
+        {
+          "type": "p",
+          "text": "A trader risks 2% on each of ten positions and feels careful. Then a bad morning hits all ten stops, and 20% is gone. The size of each trade was right. The *sum* was not. This lesson looks at all your positions as if they were one."
+        },
+        {
+          "type": "h",
+          "text": "Heat: the sum of open risk"
+        },
+        {
+          "type": "formula",
+          "text": "Portfolio heat = Sum of [(Price − Stop) × Shares] ÷ Capital",
+          "note": "Bassetti's portfolio risk factor. For short positions use (Stop − Price). He nets shorts against longs; adding all of them is the more cautious version."
+        },
+        {
+          "type": "p",
+          "text": "Heat changes every day. If a price rises and the stop does not, the open risk *grows*, because more profit could be given back. If you raise the stop, it shrinks. A position whose stop is above the entry can no longer reduce your starting capital, but it can still reduce your equity."
+        },
+        {
+          "type": "p",
+          "text": "Set a ceiling and write it down. When the ceiling is reached, a new trade needs an old one to be closed or tightened first. Magee's version was to keep total exposure steady, larger in a clear bull market and smaller when the trend is in doubt."
+        },
+        {
+          "type": "h",
+          "text": "Diversification: what it does and what it cannot do"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist split risk into two parts. **Uncorrelated risk** belongs to one company, such as a lawsuit. It shrinks as you add positions, by the square root of their number: 9 unrelated positions leave one third of it, 16 leave one quarter. **Correlated risk** hits everything at once, such as a surprise from the central bank. No number of stocks removes it."
+        },
+        {
+          "type": "formula",
+          "text": "Portfolio volatility = σ × √[(1 + (n − 1) × ρ) ÷ n]",
+          "note": "For n equal positions with the same volatility σ and the same correlation ρ between each pair. A standard result, added here."
+        },
+        {
+          "type": "table",
+          "head": [
+            "10 positions, each with 30% volatility",
+            "Portfolio volatility"
+          ],
+          "rows": [
+            [
+              "Correlation 0",
+              "9.5%"
+            ],
+            [
+              "Correlation 0.5",
+              "22.2%"
+            ],
+            [
+              "Correlation 0.9",
+              "28.6%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ten positions with a correlation of 0.9 are really *one* position with ten names. Five oil companies, an oil fund and a long position in the currency of an oil exporter are a single bet on oil. In 2008-2009, as the authors note, investments that used to move separately fell together. Correlation rises just when you need it to be low."
+        },
+        {
+          "type": "chart",
+          "demo": "diversification",
+          "caption": "Add positions and then raise the correlation between them. See how early the curve stops falling once they move together."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Count bets, not tickers. Put positions that would lose for the same reason into one group and give the *group* a limit, for example the risk of two normal trades."
+        },
+        {
+          "type": "h",
+          "text": "When stops fail"
+        },
+        {
+          "type": "p",
+          "text": "Heat assumes every stop is filled at its price. Bassetti separates that *operational* risk from two others."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Kind of risk",
+            "Question it answers",
+            "His Microsoft example (100 shares at $120, stop $114)"
+          ],
+          "rows": [
+            [
+              "Operational",
+              "What if the stop is hit?",
+              "6 × 100 = $600"
+            ],
+            [
+              "Theoretical",
+              "What is a normal swing in one year?",
+              "120 × 0.44 volatility × 100 = $5,280"
+            ],
+            [
+              "Catastrophic",
+              "What if the market opens far below every stop?",
+              "Has to be estimated for the whole portfolio"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A stop is an instruction to sell *after* a price is reached. If a stock closes at $115 and opens at $90, a stop at $114 is filled near $90. So ask a second question about your portfolio: what do I lose if everything opens 10% or 20% against me tomorrow? Positions with borrowed money and sold options do worst in that test. If the answer would end your trading, reduce *position values*, not only the distance to the stops."
+        },
+        {
+          "type": "h",
+          "text": "Watching the system itself"
+        },
+        {
+          "type": "p",
+          "text": "A method can wear out. Kirkpatrick and Dahlquist suggest early warnings that need no judgment:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Calculate the profit factor of the last 20 trades. Below 1.0 the method is losing money at present.",
+            "Draw a moving average through your equity curve. A break below it is a reason to look closer.",
+            "Cut position sizes while a warning lasts, and do not switch methods after every bad week.",
+            "Fix a loss at which everything is closed, for example 20% of the account. Then find out what changed before you trade again."
+          ]
+        }
+      ],
+      "takeaways": [
+        "Heat is the total loss if all stops are hit. Give it a ceiling as well as each trade.",
+        "Adding positions reduces only the risk that is unrelated. Correlated positions are one bet.",
+        "In a crisis correlations rise, so diversification helps least when it is needed most.",
+        "Stops do not protect against gaps. Test the portfolio against an open 10-20% lower.",
+        "Track the last 20 trades and your equity curve, and decide the closing-down point in advance."
+      ],
+      "quiz": [
+        {
+          "q": "You hold ten bank stocks with 2% at risk in each. What is the best description?",
+          "options": [
+            "Well diversified, because each trade has only 2% at risk",
+            "One large bet on banks, with about 20% at risk",
+            "No risk, because all have stops",
+            "Ten independent bets"
+          ],
+          "answer": 1,
+          "explain": "The stocks react to the same news. On a bad day for banks all ten stops can be hit together."
+        },
+        {
+          "q": "What does going from 4 to 16 unrelated positions do to the uncorrelated part of the risk?",
+          "options": [
+            "Leaves it unchanged",
+            "Removes it completely",
+            "Cuts it to a quarter of what it was",
+            "Halves it"
+          ],
+          "answer": 3,
+          "explain": "It falls with the square root of the number: 1/√4 = 1/2 and 1/√16 = 1/4. From one half to one quarter is half of the earlier level."
+        },
+        {
+          "q": "A stock closes at $115 with your stop at $114. Bad news comes overnight and it opens at $90. What happens to a normal stop order?",
+          "options": [
+            "It is filled near $90",
+            "It is filled at $114",
+            "It is cancelled",
+            "It waits until the price returns to $114"
+          ],
+          "answer": 0,
+          "explain": "The stop becomes a market order when the price is at or below $114. The first available price is about $90. That is gap risk."
+        },
+        {
+          "q": "Your price rises by $5 and you leave the stop where it was. What happens to the heat of that position?",
+          "options": [
+            "It falls, because the profit is now a cushion against the stop",
+            "It is zero",
+            "It rises, because there is more profit to give back",
+            "It cannot be measured"
+          ],
+          "answer": 2,
+          "explain": "Heat is measured from the current price to the stop. Raising the stop as the trend develops brings it down again."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An account of $60,000 holds: 300 shares at $40 with a stop at $38; 100 shares at $90 with a stop at $84; and a short position of 200 shares at $25 with a stop at $27. Adding all three, what is the heat, in percent?",
+          "answer": 2.67,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explain": "300 × 2 = $600. 100 × 6 = $600. Short: 200 × (27 − 25) = $400. Total $1,600. 1,600 ÷ 60,000 = 2.67%."
+        },
+        {
+          "type": "calc",
+          "q": "Ten equal positions each have 30% volatility, and every pair has a correlation of 0.5. What is the portfolio volatility, in percent?",
+          "answer": 22.2,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "√[(1 + 9 × 0.5) ÷ 10] = √0.55 = 0.7416. 30% × 0.7416 = 22.2%. With zero correlation it would be 9.5%."
         }
       ]
     },
@@ -766,7 +1344,7 @@
         {
           "type": "formula",
           "text": "Portfolio risk factor = Σ (Price − Stop) × Shares ÷ Total capital",
-          "note": "Bassetti's 'ordinary' or operational risk for a day: the loss if every open position hit its stop. If it is too high, hedge or close positions, starting with the weakest."
+          "note": "Bassetti's 'ordinary' or operational risk for a day: the loss if every open position hit its stop. Count short positions as Stop − Price and add them too, the cautious way; Bassetti nets them against the longs. If the total is too high, hedge or close positions, starting with the weakest."
         },
         {
           "type": "h",
@@ -813,7 +1391,7 @@
           "q": "Why do Edwards and Magee insist that living expenses be budgeted outside the trading account?",
           "options": [
             "So no outside need forces premature selling or reckless risk-taking",
-            "For tax reasons",
+            "So the tax office treats trading as a separate business with its own accounts",
             "Brokers require it",
             "To increase leverage"
           ],
@@ -824,8 +1402,8 @@
           "q": "Which pyramiding practice do Kirkpatrick and Dahlquist recommend?",
           "options": [
             "Add to losing positions to lower the average cost",
-            "Make each addition larger than the last",
-            "Add only to profitable positions, with smaller additions and stops raised to breakeven",
+            "Make each addition larger than the last, so that the average price stays close to the market",
+            "Add only to profitable positions, in smaller sizes, with stops at breakeven",
             "Pyramid without stops"
           ],
           "answer": 2,
@@ -835,8 +1413,8 @@
           "q": "What does Bassetti's portfolio risk factor measure?",
           "options": [
             "Expected return",
-            "The total loss if every open position hit its stop, as a fraction of capital",
-            "Average daily volume",
+            "The loss if every open position hit its stop, relative to capital",
+            "The average daily swing of all open positions, relative to the volume traded",
             "The Sharpe ratio"
           ],
           "answer": 1,
@@ -943,8 +1521,8 @@
           "q": "What did Kahneman and Tversky's experiments imply for traders?",
           "options": [
             "People hold winners too long and cut losers quickly",
-            "People are perfectly rational",
-            "People tend to sell winners early and hold losers, being risk-averse with gains and risk-seeking with losses",
+            "They judge gains and losses of the same size in the same way",
+            "They tend to sell winners early and hold on to losers",
             "Emotions only affect professionals"
           ],
           "answer": 2,
@@ -953,8 +1531,8 @@
         {
           "q": "According to Lim, when are well-informed participants typically contrarian?",
           "options": [
-            "Throughout every trend",
-            "Mainly at tops and bottoms; during a strong trend they are often trend followers",
+            "Throughout every trend, because the public is wrong most of the time",
+            "Mainly at tops and bottoms, not in strong trends",
             "Never",
             "Only in sideways markets"
           ],
@@ -964,8 +1542,8 @@
         {
           "q": "A trader in a drawdown keeps changing indicator settings after every few losses. How does Lim characterize this?",
           "options": [
-            "A novice response to a market-methodology mismatch; professionals tighten money management instead",
-            "Good adaptation",
+            "As a novice response; professionals tighten money management instead",
+            "As sound practice, because settings must always follow the most recent market behavior",
             "Required by most systems",
             "The fastest route to profits"
           ],
@@ -975,10 +1553,10 @@
         {
           "q": "Which advantage do Edwards and Magee attribute to following fixed rules?",
           "options": [
-            "Every trade becomes profitable",
+            "Every trade that follows the rules becomes profitable in the end",
             "You can ignore the trend",
             "You no longer need stops",
-            "No single commitment can wipe out your capital, and decisions can be made calmly"
+            "No single commitment can wipe out your capital"
           ],
           "answer": 3,
           "explain": "Rules with defined loss limits prevent ruinous positions and remove the agonizing over every rumor, though they do not make every trade a winner."
@@ -988,8 +1566,8 @@
           "options": [
             "Having traded for one month",
             "Never having let a loss run or a significant profit slip away",
-            "Owning a fast computer",
-            "Having a 50% win rate"
+            "Checking the price of every position once an hour",
+            "Having had a win rate above 50% in each of the past two years"
           ],
           "answer": 1,
           "explain": "If your record shows a loss allowed to run or a big profit given back, you are not yet 'proven' and should use stops."
@@ -1003,6 +1581,204 @@
           "tolerance": 0.05,
           "unit": "%",
           "explain": "Loss rate = 0.65. 0.65⁸ ≈ 0.0319, or about 3.2%. Over 200 trades, a streak like this is very likely to happen at some point. Knowing that in advance helps you avoid abandoning a valid system in the middle of a normal drawdown."
+        }
+      ]
+    },
+    {
+      "id": "risk-crowd-psychology-trend-cycle",
+      "title": "The crowd's mind: how biases build trends, ranges and reversals",
+      "minutes": 11,
+      "source": "Lim, ch. 25 (Investor Psychology)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The last lesson looked at the biases inside you. The same biases are in everyone else at the same time, and together they draw the chart. If you know what other people probably feel at a certain point of a trend, you also know what *you* are likely to feel there, and you can prepare for it."
+        },
+        {
+          "type": "h",
+          "text": "Why trends keep going"
+        },
+        {
+          "type": "p",
+          "text": "Lim walks along an uptrend and names the bias at work at each step:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Stage of the trend",
+            "What people feel",
+            "Bias"
+          ],
+          "rows": [
+            [
+              "Breakout, then a pullback",
+              "\"Better take the small profit\"",
+              "Preference for certainty: gains are cashed early, so price falls back to the breakout level"
+            ],
+            [
+              "Return to the breakout level",
+              "\"I missed it, now I get a second chance\"",
+              "Regret: buyers who missed the move step in, and old resistance becomes support"
+            ],
+            [
+              "Second and third pullback",
+              "\"Trendlines always hold\"",
+              "Rule-of-thumb thinking: many buy there, so it does hold, until it does not"
+            ],
+            [
+              "Looking back at the rise",
+              "\"It was obvious, I knew it\"",
+              "Hindsight: the next signal seems easier than it is"
+            ],
+            [
+              "A deeper dip",
+              "\"I will buy more to prove I was right\"",
+              "Sunk cost and defence of the ego"
+            ],
+            [
+              "Late in the trend",
+              "\"I am good at this\"",
+              "Overconfidence: skill gets the credit for a rising market"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Every row adds buyers, so the trend feeds itself. Price goes up, the rise attracts buyers, and price goes up again. Engineers call this a **positive feedback loop**. Such loops are powerful and unstable: they do not end gently."
+        },
+        {
+          "type": "h",
+          "text": "Inside a range"
+        },
+        {
+          "type": "p",
+          "text": "In a sideways market traders buy near the bottom and sell near the top, which keeps price inside. Meanwhile stop orders collect just outside both edges, together with the orders of breakout traders. The longer the range lasts, the more orders wait there. When price finally reaches them, they all fire in the same direction. That is one reason why long ranges can lead to large moves. It is also why **false breakouts** exist: strong players may push price into the waiting orders and trade against them."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-rectangle",
+          "caption": "Imagine the resting orders: limit orders inside the edges, stop orders just outside. Now read the breakout as those stops being triggered one after the other."
+        },
+        {
+          "type": "h",
+          "text": "At the top and the bottom"
+        },
+        {
+          "type": "p",
+          "text": "Near a top people copy each other. Borrowing grows, volume jumps and the reason for buying is that others are buying. The peak of optimism is the moment when the last buyer has bought. Near a bottom fear does the same in reverse, and selling at any price ends in a selling climax."
+        },
+        {
+          "type": "p",
+          "text": "The first weeks *after* the turn are the most uncomfortable. The new facts contradict what everyone believes. Psychologists call that tension **cognitive dissonance**, and people reduce it in predictable ways:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "they ignore the evidence, or call it \"just a correction\";",
+            "they read only opinions that agree with them;",
+            "they add to the losing position;",
+            "they blame somebody else: the central bank, short sellers, the news."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So the first rally after a top is often bought with confidence, and the first rise after a bottom is met with disbelief."
+        },
+        {
+          "type": "h",
+          "text": "A checklist against your own mind"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Before the trade,** write down what would prove you wrong.",
+            "**On a pullback,** ask: would I open this position today if I had none? If not, why do I hold it?",
+            "**After three wins in a row,** keep the size the same. The market may deserve the credit.",
+            "**When you feel certain,** look for the best argument on the other side and write it in one sentence.",
+            "**When you feel regret,** wait for the next setup. A chase is a trade without a plan."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "These stories are easy to tell *after* the event. Lim explains what a pattern might mean, not how often it works. If any behaviour can be explained by some bias, the explanation predicts nothing. Use psychology to guard against your own mistakes, and tested rules to choose trades."
+        }
+      ],
+      "takeaways": [
+        "The same biases act on many traders at once and help to create trends, ranges and turns.",
+        "Regret and early profit-taking help explain why breakouts are retested and why resistance turns into support.",
+        "Orders pile up outside long ranges, which feeds both real and false breakouts.",
+        "After a turn, most people explain the evidence away. Watch for that reaction in yourself.",
+        "Psychology explains well after the fact and predicts poorly, so combine it with tested rules."
+      ],
+      "quiz": [
+        {
+          "q": "Price breaks out, returns to the breakout level and rises again. Which feeling does Lim see behind the new buying there?",
+          "options": [
+            "Anger about an earlier loss in the same stock",
+            "Fear that the breakout was false and will fail",
+            "Regret at having missed the first move",
+            "Boredom with the range"
+          ],
+          "answer": 2,
+          "explain": "Those who missed the breakout see a second chance at the same price. Their orders help to turn the old resistance into support."
+        },
+        {
+          "q": "Why can a long sideways range lead to a strong breakout?",
+          "options": [
+            "Many stop and entry orders have gathered just outside it",
+            "The exchange raises the price limits",
+            "Volume must return to its average, and this pushes the price out",
+            "Traders forget the old prices"
+          ],
+          "answer": 0,
+          "explain": "The longer the range, the more orders wait beyond the edges. Once triggered, they all push in one direction."
+        },
+        {
+          "q": "A market has fallen 15% from its peak. A trader reads only bullish newsletters and calls the fall \"healthy\". What is happening?",
+          "options": [
+            "He follows a tested system",
+            "He reduces the discomfort of facing evidence against his view",
+            "He is hedging his position",
+            "He uses contrary opinion, because most other people are now bearish"
+          ],
+          "answer": 1,
+          "explain": "This is cognitive dissonance at work: selecting pleasant information and explaining the rest away. The cure is a condition written down in advance that would prove him wrong."
+        },
+        {
+          "q": "What is the main limit of psychological explanations of chart patterns?",
+          "options": [
+            "They apply to beginners, while professionals trade without any emotion",
+            "They describe rising markets but cannot be applied to falls",
+            "They need intraday data, which most traders cannot get",
+            "They fit almost any outcome afterwards, so they predict little"
+          ],
+          "answer": 3,
+          "explain": "A story can be found for every move once it is known. Only rules defined in advance can be tested."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "pullback-ma",
+          "q": "This market broke higher and has now pulled back towards its rising average. According to Lim, which group is likely to buy here?",
+          "options": [
+            "Traders who are taking an early profit",
+            "Short sellers who are opening new positions at a better price",
+            "Nobody, because the trend is over",
+            "Traders who missed the first move and regret it"
+          ],
+          "answer": 3,
+          "explain": "Regret brings late buyers in on the first pullback. It is a tendency, not a promise: if price falls well below the average, the idea is wrong. The chart is generated."
+        },
+        {
+          "type": "calc",
+          "q": "A trader has bought three times as a stock fell, 100 shares each at $60, $50 and $40, \"to lower the average\". The price is now $36. What is the total loss in dollars?",
+          "answer": 4200,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "Average cost = (60 + 50 + 40) ÷ 3 = $50. Loss = (50 − 36) × 300 = $4,200. With only the first 100 shares and a stop at $54 the loss would have been $600. That is the price of defending a decision."
         }
       ]
     }

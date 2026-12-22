@@ -4,7 +4,7 @@
   "title": "Chart Patterns",
   "level": "Intermediate",
   "icon": "pattern",
-  "summary": "Read the classic price formations the way Edwards & Magee described them and Bulkowski measured them: breakouts, confirmation, measured-move targets, throwbacks, failures and which patterns actually performed best.",
+  "summary": "Read the classic price formations the way Edwards & Magee described them and Bulkowski measured them: breakouts, confirmation, measured-move targets, throwbacks, failures, news-driven patterns, and which patterns actually performed best.",
   "sources": [
     {
       "book": "Encyclopedia of Chart Patterns, 2nd ed.",
@@ -71,7 +71,7 @@
         },
         {
           "type": "p",
-          "text": "Bulkowski's key reliability number is the **break-even failure rate**: the share of patterns whose price moves less than 5% beyond the breakout before reversing, a move too small to cover trading costs. He considers failure rates below about 20% acceptable. When a pattern fails and price reverses through the other side, it is **busted**, and busted patterns often produce a strong move in the new direction. Edwards & Magee distinguish a **premature breakout** (price slips back inside, then breaks out the same way) from a **false move** (price returns inside and leaves the opposite way); neither can be identified when it first happens."
+          "text": "Bulkowski's key reliability number is the **break-even failure rate**: the share of patterns whose price moves less than 5% beyond the breakout before reversing, a move too small to cover trading costs. He considers failure rates below about 20% acceptable. When a pattern fails and price reverses through the other side, it is **busted**, and busted patterns often produce a strong move in the new direction. Edwards & Magee distinguish a **premature breakout** (price slips back inside, then breaks out the same way) from a **false move** (price returns inside and leaves the opposite way); neither can be identified when it first happens. Bulkowski's second edition stops trying to separate them: every close outside the boundary counts as the breakout, premature or not."
         },
         {
           "type": "callout",
@@ -128,10 +128,10 @@
         {
           "q": "Why does Bulkowski warn against expecting his average rise figures in your own trades?",
           "options": [
-            "They assume perfect entries at the breakout and exits at the ultimate high",
-            "The data only cover bear markets",
-            "They exclude commissions but include dividends",
-            "They come from futures, not stocks"
+            "They assume perfect entries and exits at the ultimate high",
+            "They cover only stocks that fell during a bear market",
+            "They exclude commissions but include dividends paid",
+            "They come from commodity futures rather than stocks"
           ],
           "answer": 0,
           "explain": "The averages are perfect trades: exact breakout entry and sale at the highest high before a 20% drop. Use them to rank patterns, not to forecast profits."
@@ -139,10 +139,10 @@
         {
           "q": "According to Edwards & Magee, what limits the decline after a head-and-shoulders top that formed after only a small advance?",
           "options": [
-            "Nothing; the measure rule always applies",
-            "The neckline slope",
-            "The volume on the right shoulder",
-            "The decline will probably be no bigger than the small advance that preceded it"
+            "Nothing; the measure rule always applies in full",
+            "The slope of the neckline at the breakout",
+            "The volume traded on the right shoulder",
+            "The small advance; the fall is unlikely to exceed it"
           ],
           "answer": 3,
           "explain": "A reversal pattern must have something to reverse. The smaller of the prior advance and the measure-rule distance is the realistic minimum."
@@ -266,7 +266,7 @@
         },
         {
           "type": "p",
-          "text": "Turn the pattern upside down and you get a bottom reversal (Bassetti's edition nicknames it the 'Kilroy bottom'). The price structure is the mirror image, but the **volume rule is different**. Edwards & Magee insist that volume must expand on the rally from the head, more on the rally from the right shoulder, and conspicuously on the neckline breakout: 'it takes buying to put stocks up, but they can fall of their own weight.' A low-volume breakout from a bottom may be premature or false. Bottoms also tend to be longer and flatter than tops."
+          "text": "Turn the pattern upside down and you get a bottom reversal (Bassetti's edition nicknames it the 'Kilroy bottom'). The price structure is the mirror image, but the **volume rule is different**. Edwards & Magee insist that volume must expand on the rally from the head, more on the rally from the right shoulder, and conspicuously on the neckline breakout. Their reasoning: prices need buyers in order to rise, but they can sink without any special effort by sellers. A low-volume breakout from a bottom may be premature or false. Bottoms also tend to be longer and flatter than tops."
         },
         {
           "type": "h",
@@ -276,7 +276,7 @@
           "type": "list",
           "items": [
             "Wait for a close below the neckline (or below the right-shoulder low if the neckline slopes down).",
-            "For a short sale, place the stop just above the neckline or above the lower of the two troughs, whichever is higher.",
+            "For a short sale, compare two levels, the neckline and the lower of the two troughs, and put the stop slightly above the higher one.",
             "Use a pullback to add or enter, but only after price starts falling again.",
             "Patterns that were **tall and narrow**, had a horizontal neckline, a higher left shoulder, or the most volume on the head performed better."
           ]
@@ -314,10 +314,10 @@
         {
           "q": "What is the key difference between confirming an H&S top and an H&S bottom?",
           "options": [
-            "Bottoms need a clear volume increase on the breakout; tops do not",
-            "Bottoms need a 10% neckline break",
-            "Tops must have a horizontal neckline",
-            "Bottoms never throw back"
+            "Bottoms need a clear rise in volume; tops do not",
+            "Bottoms need a 10% break of the neckline; tops need 3%",
+            "Tops must have a level neckline; bottoms need not",
+            "Tops often pull back; bottoms never throw back"
           ],
           "answer": 0,
           "explain": "Edwards & Magee trust a downside break even on light volume, but a bottom breakout must come with heavy volume, because it takes buying to lift prices."
@@ -336,10 +336,10 @@
         {
           "q": "Where does Bulkowski suggest placing the stop for a short sale on an H&S top?",
           "options": [
-            "Just above the head",
-            "Just below the neckline",
-            "Just above the neckline or the lower trough, whichever is higher",
-            "At the measure-rule target"
+            "Just above the high of the head, however far away it is",
+            "Just below the neckline, on the profitable side",
+            "Just above the neckline or lower trough, whichever is higher",
+            "At the price given by the measure rule"
           ],
           "answer": 2,
           "explain": "A nearby resistance point, the neckline or the lower trough, limits risk without the very wide stop a head-based stop would need."
@@ -367,6 +367,195 @@
           ],
           "answer": 1,
           "explain": "Three valleys with the middle one lowest, after a downtrend, form an inverse head-and-shoulders (head-and-shoulders bottom). The breakout is a high-volume close above the neckline."
+        }
+      ]
+    },
+    {
+      "id": "cp-complex-head-shoulders",
+      "title": "Complex and continuation head-and-shoulders",
+      "minutes": 9,
+      "source": "Edwards & Magee, Technical Analysis of Stock Trends, ch. 7 (Complex or Multiple Head-and-Shoulders) and ch. 11 (Head-and-Shoulders Consolidations); Bulkowski, Encyclopedia of Chart Patterns, ch. 25 and 27",
+      "body": [
+        {
+          "type": "p",
+          "text": "The textbook head-and-shoulders has three peaks. Real charts often add a second pair of shoulders, or two heads side by side. And sometimes the same outline appears in the middle of a trend and turns nothing at all. This lesson covers both cases."
+        },
+        {
+          "type": "h",
+          "text": "Complex patterns: extra shoulders or heads"
+        },
+        {
+          "type": "p",
+          "text": "Edwards & Magee call these **complex** or **multiple** head-and-shoulders. Three features help you recognise them:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Symmetry.** Two left shoulders tend to be matched by two right shoulders of similar size and spacing. Bulkowski finds the balance more pronounced than in the plain version.",
+            "**A nearly level neckline.** In Bulkowski's sample of complex bottoms, 74% had a near-horizontal neckline.",
+            "**A gentle outline.** The head does not stand far above (or below) the shoulders, so the whole thing can look like a rounding turn."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A practical way to find one: locate an ordinary head-and-shoulders first, then widen the view and check for another pair of shoulders. Extra shoulders are more common than extra heads, and having both is rare."
+        },
+        {
+          "type": "p",
+          "text": "How strong are they? Edwards & Magee thought traders overrated them. They found complex patterns as reliable as the plain kind, but said the first move away often starts slowly and seldom runs far past the minimum target. Bulkowski's figures are kinder:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "US stocks 1991-2004 (Bulkowski)",
+            "Complex top, bull",
+            "Complex top, bear",
+            "Complex bottom, bull",
+            "Complex bottom, bear"
+          ],
+          "rows": [
+            [
+              "Rank",
+              "3 of 21",
+              "8 of 21",
+              "9 of 23",
+              "4 of 19"
+            ],
+            [
+              "Break-even failure",
+              "4%",
+              "1%",
+              "4%",
+              "3%"
+            ],
+            [
+              "Average move",
+              "-23%",
+              "-27%",
+              "+39%",
+              "+31%"
+            ],
+            [
+              "Pullback / throwback",
+              "67%",
+              "60%",
+              "63%",
+              "66%"
+            ],
+            [
+              "Met full target",
+              "53%",
+              "45%",
+              "74%",
+              "49%"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Trading the inner pattern"
+        },
+        {
+          "type": "p",
+          "text": "A complex pattern usually contains a simple one. Bulkowski's tip is to act on the **inner** head-and-shoulders when it confirms, because its neckline breaks earlier and at a better price. For complex tops he also tests a more modest measure:"
+        },
+        {
+          "type": "formula",
+          "text": "Conservative target for a top = higher trough low - (head high - higher trough low)",
+          "note": "Use the higher of the two troughs beside the head. In his complex tops this was reached 62% of the time in bull markets and 51% in the bear market, a little better than the full rule."
+        },
+        {
+          "type": "h",
+          "text": "When the shape continues the trend"
+        },
+        {
+          "type": "p",
+          "text": "Edwards & Magee also describe head-and-shoulders **consolidations**. The clue is that the shape is upside down compared with the trend it sits in. During an advance, the pause looks like a head-and-shoulders *bottom*. During a decline, it looks like a *top*. A top-shaped pattern needs an advance to reverse; if price is already falling when the shape appears, there is nothing left to turn, only a rest before more decline."
+        },
+        {
+          "type": "p",
+          "text": "Volume behaves differently as well. In a reversal, activity is usually heavy on the left shoulder or head. In a consolidation it **shrinks** through the left shoulder, the head and the right shoulder, then picks up on the breakout. Until the right shoulder forms, though, there can be real doubt about what is going on."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Read the trend before the shape. Ask what the pattern would be reversing. If the answer is 'nothing', treat it as a pause in the existing trend."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-inverse-head-shoulders",
+          "caption": "This one follows a decline, so it is a reversal. Now imagine the same outline halfway up a long advance, with volume fading from left to right: that would be a consolidation."
+        }
+      ],
+      "takeaways": [
+        "Complex head-and-shoulders patterns have extra shoulders, or more rarely extra heads, arranged with strong symmetry.",
+        "Bulkowski ranked complex tops 3rd of 21 bearish patterns in bull markets, but only about half met the full target.",
+        "The inner, simple head-and-shoulders often confirms first and gives the earlier signal.",
+        "A head-and-shoulders bottom shape inside an advance, or a top shape inside a decline, usually continues the trend.",
+        "In a consolidation version, volume fades across all three swings."
+      ],
+      "quiz": [
+        {
+          "q": "What is the most common form of complex head-and-shoulders?",
+          "options": [
+            "Two heads with no shoulders",
+            "One head with several shoulders on each side",
+            "Three heads and two shoulders",
+            "A head that is lower than both shoulders on a top"
+          ],
+          "answer": 1,
+          "explain": "Extra shoulders around a single head are the usual form. Dual heads are rarer, and extra heads plus extra shoulders together are rarer still."
+        },
+        {
+          "q": "In the middle of a long advance you see a head-and-shoulders bottom shape with volume fading from left to right. What would Edwards & Magee expect?",
+          "options": [
+            "A collapse through the neckline",
+            "A sideways year",
+            "The advance to continue",
+            "A gap down"
+          ],
+          "answer": 2,
+          "explain": "A bottom shape inside an uptrend is upside down for a reversal. With shrinking volume it is a head-and-shoulders consolidation, and the prior trend usually resumes."
+        },
+        {
+          "q": "Why does Bulkowski suggest watching the inner head-and-shoulders of a complex pattern?",
+          "options": [
+            "It confirms sooner, at a better price",
+            "It reaches its target every time",
+            "It is never followed by a pullback",
+            "It needs no close beyond the neckline"
+          ],
+          "answer": 0,
+          "explain": "The inner pattern's neckline is usually crossed first, so it gives an earlier entry or exit. It does not make the outcome certain."
+        },
+        {
+          "q": "How did Edwards & Magee judge the power of complex head-and-shoulders patterns?",
+          "options": [
+            "Far stronger than the plain form, with bigger moves",
+            "Too unreliable to be worth trading at all",
+            "Reliable at tops, but useless at bottoms",
+            "As reliable as the plain form, but overrated in strength"
+          ],
+          "answer": 3,
+          "explain": "They saw similar reliability, but noted that the first move is often leisurely and seldom goes far beyond the minimum target."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A complex head-and-shoulders bottom has its head low at $22. The neckline directly above the head is at $27. Price closes through the neckline at $26.50. What is the measure-rule target?",
+          "answer": 31.5,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Height = 27 - 22 = $5. Add it to the breakout price: 26.50 + 5 = $31.50. About 74% of complex bottoms in Bulkowski's bull-market sample reached this kind of target."
+        },
+        {
+          "type": "calc",
+          "q": "A complex top has a head high of $64. The troughs on either side of the head are at $54 and $56. Using the conservative rule (height measured to the higher trough, then subtracted from it), what is the target?",
+          "answer": 48,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "The higher trough is $56. Height = 64 - 56 = $8. Target = 56 - 8 = $48."
         }
       ]
     },
@@ -403,7 +592,7 @@
         },
         {
           "type": "p",
-          "text": "His identification guidelines for Adam & Adam bottoms are typical of all four: a downtrend into the pattern; a rise between the bottoms of at least 10% (taller patterns performed better); bottom-to-bottom price variation small, with the best results between 2% and 5%; bottoms ideally 3-6 weeks apart, with performance deteriorating beyond about 8 weeks; and a close above the **confirmation line** (the highest high between the bottoms) without first falling below the right bottom."
+          "text": "His identification guidelines for Adam & Adam bottoms are typical of all four: a downtrend into the pattern; a rise between the bottoms of at least 10%; bottom-to-bottom price variation small, with the best results between 2% and 5%; bottoms ideally 3-6 weeks apart, with performance deteriorating beyond about 8 weeks; and a close above the **confirmation line** (the highest high between the bottoms) without first falling below the right bottom."
         },
         {
           "type": "table",
@@ -484,7 +673,7 @@
         },
         {
           "type": "p",
-          "text": "Patterns to notice: Eve & Eve bottoms had the biggest average rise (40%) and Eve & Eve tops ranked second of 21 bearish patterns in bull markets. In the 2000-2002 bear market the ranking shuffled: Adam & Eve bottoms ranked 3rd of 19 there. Across all eight, throwbacks and pullbacks hurt performance and taller patterns did better."
+          "text": "Patterns to notice: Eve & Eve bottoms had the biggest average rise (40%) and Eve & Eve tops ranked second of 21 bearish patterns in bull markets. In the 2000-2002 bear market the ranking shuffled: Adam & Eve bottoms ranked 3rd of 19 there. In bull markets, throwbacks and pullbacks went with weaker results in all eight. **Narrow** patterns beat wide ones in seven of the eight (Adam & Adam bottoms showed no difference). Taller patterns did better in six; the exceptions were Eve & Adam and Eve & Eve bottoms, where the short ones rose further."
         },
         {
           "type": "h",
@@ -586,6 +775,375 @@
           ],
           "answer": 0,
           "explain": "Two peaks at the same level, weeks apart, with a meaningful dip between and a close below the valley low form a confirmed double top."
+        }
+      ]
+    },
+    {
+      "id": "cp-triple-tops-bottoms",
+      "title": "Triple tops and bottoms, and three-step turns",
+      "minutes": 10,
+      "source": "Edwards & Magee, ch. 9 (Triple Tops and Bottoms); Bulkowski, Encyclopedia of Chart Patterns, ch. 45, 46, 50 and 51",
+      "body": [
+        {
+          "type": "p",
+          "text": "If price fails at the same level three times, instead of twice, you have a possible triple top. It is easy to draw and rare to see completed. Bulkowski says of triple tops and bottoms alike that most three-bump shapes never confirm: price simply carries on in the direction it was already going."
+        },
+        {
+          "type": "h",
+          "text": "Triple tops and bottoms"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Three separate turns** at about the same price, each a distinct peak or valley and not three wiggles in one congestion area.",
+            "**No standout in the middle.** If the centre peak is clearly highest, it is a head-and-shoulders. If each peak is higher than the last, suspect a broadening pattern. A slightly *lower* centre peak is fine: a quarter of Bulkowski's triple tops had one.",
+            "**Fading volume.** Edwards & Magee look for less volume on the second top than the first, and less again on the third. Bottoms are similar, but the breakout must come with a clear pick-up in volume.",
+            "**Confirmation.** For a top, a close below the *lowest* valley between the peaks. For a bottom, a close above the *highest* peak between the lows. Bulkowski found bottoms took about a month on average to get there."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Edwards & Magee also expect the peaks to be widely spaced with fairly deep, rounded dips between them. Because they take so long to form, many are easier to see on a weekly chart."
+        },
+        {
+          "type": "h",
+          "text": "Three falling peaks and three rising valleys"
+        },
+        {
+          "type": "p",
+          "text": "Bulkowski adds two close relatives, which he credits to Robert and Jens Fischer. In **three falling peaks**, each peak is lower than the one before and the first is the top of an uptrend. In **three rising valleys**, each low is higher than the last. The three turns should look alike in size. Confirmation works the same way: a close below the lowest low of the pattern, or above its highest high. These shapes are simply the first steps of a new trend, made into a rule."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bull market, US stocks (Bulkowski)",
+            "Rank",
+            "Failure",
+            "Avg move",
+            "Pullback / throwback",
+            "Met target"
+          ],
+          "rows": [
+            [
+              "Triple top",
+              "7 of 21",
+              "10%",
+              "-19%",
+              "61%",
+              "40%"
+            ],
+            [
+              "Triple bottom",
+              "7 of 23",
+              "4%",
+              "+37%",
+              "64%",
+              "64%"
+            ],
+            [
+              "Three falling peaks",
+              "8 of 21",
+              "12%",
+              "-17%",
+              "59%",
+              "33%"
+            ],
+            [
+              "Three rising valleys",
+              "4 of 23",
+              "5%",
+              "+41%",
+              "60%",
+              "58%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In the 2000-2002 bear market the bearish pair did better: triple tops fell 24% on average with 5% failures, and three falling peaks fell 24% with 4% failures. Notice the weak target column. By the time three falling peaks confirm, a good part of the fall has already happened. Measured from the first peak, the average decline was 34% in bull markets and 44% in the bear market."
+        },
+        {
+          "type": "h",
+          "text": "Measuring and trading"
+        },
+        {
+          "type": "formula",
+          "text": "Target = breakout price ± (highest high - lowest low)",
+          "note": "For a triple bottom, add the height to the highest peak between the lows. For a triple top, subtract it from the lowest valley."
+        },
+        {
+          "type": "p",
+          "text": "Waiting for the lowest valley can be slow. If the line joining the two valleys of a triple top slopes up, Bulkowski accepts a close below **that line** as an earlier signal. For triple bottoms the mirror image applies: a close above a down-sloping line across the two peaks."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "A third test of a level is not weaker or stronger by itself. Until price closes beyond the confirmation level, three equal highs are only a trading range."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-triple-top",
+          "caption": "Mark the lowest valley between the three peaks. That is the confirmation level, not the last valley you happen to see."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-triple-bottom",
+          "caption": "Compare volume at the three lows with volume on the breakout above the peaks."
+        }
+      ],
+      "takeaways": [
+        "A triple top or bottom needs three distinct turns at about the same price and a close beyond the far side of the pattern.",
+        "Most three-peak and three-valley shapes never confirm; price carries on in its old direction.",
+        "Triple bottoms and three rising valleys performed well in bull markets; triple tops met their full target only 40% of the time.",
+        "Three falling peaks and three rising valleys are early stair-steps of a new trend, confirmed at the pattern's extreme.",
+        "A sloping line across the two inner turns can give an earlier signal."
+      ],
+      "quiz": [
+        {
+          "q": "When is a triple top confirmed in Bulkowski's method?",
+          "options": [
+            "When the third peak fails to pass the second peak",
+            "When volume drops on the third peak",
+            "When price closes below the lowest valley",
+            "When price falls 5% from the third peak"
+          ],
+          "answer": 2,
+          "explain": "The confirmation level is the lowest low between the peaks. Without a close below it, price is more likely to keep rising."
+        },
+        {
+          "q": "Three peaks form, and the middle one is well above the other two. What are you probably looking at?",
+          "options": [
+            "A head-and-shoulders top",
+            "A confirmed triple top",
+            "Three falling peaks",
+            "A rounding bottom"
+          ],
+          "answer": 0,
+          "explain": "A triple top needs three peaks at about the same height. A clearly higher centre peak makes a head-and-shoulders."
+        },
+        {
+          "q": "Why does the measure rule work only about a third of the time for three falling peaks?",
+          "options": [
+            "Volume is usually too low to push price that far",
+            "Gaps in the pattern distort its height",
+            "The pattern appears only in thinly traded stocks",
+            "Much of the decline is already over at confirmation"
+          ],
+          "answer": 3,
+          "explain": "The pattern is tall and confirms at its lowest low. The average decline was 17% from that point in bull markets, but 34% from the first peak."
+        },
+        {
+          "q": "Which of these bull-market results is Bulkowski's?",
+          "options": [
+            "Triple tops hit their target 90% of the time",
+            "Three rising valleys ranked 4th of 23 bullish patterns",
+            "Triple bottoms had a 25% failure rate",
+            "Three falling peaks ranked first"
+          ],
+          "answer": 1,
+          "explain": "Three rising valleys averaged a 41% rise with a 5% failure rate, ranking 4th of 23 in bull markets."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A triple top has peaks at $50.00, $49.60 and $50.20. The two valleys between them are at $45.20 and $44.80. Price closes below the pattern. What is the full measure-rule target?",
+          "answer": 39.4,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Height = highest high - lowest low = 50.20 - 44.80 = $5.40. Subtract it from the lowest valley: 44.80 - 5.40 = $39.40. Only about 40% of triple tops in Bulkowski's bull-market data got that far."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "triple-bottom",
+          "q": "After a decline, price has turned up three times from nearly the same level and has now closed above the peaks in between. Which pattern has confirmed?",
+          "options": [
+            "Descending triangle",
+            "Triple bottom",
+            "Three falling peaks",
+            "Bear flag"
+          ],
+          "answer": 1,
+          "explain": "Three separate lows at about the same price plus a close above the highest peak between them make a confirmed triple bottom."
+        }
+      ]
+    },
+    {
+      "id": "cp-rounding-scallops",
+      "title": "Rounding turns, dormant bottoms and scallops",
+      "minutes": 10,
+      "source": "Edwards & Magee, ch. 7 (Rounding Tops and Bottoms, Dormant Bottom) and ch. 11 (Scallops); Bulkowski, Encyclopedia of Chart Patterns, ch. 39-44",
+      "body": [
+        {
+          "type": "p",
+          "text": "Not every trend ends with a fight. Sometimes control passes from sellers to buyers so gradually that price draws a smooth bowl. Edwards & Magee call these **rounding bottoms** or **saucers**, and rate them among the most trustworthy signals on a chart, although the pay-off is slow."
+        },
+        {
+          "type": "h",
+          "text": "The rounding bottom"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Price** falls, flattens, drifts sideways, then curves up. The turn takes months, and is easier to see on a weekly chart.",
+            "**Volume**, in Edwards & Magee's description, draws a bowl of its own: it dries up as price flattens and grows again on the rising side.",
+            "**A false start** is common. For a day or two price and volume jump out of the bowl, then sink back and continue the slow curve.",
+            "**No measuring rule** in Edwards & Magee: the size of the move depends on the earlier trend, not on the bowl."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "They saw saucers most often in low-priced stocks. An extreme version is the **dormant bottom**, in a stock with so few shares trading that whole days pass without a sale. Then, for no visible reason, a sudden burst of trades lifts the price. That burst can be premature, but it marks a stock to watch."
+        },
+        {
+          "type": "p",
+          "text": "Bulkowski's sample adds two surprises. Slightly more than half of his rounding bottoms formed inside a rising trend, so they were **continuations** and not major lows, and those did better than the reversals. And volume was dome-shaped slightly more often (54%) than bowl-shaped (46%). His breakout is a close above the right lip of the bowl, and he does offer a target:"
+        },
+        {
+          "type": "formula",
+          "text": "Target = right lip + (right lip - lowest low)",
+          "note": "Met 57% of the time in bull markets and 53% in the bear market. The average rise was 43% in bull markets, ranking 5th of 23, with a 5% failure rate."
+        },
+        {
+          "type": "h",
+          "text": "The rounding top"
+        },
+        {
+          "type": "p",
+          "text": "Edwards & Magee considered domes rare, and found mainly in high-priced, high-grade stocks favoured by wealthy investors. Bulkowski collected 776 of them and found they are not reliably bearish: **53% broke out upward**. In bull markets, the upward breakouts gained 37% on average and the downward ones lost 19%. The two ends of the dome should be at nearly the same price. A close above the highest high is an upward breakout; a close below the right end is a downward one."
+        },
+        {
+          "type": "h",
+          "text": "Scallops: a string of saucers"
+        },
+        {
+          "type": "p",
+          "text": "Sometimes a rising stock moves in one bowl after another, each ending a little higher than it began. Edwards & Magee call these **scallops**. They noticed a habit in buyers: the public gets excited when price makes a new high at the right edge, just before the next dull dip, and loses interest at the bottom of the bowl, which is the better place to buy."
+        },
+        {
+          "type": "p",
+          "text": "Bulkowski sorts scallops by the letter they resemble. An **ascending** scallop is a J, with the right end higher. A **descending** one is a reversed J. Turn each upside down and you get the **inverted** forms."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bull market, upward breakouts (Bulkowski)",
+            "Rank of 23",
+            "Failure",
+            "Avg rise",
+            "Met target"
+          ],
+          "rows": [
+            [
+              "Ascending scallop",
+              "16",
+              "10%",
+              "+31%",
+              "58%"
+            ],
+            [
+              "Ascending, inverted",
+              "3",
+              "4%",
+              "+43%",
+              "61%"
+            ],
+            [
+              "Descending scallop",
+              "22",
+              "22%",
+              "+22%",
+              "35%"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Watch the series, not just one scallop. Bulkowski found ascending scallops tend to get narrower and shorter as the trend ages, and one whose two ends are level often comes near its end."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-rounding-bottom",
+          "caption": "Trace the bowl through the lows, mark the right lip, and look at how volume changes from the left side to the right."
+        }
+      ],
+      "takeaways": [
+        "A rounding bottom is a slow, saucer-shaped turn; its signal is dependable but the move after it is slow to start.",
+        "Early one- or two-day bursts often fall back into the bowl.",
+        "In Bulkowski's data just over half of rounding bottoms continued an uptrend; the average bull-market rise was 43%.",
+        "Rounding tops broke out upward 53% of the time, so a dome alone is not a sell signal.",
+        "Scallops that shrink, or end level, hint that a trend is ageing."
+      ],
+      "quiz": [
+        {
+          "q": "A stock curves slowly along a low, jumps 12% in two days on heavy volume, then drifts back. How would Edwards & Magee read this?",
+          "options": [
+            "The bottom has failed and new lows will follow",
+            "It has turned into a flag, so measure the pole",
+            "A breakaway gap must come within days",
+            "A common false start; the slow curve can continue"
+          ],
+          "answer": 3,
+          "explain": "Premature bursts are typical of rounding and dormant bottoms. Price often settles back before the lasting advance begins."
+        },
+        {
+          "q": "What share of Bulkowski's rounding tops broke out upward?",
+          "options": [
+            "53%",
+            "5%",
+            "21%",
+            "90%"
+          ],
+          "answer": 0,
+          "explain": "Slightly more than half went up, which is why he waits for a close beyond the pattern before taking a side."
+        },
+        {
+          "q": "What is a dormant bottom?",
+          "options": [
+            "A bottom that forms overnight, between two sessions",
+            "A double bottom whose two lows are exactly equal",
+            "A flat, barely traded low in a stock with few shares",
+            "A bottom made on the heaviest volume of the year"
+          ],
+          "answer": 2,
+          "explain": "In a thinly held stock, sales can stop almost completely at the low. The sudden return of activity is the first clue that something has changed."
+        },
+        {
+          "q": "Why do Edwards & Magee say the public tends to buy scallops badly?",
+          "options": [
+            "It sells every time price reaches a new high",
+            "It buys at new highs and ignores the dull low",
+            "It waits for a gap that never comes",
+            "It sets stops too close to the bottom of the bowl"
+          ],
+          "answer": 1,
+          "explain": "Activity and headlines cluster at the right-hand peak, just before the next dip. The quieter low of the bowl gets little attention."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A rounding bottom has a lowest low of $28.00 and a right lip at $36.00. Price closes above the lip. What is Bulkowski's target?",
+          "answer": 44,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Height = 36 - 28 = $8. Add it to the right lip: 36 + 8 = $44. About 57% of his bull-market cases reached this target."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "rounding-bottom",
+          "q": "Price declined, flattened out for weeks, then curved upward with volume growing on the right side. Which pattern is this?",
+          "options": [
+            "Rounding bottom",
+            "Pennant",
+            "Rectangle top",
+            "Bump-and-run top"
+          ],
+          "answer": 0,
+          "explain": "A gradual bowl with volume returning on the way up is a rounding bottom, or saucer."
         }
       ]
     },
@@ -698,7 +1256,17 @@
         {
           "type": "chart",
           "demo": "pattern-triangle",
-          "caption": "Measure the distance from the base to the apex and note where the breakout occurs; Bulkowski's average was about 73% of the way. Compare symmetrical, ascending and descending versions."
+          "caption": "Symmetrical triangle: measure from the base to the apex and note where the breakout occurs. Bulkowski's average was about 73% of the way."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-ascending-triangle",
+          "caption": "Ascending triangle: a flat ceiling and rising lows. Count the touches on the flat line before the close above it."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-descending-triangle",
+          "caption": "Descending triangle: a flat floor and falling highs. Project the height below the breakout, then remember that the upward breakouts did best in Bulkowski's data."
         }
       ],
       "takeaways": [
@@ -745,10 +1313,10 @@
         {
           "q": "What does Bulkowski mean by 'trade busted patterns' for triangles?",
           "options": [
-            "If price breaks out, moves less than about 5%, then reverses out the other side, trade the new direction",
-            "Short every failed upside breakout immediately",
-            "Buy at the apex",
-            "Ignore triangles that fail"
+            "If a breakout stalls within 5% and reverses, trade the new way",
+            "Sell short every upside breakout as soon as it pauses",
+            "Buy at the apex, where the two boundary lines finally meet",
+            "Avoid any stock that has had a failed triangle before"
           ],
           "answer": 0,
           "explain": "A busted breakout often produces a strong move the opposite way, and that is a tradable signal in itself."
@@ -864,7 +1432,7 @@
               "51%"
             ],
             [
-              "High and tight flag",
+              "High and tight flag (half-rise target)",
               "0%",
               "+69%",
               "90%"
@@ -873,12 +1441,22 @@
         },
         {
           "type": "p",
-          "text": "Bulkowski measures flag and pennant moves only to the end of the trend, so they are not ranked against other patterns. Failure rates are tiny, but price targets are met less often than the half-mast idea suggests. The standout is the **high and tight flag**: a stock that roughly doubles in a short time, then pauses for days to a few weeks. It ranked **1st of 23** bullish patterns in both bull and bear markets, with no break-even failures in his sample. Even there, he found the move after the flag was typically about half the move before it, not equal to it."
+          "text": "Bulkowski measures flag and pennant moves only to the end of the trend, so they are not ranked against other patterns. Failure rates are tiny, but price targets are met less often than the half-mast idea suggests. The standout is the **high and tight flag**: a stock that roughly doubles in a short time, then pauses for days to a few weeks. It ranked **1st of 23** bullish patterns in both bull and bear markets, with no break-even failures in his sample. Its 90% hit rate uses a softer target than the flags above it: **half** the prior rise, added to the low of the flag."
         },
         {
           "type": "chart",
           "demo": "pattern-flag",
           "caption": "Measure the pole from its breakaway point to the start of the flag, then project that distance from the breakout. Check that volume dries up inside the flag."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-pennant",
+          "caption": "The pennant is the same pause with converging lines. Compare its boundaries with the flag's parallel ones."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-bear-flag",
+          "caption": "A bear flag drifts up against a falling trend. Edwards & Magee found these are often over in three or four days."
         }
       ],
       "takeaways": [
@@ -892,10 +1470,10 @@
         {
           "q": "What is the main difference between a flag and a pennant?",
           "options": [
-            "Flags only form in downtrends",
-            "Pennants last longer than 3 months",
-            "Flags have parallel boundaries; pennants have converging boundaries",
-            "Flags have rising volume"
+            "Flags form in downtrends; pennants form in uptrends",
+            "Flags last a few days; pennants last for months",
+            "Flags have parallel lines; pennants have converging ones",
+            "Flags have rising volume; pennants have falling volume"
           ],
           "answer": 2,
           "explain": "A flag is a small parallelogram, a pennant a small triangle. Both follow a steep move and both show shrinking volume."
@@ -960,6 +1538,213 @@
       ]
     },
     {
+      "id": "cp-measured-moves",
+      "title": "Measured moves and the high and tight flag",
+      "minutes": 10,
+      "source": "Bulkowski, Encyclopedia of Chart Patterns, ch. 22 (Flags, High and Tight), 32 and 33 (Measured Move Down, Up)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A large trend often moves in two similar steps with a rest between them. Chartists call the whole thing a **measured move**, because the first step is used to estimate the second. It is the big brother of the flag: the pause lasts weeks rather than days and gives back far more ground."
+        },
+        {
+          "type": "h",
+          "text": "Three parts"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**First leg**: a steady move, often inside a channel. A measured move up usually starts from a low, and one down starts from a high.",
+            "**Corrective phase**: price gives back part of the first leg, usually between 40% and 60%. It can take the form of another pattern, such as a falling wedge or a triangle.",
+            "**Second leg**: the trend resumes, often at a similar slope to the first leg."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How equal are the legs?"
+        },
+        {
+          "type": "p",
+          "text": "The theory says the second leg matches the first. Bulkowski measured hundreds and found that it usually falls short."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Averages (Bulkowski, US stocks)",
+            "Up, bull market",
+            "Up, bear market",
+            "Down, bull market",
+            "Down, bear market"
+          ],
+          "rows": [
+            [
+              "First leg",
+              "46% in 87 days",
+              "39% in 30 days",
+              "27% in 61 days",
+              "36% in 45 days"
+            ],
+            [
+              "Retracement",
+              "47%",
+              "50%",
+              "48%",
+              "44%"
+            ],
+            [
+              "Second leg",
+              "32% in 60 days",
+              "35% in 33 days",
+              "25% in 62 days",
+              "36% in 46 days"
+            ],
+            [
+              "Reached the full target",
+              "45%",
+              "56%",
+              "35%",
+              "39%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In bull markets the first upward leg was about half as long again as the second. So a plan that relies on perfect symmetry is disappointed more often than not. His answer is to halve the measurement:"
+        },
+        {
+          "type": "formula",
+          "text": "Upward target = corrective low + ½ × first-leg height",
+          "note": "For a downward move, subtract half the first leg from the corrective high. In bull markets this half-size target was reached 85% of the time for moves up and 83% for moves down. The full first leg was reached only 45% and 35% of the time."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Entry**: draw a line across the highs of the corrective phase and wait for a close above it (reverse this for a decline).",
+            "**Avoid** moves where the correction takes back more than about 80% of the first leg, and curved first legs.",
+            "**Avoid** late repeats. In a chain of measured moves, each new one is closer to the end of the trend.",
+            "**Afterwards**, price returned to the corrective zone in 35-40% of the upward cases, so that zone can act as support."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The high and tight flag"
+        },
+        {
+          "type": "p",
+          "text": "The best-ranked bullish pattern in Bulkowski's book is an extreme relative. The stock must rise at least **90% in under two months**, then pause without giving much back. The pause can be a messy cluster and need not look like a flag. A breakout is a close above the pattern's high or its trendline."
+        },
+        {
+          "type": "formula",
+          "text": "High and tight flag target = lowest low of the flag + ½ × (flag high - start of the rise)",
+          "note": "Reached 90% of the time in bull markets (253 patterns) and 91% in the bear market (54 patterns)."
+        },
+        {
+          "type": "p",
+          "text": "The average rise was 69% in bull markets and 42% in the bear market. Throwbacks mattered a great deal: patterns that returned to the breakout price rose 49% on average, and those that did not rose 100%. Shrinking volume and a short, narrow flag helped."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "An average of 69% hides a wide spread. Bulkowski notes that half of these patterns reached their high within two to three weeks. A stock that has just doubled can also fall very fast, so the distance to a sensible stop is often large."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-measured-move",
+          "caption": "Measure the first leg, then project half of it and all of it from the low of the correction. This drawn example goes nearly the full distance; in Bulkowski's sample fewer than half did in a bull market."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-high-tight-flag",
+          "caption": "The stock roughly doubles in about 30 bars, then drifts just below its high. Work out the target with the half-rise rule and see whether the drawn breakout reaches it."
+        }
+      ],
+      "takeaways": [
+        "A measured move is two similar trend legs separated by a correction of roughly 40-60%.",
+        "Bulkowski found the full first-leg projection was reached only 35-56% of the time.",
+        "Projecting half of the first leg was reached more than 80% of the time.",
+        "High and tight flags follow a 90% rise in under two months and ranked first among bullish patterns.",
+        "Throwbacks cut the average gain of high and tight flags from 100% to 49% in bull markets."
+      ],
+      "quiz": [
+        {
+          "q": "In bull markets, how did the second leg of Bulkowski's measured moves up compare with the first?",
+          "options": [
+            "About twice as large",
+            "Smaller, 32% against 46%",
+            "Exactly equal",
+            "It did not exist"
+          ],
+          "answer": 1,
+          "explain": "The first leg averaged 46% and the second 32%, which is why the full projection was reached less than half the time."
+        },
+        {
+          "q": "Which measured move would Bulkowski avoid?",
+          "options": [
+            "One that corrects 50% of the first leg",
+            "One with a first leg inside a channel",
+            "One that starts near the yearly low",
+            "One that gives back 85% of the first leg"
+          ],
+          "answer": 3,
+          "explain": "A retracement beyond roughly 80% is too deep. The first leg has nearly been undone."
+        },
+        {
+          "q": "What must happen before the pause in a high and tight flag?",
+          "options": [
+            "A rise of at least 90% in under two months",
+            "A decline of at least 50% from the yearly high",
+            "Three equal highs over several weeks",
+            "A year of flat trading on low volume"
+          ],
+          "answer": 0,
+          "explain": "The near-doubling in a short time defines the pattern. The shape of the pause matters much less."
+        },
+        {
+          "q": "What did Bulkowski's half-size target for measured moves achieve?",
+          "options": [
+            "It failed as often as the full projection did",
+            "It worked for declines but not for advances",
+            "It was reached in over 80% of bull-market cases",
+            "It was reached in every case he examined"
+          ],
+          "answer": 2,
+          "explain": "Half the first leg was reached 85% of the time upward and 83% downward in bull markets. It is less exciting, but far more dependable."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock rises from $20 to $32, then corrects to $26 and turns up. Using half of the first leg, what is the conservative target?",
+          "answer": 32,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "First leg = 32 - 20 = $12. Half = $6. Target = 26 + 6 = $32, the old high. The full projection would be 26 + 12 = $38, reached less than half the time in bull markets."
+        },
+        {
+          "type": "calc",
+          "q": "A stock runs from $10 to $22 in six weeks, then drifts for two weeks with a lowest low of $19. Using Bulkowski's rule for high and tight flags, what is the target?",
+          "answer": 25,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Rise = 22 - 10 = $12, or 120%. Half of it is $6. Target = 19 + 6 = $25."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "measured-move",
+          "q": "Price climbs, gives back about half of the climb over several weeks, then climbs again by a similar amount. What is the whole formation called?",
+          "options": [
+            "Measured move up",
+            "Rising wedge",
+            "Double top",
+            "Broadening top"
+          ],
+          "answer": 0,
+          "explain": "Two similar legs with a corrective phase between them form a measured move. The correction is much deeper and longer than a flag."
+        }
+      ]
+    },
+    {
       "id": "cp-wedges-broadening",
       "title": "Wedges and broadening formations",
       "minutes": 11,
@@ -988,7 +1773,7 @@
         },
         {
           "type": "p",
-          "text": "Bulkowski's measure rule for a rising wedge with a downward breakout is simply the **lowest low of the wedge**, its starting point. For upward breakouts, the target is the highest high. His tactics add: take profits quickly, because post-breakout moves are meagre, and watch for busted wedges, which performed well."
+          "text": "Bulkowski's measure rule for a rising wedge with a downward breakout is simply the **lowest low of the wedge**, its starting point. If a rising wedge breaks upward instead, add the wedge height to the breakout price. A falling wedge works the other way round: the target for an upward breakout is the wedge's highest high, and for a downward breakout it is the breakout price minus the height. His tactics add: take profits quickly, because post-breakout moves are meagre, and watch for busted wedges, which performed well."
         },
         {
           "type": "table",
@@ -1059,7 +1844,17 @@
         {
           "type": "chart",
           "demo": "pattern-wedge",
-          "caption": "Draw both boundaries and confirm they slope the same way and converge. Count the touches, then see whether price retraces the whole wedge after the break."
+          "caption": "Rising wedge: confirm that both lines slope up and converge. Count the touches, then see whether price retraces the whole wedge after the break."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-falling-wedge",
+          "caption": "Falling wedge: the target for the upward breakout is simply the wedge's highest high."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-broadening-top",
+          "caption": "Broadening top: number the five turning points, three rising peaks and two falling lows. The break below the second low completes it."
         }
       ],
       "takeaways": [
@@ -1073,10 +1868,10 @@
         {
           "q": "Why do Edwards & Magee consider a rising wedge bearish even though both lines slope up?",
           "options": [
-            "Volume always rises inside it",
-            "Each rally is weaker; demand gradually runs out rather than absorbing a fixed supply",
-            "It always forms after a gap",
-            "The lower line is horizontal"
+            "Volume always rises inside it, a sign of heavy selling",
+            "Each rally is weaker, as demand gradually runs out",
+            "It forms only after a gap that must later be filled",
+            "Its lower line is flat, so support breaks easily"
           ],
           "answer": 1,
           "explain": "Unlike an ascending triangle, there is no supply barrier to absorb, only fading buying interest. When demand finally fails, price drops."
@@ -1095,10 +1890,10 @@
         {
           "q": "What market condition do Edwards & Magee associate with broadening formations?",
           "options": [
-            "Quiet accumulation by insiders",
-            "A low-volatility squeeze",
-            "A healthy uptrend",
-            "A market out of control, driven by an excited public and rumours"
+            "Quiet accumulation by well-informed insiders",
+            "A low-volatility squeeze before a large move",
+            "A healthy uptrend with orderly corrections",
+            "A market out of control, with an excited public"
           ],
           "answer": 3,
           "explain": "Ever-wider swings suggest a lack of intelligent sponsorship, which is why they usually show up late in long bull markets and carry bearish implications."
@@ -1141,6 +1936,227 @@
       ]
     },
     {
+      "id": "cp-broadening-diamonds",
+      "title": "Broadening variants and diamonds",
+      "minutes": 10,
+      "source": "Edwards & Magee, ch. 10 (Broadening Formations, Right-Angled Broadening Formations, The Diamond); Bulkowski, Encyclopedia of Chart Patterns, ch. 1-6, 11 and 12",
+      "body": [
+        {
+          "type": "p",
+          "text": "The megaphone from the last lesson has several relatives. They share one trait: swings that grow wider. What separates them is the direction of the two boundary lines."
+        },
+        {
+          "type": "h",
+          "text": "A family sorted by its lines"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pattern",
+            "Upper line",
+            "Lower line",
+            "Average moves in bull markets (Bulkowski)"
+          ],
+          "rows": [
+            [
+              "Broadening top or bottom",
+              "Rises",
+              "Falls",
+              "Up +29% / +27%, down -15%"
+            ],
+            [
+              "Right-angled, ascending",
+              "Rises",
+              "Flat",
+              "Up +29%, down -15%"
+            ],
+            [
+              "Right-angled, descending",
+              "Flat",
+              "Falls",
+              "Up +28%, down -15%"
+            ],
+            [
+              "Broadening wedge, ascending",
+              "Rises faster",
+              "Rises",
+              "Up +38%, down -17%"
+            ],
+            [
+              "Broadening wedge, descending",
+              "Falls",
+              "Falls faster",
+              "Up +33%, down -20%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In Bulkowski's naming, a broadening *top* is entered from below and a broadening *bottom* from above; the shape is the same. Edwards & Magee said they had never found a good broadening bottom."
+        },
+        {
+          "type": "p",
+          "text": "Two of these names mislead. The **ascending** right-angled form sounds bullish, but both books call it bearish: buyers defend a fixed floor while the swings above it grow wilder, until one day the floor gives way. The ascending broadening **wedge** also broke down more often than not, 73% of the time in Bulkowski's sample. The *flat-topped* form is the one Edwards & Magee gave a chance of breaking upward, if volume supported it."
+        },
+        {
+          "type": "h",
+          "text": "Partial moves are the useful clue"
+        },
+        {
+          "type": "p",
+          "text": "In every variant Bulkowski looks for the swing that fails to reach the far line. A **partial rise** leaves the lower line, stalls and turns down: a downward breakout often follows. In ascending broadening wedges it was right about 75% of the time. A **partial decline** is the opposite and hints at an upward breakout. The catch is that price also pauses halfway across for no reason, so the signal is not clean."
+        },
+        {
+          "type": "h",
+          "text": "The diamond"
+        },
+        {
+          "type": "p",
+          "text": "A diamond starts as a broadening pattern and ends as a symmetrical triangle. Swings widen, then narrow, and lines drawn round the peaks and valleys make a lopsided diamond. Edwards & Magee looked for it at major tops with heavy trading and warned against **forcing** one onto a chart, because many can equally be read as a head-and-shoulders."
+        },
+        {
+          "type": "p",
+          "text": "For Bulkowski, the trend into the pattern gives the name. Price rising into it makes a diamond **top**, price falling into it a diamond **bottom**. Either can break up or down."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bull market (Bulkowski)",
+            "Rank",
+            "Failure",
+            "Avg move",
+            "Met target"
+          ],
+          "rows": [
+            [
+              "Diamond top, down",
+              "7 of 21",
+              "6%",
+              "-21%",
+              "76%"
+            ],
+            [
+              "Diamond top, up",
+              "21 of 23",
+              "10%",
+              "+27%",
+              "69%"
+            ],
+            [
+              "Diamond bottom, up",
+              "8 of 23",
+              "4%",
+              "+36%",
+              "81%"
+            ],
+            [
+              "Diamond bottom, down",
+              "1 of 21 (tied)",
+              "10%",
+              "-21%",
+              "63%"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Diamond target = breakout price ± (highest high - lowest low)",
+          "note": "Edwards & Magee use the same idea: expect at least the diamond's greatest width, measured from the breakout."
+        },
+        {
+          "type": "p",
+          "text": "Bulkowski adds a second gauge. When a sharp rise leads into the diamond, price often returns to **where that rise began**. He also warns that his bear-market diamonds are too few to trust: the 0% failure rate for upward breakouts there rests on 28 patterns."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "If you have to bend the lines to make a diamond, it is not one. When two readings are possible, take the target that asks for less."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-diamond-top",
+          "caption": "Join the outer peaks and valleys. Find the point where the swings stop widening and start to narrow, then measure the greatest width."
+        }
+      ],
+      "takeaways": [
+        "Broadening patterns are named by their lines: both spreading, one flat, or both sloping the same way.",
+        "The right-angled ascending form and the ascending broadening wedge are bearish despite their names.",
+        "A partial rise hints at a downward breakout and a partial decline at an upward one.",
+        "A diamond widens, then narrows; the target is its greatest height projected from the breakout.",
+        "Do not force a diamond where a head-and-shoulders fits as well."
+      ],
+      "quiz": [
+        {
+          "q": "A pattern has a flat bottom and rising peaks. What does Bulkowski call it, and what is its usual tendency?",
+          "options": [
+            "Ascending triangle, usually bullish",
+            "Falling wedge, usually bullish",
+            "Rectangle, no tendency either way",
+            "Right-angled ascending broadening, bearish"
+          ],
+          "answer": 3,
+          "explain": "'Ascending' refers to the rising peaks. Price tends to fall through the flat base in the end."
+        },
+        {
+          "q": "Price enters a diamond from below. In Bulkowski's naming, what is it?",
+          "options": [
+            "A diamond bottom",
+            "A diamond top",
+            "A pennant",
+            "It depends on the breakout"
+          ],
+          "answer": 1,
+          "explain": "The name depends only on the trend leading in. A diamond top can still break out upward."
+        },
+        {
+          "q": "What does a partial rise in a broadening pattern suggest?",
+          "options": [
+            "A downward breakout",
+            "A gap up",
+            "Higher volume",
+            "Nothing in any variant"
+          ],
+          "answer": 0,
+          "explain": "A rally that cannot reach the upper line shows buyers weakening. A downward breakout often follows, though false signals occur."
+        },
+        {
+          "q": "Why should you doubt the 0% failure rate of diamond tops breaking upward in the bear market?",
+          "options": [
+            "It was measured on weekly charts",
+            "It comes from futures, not stocks",
+            "It is based on just 28 patterns",
+            "It ignores patterns with gaps"
+          ],
+          "answer": 2,
+          "explain": "With so few cases, a couple of different outcomes would change the figure a lot. Bulkowski calls it deceptive himself."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A diamond top has a highest high of $52 and a lowest low of $44. Price closes below the diamond's lower right boundary at $47. What is the measure-rule target?",
+          "answer": 39,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Height = 52 - 44 = $8. Subtract it from the breakout price: 47 - 8 = $39. In bull markets 76% of these reached the target."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "broadening-top",
+          "q": "After an advance, each peak has been higher and each dip lower than the last. Which pattern is this?",
+          "options": [
+            "Symmetrical triangle",
+            "Pennant",
+            "Broadening top",
+            "Rounding top"
+          ],
+          "answer": 2,
+          "explain": "Diverging lines with higher highs and lower lows make a broadening top. A triangle's lines converge."
+        }
+      ]
+    },
+    {
       "id": "cp-rectangles-cup",
       "title": "Rectangles and the cup with handle",
       "minutes": 11,
@@ -1166,7 +2182,7 @@
         },
         {
           "type": "p",
-          "text": "Bulkowski requires at least two distinct touches of each line. His figures for bull markets were strong for upward breakouts: rectangle bottoms (downtrend into the pattern) rose 46% on average with 85% meeting the target; rectangle tops (uptrend into the pattern) rose 39% with 80% meeting the target. Downward breakouts were weaker, averaging 14-17% declines. His tactics: wait for the close outside the range; in a tall rectangle, sell near the top and buy near the bottom; and for a **maximum** target, project the rectangle's length (in price units on the chart) beyond the breakout."
+          "text": "Bulkowski requires at least two distinct touches of each line. His figures for bull markets were strong for upward breakouts: rectangle bottoms (downtrend into the pattern) rose 46% on average with 85% meeting the target; rectangle tops (uptrend into the pattern) rose 39% with 80% meeting the target. Downward breakouts were weaker, averaging 14-17% declines. His tactics: wait for the close outside the range; in a tall rectangle, sell near the top and buy near the bottom; and measure the height for a minimum target. He also passes on the old idea of projecting the rectangle's **length** as a maximum target, but says he has not verified it."
         },
         {
           "type": "h",
@@ -1288,6 +2304,1210 @@
       ]
     },
     {
+      "id": "cp-pipes-horns",
+      "title": "Pipes and horns: twin spikes on the weekly chart",
+      "minutes": 8,
+      "source": "Bulkowski, Encyclopedia of Chart Patterns, ch. 28 and 29 (Horn Bottoms, Horn Tops), 35 and 36 (Pipe Bottoms, Pipe Tops)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Most chart patterns take months. Bulkowski found two that need only two or three **weekly** bars, and they are among the better performers in his book. Both are pairs of long spikes that stick out from everything around them."
+        },
+        {
+          "type": "h",
+          "text": "The shapes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Pipe bottom**: two downward spikes in *neighbouring* weeks, side by side like two parallel pipes. Their price ranges overlap a lot.",
+            "**Horn bottom**: two downward spikes with *one week between them*. The middle week's low sits well above both, so the pair looks like a set of horns.",
+            "**Pipe top and horn top**: the same shapes pointing up, near the end of an advance."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What makes a good one"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**It stands alone.** The spikes reach well beyond the bars on either side. Seen from a distance, they are the obvious low or high.",
+            "**They are long.** Longer than most weekly spikes of the past year.",
+            "**The trend is right.** Bottoms should follow a decline and tops an advance.",
+            "**Volume** is usually above average on one or both weeks. For pipe bottoms, heavy on the left and light on the right did best.",
+            "**Weekly bars.** Bulkowski tried daily pipe bottoms and called the results disappointing: 18% failed to rise more than 5%, against 5% on weekly charts."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Confirmation, target and stop"
+        },
+        {
+          "type": "p",
+          "text": "Two spikes alone are not a signal. A bottom is confirmed when price **closes above the highest high** of the two or three bars. For pipe bottoms that usually takes two or three weeks. A top is confirmed by a close below the lowest low. Without that close, price often carries on in the old direction."
+        },
+        {
+          "type": "formula",
+          "text": "Target = breakout price ± (highest high - lowest low of the pattern)",
+          "note": "Because the pattern is only a few bars tall, the target is close, and it is met more often than most."
+        },
+        {
+          "type": "p",
+          "text": "For pipe bottoms Bulkowski places the stop a little below the lower spike, up to half a point under it, and steps just past a round number, since many orders sit there."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bulkowski, weekly charts",
+            "Rank bull / bear",
+            "Failure bull / bear",
+            "Avg move bull / bear",
+            "Met target, bull"
+          ],
+          "rows": [
+            [
+              "Pipe bottom",
+              "2 of 23 / 3 of 19",
+              "5% / 4%",
+              "+45% / +32%",
+              "83%"
+            ],
+            [
+              "Horn bottom",
+              "14 of 23 / 6 of 19",
+              "9% / 7%",
+              "+35% / +27%",
+              "76%"
+            ],
+            [
+              "Pipe top",
+              "4 of 21 / 3 of 21",
+              "11% / 2%",
+              "-20% / -27%",
+              "70%"
+            ],
+            [
+              "Horn top",
+              "4 of 21 / 10 of 21",
+              "7% / 2%",
+              "-21% / -22%",
+              "70%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Throwbacks were less common after horn bottoms (29% in bull markets) than after most patterns. Pipe bottoms threw back 44% of the time, and those gained 38% on average against 51% for the rest."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "The spikes are obvious afterwards. Bulkowski's rules for 'long' and 'well below' depend on judgement, and a short pattern appears often. Expect plenty of candidates that never confirm."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-pipe-bottom",
+          "caption": "The demo draws one bar per day to keep the scale simple; on a real chart, use weekly bars. Mark the highest high of the two spikes and wait for a close above it."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-horn-bottom",
+          "caption": "A horn has one shorter bar between the two spikes; a pipe has none. Zoom in on the low to see it."
+        }
+      ],
+      "takeaways": [
+        "A pipe is two adjacent long spikes; a horn has one bar between them.",
+        "Look for both on weekly charts, at the end of a clear trend.",
+        "Confirmation is a close beyond the far side of the two- or three-bar pattern.",
+        "Pipe bottoms ranked 2nd of 23 in bull markets and met their target 83% of the time.",
+        "On daily charts pipe bottoms were much weaker, with an 18% failure rate."
+      ],
+      "quiz": [
+        {
+          "q": "What separates a horn from a pipe?",
+          "options": [
+            "A horn must include a price gap",
+            "A horn has one bar between its spikes",
+            "A horn appears only at market tops",
+            "A horn is found only on daily charts"
+          ],
+          "answer": 1,
+          "explain": "Pipe spikes are side by side. Horn spikes have a shorter week in the middle."
+        },
+        {
+          "q": "When is a pipe bottom confirmed?",
+          "options": [
+            "As soon as the second downward spike has ended",
+            "When volume falls below its average",
+            "When price fills the gap left by the spikes",
+            "When price closes above the higher of the two highs"
+          ],
+          "answer": 3,
+          "explain": "Until then it is just two long bars, and price often keeps falling."
+        },
+        {
+          "q": "What did Bulkowski find when he tested pipe bottoms on daily charts?",
+          "options": [
+            "Weaker results than on weekly charts",
+            "The best results in the book",
+            "No patterns at all",
+            "The same results as weekly charts"
+          ],
+          "answer": 0,
+          "explain": "The break-even failure rate was 18% on daily bars, compared with 5% on weekly bars."
+        },
+        {
+          "q": "Why is the measure-rule target of a pipe bottom reached so often?",
+          "options": [
+            "Because heavy volume guarantees the move",
+            "Because it is set at half the average rise",
+            "Because the pattern is short, so the target is close",
+            "Because it is measured from the low, not the breakout"
+          ],
+          "answer": 2,
+          "explain": "The height is only the range of two weekly bars, a modest distance compared with the average 45% rise in bull markets."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Two adjacent weekly spikes have highs of $41.00 and $42.50 and lows of $37.60 and $38.10. Price then closes above the pattern. What is the target?",
+          "answer": 47.4,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Highest high = 42.50, lowest low = 37.60, so height = $4.90. Target = 42.50 + 4.90 = $47.40."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "pipe-bottom",
+          "q": "At the end of a decline, two long downward spikes stand side by side, far below the bars around them, on heavy volume. Which pattern is this?",
+          "options": [
+            "Double top",
+            "Horn bottom",
+            "Pipe bottom",
+            "Rounding bottom"
+          ],
+          "answer": 2,
+          "explain": "Adjacent spikes make a pipe. With a shorter bar between them it would be a horn."
+        }
+      ]
+    },
+    {
+      "id": "cp-one-day-reversals",
+      "title": "One-day reversals, spikes and selling climaxes",
+      "minutes": 9,
+      "source": "Edwards & Magee, Technical Analysis of Stock Trends, ch. 10 (The One-Day Reversal, The Selling Climax) and ch. 10.1 (Spikes, Runaway Days, Key Reversal Days)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Some turning points are over in a single session. Edwards & Magee describe several one-day patterns and repeat the same caution each time: they tell you a move is tired *for now*, and little about the major trend."
+        },
+        {
+          "type": "h",
+          "text": "The one-day reversal"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "It follows a long, steady advance or decline in which activity has been building.",
+            "The day opens with a rush in the direction of the trend, often with a gap, and covers in an hour or two the distance of several normal days.",
+            "Price stalls and churns.",
+            "The trend flips. By the close, price is back near where the day began, on the heaviest **volume** for months."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Big range, huge volume, almost no net change. At tops this is common in individual stocks with few shares available and a large public following, and rare in the averages. It may mark the peak of a head-and-shoulders, but it may just as well mark the first peak of a triangle that later breaks upward. Usually price works sideways for a while before the next real move, so the message is: watch closely."
+        },
+        {
+          "type": "h",
+          "text": "Three close relatives"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pattern",
+            "What it looks like",
+            "How the book uses it"
+          ],
+          "rows": [
+            [
+              "Spike",
+              "A day that sticks out far above (or below) the days before and after it",
+              "Known only later. It matters more after a long move, with a close against the old trend"
+            ],
+            [
+              "Key reversal day",
+              "A new high, then a close below the previous day's close",
+              "A short-term signal, with a stop at that day's high. Bull markets produce many false ones"
+            ],
+            [
+              "Runaway day",
+              "An unusually long range that closes near its extreme",
+              "Shows strength, but if price returns to where the day started, the move was a trap"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mirror each one for lows. These three come from the chapter added by W.H.C. Bassetti, the later editor."
+        },
+        {
+          "type": "h",
+          "text": "The selling climax"
+        },
+        {
+          "type": "p",
+          "text": "A one-day reversal at the end of a panic is a **selling climax**. Prices open sharply lower and fall faster than orders can be handled. Much of the selling is forced: brokers sell out customers who bought with borrowed money and cannot add cash. When that selling is finished, few sellers remain, and price leaps back the same day or the next."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**29 October 1929.** The Dow opened at 252.38, fell to 212.33 and recovered to about 230. That low was broken within a week or so, and the panic's bottom came on 13 November.",
+            "**19 October 1937.** From a prior close of 125.73 the Dow fell to about 115 before noon and closed at 126.85. The low was broken a month later, and the bear market ended at 98.95 in March 1938."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Both examples teach the same lesson. The rebound was real and sharp, and the climax low did **not** hold. Edwards & Magee say climaxes do not normally occur at the final low of a bear market, because by then the weak holders have long been forced out."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Treat a one-day pattern as a reason to protect profits and pay attention. Look for a larger pattern, or a broken trendline, before deciding that the main trend has turned."
+        },
+        {
+          "type": "p",
+          "text": "Market structure has changed since then: margin rules are stricter and trading halts can stop a falling market, so a modern climax may spread over several sessions."
+        },
+        {
+          "type": "chart",
+          "demo": "candle-shooting-star",
+          "caption": "A long upper shadow after an advance: price rushed up and gave it all back. Add record volume and you have the one-day reversal of Edwards & Magee."
+        }
+      ],
+      "takeaways": [
+        "A one-day reversal combines a wide range, record volume and a close back near the open.",
+        "It carries minor-trend meaning only; price often moves sideways afterwards.",
+        "A key reversal day makes a new high and closes below the previous close.",
+        "A selling climax is driven largely by forced selling and usually brings a sharp rebound.",
+        "The climax lows of October 1929 and October 1937 were both broken later."
+      ],
+      "quiz": [
+        {
+          "q": "Which day best fits Edwards & Magee's one-day reversal at a top?",
+          "options": [
+            "A quiet day with a narrow range near the recent high",
+            "A gap down on light volume that stays open all day",
+            "A strong open, record volume, a close near the start",
+            "A new high on rising volume with a close at the high"
+          ],
+          "answer": 2,
+          "explain": "The features are a rush in the trend's direction, exceptional volume, and a full reversal by the close."
+        },
+        {
+          "q": "How should a selling climax be read, according to the book?",
+          "options": [
+            "As a likely rebound, not a dependable major low",
+            "As the certain end of a bear market",
+            "As a signal that prices will fall every day",
+            "As a data error"
+          ],
+          "answer": 0,
+          "explain": "Forced selling runs out and price jumps back, but the 1929 and 1937 climax lows were both broken afterwards."
+        },
+        {
+          "q": "What defines a key reversal day at a high?",
+          "options": [
+            "Two equal highs on consecutive days",
+            "A gap up that stays open until the close",
+            "A narrow range inside the previous day's range",
+            "A new high, then a close below the prior close"
+          ],
+          "answer": 3,
+          "explain": "It is a short-term signal. Bull markets contain many that lead nowhere, so the stop goes at that day's high."
+        },
+        {
+          "q": "What drives the most violent part of a classic selling climax?",
+          "options": [
+            "Dividend cuts announced on the same day",
+            "Forced sales by holders who bought on margin",
+            "Short sellers rushing to buy back shares",
+            "A shortage of shares available to trade"
+          ],
+          "answer": 1,
+          "explain": "Brokers sell the holdings of clients who cannot meet margin calls. Once these are gone, selling pressure drops away."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "On a key reversal day a stock makes a new high of $50.60 and closes at $48.20, below the previous close. A trader sells short at the close with a stop at the day's high. What is the risk per share?",
+          "answer": 2.4,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Risk = stop - entry = 50.60 - 48.20 = $2.40. Wide reversal days mean wide stops, so the position must be smaller for the same risk."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "shooting-star",
+          "q": "After a steady advance, the last bar shoots far above the others and closes back near where it opened. Suppose its volume was the heaviest in months. What would Edwards & Magee conclude?",
+          "options": [
+            "The major trend has definitely turned down",
+            "At least a pause; watch what forms next",
+            "A runaway day; expect several more like it",
+            "Nothing, because single days never matter"
+          ],
+          "answer": 1,
+          "explain": "This is a one-day reversal. It warns that buying is exhausted for now, but it does not forecast a major decline by itself."
+        }
+      ]
+    },
+    {
+      "id": "cp-bump-and-run",
+      "title": "The bump-and-run reversal",
+      "minutes": 9,
+      "source": "Bulkowski, Encyclopedia of Chart Patterns, ch. 7 and 8 (Bump-and-Run Reversal Bottoms, Tops)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Bulkowski discovered this pattern while testing whether the distance between price and a trendline could predict anything. He found that when a steady trend suddenly gets much steeper, it usually fails, and price comes back through the original line. He named it the **bump-and-run reversal**, or BARR."
+        },
+        {
+          "type": "h",
+          "text": "The top, in three phases"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Lead-in.** Price climbs along a rising trendline at a moderate slope, staying close to it. This lasts at least a month, often two or three. Volume starts high, then fades.",
+            "**Bump.** Something excites buyers, often good earnings or an upgrade. Volume jumps and price races away from the line at a much steeper angle. Then it rounds over.",
+            "**Downhill run.** Price falls back to the line. It may bounce or slide along it for a while, but in the end it breaks through and keeps falling."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The one measurement that matters"
+        },
+        {
+          "type": "p",
+          "text": "Take the first quarter of the pattern and find the widest vertical gap between price and the trendline. That is the **lead-in height**. A valid bump must rise at least **twice** that distance above the line. The ratio of two is arbitrary, as Bulkowski admits. It is there to make sure enthusiasm has really got out of hand."
+        },
+        {
+          "type": "formula",
+          "text": "Bump height ≥ 2 × lead-in height     |     Target for a top = breakout price - lead-in height",
+          "note": "Breakout = a close below the trendline. The target is deliberately modest, and was met 78% of the time in bull markets and 90% in the bear market."
+        },
+        {
+          "type": "p",
+          "text": "Use an ordinary **arithmetic** price scale. On a log scale equal vertical distances mean different things at different prices, and the rule no longer works. Angles are only a guide, because they change with the scaling of the screen: about 30-45 degrees for the lead-in and 45-60 or more for the bump. A line steeper than about 60 degrees leaves no room for a bump."
+        },
+        {
+          "type": "h",
+          "text": "The bottom"
+        },
+        {
+          "type": "p",
+          "text": "Turned upside down, the pattern looks like a frying pan with its handle on the left. A decline drifts down a trendline, then drops away from it, rounds out and climbs back. The breakout is a close **above** the falling line. Bulkowski's target is the highest high in the pattern."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bulkowski, US stocks",
+            "Top, bull",
+            "Top, bear",
+            "Bottom, bull",
+            "Bottom, bear"
+          ],
+          "rows": [
+            [
+              "Rank",
+              "3 of 21",
+              "4 of 21",
+              "8 of 23",
+              "3 of 19"
+            ],
+            [
+              "Break-even failure",
+              "5%",
+              "1%",
+              "2%",
+              "1%"
+            ],
+            [
+              "Average move",
+              "-19%",
+              "-27%",
+              "+38%",
+              "+31%"
+            ],
+            [
+              "Pullback / throwback",
+              "62%",
+              "65%",
+              "59%",
+              "73%"
+            ],
+            [
+              "Met target",
+              "78%",
+              "90%",
+              "68%",
+              "64%"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Using it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Draw two lines parallel to the trendline, one lead-in height above it and one twice as far. The first is a **warning line**. The second is the **sell line**: touching it proves the bump is valid.",
+            "Touching the sell line is not an order to sell. Bumps can grow for weeks, and most round over slowly enough to leave time.",
+            "If a head-and-shoulders or double top forms at the summit, follow that pattern. It will usually confirm earlier than the trendline.",
+            "Pullbacks to the line after the break went with smaller declines."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "In Bulkowski's own chart of Fieldcrest Cannon (1994), the lead-in high of 25.63 stood 1.38 above the line at 24.25. The later peak of 34.38 was 8 points above the line at 26.38, nearly six times the lead-in height."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-bump-and-run",
+          "caption": "Press **Show outline** to see the turning points. Imagine a line under the first three lows, then compare the widest gap in the lead-in with the height of the bump. Where does price come back through the line?"
+        }
+      ],
+      "takeaways": [
+        "A bump-and-run is a steady trend, a much steeper burst, and a return through the original trendline.",
+        "The bump must stretch at least twice the lead-in height from the line.",
+        "For tops, the target is the breakout price minus the lead-in height; it was met 78% of the time in bull markets.",
+        "Use an arithmetic scale, because the rule compares vertical distances.",
+        "It ranked 3rd of 21 bearish patterns in bull markets, with a 5% failure rate."
+      ],
+      "quiz": [
+        {
+          "q": "What makes a bump valid in Bulkowski's rules?",
+          "options": [
+            "It lasts exactly as long as the lead-in phase",
+            "It reaches twice the lead-in height above the line",
+            "It forms while volume is steadily falling",
+            "It has three peaks at about the same price"
+          ],
+          "answer": 1,
+          "explain": "The bump height, from the highest high straight down to the trendline, must be at least double the lead-in height."
+        },
+        {
+          "q": "Why should you draw this pattern on an arithmetic scale?",
+          "options": [
+            "Because log charts do not show volume",
+            "Because it makes the trendline steeper",
+            "Because the rule compares vertical distances",
+            "Because its targets are given as percentages"
+          ],
+          "answer": 2,
+          "explain": "Lead-in and bump heights are measured in price units. A log scale distorts those distances."
+        },
+        {
+          "q": "What is the breakout for a bump-and-run top?",
+          "options": [
+            "A close below the rising trendline",
+            "A close below the bump's highest high",
+            "A touch of the sell line",
+            "A gap up"
+          ],
+          "answer": 0,
+          "explain": "The pattern is complete only when price closes through the original lead-in trendline."
+        },
+        {
+          "q": "Price has touched the sell line but keeps climbing on strong volume. What does Bulkowski suggest?",
+          "options": [
+            "Sell short at once, since the bump is valid",
+            "Move the trendline up to meet the price",
+            "Discard the pattern, since it has failed",
+            "Do not rush; wait until it starts to round over"
+          ],
+          "answer": 3,
+          "explain": "The touch confirms that a valid bump exists. The run may last weeks longer, so he waits for weakness unless the company or market looks bad."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "In the first quarter of a bump-and-run top, the widest gap between price and the rising trendline is a high of $31.00 with the line at $29.00. How far above the trendline must the bump reach, at minimum?",
+          "answer": 4,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Lead-in height = 31 - 29 = $2. The bump must be at least twice that: 2 × 2 = $4 above the line."
+        },
+        {
+          "type": "calc",
+          "q": "In the same pattern (lead-in height $2.00), price finally closes below the trendline at $36.00. What is Bulkowski's target?",
+          "answer": 34,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Target = breakout price - lead-in height = 36 - 2 = $34. It is a minimum; the average decline was 19% in bull markets."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "bump-and-run",
+          "q": "A steady rise hugs a trendline, then price races far above it, rounds over and falls back through the line. Which pattern is this?",
+          "options": [
+            "Cup with handle",
+            "Ascending triangle",
+            "Bump-and-run top",
+            "Measured move up"
+          ],
+          "answer": 2,
+          "explain": "The moderate lead-in, the steep bump and the fall through the original trendline are the three phases of a bump-and-run reversal."
+        }
+      ]
+    },
+    {
+      "id": "cp-dead-cat-bounce",
+      "title": "The dead-cat bounce and its upside-down twin",
+      "minutes": 9,
+      "source": "Bulkowski, Encyclopedia of Chart Patterns, ch. 54 (Dead-Cat Bounce) and 55 (Dead-Cat Bounce, Inverted)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The ugly name comes from an old trading-floor joke: even a dead cat will bounce if it falls from high enough. The pattern follows terrible news. A stock collapses, recovers part of the loss, and then sinks again. Bulkowski includes it mainly as a **warning to holders**, not as something to buy."
+        },
+        {
+          "type": "h",
+          "text": "Three phases"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Event decline.** Bad news (weak earnings, a failed merger, fraud) hits while the market is closed. Price gaps down and keeps falling for about a week.",
+            "**Bounce.** Bargain hunters and short sellers taking profits lift the price for around three weeks.",
+            "**Post-bounce decline.** The rally fades, and price drifts down for six or seven weeks, usually to a new low."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "He studied 676 cases in US stocks from 1991 to 2004, all with an event decline of at least 15%:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Average",
+            "Bull market (454)",
+            "Bear market (222)"
+          ],
+          "rows": [
+            [
+              "Event decline",
+              "31% in 7 days",
+              "35% in 6 days"
+            ],
+            [
+              "Bounce",
+              "28% in 23 days",
+              "35% in 21 days"
+            ],
+            [
+              "Decline after the bounce",
+              "30% in 49 days",
+              "40% in 42 days"
+            ],
+            [
+              "Fell below the event low",
+              "67%",
+              "75%"
+            ],
+            [
+              "Final low, below the event low",
+              "18%",
+              "27%"
+            ],
+            [
+              "Another 15% drop within 6 months",
+              "38%",
+              "61%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Percentages play a trick here. A stock that falls 31% and then bounces 28% is not nearly back to its start. From $100 it drops to $69, and 28% of $69 is only about $19, which gives $88. In three-quarters of the cases the bounce did not even close the opening gap."
+        },
+        {
+          "type": "formula",
+          "text": "Loss from event = (prior close - event low) / prior close × 100",
+          "note": "Measure from the close **before** the news. Larger event declines produced larger bounces, 35% against 22% for the smaller ones in bull markets."
+        },
+        {
+          "type": "h",
+          "text": "What it means for a holder"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The first drop cannot be avoided by a stop, because price jumps straight past it. Position size and diversification are the only protection.",
+            "The bounce is often a chance to leave at a better price. Bulkowski draws a rising line under the lows of the bounce and treats a close below it as the exit.",
+            "Trouble repeats. He suggests ignoring bullish patterns in that stock for **six months**.",
+            "Not every case follows the script. In one failed example the company bought back its own shares and insiders were buying, and the price recovered."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The inverted version"
+        },
+        {
+          "type": "p",
+          "text": "Now turn it round: good news makes a stock jump at least 5% in one day. Is it wise to chase? In his sample of over 29,000 such jumps, the average high came on **day two**, at 8.7% above the price before the jump, against about 7.9% on the day itself. After that, prices drifted lower, flattened in the second week and then began a gentle climb. Only about half (49%) closed higher on day two."
+        },
+        {
+          "type": "p",
+          "text": "His reading is that a short-term trader sitting on such a jump usually has little to gain by waiting beyond the next day. It is an average over all kinds of news, and does not describe a stock beginning a genuine long advance."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "These figures count stocks that kept trading. In the worst cases a company is delisted or goes bankrupt, and there is no bounce at all."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-dead-cat-bounce",
+          "caption": "Measure the first drop, the bounce and the second drop as percentages. Is the bounce high enough to close the gap?"
+        }
+      ],
+      "takeaways": [
+        "A dead-cat bounce is a news-driven collapse, a partial recovery, and then another decline.",
+        "Bulkowski's averages in bull markets: down 31%, up 28%, then down 30%.",
+        "Two-thirds to three-quarters of the stocks fell below the first low.",
+        "A second large drop within six months is common, so be wary of bullish patterns in that stock.",
+        "After one-day jumps of 5% or more, the average high came the very next day."
+      ],
+      "quiz": [
+        {
+          "q": "How does Bulkowski mainly use the dead-cat bounce?",
+          "options": [
+            "As a warning to get out during the bounce",
+            "As a signal to buy for the long term",
+            "As proof that the news was wrong",
+            "As a pattern for setting tight stops"
+          ],
+          "answer": 0,
+          "explain": "The bounce gives holders a better exit. Most of these stocks later fall below their first low."
+        },
+        {
+          "q": "A $100 stock falls 31% and then bounces 28%. Roughly where is it?",
+          "options": [
+            "$97",
+            "$128",
+            "$69",
+            "$88"
+          ],
+          "answer": 3,
+          "explain": "100 × 0.69 = 69, and 69 × 1.28 = 88.3. A bounce percentage is measured from a smaller base."
+        },
+        {
+          "q": "Why does an ordinary stop-loss order help so little on the event day?",
+          "options": [
+            "Stops are not allowed after bad news",
+            "The bounce triggers it",
+            "Price usually gaps past the stop level",
+            "Volume is too low"
+          ],
+          "answer": 2,
+          "explain": "Three-quarters or more of these began with a gap. The stop is filled at the new, much lower price."
+        },
+        {
+          "q": "After a one-day jump of 5% or more, when did the average high occur in Bulkowski's study?",
+          "options": [
+            "After six months",
+            "On the second day",
+            "In the third week",
+            "Before the jump"
+          ],
+          "answer": 1,
+          "explain": "The average high was 8.7% above the price before the jump on day two, then prices eased."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock closes at $40.00. After an earnings shock it falls to a low of $27.00 within a week. What is the event decline in percent? (Enter a positive number.)",
+          "answer": 32.5,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "(40 - 27) / 40 × 100 = 13 / 40 × 100 = 32.5%, close to Bulkowski's average of 31-35%."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "dead-cat-bounce",
+          "q": "Bad news made this stock gap down and lose about a third of its value. It has now recovered part of the loss over about three weeks. On Bulkowski's averages, what is the more likely path over the next two months?",
+          "options": [
+            "A quick return above the old high",
+            "Many weeks of flat, quiet trading",
+            "A renewed decline, often to a new low",
+            "A steady climb that closes the gap"
+          ],
+          "answer": 2,
+          "explain": "In his sample, price fell 30-40% on average after the bounce, and 67-75% of the stocks went below the event low."
+        }
+      ]
+    },
+    {
+      "id": "cp-event-patterns",
+      "title": "Event patterns: how price reacts to news",
+      "minutes": 10,
+      "source": "Bulkowski, Encyclopedia of Chart Patterns, Part Two (Event Patterns), ch. 56-63",
+      "body": [
+        {
+          "type": "p",
+          "text": "The second part of Bulkowski's book asks a different question. Forget shapes: when a certain kind of news arrives, what does price do next? He tested earnings reports, drug approvals, monthly shop sales and broker ratings in US stocks, mostly from the 1990s to 2004."
+        },
+        {
+          "type": "h",
+          "text": "One recipe for every event"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Mark the high and low of the **announcement day** (or the next session if the news came after the close).",
+            "Keep only days with a range **wider than the past month's average**. A small reaction means the market already knew.",
+            "Wait for a **close** above that day's high or below its low. That is the breakout, whatever the headline said.",
+            "Project the height of the day from the breakout side."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Target = day's high + (high - low)     or     day's low - (high - low)",
+          "note": "Met in roughly two-thirds to four-fifths of cases, depending on the event."
+        },
+        {
+          "type": "p",
+          "text": "Step 3 is the important one. News that sounds good can sink a stock if traders had hoped for more. Bulkowski lets the market decide whether the news was good."
+        },
+        {
+          "type": "h",
+          "text": "The results"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bull markets (Bulkowski)",
+            "Breakout",
+            "Failed to move 5%",
+            "Avg move",
+            "Met target"
+          ],
+          "rows": [
+            [
+              "Good earnings",
+              "Up",
+              "29%",
+              "+24%",
+              "76%"
+            ],
+            [
+              "Bad earnings",
+              "Down",
+              "31%",
+              "-13%",
+              "69%"
+            ],
+            [
+              "Earnings flag",
+              "Up",
+              "10%",
+              "+34%",
+              "86%"
+            ],
+            [
+              "Drug approval (all markets)",
+              "Up",
+              "34%",
+              "+20%",
+              "81%"
+            ],
+            [
+              "Good same-store sales",
+              "Up",
+              "20%",
+              "+23%",
+              "82%"
+            ],
+            [
+              "Bad same-store sales",
+              "Down",
+              "26%",
+              "-12%",
+              "68%"
+            ],
+            [
+              "Broker upgrade",
+              "Up",
+              "18%",
+              "+24%",
+              "81%"
+            ],
+            [
+              "Broker upgrade",
+              "Down",
+              "38%",
+              "-12%",
+              "67%"
+            ],
+            [
+              "Broker downgrade",
+              "Down",
+              "26%",
+              "-14%",
+              "64-71%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bulkowski calls failure rates above 20% unacceptable, and most of this table is above it. Compare that with 3-5% for a good chart pattern. The first burst after news is often the whole move: many of these trends ended within a week or two."
+        },
+        {
+          "type": "h",
+          "text": "The exception: the earnings flag"
+        },
+        {
+          "type": "p",
+          "text": "Strong earnings sometimes send a stock nearly straight up for several days (the median was five), after which it rests in a small flag or a shapeless cluster. The breakout is a close above the pattern's highest high. With a 10% failure rate and an average rise of 34% in bull markets, this was his best event pattern."
+        },
+        {
+          "type": "formula",
+          "text": "Earnings flag target = flag low + (pattern high - low of the announcement day)",
+          "note": "Met 86% of the time in bull markets and 84% in the bear market."
+        },
+        {
+          "type": "h",
+          "text": "Findings worth remembering"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Quarters repeat.** In 1,963 reports, 74% broke out in the same direction as the report before. A company's problems are rarely fixed in three months.",
+            "**Upgrades are no free lunch.** About 35% of upgraded stocks broke *downward*. Of those that rose, nearly half began a fall of 20% or more within two weeks.",
+            "**Downgrades come late.** Many appeared near the yearly low, when much of the damage was done.",
+            "**Stay out before the news.** With a report less than three weeks away, he waits. A position taken earlier is a bet on the headline."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "This is old evidence. News now reaches prices within seconds, and few large US shops still publish monthly same-store sales. Take the method (wait for the close beyond the day's range) rather than the exact percentages."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-flag",
+          "caption": "An earnings flag looks like this: a near-vertical rise on news, then a short rest. Measure from the low of the announcement day to the high, and add it to the lowest point of the flag."
+        }
+      ],
+      "takeaways": [
+        "For any news event, wait for a close outside the announcement day's range.",
+        "Most simple event reactions had failure rates of 20-40%, far worse than good chart patterns.",
+        "The earnings flag was the best event pattern: 10% failures and a 34% average rise in bull markets.",
+        "Earnings reactions tended to repeat: 74% went the same way as the previous quarter.",
+        "About a third of upgraded stocks broke downward."
+      ],
+      "quiz": [
+        {
+          "q": "How does Bulkowski decide whether an earnings report was good or bad?",
+          "options": [
+            "By comparing profits with the year before",
+            "By averaging the ratings of several analysts",
+            "By the direction of the close beyond the day's range",
+            "By checking whether the dividend was raised or cut"
+          ],
+          "answer": 2,
+          "explain": "He ignores the headline and watches how price responds. A close above the day's high counts as good, below the low as bad."
+        },
+        {
+          "q": "Which event pattern had the best record in his bull-market tests?",
+          "options": [
+            "Earnings flag",
+            "Broker upgrade with a downward breakout",
+            "Drug approval",
+            "Bad same-store sales"
+          ],
+          "answer": 0,
+          "explain": "It ranked first among upward event patterns, with a 10% failure rate and an average rise of 34%."
+        },
+        {
+          "q": "What did he find about consecutive earnings reports?",
+          "options": [
+            "They tend to alternate between good and bad",
+            "They show no link from one quarter to the next",
+            "Only the report for the final quarter matters",
+            "About three in four broke out the same way as before"
+          ],
+          "answer": 3,
+          "explain": "74% of 1,963 reports broke out in the same direction as the previous one."
+        },
+        {
+          "q": "A stock is upgraded by a large broker. What do the statistics say?",
+          "options": [
+            "It will keep rising for several months",
+            "About a third of such stocks broke downward",
+            "It cannot close below the upgrade price",
+            "Upgrades nearly always come at the low"
+          ],
+          "answer": 1,
+          "explain": "35% broke downward, and nearly half of those that broke upward later began a large decline within two weeks."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "On a day of poor earnings a stock trades between $52.00 and $47.00. Two days later it closes at $46.50. What is Bulkowski's target?",
+          "answer": 42,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Height = 52 - 47 = $5. Subtract it from the day's low: 47 - 5 = $42. The breakout close does not enter the calculation."
+        },
+        {
+          "type": "calc",
+          "q": "After strong earnings a stock runs from an announcement-day low of $40 to a high of $48, then rests with a lowest low of $45. What is the earnings-flag target?",
+          "answer": 53,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Pole height = 48 - 40 = $8. Add it to the flag low: 45 + 8 = $53."
+        }
+      ]
+    },
+    {
+      "id": "cp-throwbacks-busted",
+      "title": "After the breakout: throwbacks and busted patterns",
+      "minutes": 9,
+      "source": "Bulkowski, Encyclopedia of Chart Patterns, Tables 2 and 4 of the pattern chapters and Glossary & Methodology; Edwards & Magee, ch. 8 and 9",
+      "body": [
+        {
+          "type": "p",
+          "text": "A breakout is not the end of the story. In the next few weeks price can run away, come back to the breakout level, or turn round completely. How you prepare for these three outcomes matters as much as spotting the pattern."
+        },
+        {
+          "type": "h",
+          "text": "How costly is a throwback?"
+        },
+        {
+          "type": "p",
+          "text": "A throwback (after an upward breakout) or pullback (after a downward one) is a return to the breakout price within 30 days. In Bulkowski's data it took about 10 to 12 days to complete. Here are average moves in bull markets, with and without one:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pattern",
+            "How often it returned",
+            "Avg move with return",
+            "Avg move without"
+          ],
+          "rows": [
+            [
+              "Head-and-shoulders bottom",
+              "45%",
+              "+32%",
+              "+43%"
+            ],
+            [
+              "Double bottom, Eve & Eve",
+              "55%",
+              "+33%",
+              "+48%"
+            ],
+            [
+              "Ascending triangle",
+              "57%",
+              "+31%",
+              "+41%"
+            ],
+            [
+              "Descending triangle, up",
+              "37%",
+              "+36%",
+              "+54%"
+            ],
+            [
+              "Rectangle top, up",
+              "64%",
+              "+37%",
+              "+44%"
+            ],
+            [
+              "High and tight flag",
+              "54%",
+              "+49%",
+              "+100%"
+            ],
+            [
+              "Head-and-shoulders top",
+              "50%",
+              "-20%",
+              "-24%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Why would a short pause do harm? It breaks the momentum, and it often means there was **resistance just overhead**. That gives a practical test before entry: look for old highs, a congestion area or a round number just above the breakout. If something is close, a throwback is more likely."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Do not read this backwards. You learn whether there will be a throwback only after you are in the trade, so 'buy only patterns without throwbacks' is not a strategy. What you can check in advance is nearby resistance."
+        },
+        {
+          "type": "h",
+          "text": "Two ways to handle it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Enter at the breakout.** You catch the runners, but about half the time you will sit through a dip that may touch your stop.",
+            "**Wait for the return.** You get a better price and a closer stop, but miss the patterns that never look back, and those tended to be the strongest. If you do wait, let price start moving in the breakout direction again before entering. Some throwbacks keep going down."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Busted patterns"
+        },
+        {
+          "type": "p",
+          "text": "If price moves **5% or less** past the breakout and then reverses, Bulkowski calls the pattern **busted**. Traders who acted on the breakout are now trapped, and their exits push price the other way. He measured how far price went in the *new* direction:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pattern that failed (bull market)",
+            "Original breakout",
+            "Average move after busting"
+          ],
+          "rows": [
+            [
+              "Double top, Eve & Eve",
+              "Down",
+              "+70%"
+            ],
+            [
+              "Double top, Eve & Adam",
+              "Down",
+              "+63%"
+            ],
+            [
+              "Head-and-shoulders top",
+              "Down",
+              "+40%"
+            ],
+            [
+              "Head-and-shoulders bottom",
+              "Up",
+              "-27%"
+            ],
+            [
+              "Cup with handle",
+              "Up",
+              "-28%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Impressive, but read the footnotes. Good patterns rarely bust, so most of these averages rest on fewer than 30 cases; the 70% figure comes from 23. And in the first days a bust looks **exactly** like an ordinary throwback. A common way to tell them apart is to wait for a close beyond the *opposite* side of the pattern."
+        },
+        {
+          "type": "h",
+          "text": "False moves in older books"
+        },
+        {
+          "type": "p",
+          "text": "Edwards & Magee saw the same behaviour. They warned that a breakout from a triangle close to its apex is less trustworthy than one that comes earlier, and that a rectangle returned to its edge within three days to three weeks in about 40% of cases. They used heavy volume on an upward breakout to separate real moves from false ones."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-rectangle",
+          "caption": "Mark the breakout close, then draw a horizontal line at the old boundary. Does price come back to it? Where would you conclude that the pattern had busted?"
+        }
+      ],
+      "takeaways": [
+        "Returns to the breakout happen about half the time and usually finish within two weeks.",
+        "In bull markets, patterns with a throwback typically gained about 10 percentage points less.",
+        "Nearby resistance is the thing you can check before the breakout.",
+        "A busted pattern moves 5% or less, then reverses; the new move can be large.",
+        "Bust statistics rest on small samples, and a bust first looks like a normal throwback."
+      ],
+      "quiz": [
+        {
+          "q": "When does Bulkowski call a pattern busted?",
+          "options": [
+            "When it returns to the breakout price a single time",
+            "When it moves 5% or less past the breakout, then turns",
+            "When it falls just short of its measured target",
+            "When it breaks out on below-average volume"
+          ],
+          "answer": 1,
+          "explain": "A throwback alone is normal. A bust means that the move ended almost at once and a trend began in the other direction."
+        },
+        {
+          "q": "Why is 'only buy patterns that will not throw back' useless as a rule?",
+          "options": [
+            "Because throwbacks almost never happen",
+            "Because throwbacks improve the results",
+            "Because it leaves too many patterns to buy",
+            "Because you cannot know it at the breakout"
+          ],
+          "answer": 3,
+          "explain": "The with/without comparison is made afterwards. Checking for nearby resistance is the practical substitute."
+        },
+        {
+          "q": "What is the main drawback of waiting for a throwback before entering?",
+          "options": [
+            "You miss the patterns that never return, often the best",
+            "You have to set a much wider stop below the breakout",
+            "You must use a smaller target than other traders",
+            "You can apply the method only on weekly charts"
+          ],
+          "answer": 0,
+          "explain": "Patterns without throwbacks had larger average moves, and a trader who always waits never owns them."
+        },
+        {
+          "q": "The 70% average rise after busted Eve & Eve double tops should be treated carefully because:",
+          "options": [
+            "it comes from bear markets",
+            "it includes dividends",
+            "it is based on only 23 cases",
+            "it was measured on weekly charts"
+          ],
+          "answer": 2,
+          "explain": "Small samples can be pulled up by one or two huge winners. The idea is sound, but the exact number is not dependable."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "In Bulkowski's bull-market data, 45% of head-and-shoulders bottoms threw back and rose 32% on average. The other 55% rose 43% on average. What is the average rise for all of them, in percent?",
+          "answer": 38.05,
+          "tolerance": 0.2,
+          "unit": "%",
+          "explain": "0.45 × 32 + 0.55 × 43 = 14.4 + 23.65 = 38.05%. This matches the 38% average he reports for the pattern."
+        },
+        {
+          "type": "calc",
+          "q": "A stock breaks out upward at $40.00, reaches $41.60 and then falls back through the bottom of its pattern. How far did it move past the breakout, in percent?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "(41.60 - 40.00) / 40.00 × 100 = 4%. That is within the 5% limit, so this is a busted pattern."
+        }
+      ]
+    },
+    {
       "id": "cp-best-patterns-tactics",
       "title": "Which patterns worked best, and how to trade them",
       "minutes": 10,
@@ -1329,7 +3549,7 @@
         },
         {
           "type": "p",
-          "text": "For context, Bulkowski cites an average rise of about 36% across bullish chart patterns and average declines of roughly 18-24% for bearish ones. Notice that the famous names are not all winners: the head-and-shoulders top and the high and tight flag are near the top, but wedges, broadening patterns and island reversals sit at the bottom. In the 2000-2002 bear market many rankings changed, so a pattern's rank depends on the market it forms in."
+          "text": "For context, Bulkowski gives the average move across all patterns as a 36% rise for bullish ones in bull markets (25% in the bear market) and an 18% decline for bearish ones in bull markets (24% in the bear market). Notice that the famous names are not all winners: the head-and-shoulders top and the high and tight flag are near the top, but wedges, broadening patterns and island reversals sit at the bottom. In the 2000-2002 bear market many rankings changed, so a pattern's rank depends on the market it forms in."
         },
         {
           "type": "h",
@@ -1339,7 +3559,7 @@
           "type": "list",
           "items": [
             "**Throwbacks and pullbacks hurt performance**: the same pattern without a return to the breakout usually moved further.",
-            "**Tall patterns beat short ones** (height measured as a percentage of the breakout price), and narrow patterns often beat wide ones.",
+            "**Tall patterns usually beat short ones** (height measured as a percentage of the breakout price), and narrow patterns often beat wide ones. Some double bottoms are exceptions.",
             "**Bear markets** produced bigger declines from bearish patterns (H&S tops averaged 29% versus 22% in bull markets).",
             "**Targets are optimistic**: few patterns reach their full measure-rule target 80% of the time, so half-height targets are often more realistic.",
             "**Busted patterns** (a breakout that fails within about 5% and reverses) are frequently strong signals the other way."
@@ -1383,10 +3603,10 @@
         {
           "q": "Which three measures does Bulkowski combine into a pattern's performance rank?",
           "options": [
-            "Win rate, Sharpe ratio, drawdown",
-            "Volume, duration, height",
-            "Target hit rate, throwback rate, gap frequency",
-            "Average rise/decline, break-even failure rate, change after trend ends"
+            "Win rate, Sharpe ratio, largest drawdown over ten years",
+            "Volume trend, pattern duration, height as a percentage",
+            "Target hit rate, throwback rate, frequency of breakout gaps",
+            "Average move, break-even failures, change after trend ends"
           ],
           "answer": 3,
           "explain": "Each pattern is ranked on those three columns; the ranks are summed and renumbered, with 1 the best."
@@ -1405,10 +3625,10 @@
         {
           "q": "A pattern throws back to its breakout price within two weeks. In Bulkowski's data, what does that usually mean for performance?",
           "options": [
-            "Better performance",
-            "Worse performance than similar patterns without a throwback",
-            "No difference",
-            "The pattern is automatically busted"
+            "Better performance than similar patterns that did not",
+            "Worse performance than similar patterns that did not",
+            "No measurable difference in the size of the move",
+            "The pattern is busted and should be traded the other way"
           ],
           "answer": 1,
           "explain": "Across many chapters, patterns with throwbacks or pullbacks moved less than those without. The throwback is still a useful entry point."
@@ -1416,10 +3636,10 @@
         {
           "q": "Which of these is the best reason to skip a pattern trade even after a valid breakout?",
           "options": [
-            "The distance to the nearest resistance is small compared with the distance to the stop",
-            "The pattern is tall",
-            "Volume rose on the breakout",
-            "The market is in a bull phase"
+            "Resistance is near while the stop is far away",
+            "The pattern is taller than most others like it",
+            "Volume rose sharply on the day of the breakout",
+            "The overall market is in a bull phase"
           ],
           "answer": 0,
           "explain": "Bulkowski's flag example weighs potential reward against the risk to the nearest support/resistance. A poor reward-to-risk ratio is a reason to pass."
@@ -1453,6 +3673,255 @@
           ],
           "answer": 2,
           "explain": "Horizontal top and bottom lines with multiple touches form a rectangle. Wait for a close outside the range; the minimum target is the $8 height projected from the breakout."
+        }
+      ]
+    },
+    {
+      "id": "cp-reading-the-statistics",
+      "title": "How to read pattern statistics without being fooled",
+      "minutes": 10,
+      "source": "Bulkowski, Encyclopedia of Chart Patterns, Statistics Summary, Glossary & Methodology, and Tables 9.3, 16.3, 24.3 and 26.3 (Failure Rates)",
+      "body": [
+        {
+          "type": "p",
+          "text": "This module is full of Bulkowski's numbers. He is careful to explain how he made them, and the explanation changes what they mean. Learn to read one of his tables properly and you can judge any set of pattern statistics."
+        },
+        {
+          "type": "h",
+          "text": "What a rank really is"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "For one market (say, bull) and one direction (say, up), list every pattern's average move, break-even failure rate and change after the trend ends.",
+            "Rank the patterns in each of the three columns.",
+            "Add the three ranks and sort. The lowest total is number 1. Ties share a place."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A rank therefore compares patterns only **with each other**, in that market. It has no scale: 5th may be nearly as good as 2nd. And it says nothing about how often the pattern appears or how hard it is to recognise. Flags, pennants, measured moves and gaps are not ranked, because he measured them differently."
+        },
+        {
+          "type": "h",
+          "text": "The average hides the shape"
+        },
+        {
+          "type": "p",
+          "text": "The break-even failure rate looks comforting: 4% for a head-and-shoulders top. But look at what happens when you ask for more than 5%. This table shows the share of patterns whose move ended **before** each level, in bull markets:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Move wanted",
+            "H&S bottom",
+            "Eve & Eve double bottom",
+            "Cup with handle",
+            "H&S top"
+          ],
+          "rows": [
+            [
+              "More than 5%",
+              "3% fail",
+              "4%",
+              "5%",
+              "4%"
+            ],
+            [
+              "More than 10%",
+              "10%",
+              "15%",
+              "17%",
+              "15%"
+            ],
+            [
+              "More than 15%",
+              "21%",
+              "26%",
+              "28%",
+              "35%"
+            ],
+            [
+              "More than 20%",
+              "31%",
+              "33%",
+              "38%",
+              "54%"
+            ],
+            [
+              "More than 30%",
+              "48%",
+              "50%",
+              "55%",
+              "78%"
+            ],
+            [
+              "More than 50%",
+              "71%",
+              "68%",
+              "75%",
+              "97%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The head-and-shoulders bottom gained 38% *on average*, yet nearly half stopped before 30%. A few very large winners pull the average up. The typical result (the **median**) is lower than the average, and most of the profit comes from a minority of trades."
+        },
+        {
+          "type": "p",
+          "text": "The table is also a planning tool. Add your costs to the profit you want, find that row, and ask whether you can accept the share that falls short."
+        },
+        {
+          "type": "h",
+          "text": "Perfect trades"
+        },
+        {
+          "type": "p",
+          "text": "Every figure assumes a purchase at the breakout price and a sale at the **ultimate high**, the highest point before a 20% fall. You find out where that was only after the 20% fall. Bulkowski puts the chance of matching it in real trading at zero."
+        },
+        {
+          "type": "h",
+          "text": "Bull or bear changes the order"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pattern",
+            "Bull rank",
+            "Bear rank"
+          ],
+          "rows": [
+            [
+              "Three rising valleys",
+              "4 of 23",
+              "13 of 19"
+            ],
+            [
+              "Double bottom, Adam & Eve",
+              "8 of 23",
+              "3 of 19"
+            ],
+            [
+              "Bump-and-run bottom",
+              "8 of 23",
+              "3 of 19"
+            ],
+            [
+              "Inverted cup with handle",
+              "8 of 21",
+              "1 of 21"
+            ],
+            [
+              "Head-and-shoulders top",
+              "1 of 21",
+              "6 of 21"
+            ],
+            [
+              "Pipe top",
+              "4 of 21",
+              "3 of 21"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Only high and tight flags stayed first in both. His bear market is a single episode, March 2000 to October 2002, so it is one example of a bear market, not a law."
+        },
+        {
+          "type": "h",
+          "text": "Five questions for any pattern statistic"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**How many cases?** Bulkowski marks values with fewer than 30 samples. Treat those as hints.",
+            "**Compared with what?** In a rising market, stocks bought at random rise too. A fair test subtracts the market's own gain.",
+            "**Which stocks and years?** His are US stocks from 1991 to 2004, chosen from his own database. Failed companies may be missing.",
+            "**Who found the patterns?** Shapes chosen partly by eye, by someone who can see what came next, may flatter the result.",
+            "**What about costs and slippage?** They are not deducted."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Use the ranks to choose between patterns, and the failure table to set realistic goals. Use neither to predict your own return."
+        },
+        {
+          "type": "chart",
+          "demo": "data-mining",
+          "caption": "Test enough random rules and one will always look brilliant. Keep this in mind whenever a table crowns a winner."
+        }
+      ],
+      "takeaways": [
+        "A rank adds three separate ranks: average move, break-even failure and change after the trend ends.",
+        "Failure rates climb quickly: 3% of head-and-shoulders bottoms failed at 5%, but 31% stopped before 20%.",
+        "Averages are pulled up by a few big winners; the typical result is lower.",
+        "Rankings changed a lot between bull and bear markets.",
+        "Always ask about sample size, benchmark, period, selection and costs."
+      ],
+      "quiz": [
+        {
+          "q": "In bull markets, 31% of head-and-shoulders bottoms are listed at the 20% level. What does that mean?",
+          "options": [
+            "They rose by 31% on average before turning down",
+            "31% of them rose by exactly 20%, then stopped",
+            "They fell 20% within 31 days of the breakout",
+            "31% of them stopped before gaining more than 20%"
+          ],
+          "answer": 3,
+          "explain": "The table is cumulative: it counts every pattern whose rise ended at or before that level, including the 3% that failed at 5%."
+        },
+        {
+          "q": "Average rise 40%, yet half of the patterns stopped before 30%. What explains this?",
+          "options": [
+            "A small number of very large gains",
+            "Many trades that ended in a loss",
+            "Dividends added to the average",
+            "Too many throwbacks in the sample"
+          ],
+          "answer": 0,
+          "explain": "The mean is sensitive to big winners. The median, near 30% here, is closer to what a typical trade does."
+        },
+        {
+          "q": "Why can nobody trade exactly at the ultimate high?",
+          "options": [
+            "It occurs only outside trading hours",
+            "It always falls inside a price gap",
+            "It is known only after a 20% decline",
+            "It is a price set by the brokers"
+          ],
+          "answer": 2,
+          "explain": "The ultimate high is defined by the 20% decline that follows it, so it can be marked only in hindsight."
+        },
+        {
+          "q": "A website reports that a pattern gained 12% on average during a year in which the market rose 11%. What is the best response?",
+          "options": [
+            "The pattern is excellent",
+            "Most of that gain may simply be the market",
+            "The pattern has a 12% failure rate",
+            "The sample must be too large"
+          ],
+          "answer": 1,
+          "explain": "Without subtracting the benchmark you cannot tell skill from a rising tide. The pattern's own contribution could be close to 1%."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "In bull markets, 38% of cups with handles stopped rising before gaining more than 20%. Out of 50 such cups, about how many would you expect to gain more than 20%?",
+          "answer": 31,
+          "tolerance": 0.5,
+          "unit": "",
+          "explain": "100% - 38% = 62%. 0.62 × 50 = 31. These are perfect-trade figures, so a real trader should expect fewer."
+        },
+        {
+          "type": "calc",
+          "q": "You want a 15% profit after costs of 5%. Using the table above, what percentage of head-and-shoulders tops in bull markets failed to fall far enough?",
+          "answer": 54,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explain": "You need a move of 15 + 5 = 20%. The row 'more than 20%' shows 54% for the head-and-shoulders top."
         }
       ]
     }

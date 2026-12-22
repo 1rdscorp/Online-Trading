@@ -9,6 +9,10 @@
   const fmtV = v => { const a = Math.abs(v); return a >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : v.toFixed(a < 10 ? 2 : 0); };
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+  /* Daily and longer bars are stamped at 00:00 UTC, so their dates must be read in UTC; intraday bars show local time. */
+  const pad2 = v => String(v).padStart(2, '0');
+  function dparts(t, intra) { const d = new Date(t); return intra ? { d: d.getDate(), m: d.getMonth(), y: d.getFullYear(), hm: pad2(d.getHours()) + ':' + pad2(d.getMinutes()) } : { d: d.getUTCDate(), m: d.getUTCMonth(), y: d.getUTCFullYear(), hm: '' }; }
+
   class PriceChart {
     constructor(el, opts = {}) {
       this.el = el; this.opts = Object.assign({ type: 'candle', volume: true, axisW: 64, timeH: 22, rightPad: 4, interactive: true, minBars: 12, log: false, intraday: false, magnet: true }, opts);
@@ -24,6 +28,9 @@
       this.resize();
     }
     on(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); return this; }
+    off(ev, fn) { this.listeners[ev] = (this.listeners[ev] || []).filter(f => f !== fn); return this; }
+    get intra() { const b = this.bars; return b.length > 1 && b[1].t - b[0].t < 864e5 * 0.9; }
+    dateStr(t) { const p = dparts(t, this.intra); return p.d + ' ' + MON[p.m] + ' ' + p.y + (p.hm ? ' ' + p.hm : ''); }
     emit(ev, d) { (this.listeners[ev] || []).forEach(f => f(d)); }
     destroy() { this.ro.disconnect(); this.canvas.remove(); if (this.bar) this.bar.remove(); this.dead = true; }
     resize() {
@@ -39,7 +46,13 @@
       if (!keepView || !this.view.end) this.fit(); else if (wasEnd) { const span = this.view.end - this.view.start; this.view.end = this.bars.length - 1 + this.opts.rightPad; this.view.start = this.view.end - span; }
       this.draw();
     }
-    setOverlays(o) { this.overlays = o || []; this.draw(); }
+    setOverlays(o) {
+      this.overlays = o || [];
+      // a cloud runs ahead of the last bar: make room for it on the right
+      const cl = this.overlays.find(x => x.type === 'cloud'), ahead = cl ? cl.a.length - this.bars.length + 1 : 0, base = this._pad == null ? this.opts.rightPad : this._pad, want = Math.max(base, ahead);
+      if (want !== this.opts.rightPad) { const atEnd = this.view.end >= this.bars.length - 1; this._pad = base; const dv = want - this.opts.rightPad; this.opts.rightPad = want; if (atEnd && this.view.end) this.view.end += dv; }
+      this.draw();
+    }
     setPanes(p) { this.panes = p || []; this.draw(); }
     setType(t) { this.opts.type = t; this.draw(); }
     setOption(k, v) { this.opts[k] = v; this.draw(); }
@@ -112,14 +125,16 @@
       this.L = this.layout(); const { W, H, main, panes } = this.L;
       ctx.clearRect(0, 0, this.w, this.h); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, this.w, this.h);
       const bars = this.bars; if (!bars.length) return;
-      const i0 = Math.max(0, Math.floor(this.view.start)), i1 = Math.min(bars.length - 1, Math.ceil(this.view.end));
+      const i0 = Math.max(0, Math.floor(this.view.start)), i1 = Math.min(bars.length - 1, Math.ceil(this.view.end)), i2 = Math.ceil(this.view.end); // i2 may lie past the last bar (cloud ahead of price)
+      // Heikin-Ashi draws averaged candles; indicators, volume and the price tag keep using the real bars
+      const px = this.opts.type === 'heikin' && G.TA ? (this._ha && this._ha.of === bars ? this._ha.b : (this._ha = { of: bars, b: G.TA.heikinAshi(bars) }).b) : bars;
       // price range over visible bars + overlays
       let lo = Infinity, hi = -Infinity;
       for (let i = i0; i <= i1; i++) { const b = bars[i]; if (this.opts.type === 'line') { lo = Math.min(lo, b.c); hi = Math.max(hi, b.c); } else { lo = Math.min(lo, b.l); hi = Math.max(hi, b.h); } }
       for (const o of this.overlays) {
         if (o.noScale) continue;
         const arrs = o.type === 'line' ? [o.data] : o.type === 'band' ? [o.upper, o.lower] : o.type === 'cloud' ? [o.a, o.b] : [];
-        for (const a of arrs) for (let i = i0; i <= i1; i++) { const v = a && a[i]; if (v != null && isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+        for (const a of arrs) for (let i = i0; i <= (o.type === 'cloud' ? i2 : i1); i++) { const v = a && a[i]; if (v != null && isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
         if (o.type === 'hline' && o.scale) { lo = Math.min(lo, o.price); hi = Math.max(hi, o.price); }
       }
       if (!isFinite(lo)) { lo = 0; hi = 1; }
@@ -140,7 +155,7 @@
       // bands and clouds below price
       for (const o of this.overlays) {
         if (o.type === 'band') this.fillBetween(o.upper, o.lower, o.fill || 'rgba(90,169,255,.08)', i0, i1);
-        if (o.type === 'cloud') { this.fillBetween(o.a, o.b, o.upFill || 'rgba(47,191,136,.12)', i0, i1, (a, b) => a >= b); this.fillBetween(o.a, o.b, o.downFill || 'rgba(240,98,93,.12)', i0, i1, (a, b) => a < b); }
+        if (o.type === 'cloud') { this.fillBetween(o.a, o.b, o.upFill || 'rgba(47,191,136,.12)', i0, i2, (a, b) => a >= b); this.fillBetween(o.a, o.b, o.downFill || 'rgba(240,98,93,.12)', i0, i2, (a, b) => a < b); }
       }
       // price
       if (this.opts.type === 'line' || this.opts.type === 'area') {
@@ -149,7 +164,7 @@
         if (this.opts.type === 'area') { ctx.lineTo(this.xOf(i1), main.y + main.h); ctx.lineTo(this.xOf(i0), main.y + main.h); ctx.fillStyle = C.accent + '22'; ctx.fill(); }
       } else {
         for (let i = i0; i <= i1; i++) {
-          const b = bars[i], x = Math.round(this.xOf(i)) + 0.5, up = b.c >= b.o, col = b.color || (up ? C.up : C.down);
+          const b = px[i], x = Math.round(this.xOf(i)) + 0.5, up = b.c >= b.o, col = b.color || (up ? C.up : C.down);
           const yo = this.yOf(b.o), yc = this.yOf(b.c), yh = this.yOf(b.h), yl = this.yOf(b.l);
           ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1;
           if (this.opts.type === 'ohlc') { ctx.beginPath(); ctx.moveTo(x, yh); ctx.lineTo(x, yl); ctx.moveTo(x - cw / 2, yo); ctx.lineTo(x, yo); ctx.moveTo(x, yc); ctx.lineTo(x + cw / 2, yc); ctx.stroke(); continue; }
@@ -163,7 +178,7 @@
       // line overlays & others
       for (const o of this.overlays) {
         if (o.type === 'band') { if (o.mid) this.line(o.mid, o.color, 1, i0, i1, o.dash); this.line(o.upper, o.color, 1, i0, i1); this.line(o.lower, o.color, 1, i0, i1); }
-        else if (o.type === 'cloud') { this.line(o.a, o.colorA || C.up, 1, i0, i1); this.line(o.b, o.colorB || C.down, 1, i0, i1); }
+        else if (o.type === 'cloud') { this.line(o.a, o.colorA || C.up, 1, i0, i2); this.line(o.b, o.colorB || C.down, 1, i0, i2); }
         else if (o.type === 'line') this.line(o.data, o.color, o.width || 1.4, i0, i1, o.dash);
         else if (o.type === 'dots') { for (let i = i0; i <= i1; i++) { const d = o.data[i]; if (!d) continue; ctx.fillStyle = d.up ? C.up : C.down; ctx.beginPath(); ctx.arc(this.xOf(i), this.yOf(d.v), Math.max(1.5, Math.min(3, cw / 3)), 0, 7); ctx.fill(); } }
         else if (o.type === 'hline') { const y = Math.round(this.yOf(o.price)) + 0.5; ctx.strokeStyle = o.color || C.text; ctx.setLineDash(o.dash || [4, 4]); ctx.lineWidth = o.width || 1; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); ctx.setLineDash([]); if (o.label) this.tag(o.label, 6, y - 3, o.color || C.text, 'left'); }
@@ -173,7 +188,7 @@
         }
         else if (o.type === 'markers') for (const m of o.items || []) {
           const x = this.xOf(m.i), y = this.yOf(m.price), col = m.color || C.accent; ctx.fillStyle = col;
-          if (m.shape === 'up' || m.shape === 'down') { const d = m.shape === 'up' ? 1 : -1, yy = y + d * 8; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x - 5, yy + d * 8); ctx.lineTo(x + 5, yy + d * 8); ctx.closePath(); ctx.fill(); if (m.text) this.tag(m.text, x, yy + d * 20, col, 'center'); }
+          if (m.shape === 'up' || m.shape === 'down') { const d = m.shape === 'up' ? 1 : -1, yy = y + d * 8; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x - 5, yy + d * 8); ctx.lineTo(x + 5, yy + d * 8); ctx.closePath(); ctx.fill(); if (m.text) { ctx.font = '600 11px ' + this.font(); const tw = ctx.measureText(m.text).width / 2 + 3; this.tag(m.text, Math.max(tw, Math.min(W - tw, x)), Math.max(12, yy + d * 20), col, 'center'); } }
           else { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); if (m.text) this.bubble(m.text, x, y - 14, col); }
         }
       }
@@ -256,13 +271,13 @@
       const step = this.bars.length > 1 ? this.bars[1].t - this.bars[0].t : 864e5, intra = step < 864e5 * 0.9;
       let lastLbl = -1e9;
       for (let i = i0; i <= i1; i++) {
-        const d = new Date(this.bars[i].t), pd = i > 0 ? new Date(this.bars[i - 1].t) : null;
+        const d = dparts(this.bars[i].t, intra), pd = i > 0 ? dparts(this.bars[i - 1].t, intra) : null;
         let lbl = null;
-        if (intra) { if (!pd || d.getDate() !== pd.getDate()) lbl = d.getDate() + ' ' + MON[d.getMonth()]; else if (i % every === 0) lbl = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
-        else if (step > 864e5 * 25) { if (!pd || d.getFullYear() !== pd.getFullYear()) lbl = String(d.getFullYear()); else if (span <= 40 && step < 864e5 * 80) lbl = MON[d.getMonth()]; } // monthly and longer bars
-        else if (span > 500) { if (pd && d.getFullYear() !== pd.getFullYear()) lbl = String(d.getFullYear()); }
-        else if (span > 60) { if (pd && d.getMonth() !== pd.getMonth()) lbl = d.getMonth() === 0 ? String(d.getFullYear()) : MON[d.getMonth()]; }
-        else if (i % every === 0) lbl = d.getDate() + ' ' + MON[d.getMonth()];
+        if (intra) { if (!pd || d.d !== pd.d) lbl = d.d + ' ' + MON[d.m]; else if (i % every === 0) lbl = d.hm; }
+        else if (step > 864e5 * 25) { if (!pd || d.y !== pd.y) lbl = String(d.y); else if (span <= 40 && step < 864e5 * 80) lbl = MON[d.m]; } // monthly and longer bars
+        else if (span > 500) { if (pd && d.y !== pd.y) lbl = String(d.y); }
+        else if (span > 60) { if (pd && d.m !== pd.m) lbl = d.m === 0 ? String(d.y) : MON[d.m]; }
+        else if (i % every === 0) lbl = d.d + ' ' + MON[d.m];
         if (!lbl) continue; const x = this.xOf(i); if (x - lastLbl < 52) continue; lastLbl = x;
         ctx.fillText(lbl, x, H + this.opts.timeH / 2);
       }
@@ -276,7 +291,7 @@
       ctx.font = '11px ' + this.font(); ctx.textBaseline = 'middle';
       if (hv.y < H) { const r = this.regionAt(hv.y); if (r) { const v = this.pOf(hv.y, r, r === this.L.main ? this.rng : r.rng); ctx.fillStyle = '#33465e'; ctx.fillRect(W + 1, hv.y - 9, this.opts.axisW - 1, 18); ctx.fillStyle = '#fff'; ctx.fillText(r === this.L.main ? fmtP(v) : (Math.abs(v) > 1e4 ? fmtV(v) : v.toFixed(2)), W + 6, hv.y); } }
       const b = this.bars[Math.max(0, Math.min(this.bars.length - 1, hv.i))];
-      if (b) { const d = new Date(b.t), s = d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear() + (this.opts.intraday ? ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') : ''); const tw = ctx.measureText(s).width + 12; ctx.fillStyle = '#33465e'; ctx.fillRect(x - tw / 2, H + 2, tw, this.opts.timeH - 4); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(s, x, H + this.opts.timeH / 2); ctx.textAlign = 'left'; }
+      if (b) { const s = this.dateStr(b.t); const tw = ctx.measureText(s).width + 12; ctx.fillStyle = '#33465e'; ctx.fillRect(x - tw / 2, H + 2, tw, this.opts.timeH - 4); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(s, x, H + this.opts.timeH / 2); ctx.textAlign = 'left'; }
       ctx.textBaseline = 'alphabetic';
     }
     regionAt(y) { const L = this.L; if (y <= L.main.y + L.main.h) return L.main; return L.panes.find(r => y >= r.y && y <= r.y + r.h) || null; }

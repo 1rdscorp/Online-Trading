@@ -4,9 +4,10 @@
   "title": "Murphy's toolkit: long-term charts, point & figure, intermarket and cycles",
   "level": "Intermediate",
   "icon": "chart",
-  "summary": "John Murphy's classic reference beyond the basic chart tools: the premises of technical analysis and the top-down use of monthly and weekly charts, volume and open interest in futures, point & figure charting and counts, intermarket links between the dollar, commodities, bonds and stocks, time cycles, and his checklist and money management rules.",
+  "summary": "John Murphy's classic reference beyond the basic chart tools: long-term charts, retracements and reversals, volume and open interest, how futures charts are joined together, point and figure charting, the four-week rule and mechanical systems, intermarket links between the dollar, commodities, bonds and stocks, time cycles, Market Profile, and his checklist and money management rules.",
   "sources": [
-    { "book": "Technical Analysis of the Financial Markets", "author": "John J. Murphy", "year": 1999 }
+    { "book": "Technical Analysis of the Financial Markets", "author": "John J. Murphy", "year": 1999 },
+    { "book": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.)", "author": "Charles D. Kirkpatrick II & Julie R. Dahlquist", "year": 2010 }
   ],
   "lessons": [
     {
@@ -44,13 +45,69 @@
         "Analyse from monthly to weekly to daily to intraday. Long-term charts set the trend and objectives but are not timing tools."
       ],
       "quiz": [
-        { "q": "In Murphy's framing, what is the key difference between the fundamentalist and the technician?", "options": ["The fundamentalist trades only stocks; the technician trades only futures", "The fundamentalist studies the cause of market moves; the technician studies the effect", "The technician ignores supply and demand entirely", "The fundamentalist uses long-term charts; the technician uses only intraday charts"], "answer": 1, "explain": "Murphy says both try to forecast direction, but the fundamentalist must know why, while the technician thinks the effect (price action) is all he needs. He does not claim technicians ignore supply and demand. He says they study it indirectly through price." },
-        { "q": "What order of chart study does Murphy recommend?", "options": ["Daily first, then weekly to confirm, then monthly only if signals conflict", "Intraday first, because it is the most precise", "Monthly (about 20 years), then weekly (about 5 years), then daily (6-9 months), then intraday", "Weekly only, since it balances noise and detail"], "answer": 2, "explain": "Starting with the big picture means all the data is already considered, so you do not have to redo a daily analysis after seeing the long-term chart. Starting short-term forces constant revision." },
-        { "q": "A stock prints a new monthly high, then the month closes below the previous month's close, right at a level that capped rallies years ago. How does Murphy treat this?", "options": ["As a monthly reversal, a potentially significant turning point that carries more weight than a daily key reversal", "As noise, because monthly charts are not meant for analysis", "As an immediate entry signal, since long-term charts are the best timing tools", "As meaningless unless the chart is adjusted for inflation"], "answer": 0, "explain": "Weekly and monthly reversals are the long-range equivalent of the key reversal day and are more significant. They help the analysis. Murphy still says timing belongs on daily and intraday charts, and he rejects the need for inflation adjustment." },
-        { "q": "Why does Murphy argue that timing is especially critical in futures?", "options": ["Futures have no long-term trends", "Futures prices are reported a day late", "Fundamental data are unavailable for futures", "Margins are low (usually under 10%), so leverage magnifies small adverse moves and can force a trader out even when the direction is right"], "answer": 3, "explain": "With roughly 10% margin, a 10% move either doubles the trader's money or wipes it out. A stock investor can sit through a mistake; a leveraged futures trader often cannot." }
+        { "q": "In Murphy's framing, what is the key difference between the fundamentalist and the technician?", "options": ["The fundamentalist trades only stocks; the technician trades only futures", "One studies the cause of market moves; the other studies the effect", "The technician ignores supply and demand entirely", "The fundamentalist uses long-term charts; the technician uses only intraday charts"], "answer": 1, "explain": "Murphy says both try to forecast direction, but the fundamentalist must know why, while the technician thinks the effect (price action) is all he needs. He does not claim technicians ignore supply and demand. He says they study it indirectly through price." },
+        { "q": "What order of chart study does Murphy recommend?", "options": ["Daily first (6-9 months), then weekly to confirm, and monthly only if the two give conflicting signals", "Intraday first, because it is the most precise", "Monthly (about 20 years), weekly (about 5 years), daily (6-9 months), then intraday", "Weekly only, since it balances noise and detail"], "answer": 2, "explain": "Starting with the big picture means all the data is already considered, so you do not have to redo a daily analysis after seeing the long-term chart. Starting short-term forces constant revision." },
+        { "q": "A stock prints a new monthly high, then the month closes below the previous month's close, right at a level that capped rallies years ago. How does Murphy treat this?", "options": ["As a monthly reversal, which carries more weight than a daily one", "As noise, because monthly charts are not meant for analysis", "As an immediate entry signal, since long-term charts are the best timing tools", "As meaningless unless the chart is adjusted for inflation"], "answer": 0, "explain": "Weekly and monthly reversals are the long-range equivalent of the key reversal day and are more significant. They help the analysis. Murphy still says timing belongs on daily and intraday charts, and he rejects the need for inflation adjustment." },
+        { "q": "Why does Murphy argue that timing is especially critical in futures?", "options": ["Futures have no long-term trends, so every position must be closed within a few days", "Futures prices are reported a day late", "Fundamental data are unavailable for futures", "Margins are low, so a small adverse move can force out a trader who is right"], "answer": 3, "explain": "With roughly 10% margin, a 10% move either doubles the trader's money or wipes it out. A stock investor can sit through a mistake; a leveraged futures trader often cannot." }
       ],
       "exercises": [
         { "type": "calc", "q": "A futures contract requires margin equal to 8% of its value. The price moves 3% against your position. What percentage of your margin deposit have you lost?", "answer": 37.5, "tolerance": 0.1, "unit": "%", "explain": "Loss as % of margin = price move ÷ margin rate = 3% ÷ 8% = 37.5%. This is Murphy's leverage point: with 10% margin a 10% move doubles or erases the stake, so small timing errors become big losses." }
+      ]
+    },
+    {
+      "id": "imc-retracements-speedlines-reversals",
+      "title": "Percentage retracements, speedlines and reversal days",
+      "minutes": 11,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 4 (Basic Concepts of Trend) and ch. 8 (Long Term Charts)",
+      "body": [
+        { "type": "p", "text": "No trend moves in a straight line. After each push the market gives back part of the gain before the trend resumes. Traders want to know two things: how far is a *normal* pullback, and what does it look like when the move is really over? Murphy answers the first with percentages and speedlines and the second with reversal bars." },
+        { "type": "h", "text": "Percentage retracements" },
+        { "type": "p", "text": "The best known figure is the **50% retracement**: a market climbs from 100 to 200, falls back to about 150, then rises again. Murphy's working range, taken from Dow Theory, puts a smaller and a larger number around it." },
+        { "type": "table", "head": ["Retracement", "What it suggests"], "rows": [
+          ["About one third (33-38%)", "A minimum pullback. Common in very strong trends"],
+          ["About one half (40-60%)", "A normal correction"],
+          ["About two thirds (62-66%)", "The critical area. The trend must hold here"],
+          ["More than two thirds", "A reversal is now more likely than a correction, often back to where the move began"]
+        ] },
+        { "type": "formula", "text": "Retracement level = High − (High − Low) × percentage", "note": "For an advance. For a decline, use Low + (High − Low) × percentage to find how far a rally may go." },
+        { "type": "p", "text": "Murphy combines the Dow fractions (1/3, 2/3) with the Fibonacci figures (38%, 62%) and marks two *zones* instead of four thin lines. The two sets are so close that arguing about them is pointless. The Elliott and Fibonacci module explains where the Fibonacci numbers come from." },
+        { "type": "chart", "demo": "fibonacci", "caption": "Use the Fib tool to draw from a low to a high and watch where the pullback stopped. Then ask whether you would have picked that level in advance." },
+        { "type": "h", "text": "Speedlines" },
+        { "type": "p", "text": "**Speedlines**, developed by Edson Gould, add time to the idea. They measure how fast a trend is rising, not only how far." },
+        { "type": "steps", "items": [
+          "Take the high of the uptrend so far. Draw a vertical line from it down to the price level where the trend began.",
+          "Divide that vertical line into thirds.",
+          "Draw two lines from the start of the trend, through the one-third point and the two-thirds point.",
+          "Each time the market makes a new high, draw them again."
+        ] },
+        { "type": "p", "text": "A correction in a healthy uptrend should stop at the upper (2/3) line. If that breaks, look to the lower (1/3) line. If the lower one breaks as well, prices will probably return to where the trend began. As with any trendline, a broken speedline changes role and becomes resistance. Expect to redraw often, and do not be surprised if the lines cut through some prices." },
+        { "type": "p", "text": "W.D. Gann worked with eighths instead of thirds and gave special weight to 3/8, 4/8 and 5/8. He also drew angled lines from a high or low, the most important at 45 degrees. Murphy describes the Gann approach but calls it controversial, partly because nobody can say *in advance* which of the many lines will hold." },
+        { "type": "h", "text": "Reversal days, weeks and months" },
+        { "type": "p", "text": "A **top reversal day** makes a new high in an uptrend and then closes *below the previous day's close*. A bottom reversal day is the mirror image. Many of them mean nothing. They matter more when:" },
+        { "type": "list", "items": [
+          "the day's range is much wider than usual and volume is heavy;",
+          "the bar covers the whole range of the day before (an outside day);",
+          "the trend has run a long way, or price is at long-term support or resistance."
+        ] },
+        { "type": "p", "text": "The bottom version with the heaviest volume is the *selling climax*: panic selling early, then a violent recovery. A **weekly reversal** opens the week, sets a new extreme, and then closes on Friday beyond the previous Friday's close. A **monthly reversal** does the same with month-end closes. Each step up the ladder carries more weight, because a longer period had to change its mind." },
+        { "type": "callout", "tone": "warn", "text": "Give these levels no magic. Between 33% and 66% lies a third of the whole move, so some percentage will always be near the low. A retracement level is a place to *watch* for evidence, with a stop on the other side. It is not a reason to buy by itself." }
+      ],
+      "takeaways": [
+        "Normal corrections give back between one third and two thirds of a move, with one half in the middle.",
+        "A pullback of more than two thirds suggests a reversal, not a correction.",
+        "Speedlines divide the distance from trend start to latest high into thirds and are redrawn at each new high.",
+        "A reversal day makes a new extreme and then closes beyond the previous close. Range, volume and location decide how much it matters.",
+        "Weekly and monthly reversals carry far more weight than daily ones."
+      ],
+      "quiz": [
+        { "q": "A stock rises from $40 to $70 and then falls to $48. How would Murphy classify the pullback?", "options": ["A minimum retracement in a strong trend", "A normal correction, because it is still close to one half of the advance", "Beyond the two-thirds zone, so a reversal is now more likely", "Not measurable until it makes a new low"], "answer": 2, "explain": "The advance was $30 and the fall is $22, or 73%. Beyond about 66% the odds shift from correction to reversal." },
+        { "q": "When must speedlines be redrawn in an uptrend?", "options": ["At the start of every month", "Each time the market makes a new high", "Only after one of the two lines has been broken", "Never, because they are fixed"], "answer": 1, "explain": "The lines depend on the vertical distance from the trend's start to its latest high. A new high changes that distance." },
+        { "q": "Which of these is a top reversal day?", "options": ["A new high for the move, then a close below yesterday's close", "A lower high than the day before, with a close near the middle of the range", "A gap up that closes at the day's high", "Any day on which price falls"], "answer": 0, "explain": "The new extreme followed by a close on the wrong side of the previous close is the definition. Range and volume then tell you how seriously to take it." },
+        { "q": "Why does a monthly reversal carry more weight than a daily one?", "options": ["It falls on a fixed date that large funds use for trading", "Volume is always higher at the end of a month than in the middle", "It is easier to trade", "A whole month's trading had to turn from gain to loss"], "answer": 3, "explain": "A longer bar contains far more decisions. A one-day upset can be noise. A month that sets a new high and closes below the prior month is harder to dismiss." }
+      ],
+      "exercises": [
+        { "type": "calc", "q": "A market rises from 100 to 148. At what price has it retraced 50% of the advance?", "answer": 124, "tolerance": 0.01, "unit": "", "explain": "148 − (148 − 100) × 0.50 = 148 − 24 = 124. The two-thirds level is 148 − 32 = 116. Below about 116, think of a reversal." },
+        { "type": "calc", "q": "An uptrend started at 100 and has just made a high of 160. On the date of that high, at what price does the upper (two-thirds) speedline stand?", "answer": 140, "tolerance": 0.01, "unit": "", "explain": "The vertical distance is 60. Two thirds of it is 40, so the upper line passes through 100 + 40 = 140 on the date of the high. The lower line passes through 120." }
       ]
     },
     {
@@ -88,7 +145,7 @@
           "Rising OI at the completion of a pattern adds confirmation. A brief OI dip right after a breakout is normal and should not mislead you."
         ] },
         { "type": "callout", "tone": "example", "text": "Murphy's own illustration: during a three-month range OI rises by 10,000 contracts, meaning 10,000 new longs and 10,000 new shorts. Prices then break to three-month highs. Every one of those 10,000 shorts is now losing, and their scramble to buy back adds fuel to the new trend." },
-        { "type": "p", "text": "Two extreme events round out the chapter. A **blowoff** at a top is a sharp, heavy-volume surge after a long advance that ends abruptly. In futures it is often accompanied by *falling* OI. A **selling climax** at a bottom is a sudden heavy-volume plunge followed by a quick rebound. Murphy also covers the **Commitments of Traders** report. Its guiding idea is that large commercial hedgers are usually right and speculators usually wrong at extremes. Put/call ratios are read contrarily: a very high ratio suggests an oversold market." },
+        { "type": "p", "text": "Two extreme events round out the chapter. A **blowoff** at a top is a sharp, heavy-volume surge after a long advance that ends abruptly. In futures it is often accompanied by *falling* OI. A **selling climax** at a bottom is a sudden heavy-volume plunge followed by a quick rebound. Murphy also covers the **Commitments of Traders** report. Its guiding idea is that large commercial hedgers are usually right and speculators usually wrong at extremes. (The report now comes out every Friday with Tuesday's positions; the lesson on following the money in the breadth and sentiment module looks at it closely.) Put/call ratios are read contrarily: a very high ratio suggests an oversold market." },
         { "type": "chart", "demo": "volume", "caption": "Check whether volume bars grow on moves in the trend direction and shrink on corrections, and whether breakouts come with a burst of activity." }
       ],
       "takeaways": [
@@ -99,20 +156,74 @@
         "Confirmation means indicators agree; divergence, when they disagree, is an early warning."
       ],
       "quiz": [
-        { "q": "Gold futures rally for two weeks while open interest steadily falls. How does Murphy interpret this?", "options": ["Bullish: new buyers are entering aggressively", "Bearish: the rally is mainly short covering, and money is leaving the market", "Neutral: open interest says nothing about trend quality", "Bullish: falling OI always precedes a breakout"], "answer": 1, "explain": "Rising prices with declining OI means the advance is driven largely by shorts buying back. Once that covering is done the rally will probably run out of steam. Rising OI would have signalled fresh buying." },
+        { "q": "Gold futures rally for two weeks while open interest steadily falls. How does Murphy interpret this?", "options": ["Bullish: new buyers are entering aggressively and shorts refuse to give up", "Bearish: the rally is mainly short covering, and money is leaving the market", "Neutral: open interest says nothing about trend quality", "Bullish: falling OI always precedes a breakout"], "answer": 1, "explain": "Rising prices with declining OI means the advance is driven largely by shorts buying back. Once that covering is done the rally will probably run out of steam. Rising OI would have signalled fresh buying." },
         { "q": "A trader buys to open a new long from a seller who is closing out an old long. What happens to open interest?", "options": ["It rises by one contract", "It falls by one contract", "It is unchanged", "It rises by two contracts"], "answer": 2, "explain": "One side enters and the other exits, so the number of outstanding contracts does not change. OI rises only when both sides open positions and falls only when both close." },
-        { "q": "Open interest rises sharply during a three-month sideways range, then prices break out to the upside. What does Murphy expect?", "options": ["A weak breakout, because the high OI shows indecision", "A false breakout, because OI should fall during ranges", "No effect, since OI only matters at tops", "An intensified move, as the many shorts opened during the range are forced to cover"], "answer": 3, "explain": "Every short opened during the range is losing once prices make new three-month highs. Their forced buying adds upside pressure. The bigger the OI build-up, the stronger the potential move." },
-        { "q": "What does Murphy mean by 'volume precedes price'?", "options": ["A fading of buying or selling pressure often shows up in volume before the price trend reverses", "Volume data are published before price data each day", "Prices always move in the direction of the previous day's volume", "Volume must double before any breakout is valid"], "answer": 0, "explain": "Price and volume both measure pressure. A loss of upside pressure in an uptrend, or downside pressure in a downtrend, tends to appear in volume first. That is why divergence between them is a warning." }
+        { "q": "Open interest rises sharply during a three-month sideways range, then prices break out to the upside. What does Murphy expect?", "options": ["A weak breakout, because high open interest shows that both sides are undecided and will not add", "A false breakout, because OI should fall during ranges", "No effect, since OI only matters at tops", "An intensified move, as the many shorts opened during the range are forced to cover"], "answer": 3, "explain": "Every short opened during the range is losing once prices make new three-month highs. Their forced buying adds upside pressure. The bigger the OI build-up, the stronger the potential move." },
+        { "q": "What does Murphy mean by 'volume precedes price'?", "options": ["Fading pressure often shows up in volume before the price trend reverses", "Volume data are published before price data each day", "Prices always move in the direction indicated by the previous day's volume change", "Volume must double before any breakout is valid"], "answer": 0, "explain": "Price and volume both measure pressure. A loss of upside pressure in an uptrend, or downside pressure in a downtrend, tends to appear in volume first. That is why divergence between them is a warning." }
       ],
       "exercises": [
         { "type": "calc", "q": "A futures market starts the day with open interest of 50,000. During the day: 1,200 contracts trade between new buyers and new sellers (both opening), 500 trade between new longs and old longs selling out, and 800 trade between shorts covering and longs liquidating (both closing). What is the ending open interest?", "answer": 50400, "tolerance": 0, "unit": "contracts", "explain": "Both opening: +1,200. One opening and one closing: no change (the 500). Both closing: −800. Net change = +1,200 − 800 = +400, so OI ends at 50,400. Money flowed in on balance." }
       ]
     },
     {
+      "id": "imc-futures-continuation-charts",
+      "title": "Futures charts that never end: continuation contracts and rollovers",
+      "minutes": 10,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 8 (Long Term Charts) and Appendix D (Continuous Futures Contracts, by Greg Morris)",
+      "body": [
+        { "type": "p", "text": "A share can trade for a century. A futures contract dies on a fixed date, usually about a year and a half after it is listed. So a ten-year chart of crude oil or gold is not a chart of one thing. Somebody has joined dozens of contracts together, and *how* they did it changes what you see." },
+        { "type": "h", "text": "The nearest-contract chart" },
+        { "type": "p", "text": "The commonest method always plots the contract closest to expiry. When it expires, the chart moves to the next one. This is called a **nearest-futures** or continuation chart. It is easy to build and shows prices at which people really traded. Murphy considers it good enough for most charting. It has two weaknesses:" },
+        { "type": "list", "items": [
+          "**Jumps at the join.** The new contract may trade above or below the old one. On the chart this looks like a gap, although nobody made or lost that money.",
+          "**Wild final weeks.** In the delivery month trading is thin, and prices can be erratic."
+        ] },
+        { "type": "callout", "tone": "example", "text": "The expiring contract closes at 72.40 and the next one at 73.10. The chart shows a rise of 0.70. A trader who held the old contract, sold it and bought the new one did not gain 0.70. The money stayed the same and only the label changed." },
+        { "type": "h", "text": "Ways to join the pieces" },
+        { "type": "table", "head": ["Method", "How it works", "Good for", "Watch out for"], "rows": [
+          ["Nearest contract", "Follow the front month to expiry", "Real price levels, long-term support and resistance", "False gaps at rollovers"],
+          ["Early roll", "Switch a month or two before expiry, or when the next contract becomes more active", "Avoiding the erratic last weeks", "Still jumps at the join"],
+          ["Same month each year", "Always plot, say, the December contract", "Seasonal comparison (Gann liked this)", "Far-dated contracts trade little"],
+          ["Back-adjusted", "Shift all older prices by the gap at each roll", "Testing trading systems, true point gains", "Old prices are no longer real and can even be negative"],
+          ["Perpetual contract", "Weighted average of two contracts for a fixed distance ahead", "Smooth series without jumps", "A price nobody can trade"]
+        ] },
+        { "type": "h", "text": "The perpetual contract" },
+        { "type": "p", "text": "Robert Pelletier's Commodity Systems Inc. created the **Perpetual Contract**. It asks: what would a contract cost that always expires exactly, say, 90 days from today? No such contract exists, so the price is worked out between the one that expires before and the one that expires after that date." },
+        { "type": "formula", "text": "Perpetual price = P1 × (D2 − T) ÷ (D2 − D1) + P2 × (T − D1) ÷ (D2 − D1)", "note": "P1 and P2 are the prices of the earlier and later contract, D1 and D2 the days to their expiry, and T the fixed target. The contract closer to the target gets the larger weight." },
+        { "type": "p", "text": "In Murphy's appendix a December contract at 88.25 and a March contract at 87.75 give a value of about 87.91 for a point 12 weeks ahead, nearer to March because that date is closer." },
+        { "type": "h", "text": "Which one should you use?" },
+        { "type": "list", "items": [
+          "To see where price **turned in the past**, use the nearest contract. Traders remember real prices.",
+          "To **test a system**, use an adjusted series. Otherwise the false gaps create profits and losses that never happened.",
+          "To **place an order**, look at the chart of the contract you will trade.",
+          "Never calculate *percentage* returns from back-adjusted prices. The shift changes the base, so the percentages are wrong."
+        ] },
+        { "type": "p", "text": "The same effect explains why funds that hold futures can lag the commodity's quoted price. The ETF module covers that cost, called roll yield, and the terms contango and backwardation." },
+        { "type": "chart", "demo": "line-vs-candle", "caption": "Switch between line, bar and candle: the same prices drawn in three ways. The choice of futures series matters more, because it changes the prices themselves and not only their appearance." }
+      ],
+      "takeaways": [
+        "A long futures chart is a chain of separate contracts, and the joining method affects what you see.",
+        "Nearest-contract charts show real prices but contain false gaps at rollovers.",
+        "Back-adjusted series give correct point gains for testing but not real price levels or percentages.",
+        "A perpetual contract is a weighted average for a fixed time ahead.",
+        "Analyse the long-term chart, then place orders from the chart of the contract you trade."
+      ],
+      "quiz": [
+        { "q": "A nearest-futures chart jumps from 72.40 to 73.10 on the day the contract changes. A trader who was long and rolled over made how much from that jump?", "options": ["0.70 per unit", "0.70 per unit, but only if both contracts were held overnight", "A loss of 0.70 per unit", "Nothing, because these are two different contracts"], "answer": 3, "explain": "He sold the old contract at its own price and bought the new one at its own price. The difference between them is not a price change of either." },
+        { "q": "You want to test a trend-following rule on 20 years of gold futures. Which series is the best choice?", "options": ["The nearest contract, joined without any changes", "A series adjusted for the gaps at each roll", "Only contracts that expire in June", "The current contract, from its first day"], "answer": 1, "explain": "A test must count the profits a trader would really have had. False gaps add gains and losses that never existed." },
+        { "q": "Why should you not compute percentage returns from a back-adjusted series?", "options": ["Its old price levels have been shifted, so the base is wrong", "The roll gaps have been counted twice, so the point gains are wrong", "It leaves out trading volume", "It contains only monthly prices"], "answer": 0, "explain": "Adding or subtracting the roll gaps keeps point changes right but alters the level. A true 2% move can look like 1% or 4%." },
+        { "q": "What does a perpetual contract give you that no real contract does?", "options": ["A guaranteed delivery price", "A higher return", "A price for a constant time ahead", "A contract that you can hold forever"], "answer": 2, "explain": "It is a calculation, not something you can buy. Its use is a smooth series whose distance to expiry never changes." }
+      ],
+      "exercises": [
+        { "type": "calc", "q": "Contract A expires in 60 days and trades at 100. Contract B expires in 150 days and trades at 103. What is the price of a 90-day perpetual contract?", "answer": 101, "tolerance": 0.01, "unit": "", "explain": "Weight of B = (90 − 60) ÷ (150 − 60) = 1/3, and weight of A = 2/3. 100 × 2/3 + 103 × 1/3 = 66.67 + 34.33 = 101." },
+        { "type": "calc", "q": "At a rollover the old contract closes at 72.40 and the new one at 73.10. You back-adjust the older data by the difference. What does an old low of 65.20 become?", "answer": 65.9, "tolerance": 0.01, "unit": "", "explain": "The gap is 73.10 − 72.40 = +0.70. Adding 0.70 to all older prices gives 65.20 + 0.70 = 65.90. If you look for support from that old low, use the real 65.20." }
+      ]
+    },
+    {
       "id": "imc-point-and-figure",
       "title": "Point & figure charts: boxes, reversals, signals and counts",
       "minutes": 11,
-      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 11 (Point and Figure Charting) and ch. 12 (3 Box Reversal Point and Figure Charting)",
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 11 (Point and Figure Charting)",
       "body": [
         { "type": "p", "text": "Point & figure (P&F) charting predates the bar chart; Charles Dow called it the 'book method' in 1901. A P&F chart records **only price changes**. Time is ignored: if price does not move enough, nothing is plotted. Volume is not shown separately, although on intraday P&F charts heavy trading shows up as many recorded reversals at a price, which helps locate support and resistance." },
         { "type": "h", "text": "Box size and reversal amount" },
@@ -140,7 +251,7 @@
           "After an uninterrupted **pole** of 10 or more boxes, place the stop where a 3-box reversal would occur.",
           "Modern variants use percentage (logarithmic) boxes and 10- and 20-column moving averages."
         ] },
-        { "type": "chart", "demo": "support-resistance", "caption": "A P&F buy signal is just a clean break above the prior column's high, a resistance level. Notice how a horizontal congestion zone is the 'base' a count is measured across." }
+        { "type": "chart", "demo": "point-figure", "caption": "Change the box size and the reversal and watch the columns merge or multiply. A buy signal is a column of Xs that rises one box above the previous column of Xs." }
       ],
       "takeaways": [
         "P&F charts plot only price changes. Time is ignored and volume is not shown separately.",
@@ -150,14 +261,75 @@
         "Counts: horizontal = columns × box × reversal; vertical = first-column boxes × box × 3, added to the low or subtracted from the high."
       ],
       "quiz": [
-        { "q": "On a 3-box reversal chart, you are in an x column. Today's high fills one more x box, and today's low is 4 boxes below the top. What do you plot?", "options": ["One more x only; the low is ignored when the high extends the column", "A new o column of 4 boxes", "Both the x and a new o column", "Nothing, because the day was too volatile"], "answer": 0, "explain": "In an x column you check the high first. If at least one new x fits, you draw it and ignore the low. You can never draw x's and o's on the same day." },
-        { "q": "How are basic trendlines drawn on Cohen-style 3-box P&F charts?", "options": ["By connecting at least three column lows", "As horizontal lines through the widest congestion row", "At 45° angles, up from beneath the lowest o column or down from the top of the highest x column", "As 10- and 20-column moving averages"], "answer": 2, "explain": "The charts are too condensed to connect highs and lows practically, so the 45° bullish support and bearish resistance lines are used. Moving averages on P&F are a later refinement, not the basic trendline." },
-        { "q": "Why might a futures trader use mainly the simple P&F buy and sell signals rather than the complex formations?", "options": ["Complex formations are mathematically invalid in futures", "Futures move fast, so complex formations are less common and waiting for them misses many trades", "Simple signals have larger price targets", "Exchanges prohibit trading on complex formations"], "answer": 1, "explain": "Murphy notes that all 16 signals can be used in stocks, but the rapid movement of futures makes complex patterns rarer, so many futures traders rely on simple signals alone." },
-        { "q": "What happens to a P&F chart when you increase the box size from 5 points to 10 points?", "options": ["It becomes more sensitive and gives more signals", "It starts plotting time on the horizontal axis", "Nothing changes except the labels", "It becomes less sensitive, with fewer columns and fewer signals, better suited to longer-term investors"], "answer": 3, "explain": "In Murphy's S&P example, doubling the box size cut 44 columns to 16, filtering out short-term signals so the investor can focus on the major trend." }
+        { "q": "On a 3-box reversal chart, you are in an x column. Today's high fills one more x box, and today's low is 4 boxes below the top. What do you plot?", "options": ["One more x only; the low is ignored when the high extends the column", "A new o column of 4 boxes, because the fall is larger than the 3-box reversal", "Both the x and a new o column", "Nothing, because the day was too volatile"], "answer": 0, "explain": "In an x column you check the high first. If at least one new x fits, you draw it and ignore the low. You can never draw x's and o's on the same day." },
+        { "q": "How are basic trendlines drawn on Cohen-style 3-box P&F charts?", "options": ["By connecting at least three column lows in a rising market or three column highs in a falling one", "As horizontal lines through the widest congestion row", "At 45° angles, from below the lowest o column or the top of the highest x column", "As 10- and 20-column moving averages"], "answer": 2, "explain": "The charts are too condensed to connect highs and lows practically, so the 45° bullish support and bearish resistance lines are used. Moving averages on P&F are a later refinement, not the basic trendline." },
+        { "q": "Why might a futures trader use mainly the simple P&F buy and sell signals rather than the complex formations?", "options": ["Complex formations are mathematically invalid in futures", "Futures move fast, and waiting for complex formations misses many trades", "Simple signals have larger price targets and are never followed by a false breakout", "Exchanges prohibit trading on complex formations"], "answer": 1, "explain": "Murphy notes that all 16 signals can be used in stocks, but the rapid movement of futures makes complex patterns rarer, so many futures traders rely on simple signals alone." },
+        { "q": "What happens to a P&F chart when you increase the box size from 5 points to 10 points?", "options": ["It becomes more sensitive, with more columns and more signals for short-term traders", "It starts plotting time on the horizontal axis", "Nothing changes except the labels", "It becomes less sensitive, with fewer columns and fewer signals"], "answer": 3, "explain": "In Murphy's S&P example, doubling the box size cut 44 columns to 16, filtering out short-term signals so the investor can focus on the major trend." }
       ],
       "exercises": [
         { "type": "calc", "q": "On a 3-box reversal chart with a $1 box, a new uptrend begins from a low of $40. The first x column rises 12 boxes. What is the vertical count target?", "answer": 76, "tolerance": 0, "unit": "$", "explain": "Vertical target = low + (boxes × box size × 3) = 40 + (12 × 1 × 3) = 40 + 36 = $76. You are tripling the first leg of the new trend." },
         { "type": "calc", "q": "A basing pattern on a 3-box reversal chart with a $0.50 box is 14 columns wide, and the bottom of the base is $25. What is the horizontal count target?", "answer": 46, "tolerance": 0, "unit": "$", "explain": "Horizontal target = base low + (columns × box × reversal) = 25 + (14 × 0.50 × 3) = 25 + 21 = $46. This matches Murphy's example of 10 columns × $3 reversal value = $30 added to the base." }
+      ]
+    },
+    {
+      "id": "imc-four-week-rule-mechanical-systems",
+      "title": "The four-week rule and mechanical trading systems",
+      "minutes": 12,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 9 (Moving Averages), ch. 15 (Computers and Trading Systems) and Appendix C (by Fred Schutzman); Kirkpatrick & Dahlquist, ch. 12",
+      "body": [
+        { "type": "p", "text": "Not every method needs a calculation. Richard Donchian, a pioneer of managed futures, developed a rule so simple that you can follow it with a pencil. Richard Dennis and other trend followers later built on it." },
+        { "type": "h", "text": "The rule" },
+        { "type": "steps", "items": [
+          "**Buy**, and cover any short, when price rises above the highest high of the past four full calendar weeks.",
+          "**Sell**, and go short, when price falls below the lowest low of the past four full calendar weeks."
+        ] },
+        { "type": "p", "text": "That version is always in the market, long or short. It cannot miss a major trend, because every major trend must break a four-week extreme. It pays for that certainty with frequent small losses when a market moves sideways." },
+        { "type": "p", "text": "A gentler version adds a neutral zone: enter on a four-week signal, but leave on the opposite *one- or two-week* signal, and then wait outside. Weeks can also be changed to suit the market. Murphy links the numbers 1, 2, 4 and 8 to market cycles, where each length tends to be half or double the next." },
+        { "type": "chart", "demo": "donchian", "caption": "The bands show the highest high and lowest low of the lookback. Set it to about 20 bars for four weeks. Count how many breaks failed in the sideways parts and how much the few good trends made." },
+        { "type": "h", "text": "What the tests found" },
+        { "type": "list", "items": [
+          "**1970:** Dunn and Hargitt tested popular commodity systems and ranked the four-week rule first.",
+          "**1975-1984:** Lukac and colleagues tested 12 technical systems. Only four made significant profits. Two of them were channel breakouts like this rule and one was a dual moving average crossover.",
+          "**2003:** a study quoted by Kirkpatrick and Dahlquist found that the channel idea still appeared to work."
+        ] },
+        { "type": "p", "text": "These tests cover futures markets with strong trends. Costs, taxes and long losing runs are left to you. Results of rules tested after the event tend to look better than what follows." },
+        { "type": "h", "text": "Why use a machine-like rule at all?" },
+        { "type": "table", "head": ["Strengths", "Weaknesses"], "rows": [
+          ["Takes emotion out of the decision", "Most systems need trends and lose without them"],
+          ["Same action every time", "Cannot tell that conditions have changed"],
+          ["Always takes part in the big moves", "Ignores support, resistance and divergence"],
+          ["Losses are cut, profits run", "Long losing periods test your patience"]
+        ] },
+        { "type": "p", "text": "J. Welles Wilder estimated that markets trend only about 30% of the time. That is why many traders add a filter, such as the ADX, to decide *when* a trend system should be switched on. Murphy suggests a middle road: let the system raise the alert, then apply your own chart reading, or simply use its direction as a check on your opinion." },
+        { "type": "h", "text": "Building one: five steps" },
+        { "type": "p", "text": "In Murphy's appendix Fred Schutzman gives a plan for designing a system:" },
+        { "type": "steps", "items": [
+          "**Start with an idea** that makes sense, such as \"new highs show strength\".",
+          "**Write it as objective rules.** A hundred people should reach the same decision from them.",
+          "**Check it by eye** on charts.",
+          "**Test it by computer** on many markets and years.",
+          "**Evaluate** the results: total profit, largest drawdown, number of trades, profit factor."
+        ] },
+        { "type": "callout", "tone": "rule", "text": "Look at the neighbours. If a 5/20-day average pair works, then 6/18, 4/21 and 6/23 should work too. A setting that shines alone, with poor results on both sides, is an accident. Schutzman adds that fewer than one idea in twenty survives testing." },
+        { "type": "callout", "tone": "warn", "text": "Schutzman tests on *all* available data and says so openly. Most specialists today keep part of the data back and test on it only once, at the end. The modules on algorithmic trading and on evidence explain why that matters." }
+      ],
+      "takeaways": [
+        "The four-week rule buys four-week highs and sells four-week lows. It always catches big trends and loses in ranges.",
+        "Using a shorter exit (one or two weeks) creates a neutral zone and reduces whipsaws.",
+        "Channel breakouts did well in several older futures studies.",
+        "Systems remove emotion but cannot notice that a trending market has gone flat.",
+        "A sound setting has good neighbours. An isolated best result is probably luck."
+      ],
+      "quiz": [
+        { "q": "A market has traded between 50 and 55 for four weeks. Today it trades at 55.20. What does the four-week rule say?", "options": ["Buy, because price is above the four-week high", "Sell, because price has reached the top of its range", "Wait for a close below 50", "Wait until the range has lasted eight weeks"], "answer": 0, "explain": "The rule asks one question only: is price outside the range of the past four full weeks? Resistance plays no role in it." },
+        { "q": "Why does the basic, always-in version suffer in sideways markets?", "options": ["It has no exit", "It needs rising volume, which is missing in a sideways market", "It uses closing prices only", "Small breaks on both sides reverse and give repeated losses"], "answer": 3, "explain": "Each false break triggers a trade that is reversed at a loss soon afterwards. This is called whipsaw, and it is the price of never missing a trend." },
+        { "q": "A system earns 25% a year with a 17-day average. With 15 or 19 days it loses money. What should you conclude?", "options": ["Use 17 days with a larger position", "Use the average of all three results as your forecast", "The result is probably luck, so do not trust it", "The system needs more rules"], "answer": 2, "explain": "Real effects do not vanish when a setting changes slightly. A lone peak among poor neighbours is typical of overfitting." },
+        { "q": "What does step 2 of Schutzman's plan demand?", "options": ["Rules known only to the designer", "Rules so clear that anyone applying them gets the same answer", "Rules that change with the news", "At least ten separate conditions, so that chance results are excluded"], "answer": 1, "explain": "Only objective rules can be tested. \"Buy when it looks strong\" cannot be programmed or checked." }
+      ],
+      "exercises": [
+        { "type": "calc", "q": "The highs of the last four full weeks were 41.80, 43.25, 42.60 and 42.90. The lows were 39.90, 40.75, 41.10 and 40.40. Above what price does the four-week rule buy?", "answer": 43.25, "tolerance": 0.001, "unit": "", "explain": "The buy level is the highest of the four highs, 43.25. The sell level is the lowest of the four lows, 39.90." },
+        { "type": "calc", "q": "A system made total gains of $48,000 on winning trades and total losses of $20,000 on losing trades. What is its profit factor?", "answer": 2.4, "tolerance": 0.01, "unit": "", "explain": "Profit factor = gross profit ÷ gross loss = 48,000 ÷ 20,000 = 2.4. Schutzman looks for at least 2 in testing, because live results are usually worse." },
+        { "type": "chart", "task": "predict", "scenario": "choppy", "q": "This market has moved sideways without a clear trend. You follow the basic four-week rule, always long or short. If the sideways movement continues, what should you expect?", "options": ["One large profit", "No signals at all", "Several small losses from breaks that fail", "Steady gains from buying low and selling high"], "answer": 2, "explain": "A breakout rule buys near the top of the range and sells near the bottom, which is the opposite of what a range rewards. The losses are the cost of being there when a trend starts. The chart is generated and does not predict a real market." }
       ]
     },
     {
@@ -174,7 +346,7 @@
           ["Bonds → stocks", "Positive", "Rising bond prices mean falling rates, which help stocks. Bond turns often warn of similar turns in the S&P 500, so bonds act as a leading indicator."]
         ] },
         { "type": "p", "text": "In Murphy's words the ripple runs from the dollar to commodities to bonds to stocks. He also explains how S&P 500 futures connect directly to the cash index through **program trading**: when the futures premium moves far enough from its fair value, arbitrage buys or sells the stock basket. Sudden swings in the futures, often triggered by bonds or other markets, then spill into the stocks themselves." },
-        { "type": "callout", "tone": "warn", "text": "The exception is **deflation**. Murphy describes how the 1997-98 Asian crisis made bonds and stocks decouple. The inverse bond-commodity link held, with commodities falling and Treasuries hitting record highs, but stocks reacted badly. In his summary, disinflation is good for bonds and stocks, while deflation is good for bonds and bad for commodities and can hurt stocks. These relationships are based on markets since 1970." },
+        { "type": "callout", "tone": "warn", "text": "The exception is **deflation**. Murphy describes how the 1997-98 Asian crisis made bonds and stocks decouple. The inverse bond-commodity link held, with commodities falling and Treasuries hitting record highs, but stocks reacted badly. In his summary, disinflation is good for bonds and stocks, while deflation is good for bonds and bad for commodities and can hurt stocks. These relationships are based on markets since 1970, and they still shift. In 2022, when inflation surged, stocks and bonds fell *together*, so check the current link before you rely on it." },
         { "type": "h", "text": "Sector rotation" },
         { "type": "list", "items": [
           "**Bonds strong, commodities weak:** interest-rate-sensitive groups (utilities, financials, consumer staples) usually outperform. Inflation-sensitive groups (gold, energy, cyclicals) lag.",
@@ -193,7 +365,7 @@
           "Apply ordinary **trendlines and moving averages to the ratio line** to spot changes in its trend."
         ] },
         { "type": "p", "text": "This is Murphy's **top-down approach**: first the overall market trend, then the strongest sectors, then the strongest stocks in those sectors. Intermarket work also informs asset allocation among stocks, bonds and commodities. He suggests weighting each relationship by its measured **correlation**: give more weight to readings far from zero and little to those near zero." },
-        { "type": "chart", "demo": "trendline", "caption": "Murphy applies ordinary trendlines to relative-strength ratio lines. A break in a ratio's trendline flags a rotation between sectors or asset classes." }
+        { "type": "chart", "demo": "relative-strength", "caption": "The lower line is one price divided by the other. Imagine a trendline along its lows: a break flags a rotation between the two." }
       ],
       "takeaways": [
         "Murphy's chain: the dollar moves commodities (inversely), commodities move bonds (inversely), and bonds move stocks (positively, with bonds often leading).",
@@ -203,10 +375,10 @@
         "Top-down: overall market, then strongest sectors, then strongest stocks within them."
       ],
       "quiz": [
-        { "q": "In Murphy's normal (non-deflationary) intermarket model, what does a sharp rise in commodity prices usually mean for Treasury bond prices?", "options": ["Bond prices usually rise as well", "Bond prices usually fall, because commodities signal rising inflation", "Bonds are unaffected; only the dollar affects bonds", "Bond prices rise only if the dollar is also rising"], "answer": 1, "explain": "Commodities lead inflation expectations, so commodity upturns have historically gone with falling bond prices (rising yields). Bonds and stocks, by contrast, are normally positively correlated." },
+        { "q": "In Murphy's normal (non-deflationary) intermarket model, what does a sharp rise in commodity prices usually mean for Treasury bond prices?", "options": ["Bond prices usually rise as well, because both benefit from a strong economy", "Bond prices usually fall, because commodities signal rising inflation", "Bonds are unaffected; only the dollar affects bonds", "Bond prices rise only if the dollar is also rising"], "answer": 1, "explain": "Commodities lead inflation expectations, so commodity upturns have historically gone with falling bond prices (rising yields). Bonds and stocks, by contrast, are normally positively correlated." },
         { "q": "The CRB index ÷ Treasury bond ratio has been falling for months. According to Murphy, which stock groups would this environment favour?", "options": ["Utilities, financials and consumer staples", "Gold miners, energy and cyclicals", "Airlines only", "None; the ratio applies only to futures traders"], "answer": 0, "explain": "A falling CRB/bond ratio means bonds are outperforming commodities. That favours interest-rate-sensitive groups, while inflation-sensitive groups such as golds, oils and cyclicals tend to underperform." },
-        { "q": "During 1997-98 Treasury bonds hit record highs while commodities plunged and global stocks were hurt. How does Murphy explain this?", "options": ["Intermarket links had permanently disappeared", "A rising dollar always hurts bonds", "A deflationary environment, in which bonds and stocks decouple even though the bond-commodity inverse link holds", "Program trading had broken the link between futures and cash"], "answer": 2, "explain": "Murphy uses the Asian crisis as his example of deflation changing the relationships. Bonds still rose as commodities fell, but stocks reacted negatively instead of following bonds higher." },
-        { "q": "How does Murphy suggest using relative strength to pick individual stocks?", "options": ["Buy the stocks with the lowest price-to-earnings ratios in the index", "Buy stocks whose ratio to the S&P 500 has fallen the most, as they are due to rebound", "Divide every stock by the dollar index", "After choosing strong sectors, divide each stock by its sector index and favour the strongest ratios or those just turning up"], "answer": 3, "explain": "It is a top-down filter: market, then sector, then stock. You can buy the strongest ratio lines or a ratio that is just turning up, but avoid stocks whose ratio lines are still falling." }
+        { "q": "During 1997-98 Treasury bonds hit record highs while commodities plunged and global stocks were hurt. How does Murphy explain this?", "options": ["Intermarket links had permanently disappeared", "A rising dollar, which always hurts bonds and commodities at the same time, whatever inflation does", "A deflationary environment, in which bonds and stocks decouple", "Program trading had broken the link between futures and cash"], "answer": 2, "explain": "Murphy uses the Asian crisis as his example of deflation changing the relationships. Bonds still rose as commodities fell, but stocks reacted negatively instead of following bonds higher." },
+        { "q": "How does Murphy suggest using relative strength to pick individual stocks?", "options": ["Buy the stocks with the lowest price-to-earnings ratios in the index", "Buy the stocks whose ratio to the S&P 500 has fallen the most over the past year, as they are due to rebound", "Divide every stock by the dollar index", "In strong sectors, divide each stock by its sector index and favour the best ratios"], "answer": 3, "explain": "It is a top-down filter: market, then sector, then stock. You can buy the strongest ratio lines or a ratio that is just turning up, but avoid stocks whose ratio lines are still falling." }
       ],
       "exercises": [
         { "type": "calc", "q": "A technology sector index is at 450 while the S&P 500 is at 1,500. Three months later the sector is at 480 and the S&P 500 is at 1,520. By what percentage has the sector's relative-strength ratio changed?", "answer": 5.26, "tolerance": 0.05, "unit": "%", "explain": "Start ratio = 450 ÷ 1,500 = 0.3000. End ratio = 480 ÷ 1,520 = 0.3158. Change = 0.3158 ÷ 0.3000 − 1 ≈ +5.26%. The sector gained 6.7% against 1.3% for the index, so its RS line is rising: it is outperforming." }
@@ -256,10 +428,10 @@
         "Tune oscillators to about half the dominant cycle. The 20-trading-day cycle underlies many popular indicator settings."
       ],
       "quiz": [
-        { "q": "A 20-day trading cycle repeatedly peaks around day 14 or 15 rather than day 10. What does this suggest?", "options": ["Left translation, which is bearish", "The cycle is broken and should be discarded", "Right translation, which signals that the next longer cycle is rising (bullish)", "Nothing, since only troughs matter"], "answer": 2, "explain": "Crests shifted to the right of the ideal midpoint mean prices spend more time rising than falling, which reflects an uptrend in the longer cycle. Early crests (left translation) would be bearish." },
+        { "q": "A 20-day trading cycle repeatedly peaks around day 14 or 15 rather than day 10. What does this suggest?", "options": ["Left translation, which signals that the next longer cycle is falling (bearish)", "The cycle is broken and should be discarded", "Right translation, which signals that the next longer cycle is rising (bullish)", "Nothing, since only troughs matter"], "answer": 2, "explain": "Crests shifted to the right of the ideal midpoint mean prices spend more time rising than falling, which reflects an uptrend in the longer cycle. Early crests (left translation) would be bearish." },
         { "q": "Which principle says that if a 20-day cycle exists, the next shorter cycle is likely 10 days and the next longer 40 days?", "options": ["Summation", "Harmonicity", "Proportionality", "Synchronicity"], "answer": 1, "explain": "Harmonicity: neighbouring cycles are related by a small whole number, usually two. Proportionality is about amplitude scaling with period, and synchronicity about cycles bottoming together." },
-        { "q": "Why do cycle analysts measure cycle length from low to low?", "options": ["Troughs are more clearly defined and stable, while most variation occurs at the crests", "Highs are not recorded on most charts", "Measuring crest to crest always gives exactly double the true length", "Exchanges publish only daily lows"], "answer": 0, "explain": "Crests are shifted by translation depending on the longer trend, so they vary more. Troughs give the more reliable measurement." },
-        { "q": "In Murphy's hierarchy, which cycle generally decides which side of the market (long or short) to trade?", "options": ["The 10-day alpha/beta cycle", "The Kondratieff wave", "The 28-day lunar cycle alone", "The primary (intermediate) cycle of roughly 9-26 weeks"], "answer": 3, "explain": "The primary cycle corresponds to the intermediate trend and sets the side. The 4-week trading cycle then times entries in that direction, and the short alpha/beta cycles fine-tune them." }
+        { "q": "Why do cycle analysts measure cycle length from low to low?", "options": ["Troughs are more clearly defined and more stable than crests", "Highs are not recorded on most charts", "Measuring crest to crest always gives exactly double the true length", "Exchanges publish only daily lows"], "answer": 0, "explain": "Crests are shifted by translation depending on the longer trend, so they vary more. Troughs give the more reliable measurement." },
+        { "q": "In Murphy's hierarchy, which cycle generally decides which side of the market (long or short) to trade?", "options": ["The 10-day alpha/beta cycle", "The Kondratieff wave of roughly fifty to sixty years", "The 28-day lunar cycle alone", "The primary (intermediate) cycle of roughly 9-26 weeks"], "answer": 3, "explain": "The primary cycle corresponds to the intermediate trend and sets the side. The 4-week trading cycle then times entries in that direction, and the short alpha/beta cycles fine-tune them." }
       ],
       "exercises": [
         { "type": "calc", "q": "Measuring between major lows, you find a dominant cycle of about 56 trading days. Using Murphy's guideline that an oscillator's lookback should be roughly half the cycle, what oscillator period would you use?", "answer": 28, "tolerance": 0, "unit": "days", "explain": "Half of 56 = 28 days. Murphy's example: a 20-day cycle calls for a 10-day oscillator, and a 40-day cycle for a 20-day oscillator." },
@@ -267,10 +439,76 @@
       ]
     },
     {
+      "id": "imc-market-profile",
+      "title": "Market Profile: value area, initial balance and day types",
+      "minutes": 11,
+      "source": "Murphy, Technical Analysis of the Financial Markets, Appendix B (Market Profile, by Dennis Hynes)",
+      "body": [
+        { "type": "p", "text": "A normal bar shows four prices and hides everything else. Did the market spend all day near the low and jump in the last ten minutes, or the other way round? **Market Profile** keeps that information. J. Peter Steidlmayer, a trader at the Chicago Board of Trade, developed it to show *how much time* the market spent at each price." },
+        { "type": "h", "text": "Building the profile" },
+        { "type": "steps", "items": [
+          "Split the day into half-hour periods and give each a letter: A, B, C and so on.",
+          "In every period, print its letter next to each price that traded.",
+          "Push the letters to the left, so that each price has a row of letters."
+        ] },
+        { "type": "p", "text": "Each letter is a **time price opportunity (TPO)**: the market offered that price in that half hour. Long rows mark prices where trade was easy. Short rows mark prices that were quickly rejected. On a quiet day the shape looks like a bell lying on its side." },
+        { "type": "table", "head": ["Price", "Letters", "Reading"], "rows": [
+          ["104", "F", "Single print: rejected at once"],
+          ["103", "E F G", ""],
+          ["102", "A B D E F G H", ""],
+          ["101", "A B C D E G H J K", "Longest row: the fairest price"],
+          ["100", "A B C D H J K", ""],
+          ["99", "B C J", ""],
+          ["98", "C", "Single print: rejected at once"]
+        ] },
+        { "type": "h", "text": "The key terms" },
+        { "type": "list", "items": [
+          "**Fairest price:** the row with the most TPOs. Many traders now call it the point of control.",
+          "**Value area:** the prices around it that hold about 70% of the TPOs, roughly one standard deviation. It is the zone both sides accepted as fair.",
+          "**Initial balance:** the range of the first hour, in which short-term traders look for a fair price.",
+          "**Range extension:** any move beyond the initial balance. It shows that traders with a longer horizon have entered.",
+          "**Extremes:** two or more single letters at the top or bottom. Price was refused there."
+        ] },
+        { "type": "chart", "demo": "price-action-profile", "caption": "A cousin of Market Profile. It counts how often bars covered each distance from recent value and not each price, but the shape means the same: long rows are where the market felt at home, short rows are extremes." },
+        { "type": "h", "text": "The idea behind it" },
+        { "type": "p", "text": "Steidlmayer sees the market as an auction whose purpose is to help trade happen. Price rises until buyers stop and falls until sellers stop. Short-term traders need a *fair* price, because they want to trade today. Longer-term traders can wait for an *advantageous* one. When they act, they push price out of the first hour's range." },
+        { "type": "list", "items": [
+          "**Responsive** activity is what you would expect: buying below value, selling above value.",
+          "**Initiating** activity is the surprise: buying *above* value or selling *below* it. It shows conviction and often begins a trend."
+        ] },
+        { "type": "h", "text": "Types of day" },
+        { "type": "table", "head": ["Day", "What it looks like"], "rows": [
+          ["Normal", "A wide first hour that contains the whole day"],
+          ["Normal variation", "Extension on one side, up to about twice the initial balance. The most common type"],
+          ["Trend", "Range far more than double the initial balance; closes near one end"],
+          ["Neutral", "Extension on both sides, so the two camps disagree"]
+        ] },
+        { "type": "p", "text": "The labels are given after the close. During the day you can only ask which type is developing: is price being accepted outside the first hour's range, with letters building up there, or is it snapping back?" },
+        { "type": "callout", "tone": "warn", "text": "Do not mix up *time* and *volume*. A classic profile counts half-hours. Many modern platforms draw a **volume profile** instead, which counts contracts traded at each price. The pictures are often similar, but not always. The appendix gives a way of describing the market and not a tested trading system." }
+      ],
+      "takeaways": [
+        "Market Profile shows how much time was spent at each price, not only the open, high, low and close.",
+        "The value area holds about 70% of the day's TPOs around the fairest price.",
+        "A move beyond the first hour's range means longer-term traders are active.",
+        "Buying above value or selling below it is initiating activity, a sign of conviction.",
+        "A trend day has a range well over double the initial balance and closes near its extreme."
+      ],
+      "quiz": [
+        { "q": "What does a long row of letters at one price mean?", "options": ["Most of the day's trading volume was sold at that price", "Price jumped through that level", "The market opened there", "The market returned to that price in many half-hours"], "answer": 3, "explain": "Each letter is one half-hour in which that price traded. Many letters mean the price was accepted as fair." },
+        { "q": "The initial balance is 100 to 102. By the close the market has traded up to 107 and it ends at 106.80. What type of day was it?", "options": ["A normal day", "A trend day", "A neutral day", "A normal variation day"], "answer": 1, "explain": "The first hour covered 2 points. The full day covered 7, far more than double, all on one side, with a close near the high." },
+        { "q": "Yesterday's value area was 50 to 52. Today large buyers are active at 53. What is this called?", "options": ["Initiating buying", "Responsive buying", "Initial balance", "A single print"], "answer": 0, "explain": "Responsive buyers would wait for prices below value. Paying more than yesterday's fair price shows urgency." },
+        { "q": "What is the main difference between a classic Market Profile and a volume profile?", "options": ["A volume profile covers only stocks, while a Market Profile covers only futures", "A Market Profile covers only one hour", "One counts time at each price, the other counts trading volume", "They are two names for the same thing"], "answer": 2, "explain": "TPOs measure in how many half-hours a price traded. A volume profile measures how many contracts changed hands there." }
+      ],
+      "exercises": [
+        { "type": "calc", "q": "A day's profile contains 120 TPOs. About how many of them lie inside the value area?", "answer": 84, "tolerance": 1, "unit": "TPOs", "explain": "70% of 120 = 84. Start at the longest row and add neighbouring rows until you reach about 84." },
+        { "type": "calc", "q": "The initial balance runs from 100.0 to 102.0. A normal variation day reaches at most about twice that range. If the extension is to the upside, what is the highest price that still fits the description?", "answer": 104, "tolerance": 0.05, "unit": "", "explain": "Initial range = 2.0. Twice that is 4.0, measured from the low: 100.0 + 4.0 = 104.0. A move well beyond 104 with a close near the high would point to a trend day." }
+      ]
+    },
+    {
       "id": "imc-checklist-money-management",
       "title": "Putting it together: Murphy's checklist, trading tactics and money management",
       "minutes": 11,
-      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 16 (Money Management and Trading Tactics), ch. 17 (link between stocks and futures) and ch. 19 (Pulling It All Together: A Checklist)",
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 16 (Money Management and Trading Tactics) and ch. 19 (Pulling It All Together: A Checklist)",
       "body": [
         { "type": "p", "text": "Murphy says a complete trading program needs three elements. **Price forecasting** tells you *what* to do (buy or sell) and comes first; if it is wrong, nothing else works. **Timing** (trading tactics) tells you *when*, and it is almost entirely technical, so even fundamentally driven traders need charts at this stage. **Money management** tells you *how much*. He admits that moving from research to managing money surprised him most on this point: account size, portfolio mix and position size had a huge effect on results. In his view money management is what keeps a trader alive long enough for the long run to arrive." },
         { "type": "h", "text": "Murphy's allocation guidelines (written for futures)" },
@@ -306,10 +544,10 @@
       ],
       "quiz": [
         { "q": "Under Murphy's guidelines, what is the maximum amount a trader with a $200,000 account should risk on any one market?", "options": ["$40,000", "$10,000", "$30,000", "$100,000"], "answer": 1, "explain": "The risk limit is 5% of total equity: 5% × $200,000 = $10,000. The 10-15% figure is the margin limit for one market, 20-25% applies to a market group, and 50% is total funds committed." },
-        { "q": "Why does Murphy insist on a reward-to-risk ratio of at least 3 to 1?", "options": ["Because exchanges require it", "Because a 3:1 trade always wins", "Because most trades lose (the best futures traders win only about 40%), so winners must be much larger than losers", "Because it allows stops to be skipped"], "answer": 2, "explain": "With a minority of winning trades, the only way to come out ahead is for the average win to clearly exceed the average loss. A 3:1 target structure does that." },
-        { "q": "A trader has just doubled his account in a hot streak. What does Murphy suggest about position size?", "options": ["Double position size immediately to maximise the winning streak", "Stop trading permanently", "Switch entirely to intraday trading", "Avoid increasing size right after the streak; increasing commitments after an equity dip is the wiser approach"], "answer": 3, "explain": "Murphy compares raising size after a winning streak to buying an overbought market. The inevitable losing period would then give back everything. Adding after an equity pullback puts the heavier commitments nearer equity troughs." },
-        { "q": "What is the purpose of splitting a position into 'trending' and 'trading' units?", "options": ["To hold part for the long-term move with loose stops while taking profits or using tight stops on the rest near objectives", "To avoid paying commissions", "To guarantee that no trade loses money", "To hedge long and short at the same time"], "answer": 0, "explain": "The trending units capture the large persistent moves that produce most profits. The trading units lock in gains at resistance or overbought points and can be reinstated if the trend resumes." },
-        { "q": "Which item appears near the very start of Murphy's technical checklist?", "options": ["Which order type will I use?", "What are the weekly and monthly charts showing?", "Are there any obvious 3- or 5-wave patterns?", "Where will I place my protective stop?"], "answer": 1, "explain": "The checklist begins top-down: overall market direction, market sectors, then weekly and monthly charts. Order type and stop placement come in the separate trade questions after a conclusion is reached." }
+        { "q": "Why does Murphy insist on a reward-to-risk ratio of at least 3 to 1?", "options": ["Because exchanges require it", "Because a trade with a 3:1 ratio reaches its target three times as often as its stop", "Because most trades lose, so winners must be much larger than losers", "Because it allows stops to be skipped"], "answer": 2, "explain": "With a minority of winning trades, the only way to come out ahead is for the average win to clearly exceed the average loss. A 3:1 target structure does that." },
+        { "q": "A trader has just doubled his account in a hot streak. What does Murphy suggest about position size?", "options": ["Double the position size at once, because the account can now carry twice the risk", "Stop trading permanently", "Switch entirely to intraday trading", "Avoid an increase right after the streak; adding after an equity dip is wiser"], "answer": 3, "explain": "Murphy compares raising size after a winning streak to buying an overbought market. The inevitable losing period would then give back everything. Adding after an equity pullback puts the heavier commitments nearer equity troughs." },
+        { "q": "What is the purpose of splitting a position into 'trending' and 'trading' units?", "options": ["To hold part for the long move with loose stops and manage the rest tightly", "To avoid paying commissions", "To guarantee that no trade loses money", "To be long with one part and short with the other, so that the account is always hedged"], "answer": 0, "explain": "The trending units capture the large persistent moves that produce most profits. The trading units lock in gains at resistance or overbought points and can be reinstated if the trend resumes." },
+        { "q": "Which item appears near the very start of Murphy's technical checklist?", "options": ["Which order type will I use?", "What are the weekly and monthly charts showing?", "Are there any obvious three-wave or five-wave Elliott patterns?", "Where will I place my protective stop?"], "answer": 1, "explain": "The checklist begins top-down: overall market direction, market sectors, then weekly and monthly charts. Order type and stop placement come in the separate trade questions after a conclusion is reached." }
       ],
       "exercises": [
         { "type": "calc", "q": "A $100,000 futures account follows Murphy's 5% maximum-risk rule. The nearest valid support puts your stop $1,250 per contract away from entry. What is the maximum number of contracts you can trade?", "answer": 4, "tolerance": 0, "unit": "contracts", "explain": "Maximum risk = 5% × $100,000 = $5,000. Contracts = $5,000 ÷ $1,250 per contract = 4. A closer valid stop would allow more contracts; a looser one fewer." },

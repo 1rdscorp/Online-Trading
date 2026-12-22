@@ -146,6 +146,7 @@ button.tile { text-align: left; font: inherit; color: inherit; }
 .lesson article h3 { font-size: 19px; margin: 24px 0 8px; }
 .lesson article ul, .lesson article ol { padding-left: 22px; margin: 0 0 16px; }
 .lesson article li { margin: 5px 0; }
+.lesson article .btn { white-space: normal; text-align: center; max-width: 100%; }
 .lesson article b { color: #fff; }
 .callout { border: 1px solid var(--line-2); border-left-width: 4px; border-radius: var(--r-s); padding: 12px 16px; margin: 0 0 18px; background: var(--panel); }
 .callout p:last-child { margin-bottom: 0; }
@@ -262,7 +263,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
 .studies .chip button { border: 0; background: transparent; color: var(--muted); padding: 0 0 0 2px; font-size: 15px; line-height: 1; }
 .studies .chip button:hover { color: var(--down); }
 .studies .chip .lb { cursor: pointer; }
-.chart-legend { padding: 0 16px 4px; }
+.chart-legend { padding: 0 16px 4px; flex: none; }
 .chart-box { position: relative; flex: 1; min-height: 300px; margin: 0 10px 10px; border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
 /* drawing tools rail + settings bar */
 .chart-row { display: flex; gap: 6px; flex: none; height: calc(100dvh - var(--top-h) - 240px); min-height: 380px; margin: 0 10px 10px; }

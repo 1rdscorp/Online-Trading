@@ -8,13 +8,17 @@
     { id: 'sma', name: 'Simple moving average', short: 'SMA', group: 'Moving averages', kind: 'overlay', params: [{ k: 'n', label: 'Period', v: 50, min: 2, max: 400 }], lesson: 'moving-averages' },
     { id: 'ema', name: 'Exponential moving average', short: 'EMA', group: 'Moving averages', kind: 'overlay', params: [{ k: 'n', label: 'Period', v: 21, min: 2, max: 400 }], lesson: 'moving-averages' },
     { id: 'wma', name: 'Weighted moving average', short: 'WMA', group: 'Moving averages', kind: 'overlay', params: [{ k: 'n', label: 'Period', v: 20, min: 2, max: 400 }] },
+    { id: 'vwma', name: 'Volume-weighted moving average', short: 'VWMA', group: 'Moving averages', kind: 'overlay', params: [{ k: 'n', label: 'Period', v: 20, min: 2, max: 400 }], lesson: 'moving-averages' },
+    { id: 'kama', name: 'Kaufman adaptive average', short: 'KAMA', group: 'Moving averages', kind: 'overlay', params: [{ k: 'n', label: 'Efficiency period', v: 10, min: 2, max: 100 }], lesson: 'moving-averages' },
     { id: 'cross', name: 'Golden / death cross (50/200)', short: 'Cross', group: 'Moving averages', kind: 'overlay', params: [{ k: 'f', label: 'Fast', v: 50, min: 2, max: 200 }, { k: 's', label: 'Slow', v: 200, min: 5, max: 400 }], lesson: 'moving-averages' },
     { id: 'ribbon', name: 'Moving-average ribbon', short: 'Ribbon', group: 'Moving averages', kind: 'overlay', params: [{ k: 'a', label: 'First', v: 10, min: 2, max: 100 }, { k: 'step', label: 'Step', v: 10, min: 1, max: 50 }] },
     { id: 'bb', name: 'Bollinger Bands', short: 'BB', group: 'Bands & channels', kind: 'overlay', params: [{ k: 'n', label: 'Period', v: 20, min: 5, max: 100 }, { k: 'k', label: 'Std devs', v: 2, min: 0.5, max: 4, step: 0.1 }], lesson: 'bollinger' },
     { id: 'keltner', name: 'Keltner Channel', short: 'KC', group: 'Bands & channels', kind: 'overlay', params: [{ k: 'n', label: 'EMA', v: 20, min: 5, max: 100 }, { k: 'm', label: 'ATR mult', v: 1.5, min: 0.5, max: 4, step: 0.1 }] },
-    { id: 'donchian', name: 'Donchian Channel', short: 'DC', group: 'Bands & channels', kind: 'overlay', params: [{ k: 'n', label: 'Period', v: 20, min: 5, max: 200 }] },
+    { id: 'donchian', name: 'Donchian Channel', short: 'DC', group: 'Bands & channels', kind: 'overlay', params: [{ k: 'n', label: 'Period', v: 20, min: 5, max: 200 }], lesson: 'dow-trends' },
+    { id: 'linreg', name: 'Linear regression channel', short: 'LinReg', group: 'Bands & channels', kind: 'overlay', params: [{ k: 'n', label: 'Bars', v: 100, min: 10, max: 400 }, { k: 'k', label: 'Std devs', v: 2, min: 0.5, max: 4, step: 0.1 }], lesson: 'dow-trends' },
     { id: 'vwap', name: 'VWAP', short: 'VWAP', group: 'Volume', kind: 'overlay', params: [], lesson: 'volume-midas' },
     { id: 'midas', name: 'MIDAS / anchored VWAP (from lowest low)', short: 'MIDAS', group: 'Volume', kind: 'overlay', params: [{ k: 'look', label: 'Look-back bars', v: 120, min: 10, max: 1000 }], lesson: 'volume-midas' },
+    { id: 'midasb', name: 'MIDAS curve with deviation bands', short: 'MIDAS SD', group: 'Volume', kind: 'overlay', params: [{ k: 'look', label: 'Look-back bars', v: 120, min: 10, max: 1000 }, { k: 'k', label: 'Std devs', v: 2, min: 0.5, max: 4, step: 0.1 }], lesson: 'volume-midas' },
     { id: 'psar', name: 'Parabolic SAR', short: 'SAR', group: 'Trend', kind: 'overlay', params: [{ k: 'st', label: 'Step', v: 0.02, min: 0.005, max: 0.1, step: 0.005 }, { k: 'mx', label: 'Max', v: 0.2, min: 0.05, max: 0.5, step: 0.01 }] },
     { id: 'ichimoku', name: 'Ichimoku cloud', short: 'Ichimoku', group: 'Trend', kind: 'overlay', params: [{ k: 't', label: 'Tenkan', v: 9, min: 2, max: 60 }, { k: 'k', label: 'Kijun', v: 26, min: 5, max: 120 }, { k: 's', label: 'Senkou B', v: 52, min: 10, max: 240 }] },
     { id: 'elliott', name: 'Elliott wave count (auto)', short: 'Elliott', group: 'Structure', kind: 'overlay', params: [{ k: 'pct', label: 'Swing % (0 = auto)', v: 0, min: 0, max: 40 }], lesson: 'elliott-fibonacci' },
@@ -28,14 +32,19 @@
     { id: 'cci', name: 'Commodity Channel Index', short: 'CCI', group: 'Oscillators', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 20, min: 5, max: 100 }] },
     { id: 'willr', name: 'Williams %R', short: '%R', group: 'Oscillators', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 14, min: 3, max: 50 }] },
     { id: 'roc', name: 'Rate of change', short: 'ROC', group: 'Oscillators', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 12, min: 1, max: 100 }] },
+    { id: 'trix', name: 'TRIX', short: 'TRIX', group: 'Oscillators', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 15, min: 2, max: 60 }, { k: 'g', label: 'Signal', v: 9, min: 2, max: 30 }], lesson: 'oscillators' },
+    { id: 'dpo', name: 'Detrended price oscillator', short: 'DPO', group: 'Oscillators', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 20, min: 4, max: 120 }], lesson: 'intermarket-cycles' },
+    { id: 'ult', name: 'Ultimate oscillator', short: 'UltOsc', group: 'Oscillators', kind: 'pane', params: [{ k: 'a', label: 'Short', v: 7, min: 2, max: 30 }, { k: 'b', label: 'Medium', v: 14, min: 3, max: 60 }, { k: 'c', label: 'Long', v: 28, min: 5, max: 120 }], lesson: 'oscillators' },
     { id: 'pctb', name: 'Bollinger %b', short: '%b', group: 'Bands & channels', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 20, min: 5, max: 100 }, { k: 'k', label: 'Std devs', v: 2, min: 0.5, max: 4, step: 0.1 }], lesson: 'bollinger' },
     { id: 'bw', name: 'Bollinger BandWidth', short: 'BW', group: 'Bands & channels', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 20, min: 5, max: 100 }, { k: 'k', label: 'Std devs', v: 2, min: 0.5, max: 4, step: 0.1 }], lesson: 'bollinger' },
     { id: 'atr', name: 'Average True Range', short: 'ATR', group: 'Volatility', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 14, min: 2, max: 50 }] },
     { id: 'adx', name: 'ADX / DMI', short: 'ADX', group: 'Trend', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 14, min: 5, max: 50 }] },
     { id: 'obv', name: 'On-balance volume', short: 'OBV', group: 'Volume', kind: 'pane', params: [] },
     { id: 'mfi', name: 'Money Flow Index', short: 'MFI', group: 'Volume', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 14, min: 3, max: 50 }], lesson: 'volume-midas' },
+    { id: 'ad', name: 'Accumulation/distribution line', short: 'A/D', group: 'Volume', kind: 'pane', params: [], lesson: 'volume-midas' },
+    { id: 'cmf', name: 'Chaikin money flow', short: 'CMF', group: 'Volume', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 20, min: 5, max: 100 }], lesson: 'volume-midas' },
     { id: 'ii', name: 'Intraday intensity %', short: 'II%', group: 'Volume', kind: 'pane', params: [{ k: 'n', label: 'Period', v: 21, min: 5, max: 100 }] },
-    { id: 'value', name: 'Value Chart (Helweg)', short: 'Value', group: 'Oscillators', kind: 'pane', params: [{ k: 'n', label: 'Length', v: 5, min: 2, max: 20 }], lesson: 'oscillators' }
+    { id: 'value', name: 'Value Chart (Helweg)', short: 'Value', group: 'Oscillators', kind: 'pane', params: [{ k: 'n', label: 'Length', v: 5, min: 3, max: 50 }], lesson: 'oscillators' }
   ];
   const byId = Object.fromEntries(CATALOG.map(s => [s.id, s]));
   const last = a => { for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return a[i]; return null; };
@@ -53,7 +62,7 @@
       const p = Object.assign(defaults(st.id), st.p || {}), col = st.color || PAL[k % PAL.length], name = label({ id: st.id, p });
       try {
         switch (st.id) {
-          case 'sma': case 'ema': case 'wma': { const d = T[st.id](T.closes(bars), p.n); overlays.push({ type: 'line', data: d, color: col, width: 1.6 }); info.push({ label: name, color: col, at: i => d[i] }); break; }
+          case 'sma': case 'ema': case 'wma': case 'vwma': case 'kama': { const d = T[st.id](/^(vwma|kama)$/.test(st.id) ? bars : T.closes(bars), p.n); overlays.push({ type: 'line', data: d, color: col, width: 1.6 }); info.push({ label: name, color: col, at: i => d[i] }); break; }
           case 'cross': {
             const a = T.sma(T.closes(bars), p.f), b = T.sma(T.closes(bars), p.s), items = [];
             for (let i = 1; i < bars.length; i++) if (a[i] != null && b[i] != null && a[i - 1] != null && b[i - 1] != null) {
@@ -66,20 +75,31 @@
             break;
           }
           case 'ribbon': for (let j = 0; j < 6; j++) { const n = p.a + j * p.step, d = T.ema(T.closes(bars), n); overlays.push({ type: 'line', data: d, color: `hsl(${200 - j * 28} 80% 62%)`, width: 1 }); } info.push({ label: name, color: '#5aa9ff', at: () => null }); break;
-          case 'bb': { const b = T.bollinger(bars, p.n, p.k); overlays.push({ type: 'band', upper: b.upper, lower: b.lower, mid: b.mid, color: col, fill: hexA(col, 0.07), dash: [4, 3] }); info.push({ label: name, color: col, at: i => b.upper[i] == null ? null : `${f2(b.upper[i])} / ${f2(b.mid[i])} / ${f2(b.lower[i])}` }); const bw = b.bw.filter(v => v != null); if (bw.length > 125) { const cur = last(b.bw), min = Math.min(...bw.slice(-125)); if (cur <= min * 1.05) notes.push('BandWidth is at a 6-month low: a Bollinger Squeeze is in place.'); } break; }
+          case 'bb': { const b = T.bollinger(bars, p.n, p.k); overlays.push({ type: 'band', upper: b.upper, lower: b.lower, mid: b.mid, color: col, fill: hexA(col, 0.07), dash: [4, 3] }); info.push({ label: name, color: col, at: i => b.upper[i] == null ? null : `${f2(b.upper[i])} / ${f2(b.mid[i])} / ${f2(b.lower[i])}` }); const bw = b.bw.filter(v => v != null); if (bw.length > 125) { const cur = last(b.bw), min = Math.min(...bw.slice(-125)); if (cur <= min * 1.05) notes.push('BandWidth is at its lowest in 125 bars (six months of daily bars): a Bollinger Squeeze is in place.'); } break; }
           case 'keltner': { const b = T.keltner(bars, p.n, p.m); overlays.push({ type: 'band', upper: b.upper, lower: b.lower, mid: b.mid, color: col, fill: hexA(col, 0.05) }); info.push({ label: name, color: col, at: i => b.upper[i] == null ? null : `${f2(b.upper[i])} / ${f2(b.lower[i])}` }); break; }
-          case 'donchian': { const b = T.donchian(bars, p.n); overlays.push({ type: 'band', upper: b.upper, lower: b.lower, mid: b.mid, color: col, fill: hexA(col, 0.04) }); info.push({ label: name, color: col, at: i => b.upper[i] == null ? null : `${f2(b.upper[i])} / ${f2(b.lower[i])}` }); break; }
+          case 'donchian': { const b = T.donchian(bars, p.n, p.prior ? 1 : 0); overlays.push({ type: 'band', upper: b.upper, lower: b.lower, mid: b.mid, color: col, fill: hexA(col, 0.04) }); info.push({ label: name, color: col, at: i => b.upper[i] == null ? null : `${f2(b.upper[i])} / ${f2(b.lower[i])}` }); break; }
           case 'vwap': { const intra = bars.length > 1 && bars[1].t - bars[0].t < 864e5 * 0.9; const d = T.vwap(bars, { daily: intra }); overlays.push({ type: 'line', data: d, color: col, width: 1.6 }); info.push({ label: intra ? 'VWAP (session)' : 'VWAP (cumulative)', color: col, at: i => d[i] }); break; }
           case 'midas': {
             const from = Math.max(0, bars.length - p.look); let lo = from; for (let i = from; i < bars.length; i++) if (bars[i].l < bars[lo].l) lo = i;
             let hi = from; for (let i = from; i < bars.length; i++) if (bars[i].h > bars[hi].h) hi = i;
-            const s1 = T.anchoredVwap(bars, lo), s2 = T.anchoredVwap(bars, hi);
+            const s1 = T.anchoredVwap(bars, lo, 0, b => b.l), s2 = T.anchoredVwap(bars, hi, 0, b => b.h); // the MIDAS authors feed lows to support curves and highs to resistance curves
             overlays.push({ type: 'line', data: s1.mid, color: '#2fbf88', width: 1.8 }, { type: 'line', data: s2.mid, color: '#f0625d', width: 1.8 }, { type: 'markers', items: [{ i: lo, price: bars[lo].l, shape: 'up', color: '#2fbf88', text: 'Launch' }, { i: hi, price: bars[hi].h, shape: 'down', color: '#f0625d', text: 'Launch' }] });
             info.push({ label: 'MIDAS support', color: '#2fbf88', at: i => s1.mid[i] }, { label: 'MIDAS resistance', color: '#f0625d', at: i => s2.mid[i] }); break;
           }
+          case 'linreg': {
+            const r = T.linreg(bars, p.n, p.k), seg = (d, w, dash) => ({ i1: r.i1, p1: r.p1 + d, i2: r.i2, p2: r.p2 + d, color: col, width: w, dash });
+            overlays.push({ type: 'segments', items: [seg(0, 1.8), seg(r.off, 1.2, [5, 3]), seg(-r.off, 1.2, [5, 3])] });
+            info.push({ label: name, color: col, at: () => null }); notes.push(`Regression over ${r.i2 - r.i1 + 1} bars: slope ${r.slope >= 0 ? '+' : ''}${f2(r.slope)} per bar, R² ${r.r2.toFixed(2)} (${r.r2 > 0.6 ? 'a straight, orderly trend' : r.r2 > 0.25 ? 'a loose trend' : 'little trend'}).`); break;
+          }
+          case 'midasb': {
+            const from = Math.max(0, bars.length - p.look); let lo = from, hi = from; for (let i = from; i < bars.length; i++) { if (bars[i].l < bars[lo].l) lo = i; if (bars[i].h > bars[hi].h) hi = i; }
+            const up = bars.length - 1 - lo >= bars.length - 1 - hi, at = up ? lo : hi, m = T.anchoredVwap(bars, at, p.k, up ? b => b.l : b => b.h);
+            overlays.push({ type: 'band', upper: m.upper, lower: m.lower, mid: m.mid, color: col, fill: hexA(col, 0.06) }, { type: 'markers', items: [{ i: at, price: up ? bars[at].l : bars[at].h, shape: up ? 'up' : 'down', color: col, text: 'Launch' }] });
+            info.push({ label: name, color: col, at: i => m.mid[i] == null ? null : `${f2(m.upper[i])} / ${f2(m.mid[i])} / ${f2(m.lower[i])}` }); break;
+          }
           case 'psar': { const d = T.psar(bars, p.st, p.mx); overlays.push({ type: 'dots', data: d }); info.push({ label: name, color: col, at: i => d[i] && d[i].v }); const l = last(d); if (l) notes.push(`Parabolic SAR is ${l.up ? 'below price (uptrend)' : 'above price (downtrend)'}.`); break; }
           case 'ichimoku': { const d = T.ichimoku(bars, p.t, p.k, p.s); overlays.push({ type: 'cloud', a: d.spanA, b: d.spanB }, { type: 'line', data: d.tenkan, color: '#5aa9ff', width: 1.2 }, { type: 'line', data: d.kijun, color: '#ff8f5a', width: 1.2 }, { type: 'line', data: d.chikou, color: '#c58cff', width: 1, dash: [2, 3], noScale: true }); info.push({ label: 'Tenkan', color: '#5aa9ff', at: i => d.tenkan[i] }, { label: 'Kijun', color: '#ff8f5a', at: i => d.kijun[i] }); break; }
-          case 'zigzag': { const z = T.zigzag(bars, p.pct), items = []; for (let j = 1; j < z.length; j++) items.push({ i1: z[j - 1].i, p1: z[j - 1].price, i2: z[j].i, p2: z[j].price, color: col, width: 1.4 }); overlays.push({ type: 'segments', items }); info.push({ label: name, color: col, at: () => null }); break; }
+          case 'zigzag': { const z = T.zigzag(p.close ? bars.map(b => ({ ...b, h: b.c, l: b.c })) : bars, p.pct), items = []; for (let j = 1; j < z.length; j++) items.push({ i1: z[j - 1].i, p1: z[j - 1].price, i2: z[j].i, p2: z[j].price, color: col, width: 1.4 }); overlays.push({ type: 'segments', items }); info.push({ label: name, color: col, at: () => null }); break; }
           case 'elliott': {
             const e = T.elliottCount(bars, p.pct || 0);
             if (!e) { notes.push('No valid 5-wave impulse found in the visible history (try a different swing %).'); break; }
@@ -107,12 +127,17 @@
           case 'cci': { const d = T.cci(bars, p.n); panes.push({ id: k, title: name, height: 0.15, guides: [-100, 0, 100], series: [{ data: d, color: '#3fd0c9' }] }); info.push({ label: name, color: '#3fd0c9', at: i => d[i] == null ? null : d[i].toFixed(0) }); break; }
           case 'willr': { const d = T.williamsR(bars, p.n); panes.push({ id: k, title: name, height: 0.15, range: [-100, 0], guides: [-80, -20], series: [{ data: d, color: '#ff6fa8' }] }); info.push({ label: name, color: '#ff6fa8', at: i => d[i] == null ? null : d[i].toFixed(1) }); break; }
           case 'roc': { const d = T.roc(bars, p.n); panes.push({ id: k, title: name, height: 0.15, guides: [0], series: [{ data: d, color: '#9ad04f' }] }); info.push({ label: name, color: '#9ad04f', at: i => d[i] == null ? null : d[i].toFixed(2) + '%' }); break; }
+          case 'trix': { const d = T.trix(bars, p.n, p.g); panes.push({ id: k, title: name, height: 0.15, guides: [0], series: [{ data: d.line, color: '#5aa9ff' }, { data: d.signal, color: '#ff8f5a', width: 1 }] }); info.push({ label: name, color: '#5aa9ff', at: i => d.line[i] == null ? null : d.line[i].toFixed(3) + '%' }); break; }
+          case 'dpo': { const d = T.dpo(bars, p.n); panes.push({ id: k, title: name, height: 0.15, guides: [0], series: [{ data: d, color: '#3fd0c9' }] }); info.push({ label: name, color: '#3fd0c9', at: i => d[i] == null ? null : f2(Math.abs(d[i])).replace(/^/, d[i] < 0 ? '−' : '') }); break; }
+          case 'ult': { const d = T.ultimate(bars, p.a, p.b, p.c); panes.push({ id: k, title: name, height: 0.15, range: [0, 100], guides: [30, 50, 70], series: [{ data: d, color: '#ff6fa8' }] }); info.push({ label: name, color: '#ff6fa8', at: i => d[i] == null ? null : d[i].toFixed(1) }); break; }
           case 'pctb': { const d = T.bollinger(bars, p.n, p.k).pctB; panes.push({ id: k, title: name, height: 0.15, guides: [0, 0.5, 1], series: [{ data: d, color: '#f2c14e' }] }); info.push({ label: name, color: '#f2c14e', at: i => d[i] == null ? null : d[i].toFixed(2) }); break; }
           case 'bw': { const d = T.bollinger(bars, p.n, p.k).bw; panes.push({ id: k, title: name, height: 0.15, series: [{ data: d, color: '#3fd0c9' }] }); info.push({ label: name, color: '#3fd0c9', at: i => d[i] == null ? null : (d[i] * 100).toFixed(2) + '%' }); break; }
           case 'atr': { const d = T.atr(bars, p.n); panes.push({ id: k, title: name, height: 0.14, series: [{ data: d, color: '#ff8f5a' }] }); info.push({ label: name, color: '#ff8f5a', at: i => f2(d[i]) }); break; }
           case 'adx': { const d = T.adx(bars, p.n); panes.push({ id: k, title: name + '  (ADX, +DI, −DI)', height: 0.16, guides: [20, 40], series: [{ data: d.adx, color: '#e0e0e0', width: 1.6 }, { data: d.pdi, color: '#2fbf88', width: 1 }, { data: d.mdi, color: '#f0625d', width: 1 }] }); info.push({ label: 'ADX', color: '#e0e0e0', at: i => d.adx[i] == null ? null : d.adx[i].toFixed(1) }); const v = last(d.adx); if (v != null) notes.push(`ADX ${v.toFixed(0)}: ${v > 25 ? 'trending market' : v < 20 ? 'weak or no trend (range conditions)' : 'trend strength is moderate'}.`); break; }
           case 'obv': { const d = T.obv(bars); panes.push({ id: k, title: 'OBV', height: 0.15, series: [{ data: d, color: '#5aa9ff' }] }); info.push({ label: 'OBV', color: '#5aa9ff', at: i => G.PriceChart.fmtV(d[i]) }); break; }
           case 'mfi': { const d = T.mfi(bars, p.n); panes.push({ id: k, title: name, height: 0.15, range: [0, 100], guides: [20, 80], series: [{ data: d, color: '#9ad04f' }] }); info.push({ label: name, color: '#9ad04f', at: i => d[i] == null ? null : d[i].toFixed(1) }); break; }
+          case 'ad': { const d = T.adLine(bars); panes.push({ id: k, title: 'Accumulation/distribution', height: 0.15, series: [{ data: d, color: '#9ad04f' }] }); info.push({ label: 'A/D', color: '#9ad04f', at: i => G.PriceChart.fmtV(d[i]) }); break; }
+          case 'cmf': { const d = T.cmf(bars, p.n); panes.push({ id: k, title: name, height: 0.15, guides: [0], series: [{ type: 'hist', data: d }] }); info.push({ label: name, color: '#2fbf88', at: i => d[i] == null ? null : d[i].toFixed(2) }); break; }
           case 'ii': { const d = T.intradayIntensity(bars, p.n); panes.push({ id: k, title: name, height: 0.15, guides: [0], series: [{ type: 'hist', data: d }] }); info.push({ label: name, color: '#9ad04f', at: i => d[i] == null ? null : d[i].toFixed(1) }); break; }
           case 'value': { const d = T.valueChart(bars, p.n); panes.push({ id: k, title: name + '  (±8 overbought/oversold)', height: 0.2, range: [-12, 12], guides: [-8, -4, 0, 4, 8], zones: [{ from: 8, to: 12, color: 'rgba(240,98,93,.08)' }, { from: -8, to: -12, color: 'rgba(47,191,136,.08)' }], series: [{ type: 'candles', data: d }] }); info.push({ label: name, color: '#e0e0e0', at: i => d[i] ? d[i].c.toFixed(1) : null }); break; }
         }
@@ -139,7 +164,7 @@
     if (rs != null) add('Momentum', 'RSI(14)', rs.toFixed(1), rs > 70 ? 'down' : rs < 30 ? 'up' : rs > 50 ? 'up' : 'down', rs > 70 ? 'Overbought (can stay so in strong trends)' : rs < 30 ? 'Oversold' : 'Neutral zone');
     if (m.hist[n] != null) add('Momentum', 'MACD histogram', m.hist[n].toFixed(3), m.hist[n] > 0 ? 'up' : 'down', m.hist[n] > (m.hist[n - 1] || 0) ? 'Momentum improving' : 'Momentum fading');
     if (bb.pctB[n] != null) add('Volatility', 'Bollinger %b', bb.pctB[n].toFixed(2), 'flat', bb.pctB[n] > 1 ? 'Closed above the upper band' : bb.pctB[n] < 0 ? 'Closed below the lower band' : 'Inside the bands');
-    if (bb.bw[n] != null) { const bw = bb.bw.filter(v => v != null).slice(-125), mn = Math.min(...bw); add('Volatility', 'BandWidth', (bb.bw[n] * 100).toFixed(1) + '%', 'flat', bb.bw[n] <= mn * 1.05 ? 'Squeeze: 6-month low volatility' : 'Normal'); }
+    if (bb.bw[n] != null) { const bw = bb.bw.filter(v => v != null).slice(-125), mn = Math.min(...bw); add('Volatility', 'BandWidth', (bb.bw[n] * 100).toFixed(1) + '%', 'flat', bb.bw[n] <= mn * 1.05 ? 'Squeeze: lowest in 125 bars' : 'Normal'); }
     if (at) add('Volatility', 'ATR(14)', G.PriceChart.fmtP(at) + ` (${(at / px * 100).toFixed(1)}%)`, 'flat', 'Typical range per bar; a 2×ATR stop sits at ' + G.PriceChart.fmtP(px - 2 * at));
     const hi52 = T.highest(bars, 252), lo52 = T.lowest(bars, 252);
     add('Range', 'Position in range', `${(((px - lo52) / (hi52 - lo52 || 1)) * 100).toFixed(0)}%`, 'flat', `Low ${G.PriceChart.fmtP(lo52)} — High ${G.PriceChart.fmtP(hi52)} (last ${Math.min(252, bars.length)} bars)`);

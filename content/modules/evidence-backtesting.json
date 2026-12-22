@@ -4,12 +4,22 @@
   "title": "Evidence-Based TA & Backtesting",
   "level": "Advanced",
   "icon": "lab",
-  "summary": "Test trading ideas like a scientist. Turn chart lore into objective rules, learn the mental traps that fool chartists, and judge backtests with proper statistics and data-mining corrections, following David Aronson's Evidence-Based Technical Analysis.",
+  "summary": "Test trading ideas like a scientist. Turn chart lore into objective rules, learn the mental traps that fool chartists, judge backtests with proper statistics and data-mining corrections, and design and measure a complete trading system. Built mainly on David Aronson's Evidence-Based Technical Analysis.",
   "sources": [
     {
       "book": "Evidence-Based Technical Analysis",
       "author": "David Aronson",
       "year": 2007
+    },
+    {
+      "book": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.)",
+      "author": "Charles D. Kirkpatrick II & Julie R. Dahlquist",
+      "year": 2010
+    },
+    {
+      "book": "The Handbook of Technical Analysis: The Practitioner's Comprehensive Guide to Technical Analysis",
+      "author": "Mark Andrew Lim",
+      "year": 2015
     }
   ],
   "lessons": [
@@ -30,7 +40,7 @@
         {
           "type": "callout",
           "tone": "rule",
-          "text": "**The programmability criterion:** a method is objective if and only if it can be written as a computer program that outputs an unambiguous market position (long, short or neutral) for every bar. Anything that cannot be reduced to such a program is, by default, subjective."
+          "text": "**The programmability criterion:** call a method objective only when you could code it as a program that outputs an unambiguous market position (long, short or neutral) for every bar. Anything that cannot be reduced to such a program is, by default, subjective."
         },
         {
           "type": "h",
@@ -66,7 +76,7 @@
         {
           "type": "chart",
           "demo": "backtest-ma",
-          "caption": "Pick a moving-average length and watch the rule's output switch between long and short as price crosses the average. Every trade is determined by the rule, so the equity curve can be computed exactly. That is what makes it objective."
+          "caption": "This demo uses a rule with two averages: long while the fast average is above the slow one, out of the market otherwise. Move the sliders and every trade changes at once. Nothing is left to judgement, so the equity curve can be computed exactly. That is what makes the rule objective."
         },
         {
           "type": "callout",
@@ -95,7 +105,7 @@
             "Whether the method was profitable over the last ten years"
           ],
           "answer": 2,
-          "explain": "The programmability criterion: a method is objective if and only if a computer program can produce unambiguous positions from it. Indicators can be used subjectively too, and profitability or reputation says nothing about testability."
+          "explain": "The programmability criterion: a method counts as objective only when a program could turn it into unambiguous positions. Indicators can be used subjectively too, and profitability or reputation says nothing about testability."
         },
         {
           "q": "A rule goes long when an oscillator rises above 60 and stays long until the oscillator falls below 40, then stays short until the next rise above 60. What kind of logic is this?",
@@ -111,10 +121,10 @@
         {
           "q": "Why does Aronson test inverse rules alongside traditional ones?",
           "options": [
-            "To double the number of profitable rules found",
-            "To remove the effect of transaction costs",
-            "Because inverse rules are always less risky",
-            "Because traditional interpretations may be wrong, and for some inputs the correct direction is not obvious"
+            "To double the number of profitable rules that the search can find",
+            "To cancel out the effect of transaction costs on each of the rules",
+            "Because inverse rules carry less risk than the traditional versions",
+            "Because the traditional reading may be wrong or may not be obvious"
           ],
           "answer": 3,
           "explain": "A pattern assumed to be bullish may actually predict declines, and for series such as bond yield spreads there is no accepted bullish direction, so both readings are tested."
@@ -129,6 +139,16 @@
           ],
           "answer": 1,
           "explain": "The close is only known once the market has closed, so the earliest realistic fill is the next day's open. Assuming a fill at today's close leaks future information (look-ahead bias)."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "At Monday's close a rule outputs −1 (short). The market opens at 200.00 on Tuesday and at 197.00 on Wednesday. Using Aronson's next-open convention, what does the rule earn for this signal day, in percent? (Ignore costs; use the change from open to open.)",
+          "answer": 1.5,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explain": "The signal is known only after Monday's close, so the trade is filled at Tuesday's open and measured to Wednesday's open. Market change = 197/200 − 1 = −1.5%. Position × change = −1 × −1.5% = +1.5%."
         }
       ]
     },
@@ -236,10 +256,10 @@
         {
           "q": "A trader remembers 15 times a head-and-shoulders top was followed by a decline. What is missing before concluding the pattern is predictive?",
           "options": [
-            "A larger number of confirming cases",
-            "A second indicator that confirms the pattern",
-            "The cases where the pattern appeared without a decline and the declines that occurred without the pattern",
-            "An Elliott wave count of the same period"
+            "A larger number of confirming cases from the same market",
+            "A second indicator that confirms each of the fifteen patterns",
+            "The patterns with no decline, and the declines with no pattern",
+            "An Elliott wave count covering the same period of time"
           ],
           "answer": 2,
           "explain": "Focusing on the \"upper left cell\" creates illusory correlation. Predictive power can only be judged by comparing all four cells of the table."
@@ -371,10 +391,10 @@
         {
           "q": "A trader argues: \"My rule predicts profits in bull markets. 2021 was a bull market and the rule made money. So the rule works.\" What is the logical problem?",
           "options": [
-            "Nothing; this is valid deduction",
-            "It falsifies the hypothesis",
-            "It affirms the consequent: the profit is consistent with the rule working but does not prove it",
-            "It uses too many observations"
+            "There is no problem; this is a valid deduction",
+            "It falsifies the hypothesis instead of supporting it",
+            "It affirms the consequent: profit fits the rule but does not prove it",
+            "It relies on too many observations from a single year"
           ],
           "answer": 2,
           "explain": "Confirming evidence only allows the hypothesis to be true. Other explanations (a long bias in a rising market, luck) fit the same data. Only a failed prediction delivers a logically certain conclusion, and that conclusion is that the hypothesis is false."
@@ -404,13 +424,198 @@
         {
           "q": "Why does a back test on data that was already used to design the rule not count as a true \"prediction\"?",
           "options": [
-            "Because an explanation can always be fitted to observations whose outcomes are already known",
-            "Because it is too short",
-            "Because back tests ignore commissions",
-            "Because only live trading is allowed in science"
+            "An explanation can always be fitted to outcomes already known",
+            "A back test covers too short a period to count as evidence",
+            "A back test leaves out commissions and other trading costs",
+            "Science accepts only live trading as a test of a market rule"
           ],
           "answer": 0,
           "explain": "A prediction is about observations whose outcomes are not yet known to the researcher. Known data can always be fitted after the fact, so it cannot test the hypothesis."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Your hypothesis says that a breadth signal predicts rising prices over the next 10 days. The signal occurred 60 times and prices were higher 10 days later in 36 of them. Over the whole period, prices rose in 56% of all 10-day windows. By how many percentage points did the signal beat that base rate?",
+          "answer": 4,
+          "tolerance": 0.1,
+          "unit": "points",
+          "explain": "Success rate after the signal = 36/60 = 60%. A signal with no predictive power should match the base rate of 56%, not 50%. The edge is 60 − 56 = 4 points. With only 60 cases that could easily be luck, which is what the statistics lessons test."
+        }
+      ]
+    },
+    {
+      "id": "ebta-objectifying-patterns",
+      "title": "Turning a chart pattern into a testable rule",
+      "minutes": 10,
+      "source": "Evidence-Based Technical Analysis, ch. 3 (The Scientific Method and Technical Analysis: objectifying subjective methods)",
+      "body": [
+        {
+          "type": "p",
+          "text": "\"That looks like a head and shoulders\" is an opinion. Before a pattern can be tested, someone has to say exactly what counts as one. Aronson's model for this job is a study by the economists Kevin Chang and Carol Osler, who turned the head-and-shoulders top into a computer algorithm. Their method works as a template for any chart pattern."
+        },
+        {
+          "type": "h",
+          "text": "Step 1: find the peaks without looking ahead"
+        },
+        {
+          "type": "p",
+          "text": "A **zigzag filter** marks a peak only after price has fallen a set percentage from it, and a trough only after price has risen that much. A 3% filter finds small patterns that a 10% filter skips. Chang and Osler therefore ran ten filters on every chart, set at 1.5 to 6 times the standard deviation of that market's last 100 daily changes. Quiet and volatile markets were treated alike."
+        },
+        {
+          "type": "h",
+          "text": "Step 2: replace each judgement with a rule"
+        },
+        {
+          "type": "table",
+          "head": [
+            "What a chartist would say",
+            "The testable version"
+          ],
+          "rows": [
+            [
+              "The head stands out",
+              "The middle peak is higher than both shoulders."
+            ],
+            [
+              "It has something to reverse",
+              "The left shoulder and left trough are above the peak and trough before them (an uptrend)."
+            ],
+            [
+              "The neckline is not too steep",
+              "Each shoulder is higher, and each trough lower, than the halfway price between shoulder and trough on the other side."
+            ],
+            [
+              "The shoulders are balanced",
+              "The time from the head to one shoulder is at most 2.5 times the time to the other."
+            ],
+            [
+              "It completes promptly",
+              "After the right shoulder, the neckline breaks within a time no longer than the distance between the shoulders."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You may dislike the number 2.5. Aronson's reply is that nothing about it is magic, and anyone with a better definition is free to test it. A debatable rule can be checked. A vague one cannot."
+        },
+        {
+          "type": "h",
+          "text": "Step 3: enter only when the pattern was visible"
+        },
+        {
+          "type": "p",
+          "text": "Suppose the right shoulder stands 4% above the neckline and the zigzag filter needs a 10% fall to confirm a peak. When price crosses the neckline, the filter has not yet recognized the right shoulder. A backtest that sells at the neckline is using knowledge nobody had. Chang and Osler entered only after the shoulder was confirmed, even though the price was often worse."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-head-shoulders",
+          "caption": "Try to apply the table to this chart. Which bar confirms the right shoulder if you demand a 5% fall from it? Has the neckline already broken by then?"
+        },
+        {
+          "type": "h",
+          "text": "Step 4: compare with fake charts"
+        },
+        {
+          "type": "p",
+          "text": "They also cut real price histories into daily changes and shuffled them into **pseudo-price** charts. These have the same volatility as real stocks but no real patterns. Head-and-shoulders tops still appeared in them. A useful pattern should earn more on real charts than on shuffled ones."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "**Results as Aronson reports them.** In currencies the pattern made money in two of six markets, and a much simpler zigzag rule did far better. In 100 US stocks (July 1962 to December 1993, more than 3,100 signals) it lost about 0.25% over ten days, against 0.03% on the shuffled charts. A separate study by Andrew Lo and colleagues, using a different definition, could not show that the pattern was useful either."
+        },
+        {
+          "type": "p",
+          "text": "Thomas Bulkowski, whose statistics appear elsewhere in this course, found the pattern profitable. Aronson objects that his patterns have no programmable definition and that his results were not adjusted for the general trend of the market. Treat pattern statistics of that kind as descriptions, not as proof of an edge."
+        },
+        {
+          "type": "h",
+          "text": "Four kinds of technical analysis"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Subjective**: cannot be turned into a program.",
+            "**Objective, value unknown**: programmed but never tested for significance.",
+            "**Objective, no value**: tested and found useless. Aronson expects most methods to land here.",
+            "**Objective and significant**: tested and shown to add something."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Evidence-based analysis deals only with the last two groups. Finding out that a method belongs in the third group is a success too, because you stop risking money on it."
+        }
+      ],
+      "takeaways": [
+        "A pattern can be tested only after every judgement in it is written as a rule.",
+        "Zigzag filters scaled to volatility find peaks and troughs objectively, but with a delay.",
+        "Enter only once the pattern could have been recognized, or the test looks ahead.",
+        "Compare results on real charts with results on shuffled price histories.",
+        "In the studies Aronson cites, the head and shoulders added no reliable value."
+      ],
+      "quiz": [
+        {
+          "q": "Why did Chang and Osler scale their zigzag thresholds to each market's recent volatility?",
+          "options": [
+            "To make the pattern show up more often in stock charts than in currencies",
+            "So the same definition works in calm and in volatile markets",
+            "To remove the need for a neckline",
+            "To guarantee a profitable result"
+          ],
+          "answer": 1,
+          "explain": "A 5% swing is large for one market and trivial for another. Measuring swings in units of recent volatility makes the definition portable."
+        },
+        {
+          "q": "A backtest sells when price breaks the neckline, but the right shoulder is only confirmed two days later. What is the fault?",
+          "options": [
+            "Look-ahead bias",
+            "Survivorship bias",
+            "Data-mining bias",
+            "Position bias"
+          ],
+          "answer": 0,
+          "explain": "The trade depends on a shoulder that could not yet be recognized when the neckline broke. The test acts on future information."
+        },
+        {
+          "q": "What is the purpose of the shuffled \"pseudo-price\" charts?",
+          "options": [
+            "They supply extra price data for optimizing the pattern's parameters",
+            "They remove trading costs from the results",
+            "They predict the next price move",
+            "They show what the pattern earns when no real structure exists"
+          ],
+          "answer": 3,
+          "explain": "Shuffling keeps the size of daily moves but destroys any order in time. Any profit there is luck, so it is the benchmark a useful pattern must beat."
+        },
+        {
+          "q": "A method has been programmed and backtested, but nobody has checked whether the result could be luck. Which group is it in?",
+          "options": [
+            "Subjective",
+            "Objective, no value",
+            "Objective, value unknown",
+            "Objective and significant"
+          ],
+          "answer": 2,
+          "explain": "It is objective because it can be programmed. Until a significance test is done, its value is simply unknown."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "The right shoulder of a pattern peaks at $104 and the neckline is at $100. Your zigzag filter confirms a peak only after a 10% fall from it. At what price is the right shoulder first confirmed?",
+          "answer": 93.6,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "104 × (1 − 0.10) = $93.60. That is far below the neckline at $100, so a backtest that assumes a sale at $100 is looking ahead."
+        },
+        {
+          "type": "calc",
+          "q": "A pattern has its left shoulder on day 10, its head on day 22 and its right shoulder on day 55. What is the ratio of the longer to the shorter head-to-shoulder distance? (Chang and Osler accept at most 2.5.)",
+          "answer": 2.75,
+          "tolerance": 0.02,
+          "unit": "",
+          "explain": "Left side = 22 − 10 = 12 days. Right side = 55 − 22 = 33 days. 33/12 = 2.75, which is above 2.5, so the pattern is rejected."
         }
       ]
     },
@@ -461,7 +666,7 @@
           "type": "table",
           "head": [
             "p-value",
-            "Usual label"
+            "Aronson's label"
           ],
           "rows": [
             [
@@ -474,11 +679,11 @@
             ],
             [
               "0.01 or less",
-              "highly significant"
+              "very significant"
             ],
             [
               "0.001 or less",
-              "very highly significant"
+              "highly significant"
             ]
           ]
         },
@@ -509,7 +714,7 @@
         },
         {
           "type": "p",
-          "text": "In the book's example, rule TT-4-91 earned +4.84% annualized on detrended S&P 500 data, and the bootstrap gave a p-value of about 0.069: not quite significant at 0.05. Aronson notes that the two methods generally agree when applied to detrended data. These single-rule tests are valid only when one rule was tested; once you search through many rules, you need the corrections in the next lesson."
+          "text": "In the book's example, rule TT-4-91 earned +4.84% annualized on detrended S&P 500 data, and the bootstrap gave a p-value of about 0.069: not quite significant at 0.05. Aronson notes that the two methods generally agree when applied to detrended data. These single-rule tests are valid only when one rule was tested; once you search through many rules, you need the corrections in the lesson on data-mining bias."
         }
       ],
       "takeaways": [
@@ -523,10 +728,10 @@
         {
           "q": "A rule's back test yields a p-value of 0.03. What does this mean?",
           "options": [
-            "There is a 97% chance the rule will be profitable in the future",
-            "The rule loses money 3% of the time",
-            "The rule's true return is 3%",
-            "If the rule had no predictive power, a result this good or better would occur about 3% of the time by chance"
+            "There is a 97% chance that the rule will be profitable in the future",
+            "The rule can be expected to lose money on about 3% of its trades",
+            "The rule's true average return is about 3% a year after costs",
+            "A rule with no predictive power would do this well about 3% of the time"
           ],
           "answer": 3,
           "explain": "The p-value is a conditional probability computed assuming H0 (no predictive power) is true. It is not the probability that the rule works."
@@ -545,10 +750,10 @@
         {
           "q": "Which error does Aronson consider more serious for a trader?",
           "options": [
-            "Type II: rejecting a good rule",
-            "Type I: accepting a rule that actually has no predictive power",
-            "Both are equally serious",
-            "Neither matters if the rule is simple"
+            "Type II: rejecting a rule that has real predictive power",
+            "Type I: accepting a rule that has no predictive power",
+            "Both are equally serious because both cost money",
+            "Neither matters as long as the rule is simple"
           ],
           "answer": 1,
           "explain": "A type I error commits real capital to a rule that is worthless, exposing it to risk with no expected reward. A type II error only costs an opportunity."
@@ -556,10 +761,10 @@
         {
           "q": "How does the Monte Carlo permutation method simulate a rule with no predictive power?",
           "options": [
-            "By resampling the rule's returns with replacement",
-            "By reversing every signal",
-            "By randomly pairing the rule's +1/-1 outputs with the market's price changes, without replacement",
-            "By adding random noise to the price series"
+            "By resampling the rule's own daily returns with replacement",
+            "By reversing every signal and testing the inverse rule",
+            "By randomly pairing the rule's +1/−1 outputs with market changes",
+            "By adding random noise to the price series before each run"
           ],
           "answer": 2,
           "explain": "If the signals are uninformative, any pairing of signals with market changes is as good as the actual one. The real result is compared with thousands of random pairings."
@@ -572,7 +777,7 @@
           "answer": 2.5,
           "tolerance": 0.05,
           "unit": "",
-          "explain": "SE = 1.0% / √2500 = 1.0% / 50 = 0.02%. t = 0.05% / 0.02% = 2.5. That is well beyond about 1.65, so for a single rule tested once the result would be significant at the 0.05 level (but see the next lesson on data mining)."
+          "explain": "SE = 1.0% / √2500 = 1.0% / 50 = 0.02%. t = 0.05% / 0.02% = 2.5. That is well beyond about 1.65, so for a single rule tested once the result would be significant at the 0.05 level (but see the lesson on data-mining bias)."
         },
         {
           "type": "calc",
@@ -581,6 +786,191 @@
           "tolerance": 0.002,
           "unit": "%",
           "explain": "SE = s/√n = 1.2% / √400 = 1.2% / 20 = 0.06%."
+        }
+      ]
+    },
+    {
+      "id": "ebta-resampling-confidence",
+      "title": "Bootstrap, permutation and confidence intervals",
+      "minutes": 11,
+      "source": "Evidence-Based Technical Analysis, ch. 5 (Hypothesis Tests and Confidence Intervals)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The previous lesson named two computer methods for testing a rule. Both replace a textbook formula with brute force: they ask what a useless rule would have earned, thousands of times over. This lesson shows how each one runs, and adds a second tool that tells you the likely range of a rule's true return."
+        },
+        {
+          "type": "h",
+          "text": "The bootstrap, step by step"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Take the rule's daily returns, measured on detrended market data.",
+            "Subtract their average from every day. The returns now average exactly zero, as the null hypothesis says they should.",
+            "Draw one day at random, note its return and **put it back**. Repeat until you have as many days as the original test.",
+            "Average the drawn days. This is what a useless rule might have earned.",
+            "Repeat steps 3 and 4 about 5,000 times and collect the averages.",
+            "The p-value is the share of those averages that are at least as high as the rule's real result."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Monte Carlo permutation, step by step"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Keep the rule's daily signals (+1 or −1) in their original order.",
+            "Shuffle the detrended market changes and pair one with each signal, **without** putting any back.",
+            "Multiply each signal by its market change and take the average.",
+            "Repeat about 5,000 times. The p-value is the share of averages at least as high as the real one."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Bootstrap",
+            "Permutation"
+          ],
+          "rows": [
+            [
+              "Needs",
+              "The rule's daily returns",
+              "The rule's signals and the market's changes"
+            ],
+            [
+              "Sampling",
+              "With replacement",
+              "Without replacement"
+            ],
+            [
+              "Null hypothesis",
+              "The rule's expected return is zero or less",
+              "The signals are paired with market moves at random"
+            ],
+            [
+              "Gives a confidence interval",
+              "Yes",
+              "No"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On detrended data the two usually agree. For the book's rule TT-4-91, a 91-day channel breakout in the transportation average used to trade the S&P 500, the bootstrap p-value was 0.0692 and the permutation result was almost identical."
+        },
+        {
+          "type": "h",
+          "text": "Confidence intervals: how big is the edge?"
+        },
+        {
+          "type": "p",
+          "text": "A hypothesis test answers yes or no. A **confidence interval** gives a range. The simplest version, the bootstrap percentile method, takes the 5,000 resampled averages *before* any shift to zero, sorts them, and cuts off an equal share at each end. For a 90% interval, drop the highest 250 and the lowest 250. What remains runs from the lower bound to the upper bound."
+        },
+        {
+          "type": "formula",
+          "text": "Averages to drop at each end = (100% − confidence level) ÷ 2 × number of averages",
+          "note": "More confidence means a wider interval. For 99% you drop only 25 at each end of 5,000."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "TT-4-91 earned 4.84% a year on detrended data. Its 80% interval ran from 0.62% to 9.06%. If the test were repeated on 100 independent samples, about 80 of the intervals built this way would contain the rule's true return. The band is wide even with nearly 25 years of daily data."
+        },
+        {
+          "type": "chart",
+          "demo": "equity-sim",
+          "caption": "The odds are identical for every line on this chart. Only luck differs. Now imagine that your backtest is just one of these lines, chosen for you by history."
+        },
+        {
+          "type": "h",
+          "text": "Handle with care"
+        },
+        {
+          "type": "list",
+          "items": [
+            "These tests are valid only if the rule was **the only one tried**. If it won a contest among many, use the best-of-N versions in the lesson on data-mining bias.",
+            "A test and an interval can disagree when the resampled averages are lopsided. With an average return and a large sample this is rarely a problem. With ratios such as the profit factor it can be.",
+            "Neither method knows about trading costs, changing markets or programming errors. A tiny p-value on wrong data is still wrong."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Report both numbers. The p-value says how easily luck could explain the result. The interval says how large or small the true edge might plausibly be."
+        }
+      ],
+      "takeaways": [
+        "The bootstrap resamples a rule's zero-centred returns with replacement.",
+        "Permutation re-pairs signals with shuffled market changes without replacement.",
+        "A confidence interval shows the plausible range of the true return, and it is often wide.",
+        "Higher confidence means a wider interval.",
+        "Both single-rule tests fail if the rule was picked as the best of many."
+      ],
+      "quiz": [
+        {
+          "q": "Why are the rule's returns shifted to an average of zero before bootstrapping a p-value?",
+          "options": [
+            "To make the data fit the null hypothesis of no skill",
+            "To remove a few extreme days that would distort the average",
+            "To take account of the costs of trading the rule",
+            "To make the returns less volatile"
+          ],
+          "answer": 0,
+          "explain": "The p-value asks what happens if the rule has no edge. The resampled data must therefore come from a world where the average return is zero."
+        },
+        {
+          "q": "Which statement describes the permutation method?",
+          "options": [
+            "Signals are drawn with replacement and averaged",
+            "The rule's losing days are removed one at a time and the average is recalculated",
+            "Signals stay in order and market changes are shuffled against them",
+            "The price chart is redrawn at a different time scale"
+          ],
+          "answer": 2,
+          "explain": "If the signals carry no information, any pairing with market changes is as good as the real one. Shuffling without replacement creates those pairings."
+        },
+        {
+          "q": "You raise the confidence level from 80% to 95% using the same data. What happens to the interval?",
+          "options": [
+            "It gets narrower",
+            "It gets wider",
+            "It moves up",
+            "It stays the same"
+          ],
+          "answer": 1,
+          "explain": "To be more certain of catching the true value you must cast a wider net, so fewer averages are cut from each end."
+        },
+        {
+          "q": "A rule's 90% confidence interval runs from −1% to +11% a year. What is the best reading?",
+          "options": [
+            "The rule will earn somewhere between −1% and +11% next year",
+            "The rule has a 90% chance of making money",
+            "The rule is proven to be worthless, because zero lies inside",
+            "The rule may be good, but no edge at all is still plausible"
+          ],
+          "answer": 3,
+          "explain": "The interval describes uncertainty about the true average, not next year's result. Because it includes zero, the data do not rule out a worthless rule."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You bootstrap 5,000 average returns and want a 95% confidence interval by the percentile method. How many averages do you drop at each end?",
+          "answer": 125,
+          "tolerance": 0.5,
+          "unit": "averages",
+          "explain": "(100% − 95%) ÷ 2 = 2.5% at each end. 2.5% × 5,000 = 125."
+        },
+        {
+          "type": "calc",
+          "q": "A rule's signals on four days were +1, +1, −1, −1. In one permutation they are paired with market changes of −0.5%, +0.8%, −0.2% and +0.3%. What is the average daily return of this random pairing, in percent?",
+          "answer": 0.05,
+          "tolerance": 0.005,
+          "unit": "%",
+          "explain": "Multiply each pair: −0.5, +0.8, +0.2, −0.3. The sum is 0.2 and the average is 0.2 ÷ 4 = 0.05%."
         }
       ]
     },
@@ -642,8 +1032,8 @@
         },
         {
           "type": "chart",
-          "demo": "backtest-ma",
-          "caption": "Try ten or twenty different moving-average lengths and keep the best one. You have just done data mining: the winning length's back test includes the luckiest draw among everything you tried, so expect it to do worse on new data."
+          "demo": "data-mining",
+          "caption": "Every rule here is random, with no skill at all. Raise the number of rules tested and watch the best one look better and better on the data used to pick it. Then compare it with its result on fresh data."
         },
         {
           "type": "formula",
@@ -669,7 +1059,7 @@
         },
         {
           "type": "p",
-          "text": "**White's Reality Check** (Halbert White, patented) bootstraps the sampling distribution of the best of N rules under the null hypothesis that all N have zero expected return. Each rule's daily returns are shifted to a zero mean, dates are resampled with replacement (the same dates for all rules, preserving their correlation), each rule's mean is computed, and the maximum is recorded. Repeating this thousands of times gives the distribution of \"the best of N useless rules.\" **Masters' Monte Carlo permutation** does the analogous thing by scrambling the market's price changes against all rules' signals with the same random pairing, recording the best mean each time, and repeating at least 500 times. The winner's p-value is the share of that distribution at or above its actual mean."
+          "text": "**White's Reality Check** (Halbert White, patented) bootstraps the sampling distribution of the best of N rules under the null hypothesis that all N have zero expected return. Each rule's daily returns are shifted to a zero mean, dates are resampled with replacement (the same dates for all rules, preserving their correlation), each rule's mean is computed, and the maximum is recorded. Repeating this many times (1,999 in the book's case study) gives the distribution of \"the best of N useless rules.\" **Masters' Monte Carlo permutation** does the analogous thing by scrambling the market's price changes against all rules' signals with the same random pairing, recording the best mean each time, and repeating at least 500 times. The winner's p-value is the share of that distribution at or above its actual mean."
         },
         {
           "type": "callout",
@@ -688,10 +1078,10 @@
         {
           "q": "Why does the best rule from a large data-mining run usually perform worse out of sample?",
           "options": [
-            "Markets always change right after a rule is discovered",
-            "Transaction costs rise over time",
-            "Out-of-sample data is always of lower quality",
-            "The selection process favors the rule that benefited most from luck, which does not repeat"
+            "Markets change soon after a profitable rule is discovered",
+            "Transaction costs rise over time and eat up the profit",
+            "Out-of-sample data is usually of a lower quality",
+            "It was picked partly for its luck, and the luck does not repeat"
           ],
           "answer": 3,
           "explain": "Observed performance = merit + luck. Selecting the top performer selects a large positive luck component, so future performance falls back toward true merit. Aronson prefers this to \"the market changed\" by Occam's razor."
@@ -721,10 +1111,10 @@
         {
           "q": "Why must the same random pairing (or the same resampled dates) be used for every rule in a best-of-N randomization test?",
           "options": [
-            "To preserve the correlation structure among the rules, one of the factors that drives the bias",
-            "To speed up the computation",
-            "To ensure every rule ends with a positive return",
-            "To make the test equivalent to an out-of-sample test"
+            "To preserve the correlation among the rules, which affects the bias",
+            "To speed up the computation when thousands of rules are tested",
+            "To ensure that every rule ends the test with a positive return",
+            "To make the test equivalent to a true out-of-sample test"
           ],
           "answer": 0,
           "explain": "Correlation among rule returns affects the size of the bias, so the simulation must keep it intact by applying identical randomization to all rules."
@@ -732,10 +1122,10 @@
         {
           "q": "What is the main weakness of out-of-sample testing as a cure for data-mining bias?",
           "options": [
-            "It cannot be used with moving averages",
-            "It requires patented software",
-            "It always rejects good rules",
-            "Once the researcher looks at the out-of-sample results and goes back to adjust the rule, the reserved data is no longer untouched"
+            "It cannot be used on rules that are built from moving averages",
+            "It requires patented software that few traders can obtain",
+            "It rejects nearly all rules, including those that really work",
+            "Once you look at the results and adjust, the data is no longer untouched"
           ],
           "answer": 3,
           "explain": "Out-of-sample data gives an unbiased estimate only the first time it is used. Repeated tweaking turns it into in-sample data. It also reduces the data available for discovery."
@@ -757,6 +1147,706 @@
           "tolerance": 0.5,
           "unit": "%",
           "explain": "P = 1 − 0.95^20 = 1 − 0.3585 = 0.6415, about 64.2%. Testing only 20 ideas already makes a fluke more likely than not."
+        }
+      ]
+    },
+    {
+      "id": "ebta-walk-forward",
+      "title": "Optimizing without fooling yourself: walk-forward testing",
+      "minutes": 11,
+      "source": "Evidence-Based Technical Analysis, ch. 6 (Out-of-Sample Testing) and ch. 9; Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.), ch. 22 (System Design and Testing); The Handbook of Technical Analysis, ch. 29 (Technical Trading Systems)",
+      "body": [
+        {
+          "type": "p",
+          "text": "**Optimizing** means trying many parameter values and seeing which worked best. It has honest uses. It can show you that a rule fails at every setting, or that a stop beyond a certain distance adds nothing. The danger is **curve fitting**: choosing the one setting that matches the accidents of a particular stretch of history. Kirkpatrick and Dahlquist warn that almost any system can be made to look profitable this way."
+        },
+        {
+          "type": "h",
+          "text": "Split the data"
+        },
+        {
+          "type": "p",
+          "text": "Keep part of the data out of sight. A common split, in their account, is 70% to 80% **in-sample** for development and 20% to 30% **out-of-sample** for a final check. Both parts need rising, falling and sideways markets. Systems built only on the US bull market of the 1980s and 1990s often fell apart from 2000 to 2002."
+        },
+        {
+          "type": "p",
+          "text": "The out-of-sample result is what you should expect, and it is nearly always worse. The catch is that the hidden data work **once**. If you look, adjust and test again, the hidden data have become part of the design."
+        },
+        {
+          "type": "h",
+          "text": "Walk forward"
+        },
+        {
+          "type": "p",
+          "text": "Walk-forward testing repeats the split many times and lets the rule adapt."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Find the best parameters on a training window, for example four years.",
+            "Trade those parameters, unchanged, on the test window that follows, for example one year.",
+            "Slide both windows forward by the length of the test window and repeat. Each training-plus-test pair is called a *fold*.",
+            "Join the test results from all folds. They form one long record in which every trade was made on data the rule had not seen."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Because there are several folds, you can see how much the result varies. Look at the chosen parameters as well. If the best setting jumps from 20 to 150 and back, the rule is chasing noise."
+        },
+        {
+          "type": "p",
+          "text": "When software also searches for the *structure* of a rule, not just its settings, Aronson describes a three-way split: training data to fit the settings, test data to choose how complex the rule may be, and a validation set that is touched only at the end."
+        },
+        {
+          "type": "h",
+          "text": "Look for a plateau, not a peak"
+        },
+        {
+          "type": "p",
+          "text": "A robust parameter has good neighbours. If a 40-day average makes 12% while 35 and 45 days make 11%, the idea may be real. If 40 days makes 30% and 38 days loses money, the 30% is an accident. Lim adds a warning about picking the largest final profit: its equity curve may have done all its work early and be fading by the end of the sample. A steady upward slope matters more."
+        },
+        {
+          "type": "chart",
+          "demo": "backtest-ma",
+          "caption": "Find the best pair of averages on this market and write it down. Move each slider a little: does the result hold or collapse? Then press \"New random market\" and see what your best pair does on data it has never seen."
+        },
+        {
+          "type": "h",
+          "text": "Rules of thumb, with their owners"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Question",
+            "Guideline"
+          ],
+          "rows": [
+            [
+              "How many trades?",
+              "At least 30 to 50 (Kirkpatrick and Dahlquist). Lim considers 300 to 500 more realistic."
+            ],
+            [
+              "How much worse will live trading be?",
+              "Expect half the profit and twice the drawdown of the test (Hill, Pruitt and Hill, quoted by Kirkpatrick and Dahlquist)."
+            ],
+            [
+              "One market or many?",
+              "The same parameters should work across similar markets. A system with special settings for each one is suspect."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Out-of-sample testing has costs. It leaves less data for finding patterns, and nobody can prove what the right split is, so results can depend on where you cut. It reduces self-deception but does not remove it."
+        }
+      ],
+      "takeaways": [
+        "Optimize to learn how a rule behaves, not to find the single best number.",
+        "Hidden data give an honest answer once. Reusing them turns them into design data.",
+        "Walk-forward testing chains many small out-of-sample tests together.",
+        "Trust parameters whose neighbours also work.",
+        "Plan for less profit and deeper drawdowns than any backtest shows."
+      ],
+      "quiz": [
+        {
+          "q": "A trader checks a rule on out-of-sample data, dislikes the result, changes a parameter and checks the same data again. What has happened?",
+          "options": [
+            "The test has become more reliable because it was repeated",
+            "The data no longer give an unbiased estimate",
+            "The rule has been walked forward",
+            "The sample size has doubled"
+          ],
+          "answer": 1,
+          "explain": "Hidden data are unbiased only for the first look. Adjusting the rule to them makes them part of the design."
+        },
+        {
+          "q": "Which result suggests a robust parameter?",
+          "options": [
+            "A 37-day setting earns 40% while 36 and 38 days lose money",
+            "The best setting is the longest one tried",
+            "The best setting changes completely in each fold but always makes money",
+            "Settings from 30 to 50 days all give similar, moderate profits"
+          ],
+          "answer": 3,
+          "explain": "A broad plateau means the profit does not depend on one lucky number. An isolated spike usually comes from noise."
+        },
+        {
+          "q": "In walk-forward testing, which trades count in the final record?",
+          "options": [
+            "Only those from the test windows",
+            "Only those from the training windows",
+            "All trades from both windows",
+            "Only the winning trades of each fold"
+          ],
+          "answer": 0,
+          "explain": "Training windows are used to choose parameters, so their results are flattered. The test windows are the unseen part."
+        },
+        {
+          "q": "Why should development data include falling and sideways markets?",
+          "options": [
+            "Falling markets have more trading days",
+            "Sideways markets are the easiest ones to predict with a trend rule",
+            "A rule fitted only to a rising market may fail when conditions change",
+            "It makes the average return of the final system higher in the backtest"
+          ],
+          "answer": 2,
+          "explain": "The authors point to systems designed on the bull market before 2000 that collapsed in the decline that followed."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You have 10 years of data. You train on 4 years, test on the next 1 year, then move both windows forward by 1 year. How many out-of-sample years do you end up with?",
+          "answer": 6,
+          "tolerance": 0.1,
+          "unit": "years",
+          "explain": "The first fold trains on years 1-4 and tests year 5. The last fold trains on years 6-9 and tests year 10. That gives test years 5 to 10, which is 6 years."
+        },
+        {
+          "type": "calc",
+          "q": "A backtest shows a profit of 24% a year and a maximum drawdown of 15%. Using the \"half the profit, twice the drawdown\" rule of thumb, what drawdown should you plan for, in percent?",
+          "answer": 30,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "2 × 15% = 30%. The planned profit would be 24% ÷ 2 = 12% a year. If you could not sit through a 30% loss, the position size is too large."
+        }
+      ]
+    },
+    {
+      "id": "ebta-efficient-markets",
+      "title": "The efficient-market challenge",
+      "minutes": 11,
+      "source": "Evidence-Based Technical Analysis, ch. 7 (Theories of Nonrandom Price Motion)",
+      "body": [
+        {
+          "type": "p",
+          "text": "If price changes were completely random, technical analysis would be pointless. So before asking *which* rule works, ask why *any* rule should. A profitable backtest with no reason behind it may be one more lucky accident. A sound theory does not prove a rule, but it makes a fluke less likely."
+        },
+        {
+          "type": "h",
+          "text": "What the hypothesis says"
+        },
+        {
+          "type": "p",
+          "text": "The **efficient markets hypothesis (EMH)** says that prices already reflect the available information. Rational investors compete for every advantage, so news is priced in almost at once. Since news is unpredictable by definition, so are price changes. No strategy can beat the market index after adjusting for risk."
+        },
+        {
+          "type": "p",
+          "text": "The claim is often misquoted. It does *not* say that prices are always right. It says that errors are random, so at any moment a price is about as likely to be too high as too low. It also allows strategies to make money, as long as they take enough risk to deserve it."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Form",
+            "What it says cannot beat the market"
+          ],
+          "rows": [
+            [
+              "Weak",
+              "Past prices and anything calculated from them"
+            ],
+            [
+              "Semistrong",
+              "All public information, including company accounts"
+            ],
+            [
+              "Strong",
+              "All information, even inside knowledge"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Evidence in favour"
+        },
+        {
+          "type": "p",
+          "text": "Eugene Fama's event studies found that prices reacted to company news almost immediately, with no further drift to exploit. Early studies also found almost no straight-line link between one price change and the next. And in everyday life, few people beat the market consistently."
+        },
+        {
+          "type": "h",
+          "text": "Problems with the logic"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**The cost of information.** Research takes time and money. If it never paid, nobody would do it, and then prices could not reflect it. Grossman and Stiglitz argued that some inefficiency is needed to pay for the research.",
+            "**The smart and the not-so-smart.** EMH needs smart investors with enough capital to correct prices. They can only have become rich by earning more than others, which EMH says is not possible.",
+            "**Moving the goalposts.** When a simple strategy beats the market, defenders can say it must carry some hidden risk. If a new risk can always be invented afterwards, the theory can never be proved wrong. By Popper's standard that weakens it."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Problems with the evidence"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Finding",
+            "Figures Aronson cites (US stocks)"
+          ],
+          "rows": [
+            [
+              "Medium-term momentum",
+              "Buying the strongest and shorting the weakest stocks of the past 6 months earned about 10% a year (Jegadeesh and Titman, 1993)."
+            ],
+            [
+              "Long-term reversal",
+              "Buying five-year losers and shorting five-year winners earned about 8% a year over the next three years (De Bondt and Thaler)."
+            ],
+            [
+              "Volume adds information",
+              "Combining volume with momentum added 2 to 7 percentage points."
+            ],
+            [
+              "Crashes without news",
+              "The fall of more than 20% in October 1987 had no matching news."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Not every finding lasts. The advantage of small companies, once put at about 9% a year, had faded since the 1980s by the time Aronson wrote in 2006. Published averages also ignore bad stretches: momentum strategies lost heavily in 2008 and 2009."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**A contradiction to avoid.** Many chart books begin with \"the price reflects everything\". Taken literally, that is the efficient-market position. If the price already reflects everything, a pattern cannot tell you anything more. Aronson's version is that prices *sometimes* absorb information slowly, and that delay is what a trend follower trades."
+        },
+        {
+          "type": "p",
+          "text": "The sensible middle ground is that markets are hard to beat but not perfect. That is why this module asks for strong evidence, and why index funds remain the benchmark that every active idea has to beat."
+        }
+      ],
+      "takeaways": [
+        "EMH says price errors are random, not that prices are always right.",
+        "The weak form rules out technical analysis; the semistrong form rules out all public information.",
+        "Costly research must be rewarded, so perfectly efficient markets are self-contradictory.",
+        "Momentum and long-term reversal are among the best-known contradictions of EMH.",
+        "\"Price reflects everything\" and \"patterns predict\" cannot both be literally true."
+      ],
+      "quiz": [
+        {
+          "q": "What does EMH really claim about the price of a stock?",
+          "options": [
+            "It always equals the true value, because all investors are rational",
+            "It rises over the years in line with the company's earnings",
+            "It may be wrong, but the errors are random and cannot be exploited",
+            "It follows long trends that patient traders can exploit"
+          ],
+          "answer": 2,
+          "explain": "Prices only need to be unbiased. An error that is as likely to be high as low gives you nothing to trade on."
+        },
+        {
+          "q": "Which version of EMH is contradicted if simple price momentum beats the market after adjusting for risk?",
+          "options": [
+            "The weak form",
+            "None, because momentum is not public information",
+            "Only the idea that news is random",
+            "Only the version for bonds"
+          ],
+          "answer": 0,
+          "explain": "The weak form says past prices are useless. It is the least demanding version, so evidence against it is especially damaging. The semistrong form falls with it, because prices are public."
+        },
+        {
+          "q": "What is the point of the Grossman and Stiglitz argument?",
+          "options": [
+            "Research should be made free, so that all investors know the same facts",
+            "Only governments can make markets fully efficient, by publishing all data",
+            "Prices adjust to news within seconds",
+            "If research never paid, nobody would do it and prices could not be efficient"
+          ],
+          "answer": 3,
+          "explain": "Efficiency depends on people being paid to dig out information, so there must be some reward left for them."
+        },
+        {
+          "q": "Aronson objects when a new risk factor is added after a strategy has already beaten the market. Why?",
+          "options": [
+            "Risk factors may only be used for bonds and never for stock returns",
+            "An explanation invented afterwards makes the theory impossible to refute",
+            "The new factor always lowers the returns of the strategy",
+            "Risk cannot be measured at all, so the comparison has no meaning"
+          ],
+          "answer": 1,
+          "explain": "A theory that can absorb any result says nothing testable. If the factor had been predicted beforehand, it would have been a real success."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Stocks are ranked by their past six-month return. Next month the top tenth gains 7% and the bottom tenth gains 4%. You were long the top group and short the bottom group in equal amounts. What did the long-short portfolio earn, in percent?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "The long side earned +7%. The short side lost 4% because those stocks rose. 7 − 4 = 3%. Studies of this kind average that difference over many months."
+        },
+        {
+          "type": "calc",
+          "q": "Cash earns 2%, the market returns 10% and a strategy with 1.5 times the market's risk (beta 1.5) returns 13%. Under the CAPM the fair return is cash + beta × (market − cash). By how many percentage points did the strategy beat its fair return? (Negative if it fell short.)",
+          "answer": -1,
+          "tolerance": 0.05,
+          "unit": "points",
+          "explain": "Fair return = 2 + 1.5 × (10 − 2) = 14%. The strategy earned 13%, so its excess is 13 − 14 = −1 point. It beat the market but not after adjusting for risk."
+        }
+      ]
+    },
+    {
+      "id": "ebta-behavioral-finance",
+      "title": "Behavioural finance: why prices might trend and reverse",
+      "minutes": 11,
+      "source": "Evidence-Based Technical Analysis, ch. 7 (Behavioral Finance: A Theory of Nonrandom Price Motion)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Behavioural finance keeps part of the efficient-market view: in the end, prices do move toward sensible values. It disagrees about the journey. Mistakes can be shared by many people at once, last for months, and follow a pattern. The argument rests on two pillars."
+        },
+        {
+          "type": "h",
+          "text": "Pillar 1: arbitrage has limits"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Prices can get worse before they get better.** A trader who shorts an overpriced stock can be ruined while it doubles again. This is *noise-trader risk*.",
+            "**Borrowing removes staying power.** The hedge fund Long-Term Capital Management failed in 1998 although many of its mispricings were later corrected. It had too much debt to wait.",
+            "**There is rarely a perfect hedge.** If the whole stock market is overpriced, there is nothing similar to buy against it."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Pillar 2: people err in the same direction"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Habit of mind",
+            "Likely effect on price"
+          ],
+          "rows": [
+            [
+              "Conservatism: new facts change our view too little",
+              "**Under-reaction**, then a trend as price catches up"
+            ],
+            [
+              "Anchoring: we stick to a familiar number, such as the 52-week high",
+              "Good news is priced too slowly near that number"
+            ],
+            [
+              "Confirmation: we give weight to news that fits our view",
+              "Beliefs, and trends, become more extreme"
+            ],
+            [
+              "Jumping to conclusions from a few cases",
+              "**Over-reaction**, then a reversal"
+            ],
+            [
+              "Overconfidence in our own research",
+              "Prices pushed too far, then pulled back"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How a crowd makes a trend"
+        },
+        {
+          "type": "p",
+          "text": "Picture two new restaurants side by side. The first guest picks one at random. The second sees a guest inside and follows. Soon one place is full and the other empty, though nobody has compared the food. This is an **information cascade**. Each person's choice is reasonable, yet the group's private information never gets shared."
+        },
+        {
+          "type": "p",
+          "text": "Prices add **feedback**. A rise attracts buyers, whose buying causes a further rise. Arbitrage pulls the other way, like a thermostat. When imitation is stronger than arbitrage, a trend can run far past fair value. Robert Shiller compares bubbles to Ponzi schemes that form without a fraudster: early winners tell their story and bring in the next buyers."
+        },
+        {
+          "type": "chart",
+          "demo": "ma-ribbon",
+          "caption": "Aronson describes a cascade of trend signals: the fastest average turns first, its buyers push price enough to turn the next one, and so on. Watch the averages fan out one after another as a trend gets going."
+        },
+        {
+          "type": "h",
+          "text": "Three attempts at a full theory"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Authors",
+            "Core idea"
+          ],
+          "rows": [
+            [
+              "Barberis, Shleifer and Vishny",
+              "Investors first under-react to earnings news. After several similar reports they believe they see a pattern and over-react."
+            ],
+            [
+              "Daniel, Hirshleifer and Subrahmanyam",
+              "Investors trust their private research too much. They credit successes to skill and blame failures on luck, which feeds momentum until it breaks."
+            ],
+            [
+              "Hong and Stein",
+              "\"News watchers\" ignore prices, so news spreads slowly. \"Momentum traders\" watch only prices, join the move and finally overshoot."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "All three aim to explain the same two facts from the previous lesson: momentum over roughly 6 to 12 months and reversal over 3 to 5 years. That is encouraging, but be careful. The models were built after those facts were known, and Aronson says plainly that it is not clear which of them, if any, is correct."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Use theory as a filter, not as proof. A rule with a plausible cause still has to pass an objective test. A rule with no plausible cause deserves extra doubt, even when its backtest shines."
+        },
+        {
+          "type": "p",
+          "text": "There is an irony here. The mental errors that make people believe in useless chart methods are the same ones that may create the price patterns which make some objective methods work."
+        }
+      ],
+      "takeaways": [
+        "Mispricing can last because correcting it is risky and needs capital.",
+        "Under-reaction leads to trends; over-reaction leads to reversals.",
+        "Cascades and feedback can carry prices far beyond fair value.",
+        "Several behavioural models fit the known facts, and none is proven.",
+        "A plausible cause supports a tested rule but never replaces the test."
+      ],
+      "quiz": [
+        {
+          "q": "According to the under-reaction idea, what should follow a surprisingly good earnings report?",
+          "options": [
+            "An immediate fall back to the price before the report",
+            "A gradual further rise as investors slowly accept the news",
+            "No further movement, because the news is fully priced in",
+            "A long period of lower volatility while investors wait for more news"
+          ],
+          "answer": 1,
+          "explain": "If the first reaction is too small, price must drift the rest of the way. That drift is a trend."
+        },
+        {
+          "q": "Why did Long-Term Capital Management fail although many of its mispricings were later corrected?",
+          "options": [
+            "It traded only the shares of very small companies that nobody would buy",
+            "Its trades had no logical basis",
+            "It had borrowed too much to survive while prices moved further away",
+            "Exchanges cancelled its trades"
+          ],
+          "answer": 2,
+          "explain": "Being right in the end does not help if losses force you out first. This is one of the limits of arbitrage."
+        },
+        {
+          "q": "In the restaurant example, why can the worse restaurant win?",
+          "options": [
+            "People copy earlier choices, so little private information is shared",
+            "The worse restaurant charges less for the same dishes",
+            "Customers compare both menus carefully before they choose a table",
+            "The first guest is an expert whom the others know and trust completely"
+          ],
+          "answer": 0,
+          "explain": "The first choice was random. Each imitation adds confidence but no new information."
+        },
+        {
+          "q": "What is Aronson's view of the competing behavioural models?",
+          "options": [
+            "They prove that technical analysis works in most markets most of the time",
+            "They are stories that cannot be tested scientifically",
+            "They show that prices are fully efficient once investors learn",
+            "They are testable and promising, but none has been established as correct"
+          ],
+          "answer": 3,
+          "explain": "Their value is that they make predictions that could fail. They give a reason to expect some non-random movement, not a guarantee for any rule."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "gap-breakaway",
+          "q": "After weeks in a range, this stock gaps up on earnings news. Under the *under-reaction* hypothesis, what would you expect on average over the next weeks?",
+          "options": [
+            "Further drift upward as the news is absorbed",
+            "An immediate return to the middle of the range",
+            "No relation between the news and later prices",
+            "A crash caused by efficient pricing"
+          ],
+          "answer": 0,
+          "explain": "Under-reaction means the first jump is too small, so prices keep drifting the same way. EMH would predict no drift at all. The chart is a generated example, and on real stocks the drift is an average with many exceptions."
+        },
+        {
+          "type": "calc",
+          "q": "Two friends offer a bet: a fair coin pays 2 dollars for each dollar staked on heads and takes the stake on tails. You bet 60% of your money every time. After one win and one loss, what is your $100 worth?",
+          "answer": 88,
+          "tolerance": 0.1,
+          "unit": "$",
+          "explain": "The win multiplies your money by 1 + 0.6 × 2 = 2.2. The loss multiplies it by 1 − 0.6 = 0.4. $100 × 2.2 × 0.4 = $88. The bet is in your favour, but staking too much still loses money. This is how over-borrowed arbitrageurs fail."
+        }
+      ]
+    },
+    {
+      "id": "ebta-risk-premiums",
+      "title": "Risk premiums: who pays the trader?",
+      "minutes": 9,
+      "source": "Evidence-Based Technical Analysis, ch. 7 (Nonrandom Price Motion in the Context of Efficient Markets)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The last lesson explained patterns as mistakes. There is a second explanation that needs no mistakes at all. Some price patterns may be **payment for a service**. Homeowners pay an insurer to take over the risk of fire. The insurer expects a profit, and nobody calls that an inefficiency. Markets move risk around in the same way."
+        },
+        {
+          "type": "h",
+          "text": "Four services, four payments"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Premium",
+            "Service provided",
+            "How it is paid"
+          ],
+          "rows": [
+            [
+              "Equity premium",
+              "Funding companies and bearing business risk",
+              "Stocks return more than safe bills over time"
+            ],
+            [
+              "Hedge-transfer premium",
+              "Taking price risk from producers and users of commodities",
+              "Trends that simple trend-following rules can capture"
+            ],
+            [
+              "Liquidity premium",
+              "Buying from people who must sell now",
+              "Short-term rebounds in stocks that were sold hard"
+            ],
+            [
+              "Price-discovery premium",
+              "Doing the research that moves prices toward fair value",
+              "Profits from buying cheap and selling dear"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Why commodity futures might trend"
+        },
+        {
+          "type": "p",
+          "text": "A wheat farmer sells futures to lock in a price. A baker buys them for the same reason. Their needs rarely match. In rising markets producers are keen to sell and users hold back, so hedgers as a group are net sellers. Someone must buy from them. In falling markets the roles switch and someone must sell. That someone is, in effect, a trend follower: long in rising markets and short in falling ones."
+        },
+        {
+          "type": "p",
+          "text": "The job is unpleasant. Aronson notes that trend followers lose on 50% to 65% of their signals and that even successful ones may suffer drawdowns of around 30%. If no reward existed, few would do it."
+        },
+        {
+          "type": "h",
+          "text": "What the evidence looks like"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**The Mt. Lucas (MLM) index** follows one crude rule in 25 futures markets: at each month-end, be long if the price is above its 12-month average and short if it is below. Going back to the 1960s, its return per unit of risk was somewhat better than that of stocks, bonds or bills in Aronson's comparison.",
+            "**Futures against stocks.** Lars Kestner ran five trend-following systems on 29 commodity futures and on 31 large stocks plus 3 stock indexes, from 1990 to 2001. The average Sharpe ratio was 0.604 in futures and 0.046 in stocks. That is what you would expect if trend followers are paid for taking over hedgers' risk, because stock traders provide no such service.",
+            "**Paying for liquidity in stocks.** Michael Cooper studied 300 large US stocks from 1978 to 1993. Those that had fallen sharply over two weeks *on shrinking volume* tended to bounce the following week. His long-short portfolios, formed walk-forward, earned about 45% a year against 18% for buy-and-hold."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "donchian",
+          "caption": "A channel breakout is a simple trend follower: it buys new highs and sells new lows. Count the false starts in the sideways stretches. Those small losses are the price of being present for the large trends."
+        },
+        {
+          "type": "h",
+          "text": "Why the distinction matters"
+        },
+        {
+          "type": "p",
+          "text": "A true inefficiency is a free lunch, and free lunches get eaten. Once enough people find it, it disappears. A premium is a wage, so it may last as long as the work is needed. That makes \"who is paying me, and why?\" one of the most useful questions you can ask about any strategy."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**A premium is not a promise.** The insurer still has bad years, and an insurer who writes too many policies goes bankrupt. The figures above are historical averages from the periods named. Several come before trading costs, and they say nothing certain about today. Later chapters show trend and rebound strategies going through long dry spells."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Try to finish this sentence for any rule you like: \"The people on the other side of my trade accept a worse price because...\" If you cannot, either the edge is a mistake that others will correct, or it was never there."
+        }
+      ],
+      "takeaways": [
+        "Some predictable returns may be payment for carrying risk that others want to shed.",
+        "Hedgers' unbalanced needs give trend followers in futures a job.",
+        "Buyers of heavily sold stocks may be paid for supplying liquidity.",
+        "Premiums can outlast inefficiencies because the service stays in demand.",
+        "Ask who is on the other side of your trade and why they accept its terms."
+      ],
+      "quiz": [
+        {
+          "q": "According to the hedge-transfer idea, why should trend following work better in commodity futures than in stocks?",
+          "options": [
+            "Futures prices are easier to chart because contracts expire",
+            "Stocks have no trends of any length, so there is nothing to follow",
+            "Futures trend followers take over risk that hedgers want to pass on",
+            "Futures traders pay no costs, so even weak trends make money"
+          ],
+          "answer": 2,
+          "explain": "Kestner's Sharpe ratios of 0.604 and 0.046 fit this idea. The stock trend follower provides no comparable service."
+        },
+        {
+          "q": "In a rising commodity market, what do hedgers as a group tend to be?",
+          "options": [
+            "Net sellers",
+            "Net buyers",
+            "Absent from the market",
+            "Exactly balanced"
+          ],
+          "answer": 0,
+          "explain": "High prices encourage producers to lock in sales and discourage users from buying. Speculators must fill the gap on the buying side."
+        },
+        {
+          "q": "In Cooper's study, which stocks tended to rebound over the next week?",
+          "options": [
+            "Those that rose sharply on rising volume",
+            "Those that paid the highest dividends over the year",
+            "Those that had not moved for two weeks",
+            "Those that fell sharply on shrinking volume"
+          ],
+          "answer": 3,
+          "explain": "Falling volume suggested that sellers were running out of buyers. Stepping in supplied liquidity, and the bounce was the reward."
+        },
+        {
+          "q": "Why might a risk premium last longer than an inefficiency?",
+          "options": [
+            "It is guaranteed by the exchange that lists the contract",
+            "It pays for a service that people keep needing",
+            "It involves no risk",
+            "It is known only to a few traders"
+          ],
+          "answer": 1,
+          "explain": "Mistakes are corrected once discovered. A wage for bearing risk continues as long as someone wants to hand the risk over."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A trend follower loses on 60% of signals, with an average loss of $500. How large must the average win be just to break even, before costs?",
+          "answer": 750,
+          "tolerance": 1,
+          "unit": "$",
+          "explain": "Average loss per signal = 0.60 × $500 = $300. Wins occur 40% of the time, so the average win must be $300 ÷ 0.40 = $750."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "downtrend",
+          "q": "A follower of the MLM rule checks this market at month-end. Price is well below its 12-month average. What does the rule say for the next month?",
+          "options": [
+            "Be long, because price is low",
+            "Be short",
+            "Stay out until price crosses the average",
+            "Double the previous position"
+          ],
+          "answer": 1,
+          "explain": "The rule compares price with its 12-month average once a month: above means long, below means short. It never judges whether price is cheap. The chart is a generated example."
         }
       ]
     },
@@ -806,7 +1896,7 @@
         {
           "type": "chart",
           "demo": "backtest-ma",
-          "caption": "Compare the moving-average rule's return with buy-and-hold and note how much of the time it is long. In a rising market, a rule that is mostly long looks good even without skill. That is the effect detrending removes."
+          "caption": "Compare the rule's return with buy-and-hold. This rule is only ever long or in cash, so in a rising market it looks good even if its timing is worthless. That is the effect detrending removes."
         },
         {
           "type": "h",
@@ -885,10 +1975,10 @@
         {
           "q": "Why does detrending the market data make the benchmark zero for every rule?",
           "options": [
-            "It removes all volatility from the data",
-            "With an average daily change of zero, a non-predictive rule earns zero whatever its long/short bias",
-            "It converts all rules into inverse rules",
-            "It forces every rule to be long half the time"
+            "It removes all of the volatility from the market data",
+            "With a zero average change, a useless rule earns zero whatever its bias",
+            "It converts every long-biased rule into its inverse",
+            "It forces every rule to be long for exactly half the time"
           ],
           "answer": 1,
           "explain": "In the ER formula, if ADC = 0 then ER = 0 regardless of p(L) and p(S). Only genuine timing ability can then produce a positive mean return."
@@ -896,10 +1986,10 @@
         {
           "q": "In Aronson's case study, the best of 6,402 rules earned 10.25% a year on detrended data. Why was it not significant?",
           "options": [
-            "Because the expected return of the luckiest of 6,402 useless rules was itself about 11%",
-            "Because 10.25% is lower than buy-and-hold",
-            "Because the test period was too short",
-            "Because it was an inverse rule"
+            "The luckiest of 6,402 useless rules was expected to earn about 11%",
+            "A return of 10.25% is lower than the buy-and-hold return",
+            "The test period was too short to hold enough separate trades",
+            "The best rule was an inverse rule and so could not be tested"
           ],
           "answer": 0,
           "explain": "The best-of-N sampling distribution was centred near 11%, and significance at 0.05 required more than about 15%. The winner's p-value was about 0.82."
@@ -932,6 +2022,610 @@
           "tolerance": 0.001,
           "unit": "%",
           "explain": "Detrended change = actual change − average change = 0.50% − 0.04% = 0.46%."
+        }
+      ]
+    },
+    {
+      "id": "ebta-case-study-rules",
+      "title": "Inside the 6,402 rules, and what they left out",
+      "minutes": 10,
+      "source": "Evidence-Based Technical Analysis, ch. 8 (Case Study of Rule Data Mining for the S&P 500) and ch. 9 (Case Study Results and the Future of TA)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Aronson's case study found no significant rule. To learn from that result you need to know what was tested. The list of rules is also a good model of how to run a fair search: he fixed every value beforehand and then tested **every** combination, so he knew exactly how many chances luck had been given."
+        },
+        {
+          "type": "h",
+          "text": "Three building blocks"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Channel breakout**: +1 when a series exceeds its highest value of the past n days, −1 when it falls below its lowest. The current day is not part of the channel.",
+            "**Moving average**: smooths a series. A 4-day weighted average was used to calm jumpy indicators.",
+            "**Channel normalization**: places a value between 0 (lowest of the past n days) and 100 (highest). You know it as the raw stochastic. It removes the trend from a series."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Three families of rules"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Family",
+            "How it signals",
+            "Combinations tested"
+          ],
+          "rows": [
+            [
+              "Trend",
+              "Channel breakout on one input series; 11 lengths from 3 to 205 days, each with its inverse",
+              "39 × 11 × 2 = 858"
+            ],
+            [
+              "Extremes and transitions",
+              "The normalized series crosses an upper or lower line (60/40 or 70/30), up or down; 12 ways to pair the crossings; windows of 15, 30 or 60 days",
+              "39 × 12 × 2 × 3 = 2,808"
+            ],
+            [
+              "Divergence",
+              "The same 12 pairings, applied to the gap between a companion series and the S&P 500 after both are normalized",
+              "38 × 12 × 2 × 3 = 2,736"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Together that makes 6,402. The input series included stock indexes, volume indicators, advance-decline and new-high-new-low figures, bond prices and interest-rate spreads. Every rule traded only the S&P 500."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "**Reading the winner's name.** E-12-28-10-30 is an *extreme* rule of type 12 on input 28, a 10-day average of the ratio of rising to falling volume. The lines sit 10 points either side of 50, at 60 and 40, and the window is 30 days. Type 12 goes short when the reading rises above the upper line and long when it drops back below. It earned 10.25% a year on detrended data, less than the 11% expected from the luckiest of 6,402 useless rules."
+        },
+        {
+          "type": "h",
+          "text": "What the study did well"
+        },
+        {
+          "type": "list",
+          "items": [
+            "It compared every rule with a benchmark of no skill, on detrended data.",
+            "It traded at the next day's open and used no series that are revised or published late.",
+            "It counted all rules tried and used tests designed for the best of many."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What it left out"
+        },
+        {
+          "type": "p",
+          "text": "Aronson lists the gaps himself. All rules were **simple**, all were **always in the market**, long or short, and all traded **one** well-watched index. A more selective rule that stays in cash most of the time fits better with the idea that markets are only occasionally inefficient."
+        },
+        {
+          "type": "p",
+          "text": "A larger study by Hsu and Kuan points the same way. They tested 39,832 rules on four US indexes from 1990 to 2002, with a correction for data mining. Only 8% of the rules were *complex*, meaning built from several simple ones. Yet of the 229 rules that were significant, 188 (82%) were complex. All the successes were on the NASDAQ and Russell 2000. None was on the Dow or the S&P 500."
+        },
+        {
+          "type": "h",
+          "text": "Combining simple rules"
+        },
+        {
+          "type": "p",
+          "text": "Two of their combinations are easy to understand. In a **voting** rule, you take a full position on the side of the majority. In a **fractional** rule, the size of the position follows the size of the majority:"
+        },
+        {
+          "type": "formula",
+          "text": "Position = (rules long − rules short) ÷ total rules",
+          "note": "The result runs from −1 (all short) to +1 (all long). A split jury leads to a small position."
+        },
+        {
+          "type": "chart",
+          "demo": "stochastic",
+          "caption": "The %K line is channel normalization. Imagine lines at 60 and 40. The best rule of the study sold when a smoothed breadth reading crossed above 60 and bought when it fell back below."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Combining rules also multiplies the number of things you can try. The more freely you mix, the more you need hidden data or a best-of-N test."
+        },
+        {
+          "type": "p",
+          "text": "Aronson's closing advice is a division of labour. People are good at proposing indicators that describe market behaviour. Computers are better at combining and testing them."
+        }
+      ],
+      "takeaways": [
+        "The study tested every combination of values fixed in advance, so the number of trials was known.",
+        "Its rules covered trends, extremes and divergences across 39 input series.",
+        "Simple, always-invested rules on the S&P 500 are a narrow test of technical analysis.",
+        "In Hsu and Kuan's study most significant rules were combinations, and none worked on the Dow or S&P 500.",
+        "Voting and fractional positions are simple ways to combine rules."
+      ],
+      "quiz": [
+        {
+          "q": "Why does it matter that Aronson tested every combination of parameters fixed in advance?",
+          "options": [
+            "The number of rules tried is known, so luck can be corrected for",
+            "It guarantees that the best rule found will keep working later",
+            "It makes each single test cheaper",
+            "It removes the need for a benchmark, since all rules compete equally"
+          ],
+          "answer": 0,
+          "explain": "A best-of-N test needs the true N. Untracked trial and error makes the correction impossible."
+        },
+        {
+          "q": "What does channel normalization do to a series?",
+          "options": [
+            "It doubles its volatility",
+            "It converts prices into dollars per share",
+            "It shows where the value lies between the recent low and high",
+            "It extends the current trend of the series into the future"
+          ],
+          "answer": 2,
+          "explain": "A reading of 0 is the recent low and 100 the recent high. It is the raw stochastic calculation."
+        },
+        {
+          "q": "What did Hsu and Kuan's study suggest about complex rules?",
+          "options": [
+            "They were tested more often than simple rules but were never significant",
+            "They worked only on the Dow Jones",
+            "They removed the need for data-mining tests",
+            "They made up a small share of the rules but most of the significant ones"
+          ],
+          "answer": 3,
+          "explain": "Complex rules were 8% of those tested and 82% of those that passed. The study still needed White's Reality Check to know which results to trust."
+        },
+        {
+          "q": "Why might a rule that is sometimes in cash suit markets better than one that is always long or short?",
+          "options": [
+            "Cash earns more than stocks over most long periods",
+            "Real opportunities may exist only some of the time",
+            "Regulators require cash positions",
+            "Rules that are always long cannot be programmed"
+          ],
+          "answer": 1,
+          "explain": "A rule that must hold a position every day assumes the market is always offering an edge."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "In one of Hsu and Kuan's examples, 882 of 2,040 on-balance-volume rules are long and 1,158 are short. What position does a fractional rule take? (Negative = short.)",
+          "answer": -0.135,
+          "tolerance": 0.002,
+          "unit": "units",
+          "explain": "(882 − 1,158) ÷ 2,040 = −276 ÷ 2,040 = −0.135. The jury is almost evenly split, so the short position is small."
+        },
+        {
+          "type": "calc",
+          "q": "Over the past 30 days an indicator ranged from 60 to 83. Today it reads 75. What is its channel-normalized value on the 0-100 scale?",
+          "answer": 65.2,
+          "tolerance": 0.3,
+          "unit": "",
+          "explain": "(75 − 60) ÷ (83 − 60) × 100 = 15 ÷ 23 × 100 = 65.2. That is above an upper line of 60."
+        }
+      ]
+    },
+    {
+      "id": "ebta-system-design",
+      "title": "Designing a complete trading system",
+      "minutes": 10,
+      "source": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.), ch. 22 (System Design and Testing); The Handbook of Technical Analysis, ch. 29 (Technical Trading Systems)",
+      "body": [
+        {
+          "type": "p",
+          "text": "An indicator is not a system. A **system** is a full set of instructions: what to trade, when to enter, when to exit with a profit or a loss, and how much to risk. Kirkpatrick and Dahlquist argue that entries get most of the attention, while results depend more on exits, filters and control of losses."
+        },
+        {
+          "type": "h",
+          "text": "Rules, variables and parameters"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A **rule** is an instruction: buy when one moving average crosses above another.",
+            "**Variables** are the quantities in the rule: the two averages.",
+            "**Parameters** are the values you choose: 20 days and 50 days."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Every extra rule and parameter makes a system easier to fit to the past and harder to trust. Tushar Chande, quoted in the book, suggests fewer than ten rules for entries and exits together."
+        },
+        {
+          "type": "h",
+          "text": "Discretionary or mechanical?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Discretionary",
+            "Mechanical"
+          ],
+          "rows": [
+            [
+              "Decisions",
+              "The trader judges each case",
+              "The rules decide"
+            ],
+            [
+              "Can it be tested?",
+              "Not properly",
+              "Yes"
+            ],
+            [
+              "Main weakness",
+              "Emotion and inconsistency",
+              "Boredom, long flat spells and losing faith at the wrong time"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mixed systems exist, where a program gives signals and the trader chooses among them. As soon as you pick and choose, the test results no longer describe what you are doing."
+        },
+        {
+          "type": "h",
+          "text": "Five decisions before any code"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**The idea.** What behaviour are you trading, and why should it exist?",
+            "**The markets.** Are they liquid enough, volatile enough and different enough from each other?",
+            "**The time horizon.** Minutes, weeks or years? Does it fit the hours you have?",
+            "**The risk plan.** Where is the exit if you are wrong? The authors suggest risking no more than about 2% of capital between entry and stop on one trade.",
+            "**The routine.** When will you update data, place orders and record results?"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Four families of systems"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "How it earns",
+            "Where it hurts"
+          ],
+          "rows": [
+            [
+              "Trend following",
+              "A few large moves",
+              "Many small losses in sideways markets; often fewer than half the trades win"
+            ],
+            [
+              "Pattern recognition",
+              "Short, repeatable set-ups",
+              "Patterns are hard to define for a computer"
+            ],
+            [
+              "Countertrend",
+              "Swings inside a range",
+              "A new trend can cause very large losses, so a stop is essential"
+            ],
+            [
+              "Outside signals",
+              "Information from another market, such as gold for bonds or the VIX for stocks",
+              "The link between the markets can break"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tests the authors cite rank trend following first, with channel and band breakouts slightly ahead of moving-average crossovers. Countertrend systems did poorly alone, but can soften a trend follower's losing streaks."
+        },
+        {
+          "type": "chart",
+          "demo": "donchian",
+          "caption": "The book's example system starts from this channel: buy a weekly close above the highest price of the past four weeks, sell a close below the lowest. How often would you be whipsawed in a flat market?"
+        },
+        {
+          "type": "h",
+          "text": "Feed it clean data"
+        },
+        {
+          "type": "p",
+          "text": "Use the same data source for testing and for live trading. A few bad prices can invent profits. Futures need extra care, because each contract expires and must be joined to the next. A joined series can show the right price *changes* or the right price *levels*, but not both. Make sure your software uses the version your rule needs."
+        },
+        {
+          "type": "h",
+          "text": "Plan for the bad days"
+        },
+        {
+          "type": "p",
+          "text": "Lim asks for the worst case in writing: the longest losing run, the largest gap through a stop, the day when all your markets fall together. Decide now what you will do. Then follow the plan. Changing the rules during a losing streak means trading something you have never tested."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "If you cannot hand your system to a stranger on one page and get the same trades back, it is not finished."
+        }
+      ],
+      "takeaways": [
+        "A system covers markets, entries, exits and position size, not just a signal.",
+        "Fewer rules and parameters leave less room for curve fitting.",
+        "Overriding a mechanical system makes its test results meaningless.",
+        "Trend followers win seldom but large; countertrend systems need firm stops.",
+        "Write down worst cases and your response before you trade."
+      ],
+      "quiz": [
+        {
+          "q": "In the rule \"buy when the 20-day average crosses above the 50-day average\", what are 20 and 50?",
+          "options": [
+            "Rules",
+            "Parameters",
+            "Variables",
+            "Signals"
+          ],
+          "answer": 1,
+          "explain": "The rule is the crossing, the variables are the two averages, and the parameters are the values given to them."
+        },
+        {
+          "q": "Why can a system with human discretion not be tested reliably?",
+          "options": [
+            "Human traders pay higher commissions",
+            "Computers cannot store enough price history for such a test",
+            "Discretion always loses money",
+            "Nobody knows which signals the trader would have taken"
+          ],
+          "answer": 3,
+          "explain": "A backtest needs fixed responses to fixed conditions. Judgement calls made in the moment cannot be replayed honestly."
+        },
+        {
+          "q": "What is the typical weakness of a trend-following system?",
+          "options": [
+            "Runs of small losses while the market moves sideways",
+            "Losses that grow without limit once a strong trend begins",
+            "Missing every large trend",
+            "Needing no stops at all"
+          ],
+          "answer": 0,
+          "explain": "Sideways markets give repeated false signals. Unlimited losses in a trend are the danger of countertrend systems."
+        },
+        {
+          "q": "You join several futures contracts into one long series that preserves daily price changes. What is no longer correct?",
+          "options": [
+            "The direction of the daily moves",
+            "The number of trading days",
+            "The historical price levels",
+            "The profit in dollars per contract"
+          ],
+          "answer": 2,
+          "explain": "Adjusting for the jumps at each roll keeps the changes right but shifts old prices away from what was really quoted. Percentage changes are then wrong as well."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You have $40,000 and risk at most 2% of capital on a trade. You buy at $25 with a stop at $23. How many shares can you buy?",
+          "answer": 400,
+          "tolerance": 1,
+          "unit": "shares",
+          "explain": "2% of $40,000 = $800 at risk. The risk per share is $25 − $23 = $2. $800 ÷ $2 = 400 shares."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "choppy",
+          "q": "A trend-following system meets this market. What is the most likely result?",
+          "options": [
+            "One very large profit",
+            "A single trade held for the whole period",
+            "Several small losses from false signals",
+            "No signals at all"
+          ],
+          "answer": 2,
+          "explain": "Price swings back and forth without going anywhere, so breakouts and crossovers keep failing. This is the normal cost of a trend-following system."
+        }
+      ]
+    },
+    {
+      "id": "ebta-performance-measures",
+      "title": "Reading a backtest report: profit, pain and smoothness",
+      "minutes": 11,
+      "source": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.), ch. 22 (System Design and Testing) and ch. 23 (Money and Risk Management); The Handbook of Technical Analysis, ch. 29; Ulcer Index mentioned in Evidence-Based Technical Analysis, ch. 6",
+      "body": [
+        {
+          "type": "p",
+          "text": "Testing software prints dozens of statistics. You need only a handful, as long as they answer three questions. How much did the system make? How much did it hurt? Was the profit spread out, or did it come from one lucky trade?"
+        },
+        {
+          "type": "h",
+          "text": "How much did it make?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Measure",
+            "Calculation",
+            "Guideline and source"
+          ],
+          "rows": [
+            [
+              "Profit factor",
+              "Gross profit ÷ gross loss",
+              "Above 1 to survive; Lim looks for 1.5 to 2 or more; above 10 suggests curve fitting (Kirkpatrick and Dahlquist)"
+            ],
+            [
+              "Average trade",
+              "Net profit ÷ number of trades",
+              "Must clearly exceed your costs per trade"
+            ],
+            [
+              "Payoff ratio",
+              "Average win ÷ average loss",
+              "Above 2 for trend followers (Kirkpatrick and Dahlquist)"
+            ],
+            [
+              "Percentage of winners",
+              "Winning trades ÷ all trades",
+              "30% to 50% is normal for trend followers; above 70% is suspicious (Kirkpatrick and Dahlquist)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How much did it hurt?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Measure",
+            "Calculation",
+            "What it adds"
+          ],
+          "rows": [
+            [
+              "Maximum drawdown",
+              "Largest fall from an equity peak",
+              "The worst case so far. Plan for twice as much."
+            ],
+            [
+              "Net profit ÷ maximum drawdown",
+              "Also called the recovery ratio",
+              "The authors' first filter. They want at least 2."
+            ],
+            [
+              "MAR ratio",
+              "Annual compound return ÷ maximum drawdown",
+              "Similar idea, widely used for funds"
+            ],
+            [
+              "Sortino ratio",
+              "Like the Sharpe ratio, but counts only downward swings",
+              "Does not punish large gains"
+            ],
+            [
+              "Ulcer Index",
+              "√(average of squared percentage drawdowns)",
+              "Counts both how deep and how long you were under water"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Sharpe ratio has blind spots. It treats a big gain as risk just like a big loss, and it ignores the *order* of results. Ten losses in a row and ten losses scattered through the year give the same Sharpe ratio but feel very different. The Ulcer Index, devised by Peter Martin, reacts to the streak. (The books name the Ulcer Index without a formula, and do not discuss the MAR ratio. The definitions here are the standard ones.)"
+        },
+        {
+          "type": "h",
+          "text": "Was it one lucky trade?"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist test a four-week channel breakout on U.S. Steel, long and short, from 2000 to mid-2010. Work through their figures:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Gross profit $35,578, gross loss $20,049: a profit factor of 1.77.",
+            "74 trades, 39% winners. The average trade made $210 per 100 shares.",
+            "The largest winner was 36% of gross profit. Take it away and the profit factor drops to about 1.14.",
+            "The equity line went nowhere for years and made most of its money in 2008."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The headline looks fine. The details show a system that depended on a single move. The book's guideline is that the largest win should not exceed 40% to 50% of total profit. Here it was about 82% of *net* profit."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "The authors then add a stop and a trailing stop, and the same system shows a profit factor of 6.57 and 82% winners. They call the improvement so large that it is \"likely untrustworthy\". Small stops tested on weekly bars are a classic source of false precision, because the data do not show which price came first."
+        },
+        {
+          "type": "h",
+          "text": "Look at the picture"
+        },
+        {
+          "type": "p",
+          "text": "A good **equity curve** rises steadily. An **underwater curve** plots only the drawdowns, so you see how deep they were and how long recovery took. Many people can stand a 10% loss. Fewer can stand being below their old high for three years."
+        },
+        {
+          "type": "chart",
+          "demo": "equity-sim",
+          "caption": "Keep the win rate and payoff the same and raise the risk per trade step by step. At first the median result improves, but the average maximum drawdown grows much faster. Would you have kept going?"
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "**Do not mix up two ratios.** The Kelly bet-size formula needs the *payoff ratio* (average win ÷ average loss). One worked example in Kirkpatrick and Dahlquist uses the profit factor instead and gets 79% rather than 69%. The mistake overstates the bet whenever more than half of the trades win."
+        }
+      ],
+      "takeaways": [
+        "Read profit, pain and dependence on single trades together.",
+        "Profit factor = gross profit ÷ gross loss; remove the largest win and recompute it.",
+        "Net profit should be well above the maximum drawdown, and you should plan for twice that drawdown.",
+        "The Sharpe ratio ignores the order of losses. Drawdown measures and the Ulcer Index do not.",
+        "Results that look too good usually are."
+      ],
+      "quiz": [
+        {
+          "q": "A system has a profit factor of 14 over 25 trades. What is the most sensible reaction?",
+          "options": [
+            "Suspect curve fitting and too small a sample",
+            "Trade it with double size",
+            "Conclude that its drawdowns must be small as well",
+            "Remove its losing trades"
+          ],
+          "answer": 0,
+          "explain": "The authors treat a profit factor above about 10 as a warning, and 25 trades is below even their minimum of 30 to 50."
+        },
+        {
+          "q": "Two systems have the same average return and the same volatility, but one has all its losses in a row. Which measure shows the difference?",
+          "options": [
+            "Sharpe ratio",
+            "Average trade",
+            "Ulcer Index",
+            "Profit factor"
+          ],
+          "answer": 2,
+          "explain": "The Sharpe ratio, the average trade and the profit factor do not depend on the order of results. Drawdown-based measures do."
+        },
+        {
+          "q": "Why recompute the profit factor without the largest winning trade?",
+          "options": [
+            "To adjust the result for inflation over the years",
+            "To make it comparable with the Sharpe ratio",
+            "To include positions that are still open at the end",
+            "To see whether the system depends on one lucky event"
+          ],
+          "answer": 3,
+          "explain": "If the ratio falls near or below 1, the profit came from one trade that may never be repeated."
+        },
+        {
+          "q": "What does an underwater curve show that total return hides?",
+          "options": [
+            "How many shares were traded on each day of the test",
+            "How deep the losses from each peak were and how long recovery took",
+            "Which parameter value earned the most over the whole period",
+            "What the market is likely to do over the next few months of trading"
+          ],
+          "answer": 1,
+          "explain": "It plots the percentage distance below the last equity high, so both the depth and the length of bad periods are visible."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A backtest shows gross profit of $35,578 and gross loss of $20,049. The largest winning trade made $12,719. What is the profit factor after removing that trade?",
+          "answer": 1.14,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "(35,578 − 12,719) ÷ 20,049 = 22,859 ÷ 20,049 = 1.14. The full figure is 1.77, so one trade supplies most of the edge."
+        },
+        {
+          "type": "calc",
+          "q": "At five month-ends an account stood 0%, 5%, 10%, 5% and 0% below its previous peak. What is its Ulcer Index, in percent?",
+          "answer": 5.48,
+          "tolerance": 0.03,
+          "unit": "%",
+          "explain": "Square the drawdowns: 0, 25, 100, 25, 0. Their average is 150 ÷ 5 = 30. √30 = 5.48%. Had there been no drawdowns, the index would be 0."
         }
       ]
     }

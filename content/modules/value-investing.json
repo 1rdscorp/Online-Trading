@@ -4,7 +4,7 @@
   "title": "Value Investing the Graham Way",
   "level": "Beginner",
   "icon": "shield",
-  "summary": "Benjamin Graham's toolkit: treat Mr. Market as a servant, demand a margin of safety, read the key numbers in a financial statement, and screen stocks with the defensive and enterprising criteria, including the 22.5 rule and net-current-asset bargains.",
+  "summary": "Benjamin Graham's toolkit: treat Mr. Market as a servant, demand a margin of safety, read and question the numbers in a financial statement, screen stocks with the defensive and enterprising criteria, estimate what growth is worth, and learn from case histories of dividends, convertibles, bargains and disasters.",
   "sources": [
     {
       "book": "The Intelligent Investor (Revised Edition, with commentary by Jason Zweig)",
@@ -62,7 +62,7 @@
         },
         {
           "type": "p",
-          "text": "Zweig's modern example is Inktomi. In March 2000 the internet software company, which had never earned a profit, was valued at about $25 billion, around 250 times its revenues. By September 2002 the stock had fallen from $231.625 to 25 cents, valuing the company at under $40 million, or 0.35 times a revenue base that had actually grown. Months later Yahoo! agreed to buy it for $1.65 a share, almost seven times that low. The business had changed far less than Mr. Market's mood."
+          "text": "Zweig's modern example is Inktomi. In March 2000 the internet software company, which had never earned a profit, was valued at about $25 billion, around 250 times its revenues. By September 2002 the stock had fallen from $231.625 to 25 cents, valuing the company at under $40 million, or about 0.35 times the previous twelve months' revenue of $113 million. A few months later Yahoo! agreed to buy it for $1.65 a share, almost seven times that low. The business had changed far less than Mr. Market's mood."
         },
         {
           "type": "list",
@@ -121,13 +121,13 @@
         {
           "q": "What does Zweig's Inktomi example show?",
           "options": [
-            "Internet stocks are always overpriced",
-            "Mr. Market can swing from extreme euphoria to extreme despair about the same business",
-            "Revenues collapsed, justifying the price fall",
-            "Acquirers always overpay"
+            "A falling price always means that the business is failing",
+            "Mr. Market's mood about the same business can swing from euphoria to despair",
+            "Internet companies can never be valued by ordinary methods",
+            "A company that buys another almost always pays too much for it"
           ],
           "answer": 1,
-          "explain": "Inktomi's revenues actually grew while its valuation went from 250 times to 0.35 times revenue; only Mr. Market's mood changed."
+          "explain": "The valuation went from about 250 times revenue to 0.35 times, although the company still had $113 million of sales over twelve months. Mood explains far more of that swing than the business does."
         }
       ],
       "exercises": [
@@ -137,15 +137,15 @@
           "answer": 99.89,
           "tolerance": 0.02,
           "unit": "%",
-          "explain": "Decline = (231.625 − 0.25) / 231.625 = 0.99892, or 99.89%. A buyer at the peak lost almost everything even though the business still had growing revenues."
+          "explain": "Decline = (231.625 − 0.25) / 231.625 = 0.99892, or 99.89%. A buyer at the peak lost almost everything, although the company still had $113 million of yearly revenue."
         }
       ]
     },
     {
       "id": "value-margin-of-safety",
       "title": "Margin of safety",
-      "minutes": 10,
-      "source": "The Intelligent Investor, ch. 20 and ch. 7",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 20 and Zweig's commentary on ch. 20; ch. 7",
       "body": [
         {
           "type": "p",
@@ -203,7 +203,15 @@
         },
         {
           "type": "p",
-          "text": "A margin guarantees only better odds, not success in each case. Graham compared a diversified list of stocks each bought with a margin to an insurance business: individual policies lose, but the aggregate is profitable. Diversification is the companion of the margin of safety."
+          "text": "A margin guarantees only better odds, not success in each case. Graham compared a diversified list of stocks each bought with a margin to an insurance business: individual policies lose, but the aggregate is profitable. He thought in terms of twenty or more stocks. The opposite case is a roulette player, whose odds are negative: the more numbers he covers, the surer his loss. Spreading money widely helps only if the odds are on your side to begin with."
+        },
+        {
+          "type": "h",
+          "text": "Why losses matter more than gains"
+        },
+        {
+          "type": "p",
+          "text": "Zweig shows the arithmetic. One investor earns a steady 5% a year. Another finds a stock that will grow at 10% a year but overpays and loses half in the first year. Even at double the growth rate, it takes the second more than 16 years to catch up. A 50% loss needs a 100% gain to repair, and an 80% loss needs 400%."
         },
         {
           "type": "chart",
@@ -215,7 +223,8 @@
         "Margin of safety is Graham's three-word summary of sound investing.",
         "For bonds it is earnings coverage or enterprise value well above debt; for stocks, earnings yield well above the bond rate or price well below value.",
         "Graham's bargain test: indicated value at least 50% above price (about a one-third margin).",
-        "The margin depends entirely on the price you pay; diversification is its companion."
+        "The margin depends entirely on the price you pay; diversification is its companion.",
+        "Large losses are very hard to repair, so avoiding them matters more than catching every gain."
       ],
       "quiz": [
         {
@@ -232,12 +241,12 @@
         {
           "q": "A stock trades at a P/E of 12 and high-grade bonds yield 7.5%. What is its earnings yield, and what did Graham conclude about such a gap in 1972?",
           "options": [
-            "12%; a large margin",
-            "8.33%; too small to be an adequate margin",
-            "7.5%; exactly fair",
-            "4%; a negative margin"
+            "12%; a wide and comfortable margin",
+            "7.5%; exactly the right margin",
+            "4%; no margin, as bonds pay more",
+            "8.33%; too small to be an adequate margin"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "Earnings yield = 1/12 = 8.33%. Graham judged the gap over a 7.5% bond rate too small to be an adequate margin of safety."
         },
         {
@@ -249,26 +258,26 @@
             "Double the price"
           ],
           "answer": 2,
-          "explain": "In Chapter 7 he says an issue is not a true bargain unless the indicated value is at least 50% more than the price."
+          "explain": "In Chapter 7 he sets a stricter test for a real bargain: the estimated value should exceed the price by half or more."
         },
         {
           "q": "According to Graham, where do the chief losses to investors usually come from?",
           "options": [
-            "Buying high-quality stocks in bear markets",
-            "Holding too many bonds",
             "Buying low-quality securities during favourable business conditions",
-            "Diversifying too widely"
+            "Buying high-quality stocks during a severe bear market",
+            "Holding too many government bonds when interest rates rise",
+            "Spreading the money over too many different companies"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "He wrote that most losses come from buying low-quality securities in good times, when current earnings are mistaken for lasting earning power."
         },
         {
           "q": "How does Graham connect margin of safety with diversification?",
           "options": [
-            "They are opposites",
-            "Diversification replaces the need for a margin",
-            "A margin only improves the odds, so spreading over many holdings makes the aggregate result more certain",
-            "Only bonds need diversification"
+            "They are opposites: the larger the margin, the less an investor should diversify",
+            "Diversification replaces the margin, so a wide list may be bought at any price",
+            "A margin only improves the odds; many holdings make the overall result more certain",
+            "Only bonds need to be spread, because the margin removes the risk in stocks"
           ],
           "answer": 2,
           "explain": "Like insurance underwriting, many positions each with favourable odds make an overall profit far more likely."
@@ -290,6 +299,14 @@
           "tolerance": 0.5,
           "unit": "%",
           "explain": "Excess per year = 9% − 4% = 5%. Over 10 years, 5% × 10 = 50% of the price paid, the figure Graham called a very real margin of safety."
+        },
+        {
+          "type": "calc",
+          "q": "A stock falls 60%. What percentage gain does it then need to get back to its starting price?",
+          "answer": 150,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "After the fall, $100 is $40. To get back to $100 it must rise by 60 / 40 = 150%."
         }
       ]
     },
@@ -349,7 +366,7 @@
         },
         {
           "type": "p",
-          "text": "Chapter 12 opens with two pieces of advice: do not take one year's earnings seriously, and if you do look at short-term earnings, watch for booby traps. Graham's example is ALCOA's 1970 report, which actually showed **four** different EPS figures: primary earnings of $5.20, net income after special charges of $4.32, and fully diluted figures of $5.01 and $4.19. Using the fourth quarter's after-charge figure, the stock at 62 looked like 22 times earnings instead of the 10 times a casual reader saw."
+          "text": "Chapter 12 opens with two pieces of advice: do not take one year's earnings seriously, and if you do look at short-term earnings, watch for booby traps. Graham's example is ALCOA's 1970 report, which actually showed **four** different EPS figures: primary earnings of $5.20, net income after special charges of $4.32, and fully diluted figures of $5.01 and $4.19. A casual reader might multiply the fourth quarter's headline $1.58 by four and see a stock at 62 selling for 10 times earnings. Do the same with the after-charge 70 cents and it is 22 times."
         },
         {
           "type": "list",
@@ -362,7 +379,7 @@
         {
           "type": "callout",
           "tone": "warn",
-          "text": "Zweig's commentary catalogues how far this went around 2000: 'pro forma' earnings that pretended large costs had not happened, revenue booked before it was collected, and expenses recorded as assets. His advice: ignore pro forma figures and read at least five years of annual reports on the SEC's EDGAR database."
+          "text": "Zweig's commentary catalogues how far this went around 2000: 'pro forma' earnings that pretended large costs had not happened, revenue booked before it was earned, and expenses recorded as assets. His advice: ignore pro forma figures and read at least five years of annual reports on the SEC's EDGAR database."
         },
         {
           "type": "h",
@@ -412,13 +429,13 @@
         {
           "q": "Why did ALCOA's 1970 report illustrate Graham's warning about per-share earnings?",
           "options": [
-            "It reported no earnings",
-            "It paid no dividend",
-            "It was audited by an unknown firm",
-            "It showed four different EPS figures, and the choice changed the apparent P/E from about 10 to 22"
+            "It left out the loss for the year and told shareholders about it only in 1971",
+            "It counted dividends received as sales, which doubled the profit per share",
+            "It reported in a new currency, so earlier years could not be compared",
+            "It showed four EPS figures, and the choice moved the P/E from about 10 to 22"
           ],
           "answer": 3,
-          "explain": "Primary, after-charge and fully diluted figures differed widely; using the quarter's after-charge number made the stock look like 22 times earnings."
+          "explain": "Primary, after-charge and fully diluted figures differed widely; annualising the fourth quarter gives about 10 times earnings before special charges and about 22 times after them."
         },
         {
           "q": "A company has current assets of $500M and current liabilities of $400M. Does it pass Graham's defensive test for financial condition?",
@@ -434,10 +451,10 @@
         {
           "q": "Zweig's caution about book value today is that:",
           "options": [
-            "It is always overstated by inflation",
-            "Intangibles such as brands and patents are largely excluded, so P/B ratios run higher than in Graham's day",
-            "Companies no longer report it",
-            "It equals market value for most companies"
+            "It is always overstated, because inflation raises the recorded value of buildings",
+            "It mostly leaves out brands and patents, so P/B ratios run higher than in his day",
+            "Companies are no longer required to report it, so analysts have to estimate it",
+            "It now equals market value, because assets are revalued every quarter"
           ],
           "answer": 1,
           "explain": "Much modern value is intangible and not captured in standard book value."
@@ -463,9 +480,194 @@
       ]
     },
     {
+      "id": "value-earnings-quality",
+      "title": "Earnings quality: what can bend an EPS figure",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 12 and Zweig's commentary on ch. 11 and 12",
+      "body": [
+        {
+          "type": "p",
+          "text": "The last lesson showed one company, ALCOA, reporting four different earnings figures for 1970. So which one was true? Graham's answer is uncomfortable: the fully diluted $5.01, less whatever part of the 82 cents of special charges really belonged to 1970. Neither the managers nor the auditors said how large that part was, so nobody could know. EPS is an opinion built from accounting choices. This lesson shows the choices to look for."
+        },
+        {
+          "type": "h",
+          "text": "Seven ways to bend a year"
+        },
+        {
+          "type": "table",
+          "head": [
+            "What changes",
+            "How it flatters EPS",
+            "Example in the book"
+          ],
+          "rows": [
+            [
+              "Special charges",
+              "Future losses are dumped into a year already written off as bad, so later years look clean",
+              "The wave of charge-offs at the end of 1970; Zweig calls the modern version 'big bath' accounting"
+            ],
+            [
+              "Past tax losses",
+              "Old losses shelter new profits from tax, so net income looks nearly twice as large",
+              "Northwest Industries planned a $264 million write-off that could free about $400 million of later profit from tax"
+            ],
+            [
+              "Dilution",
+              "Convertibles, warrants and options can add shares later",
+              "In some companies full conversion would cut EPS by half or more"
+            ],
+            [
+              "Depreciation method",
+              "A slower schedule lowers the yearly expense",
+              "Trane's 1970 EPS rose from $2.76 to $3.29, but half the gain came from changing the method"
+            ],
+            [
+              "Early revenue",
+              "Sales are booked before they are earned",
+              "Qwest counted phone-book advertising on publication, adding $240 million to 1999 profit after tax"
+            ],
+            [
+              "Costs turned into assets",
+              "Spending goes on the balance sheet instead of the income statement",
+              "Global Crossing reclassified construction costs in 1999 and was bankrupt by January 2002"
+            ],
+            [
+              "Pension assumptions",
+              "A higher assumed return creates paper income",
+              "SBC raised its assumption from 8.5% to 9.5% in 2001; its pension fund lost 6.9% that year"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Averages absorb the tricks"
+        },
+        {
+          "type": "p",
+          "text": "Graham's remedy is old-fashioned: average seven to ten years and leave the special charges **in**, because most of them are a normal part of running a business. ALCOA's ten-year average for 1961–1970 was $3.62 and its seven-year average $4.62, both well under the headline $5.20."
+        },
+        {
+          "type": "p",
+          "text": "For growth he compared one three-year average with another ten years earlier, so that no single good or bad year sets the answer. ALCOA went from $2.08 (1958–60) to $4.95 (1968–70), about 9% a year, slightly better than the much admired Sears. Yet the market paid 27 times three-year earnings for Sears and only 11½ times for ALCOA. Growth in the record does not guarantee a high price; Graham suspected ALCOA's mediocre return on capital was the reason."
+        },
+        {
+          "type": "h",
+          "text": "Owner earnings"
+        },
+        {
+          "type": "p",
+          "text": "Zweig passes on a measure popularised by Warren Buffett: how much cash would you have in your pocket at year end if you owned the whole business?"
+        },
+        {
+          "type": "formula",
+          "text": "Owner earnings = Net income + Depreciation and amortisation − Normal capital spending",
+          "note": "Zweig's refinement: also subtract the cost of stock options, any 'nonrecurring' charges, and income that comes from the pension fund."
+        },
+        {
+          "type": "p",
+          "text": "If owner earnings per share have grown steadily at 6% or 7% or more a year for ten years, he regards the company as a stable generator of cash."
+        },
+        {
+          "type": "h",
+          "text": "How to read the report"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Start at the back.** What a company would rather you missed is in the notes.",
+            "**Find the note on significant accounting policies.** It says when sales are counted and which costs are treated as assets.",
+            "**Watch for trigger words**: *capitalized*, *deferred*, *restructuring*, and plain ones that signal a change, such as *began*, *change* and *however*.",
+            "**Compare the notes with a close competitor's.** The more aggressive company stands out.",
+            "**Check whether 'nonrecurring' costs recur.** Micron wrote down inventory in May 2001 and again in each of the next six quarters."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Today: US companies have had to count stock options as an expense since 2006, and must reconcile 'adjusted' or pro forma profit to the official figure. The adjusted number still gets the headline, so the habit of reading the reconciliation is as useful as ever."
+        },
+        {
+          "type": "chart",
+          "demo": "margin-of-safety",
+          "caption": "Enter a reported EPS of $5.20, book value of $55 and a price of $62. Then replace EPS with $3.62, ALCOA's ten-year average, and see what happens to the P/E."
+        }
+      ],
+      "takeaways": [
+        "EPS depends on accounting choices; no single figure is 'the' truth.",
+        "Averaging seven to ten years, special charges included, removes most of the distortion.",
+        "Measure growth between three-year averages, not between two single years.",
+        "Owner earnings = net income + depreciation and amortisation − normal capital spending.",
+        "Read the notes first and compare them with a competitor's."
+      ],
+      "quiz": [
+        {
+          "q": "How did Graham want special charges treated in a long-term earnings average?",
+          "options": [
+            "Included, since most are part of the company's operating history",
+            "Ignored, since they do not affect the cash of the business",
+            "Added back to profit, since they will not happen again",
+            "Counted only when the auditors describe them as serious"
+          ],
+          "answer": 0,
+          "explain": "He argued that most special gains and losses belong to the operating record, so a seven- to ten-year average should contain them."
+        },
+        {
+          "q": "A company closes three divisions in a terrible year and books all the expected future costs at once. What is the likely effect on later EPS?",
+          "options": [
+            "Later years look worse",
+            "No effect, because the total cost is the same",
+            "Later years look better than the business really is",
+            "Dividends must be cut"
+          ],
+          "answer": 2,
+          "explain": "The costs never touch the later years' income statements, so those years look clean. The total is the same but the timing flatters the future."
+        },
+        {
+          "q": "Why did Graham compare three-year averages ten years apart when measuring growth?",
+          "options": [
+            "It always produces a higher and more hopeful growth rate",
+            "A single unusually good or bad year cannot set the result",
+            "It removes the effect of inflation from the earnings figures",
+            "It is the method that company law requires in annual reports"
+          ],
+          "answer": 1,
+          "explain": "Comparing single years lets one freak result at either end distort the growth rate."
+        },
+        {
+          "q": "Trane's EPS rose nearly 20% in 1970. What did the footnotes reveal?",
+          "options": [
+            "Most of the gain came from selling a factory at a profit",
+            "About half the gain came from buying a smaller competitor",
+            "The whole gain came from a lower rate of income tax",
+            "About half the gain came from a change in depreciation method"
+          ],
+          "answer": 3,
+          "explain": "Going back to straight-line depreciation cut the year's expense, which produced around half of the improvement."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A company reports net income of $120 million, depreciation and amortisation of $45 million, and normal capital spending of $60 million. Stock options cost $10 million that is not in net income. What are owner earnings, in $ millions?",
+          "answer": 95,
+          "tolerance": 0.5,
+          "unit": "$ million",
+          "explain": "120 + 45 − 60 = 105. Subtract the $10 million option cost: 105 − 10 = $95 million, about a fifth less than reported net income."
+        },
+        {
+          "type": "calc",
+          "q": "ALCOA's average EPS was $2.08 in 1958–60 and $4.95 in 1968–70. What was the compound annual growth rate over the ten years, in percent?",
+          "answer": 9.06,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "4.95 / 2.08 = 2.380. The tenth root of 2.380 is 1.0906, so growth was about 9.1% a year. Graham's table rounds it to 9.0%."
+        }
+      ]
+    },
+    {
       "id": "value-defensive-criteria",
       "title": "Graham's seven criteria for the defensive investor",
-      "minutes": 11,
+      "minutes": 12,
       "source": "The Intelligent Investor, ch. 14 (with ch. 5) and Zweig's commentary on ch. 14",
       "body": [
         {
@@ -544,6 +746,10 @@
           "text": "A portfolio-level check from the same chapter: the overall earnings yield (inverse of the average P/E) should be at least as high as the current high-grade bond yield. With AA bonds at 7.5%, that meant a P/E no higher than about 13.3."
         },
         {
+          "type": "p",
+          "text": "How strict is the list? When Graham applied it to the 30 Dow stocks at the end of 1970, only **five** passed: American Can, AT&T, Anaconda, Swift and Woolworth. He guessed that about 100 industrial stocks in the whole market would. Passing is also no promise: it says the price is sensible against the record so far, not that the business will stay strong."
+        },
+        {
           "type": "h",
           "text": "Updating the numbers"
         },
@@ -552,6 +758,7 @@
           "items": [
             "**Size**: Zweig suggests avoiding companies with a total market value under about $2 billion, while noting small-company index funds give defensive investors that exposure safely.",
             "**Dividends**: Zweig suggests at least 10 years of uninterrupted dividends; even 20 years left 255 S&P 500 companies at the end of 2002.",
+            "**Growth**: one-third in ten years is under 3% a year, which Zweig calls a low hurdle. He suggests at least 50% (about 4% a year); 245 S&P 500 companies managed that in the decade to 2002.",
             "**P/E**: 185 S&P 500 companies passed the 15× three-year-average test in early 2003.",
             "**22.5 rule**: at least 142 S&P 500 stocks passed in early 2003, so Zweig says the blended multiplier still works as an initial screen."
           ]
@@ -563,7 +770,7 @@
         {
           "type": "chart",
           "demo": "margin-of-safety",
-          "caption": "Try a stock with P/E 12 and P/B 2.0 (product 24, fails) and then P/E 10 and P/B 2.0 (product 20, passes). Notice how the 22.5 rule trades earnings value against asset value."
+          "caption": "Enter EPS $4, book value $24 and price $48: P/E 12 × P/B 2.0 = 24, which fails. Cut the price to $44 and the product falls to about 20, which passes. Notice how the 22.5 rule trades earnings value against asset value."
         }
       ],
       "takeaways": [
@@ -588,9 +795,9 @@
           "q": "Graham's dividend criterion for the defensive investor required:",
           "options": [
             "Uninterrupted payments for at least 20 years",
-            "A dividend yield above 5%",
-            "Dividends increased every year",
-            "Any dividend in the last year"
+            "A dividend yield above that of bonds",
+            "A dividend raised in each of the last 10 years",
+            "A payment in at least one of the last 5 years"
           ],
           "answer": 0,
           "explain": "He asked for uninterrupted dividend payments for at least the past 20 years."
@@ -598,10 +805,10 @@
         {
           "q": "How did Graham measure earnings growth for this test?",
           "options": [
-            "Last year versus this year",
-            "Analysts' five-year forecast",
+            "Any increase over the last five years, comparing the first year with the last",
+            "A forecast by several analysts of growth above 7% a year for ten years",
             "At least a one-third increase over 10 years using three-year averages at each end",
-            "Doubling every seven years"
+            "Earnings that at least double every seven years, before any special charges"
           ],
           "answer": 2,
           "explain": "He required per-share earnings to rise at least one-third over ten years, comparing three-year averages at the start and end."
@@ -609,12 +816,12 @@
         {
           "q": "Which criteria did Graham say were hardest for companies to meet in his day?",
           "options": [
-            "The size tests",
-            "The dividend tests",
+            "The tests of minimum size",
             "The financial strength tests",
-            "The P/E tests"
+            "The dividend record tests",
+            "The price-to-earnings tests"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "He noted that many large companies had weakened their current ratios or overexpanded debt, making financial strength the most severe test."
         }
       ],
@@ -727,10 +934,10 @@
         {
           "q": "A stock's price is well below its Graham number. What can you conclude?",
           "options": [
-            "It is a guaranteed bargain",
-            "It will rise to the Graham number within a year",
-            "Its intrinsic value equals the Graham number",
-            "It passes Graham's two valuation tests, but you must still check size, finances, earnings record and dividends"
+            "It is a bargain, because the number already takes debt and earnings quality into account",
+            "The price should rise to the number within about a year if the market is normal",
+            "Its true value equals the number, so the gap is your guaranteed margin of safety",
+            "It passes his two valuation tests, but size, finances and record still need checking"
           ],
           "answer": 3,
           "explain": "The number covers only the P/E and P/B criteria; the other five tests and real analysis still apply."
@@ -738,10 +945,10 @@
         {
           "q": "Why does the Graham number break down for a company with losses?",
           "options": [
-            "Losses make the number too high",
-            "The square root of a negative product is not meaningful, and Graham's earnings test would exclude it anyway",
-            "It switches to using revenue",
-            "It doubles the book value"
+            "Losses are added to book value, so the number becomes far too high to be useful",
+            "A negative product has no real square root, and Graham's earnings test excludes it anyway",
+            "The formula switches from earnings to sales, which Graham considered unreliable",
+            "Loss-making companies are not required to publish a book value per share"
           ],
           "answer": 1,
           "explain": "With negative EPS the product is negative; besides, Graham required earnings in each of the past ten years."
@@ -749,12 +956,12 @@
         {
           "q": "Why might a high-quality modern software company trade far above its Graham number?",
           "options": [
-            "Its EPS is always negative",
+            "Its earnings are always negative in the first twenty years",
+            "It pays out too much of its profit in dividends each year",
             "Much of its value is intangible and missing from book value",
-            "It pays too many dividends",
-            "The formula only works for utilities"
+            "The formula was designed only for railroads and utilities"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Zweig notes that brands, patents and similar intangibles are excluded from book value, which pushes P/B higher."
         }
       ],
@@ -774,6 +981,457 @@
           "tolerance": 0.05,
           "unit": "%",
           "explain": "(36.74 − 30) / 36.74 = 0.1835, or about 18.4%. That is a cushion on Graham's valuation tests, smaller than the one-third margin he wanted for true bargains."
+        }
+      ]
+    },
+    {
+      "id": "value-growth-formula",
+      "title": "Valuing growth: Graham's simple formula",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 11 and Zweig's commentary on ch. 11",
+      "body": [
+        {
+          "type": "p",
+          "text": "What multiple of earnings is a stock worth? Chapter 11 lists five things that push it up or down: long-term prospects, the quality of management, financial strength, the dividend record and the current dividend. Of these, expected growth does most of the damage to investors' judgement, so Graham offered a short formula to discipline it."
+        },
+        {
+          "type": "formula",
+          "text": "Value = Current normal earnings × (8.5 + 2 × expected annual growth rate)",
+          "note": "The growth rate is the one expected over the next seven to ten years, entered as a number: use 5 for 5%. A company with no growth is worth 8.5 times earnings."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Expected growth",
+            "0%",
+            "2.5%",
+            "5%",
+            "7.2%",
+            "10%",
+            "14.3%",
+            "20%"
+          ],
+          "rows": [
+            [
+              "Multiple of earnings",
+              "8.5",
+              "13.5",
+              "18.5",
+              "22.9",
+              "28.5",
+              "37.1",
+              "48.5"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Better used in reverse"
+        },
+        {
+          "type": "p",
+          "text": "The formula is most useful backwards. Instead of guessing growth and producing a price, take the price and ask what growth it assumes: **g = (P/E − 8.5) / 2**. Graham did this for December 1963 and then checked six years later."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Stock",
+            "Growth implied in 1963",
+            "Actual growth 1963–69"
+          ],
+          "rows": [
+            [
+              "AT&T",
+              "7.3%",
+              "4.75%"
+            ],
+            [
+              "General Electric",
+              "10.3%",
+              "4.0%"
+            ],
+            [
+              "General Motors",
+              "2.8%",
+              "1.17%"
+            ],
+            [
+              "IBM",
+              "15.0%",
+              "16.0%"
+            ],
+            [
+              "International Harvester",
+              "2.4%",
+              "0.1%"
+            ],
+            [
+              "Xerox",
+              "32.4%",
+              "29.2%"
+            ],
+            [
+              "Dow Jones Industrials",
+              "5.1%",
+              "5.5%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Two glamour companies delivered roughly what was asked of them and the Dow as a whole came out about right, but four of the six companies fell short of the growth their price assumed. That fits another finding in the chapter: forecasts for a group are far more dependable than forecasts for one company."
+        },
+        {
+          "type": "h",
+          "text": "What the formula is not"
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Graham printed a warning beside it: the material is for illustration only, and nobody should think such projections are highly reliable or that prices will follow them."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**It is deliberately low for fast growers.** Arithmetic says a company growing 8% or more for ever is worth an infinite amount. Since that is absurd, the formula leaves a margin of safety instead. Graham thought expected growth above about 8% could not be valued with confidence at all.",
+            "**It ignores interest rates.** Graham said any dependable valuation of future profits must allow for them: the higher the rate, the less a distant dollar is worth today. He kept the old formula only because nothing better was at hand. A version you may meet online, with an extra factor based on bond yields, is not in this book.",
+            "**It magnifies small errors.** Zweig's example: $1 of earnings growing 15% for 15 years becomes $8.14; at 14% it becomes $7.14. If the disappointment also cuts the P/E from 35 to 20, the stock ends near $140 instead of $285.",
+            "**It assumes the earnings are normal**, not a peak or a trough."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How much growth is plausible?"
+        },
+        {
+          "type": "p",
+          "text": "Zweig's view is that about 10% a year before tax, or 6% to 7% after tax, may be sustainable for a good company, and that the 15% targets many managers announce are delusional. The fastest growers tend to overheat and fade. Look for a record of steady growth, a protected market position (a **moat**) and enough research spending to replace today's products. Be wary of companies that grow mainly by buying others, live on borrowed money or depend on one customer."
+        },
+        {
+          "type": "h",
+          "text": "A two-step habit"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Work out what the shares are worth if the past simply continues, using average earnings and past growth.",
+            "Only then adjust for what you expect to change, and write down the reason.",
+            "Compare both figures with the price. If only the adjusted one supports it, you are paying for your own forecast."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "margin-of-safety",
+          "caption": "Take EPS of $4 and growth of 6%: the formula gives 4 × 20.5 = $82 as the intrinsic value. Enter it, then redo it with 4% growth ($66) and see how much margin disappears."
+        }
+      ],
+      "takeaways": [
+        "Graham's formula: value = normal EPS × (8.5 + 2g).",
+        "Turned round, g = (P/E − 8.5) / 2 shows the growth a price already assumes.",
+        "In Graham's 1963 test, four of six companies grew more slowly than their price implied.",
+        "It is a rough check, not a valuation: it ignores interest rates and is very sensitive to the growth guess.",
+        "Growth of 15% or more a year for long periods is very rare."
+      ],
+      "quiz": [
+        {
+          "q": "Under Graham's formula, what multiple of earnings suits a company expected to grow 5% a year?",
+          "options": [
+            "8.5",
+            "18.5",
+            "13.5",
+            "25"
+          ],
+          "answer": 1,
+          "explain": "8.5 + 2 × 5 = 18.5 times normal earnings."
+        },
+        {
+          "q": "Why did Graham's formula give deliberately low values for very fast growers?",
+          "options": [
+            "To build in safety, since the arithmetic could otherwise justify any price",
+            "To allow for the tax that investors pay when they sell a growth stock after a rise",
+            "To match the low prices at which such stocks were trading in the 1960s",
+            "Because he expected most fast growers to go bankrupt within seven years"
+          ],
+          "answer": 0,
+          "explain": "Growth above about 8% for ever implies infinite value. The formula caps the answer so that a buyer can do well even if growth disappoints."
+        },
+        {
+          "q": "Interest rates rise sharply while a company's expected profits stay the same. What should happen to the value of those future profits?",
+          "options": [
+            "It rises, because the company can earn more interest on its cash",
+            "It stays the same, because value depends only on the profits",
+            "It rises, because investors move their money out of bonds",
+            "It falls, because a higher rate makes distant dollars worth less today"
+          ],
+          "answer": 3,
+          "explain": "Graham stressed that a given stream of future earnings has a smaller present value when rates are higher, and Zweig explains why with the Rule of 72."
+        },
+        {
+          "q": "What is the most defensible use of the formula?",
+          "options": [
+            "Setting an exact price at which to sell next year",
+            "Predicting how much the company will earn next year",
+            "Checking how much growth a current price already assumes",
+            "Ranking companies by the quality of their managers"
+          ],
+          "answer": 2,
+          "explain": "Reversing it turns a shaky forecast into a clear question: is this growth rate believable?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A company has normal earnings of $3.00 a share and you expect 6% annual growth. What value does Graham's formula give?",
+          "answer": 61.5,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Multiple = 8.5 + 2 × 6 = 20.5. Value = 3.00 × 20.5 = $61.50."
+        },
+        {
+          "type": "calc",
+          "q": "A stock sells at 30.5 times normal earnings. What annual growth rate does Graham's formula say the market is assuming?",
+          "answer": 11,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "g = (30.5 − 8.5) / 2 = 22 / 2 = 11% a year for seven to ten years. Few companies manage that."
+        }
+      ]
+    },
+    {
+      "id": "value-four-companies",
+      "title": "Case study: four neighbours on the exchange list",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 13 and Zweig's commentary on ch. 13",
+      "body": [
+        {
+          "type": "p",
+          "text": "In Chapter 13 Graham takes four companies that sat next to each other on the New York Stock Exchange list at the end of 1970 and compares them line by line. The exercise shows how to put the earlier lessons together: the same handful of figures, read side by side."
+        },
+        {
+          "type": "table",
+          "head": [
+            "End of 1970",
+            "ELTRA",
+            "Emerson Electric",
+            "Emery Air Freight",
+            "Emhart"
+          ],
+          "rows": [
+            [
+              "Price",
+              "$27",
+              "$66",
+              "$57¾",
+              "$32¾"
+            ],
+            [
+              "P/E on 1968–70 average EPS",
+              "9.7",
+              "33",
+              "45",
+              "11.7"
+            ],
+            [
+              "Price / book value",
+              "1.00",
+              "6.37",
+              "14.3",
+              "1.22"
+            ],
+            [
+              "Earnings / book value",
+              "10.0%",
+              "22.2%",
+              "34.5%",
+              "10.2%"
+            ],
+            [
+              "Current ratio",
+              "2.9",
+              "4.3",
+              "1.7",
+              "3.4"
+            ],
+            [
+              "Dividend yield",
+              "4.45%",
+              "1.78%",
+              "1.76%",
+              "3.65%"
+            ],
+            [
+              "EPS growth, 1963–65 to 1968–70",
+              "81%",
+              "87%",
+              "135%",
+              "14%"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What the figures say"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**All four were good businesses.** Each earned a satisfactory return on its book value, had grown well over ten years and had little long-term debt.",
+            "**Performance differed far less than price.** Emery and Emerson earned two to three times as much on their capital and had grown faster, but they cost roughly three to four and a half times as much per dollar of earnings and five to fourteen times as much per dollar of assets.",
+            "**Small beginnings flatter growth.** Emery had earned only $570,000 in 1958. It is much harder to keep growing at that pace once profits are large."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Run them through the seven defensive tests and ELTRA and Emhart pass every one. Emerson fails on price alone. Emery fails on price, falls short of a 2-to-1 current ratio and was a newcomer to paying dividends. On the blended test, with its limit of 22.5, ELTRA scores 9.7 and Emhart about 14, while Emerson scores about 210 and Emery over 640."
+        },
+        {
+          "type": "h",
+          "text": "Graham's verdict, with its caveats"
+        },
+        {
+          "type": "p",
+          "text": "He preferred the unglamorous pair, because a buyer could think of himself as part owner of the business at roughly what had been invested in it. But he was careful. He made no forecast of either company's earnings, expected some of any such list to disappoint, and said the popular pair had momentum that might carry on for an indefinite time. An investor should switch from one kind to the other only if he understood and accepted the philosophy behind it."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "The sequel, from Zweig: by late 1974 Emery's stock had fallen 58% and its P/E had dropped from 64 to 15. One research firm calculated that $1,000 invested in it in 1972 was worth $839 in 1999."
+        },
+        {
+          "type": "h",
+          "text": "The same test in 1999"
+        },
+        {
+          "type": "table",
+          "head": [
+            "End of 1999",
+            "Emerson Electric",
+            "EMC",
+            "Exodus",
+            "Expeditors"
+          ],
+          "rows": [
+            [
+              "P/E",
+              "17.7",
+              "103.1",
+              "Losses",
+              "39.4"
+            ],
+            [
+              "Price / book value",
+              "3.7",
+              "22.9",
+              "888",
+              "7.8"
+            ],
+            [
+              "Market value / revenue",
+              "1.7",
+              "16.5",
+              "59.3",
+              "1.5"
+            ],
+            [
+              "Result by end of 2002",
+              "Down under 4%",
+              "Down 88%",
+              "Bankrupt",
+              "Up 51%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Three warnings come out of this second comparison. EMC's 24% sales growth in 1999 was mostly bought: without one acquisition, revenue rose just 3.6%. Exodus lost $130 million on $242 million of sales and was borrowing heavily to stay alive, yet holders celebrated its three stock splits, which gave them more pieces of the same pie. And the best performer, Expeditors, looked expensive at 39 times earnings. A high P/E is a demand for proof, not a verdict. A low one is a margin, not a guarantee."
+        },
+        {
+          "type": "h",
+          "text": "Do this yourself"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Pick companies in the same table, not in your favourites list.",
+            "Write down three-year average EPS, book value, current ratio, debt and ten-year growth before you look at the price chart.",
+            "Add the price last, and ask what the more expensive company must do to deserve the gap."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "margin-of-safety",
+          "caption": "Enter Emhart's 1968–70 average EPS of $2.81, book value of $27.02 and price of $32.75. Then try Emerson: $2.10, $10.34 and $66. Compare the P/E × P/B line."
+        }
+      ],
+      "takeaways": [
+        "Compare companies side by side with the same few figures before you look at price.",
+        "Ratings vary much more than business performance does.",
+        "ELTRA and Emhart passed all seven defensive tests; Emerson and Emery failed mainly on price.",
+        "Growth from a tiny base, or from acquisitions, should be discounted.",
+        "A high P/E demands proof and a low P/E gives protection; neither settles the matter."
+      ],
+      "quiz": [
+        {
+          "q": "What was the main reason Emerson and Emery failed Graham's defensive tests?",
+          "options": [
+            "They had paid no dividends in the previous twenty years",
+            "They had reported losses in three of the last ten years",
+            "Their prices were too high relative to earnings and assets",
+            "Their long-term debts were larger than their total assets"
+          ],
+          "answer": 2,
+          "explain": "Both were strong, growing businesses. Multiples of 33 and 45 times average earnings, and 6 to 14 times book value, broke the price tests."
+        },
+        {
+          "q": "What did Graham say about the short-term prospects of the popular pair?",
+          "options": [
+            "They had momentum that might continue indefinitely",
+            "They were certain to collapse within a year",
+            "They would match the cheaper pair",
+            "They were suitable for defensive investors"
+          ],
+          "answer": 0,
+          "explain": "He gave no timetable. The case for the cheaper stocks was protection, not quick outperformance."
+        },
+        {
+          "q": "EMC reported 24% revenue growth in 1999. Why did Zweig discount it?",
+          "options": [
+            "It was all due to inflation",
+            "Most of it came from buying another company",
+            "It was reported in a foreign currency",
+            "The accounts were unaudited"
+          ],
+          "answer": 1,
+          "explain": "Removing the revenue added by Data General, existing businesses grew only 3.6%."
+        },
+        {
+          "q": "What does the Expeditors result teach?",
+          "options": [
+            "Stocks with the highest P/E give the best results over ten years or more",
+            "Stocks with a low P/E can be ignored when growth is available",
+            "The tests should be dropped for companies in the freight business",
+            "A high P/E is a warning to investigate, not proof that a stock will do badly"
+          ],
+          "answer": 3,
+          "explain": "It sold at 39 times earnings and still gained about 51% in three poor years. One example each way shows why the tests give odds, not certainty."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "At the end of 1970 Emhart traded at $32.75, with book value of $27.02 and average 1968–70 EPS of $2.81. What is its P/E × P/B product?",
+          "answer": 14.13,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "P/E = 32.75 / 2.81 = 11.65. P/B = 32.75 / 27.02 = 1.212. Product = 11.65 × 1.212 = 14.1, well under the limit of 22.5."
+        },
+        {
+          "type": "calc",
+          "q": "Emery earned $1.49 a share in 1970 on a price of $57.75. If the shares had been priced at ELTRA's 10 times 1970 earnings, how far would the price have fallen, in percent?",
+          "answer": 74.2,
+          "tolerance": 0.2,
+          "unit": "%",
+          "explain": "10 × 1.49 = $14.90. The fall from 57.75 is (57.75 − 14.90) / 57.75 = 74.2%. This is the risk built into a high multiple when a business is merely re-rated."
         }
       ]
     },
@@ -823,7 +1481,7 @@
         },
         {
           "type": "p",
-          "text": "The easiest bargain to identify is a stock selling for **less than its net current assets alone**, after deducting every liability ahead of the common stock and counting the plant, equipment and goodwill as zero. The buyer pays nothing for the fixed assets. Graham said such issues, bought as a diversified group, gave satisfactory results in his experience for over 30 years, roughly 1923 to 1957, apart from the trial of 1930-1932."
+          "text": "The easiest bargain to identify is a stock selling for **less than its net current assets alone**, after deducting every liability ahead of the common stock and counting the plant, equipment and goodwill as zero. The buyer pays nothing for the fixed assets. Graham said such issues, bought as a diversified group, gave satisfactory results in his experience for over 30 years, roughly 1923 to 1957, apart from the trial of 1930-1932. His own fund usually paid two-thirds or less of net current assets and held at least 100 such stocks at a time."
         },
         {
           "type": "formula",
@@ -896,9 +1554,9 @@
         {
           "q": "How does Graham's financial-condition test for the enterprising investor differ from the defensive one?",
           "options": [
-            "It requires a current ratio of 3",
-            "It requires zero debt",
-            "It ignores the balance sheet entirely",
+            "It raises the required current ratio to 3 but drops the limit on long-term debt",
+            "It demands that the company has no debt at all and pays a regular dividend",
+            "It replaces the balance-sheet tests with five years of growing sales",
             "It relaxes the current ratio to 1.5 and allows debt up to 110% of net current assets"
           ],
           "answer": 3,
@@ -907,10 +1565,10 @@
         {
           "q": "When calculating net current asset value, which items are subtracted from current assets?",
           "options": [
-            "All liabilities, including long-term debt, plus preferred stock",
-            "Only current liabilities",
-            "Only long-term debt",
-            "Fixed assets and goodwill"
+            "All liabilities, including long-term debt, and preferred stock",
+            "Only the current liabilities, as in ordinary working capital",
+            "Long-term debt and preferred stock, but not current liabilities",
+            "Fixed assets, goodwill and any other intangible items"
           ],
           "answer": 0,
           "explain": "Graham deducted all prior claims ahead of the common stock; fixed assets are counted as zero, not subtracted."
@@ -918,10 +1576,10 @@
         {
           "q": "In Graham's 1957-59 test of 85 stocks bought below net current assets, the group gained:",
           "options": [
-            "About 20%, matching the market",
+            "About 20%, versus 50% for the S&P 425 industrials",
             "About 75%, versus 50% for the S&P 425 industrials",
-            "Nothing; most went bankrupt",
-            "About 200%"
+            "Nothing, as the losers cancelled out the winners",
+            "About 200%, versus 50% for the S&P 425 industrials"
           ],
           "answer": 1,
           "explain": "The portfolio gained 75% in two years against 50% for the index, with no significant individual losses."
@@ -953,7 +1611,1216 @@
           "answer": 27.78,
           "tolerance": 0.05,
           "unit": "%",
-          "explain": "Discount = (18 − 13) / 18 = 0.2778, or about 27.8%. Book value was $39.3, so the market was ignoring more than half the balance sheet."
+          "explain": "Discount = (18 − 13) / 18 = 0.2778, or about 27.8%. Book value was $39.3, so the market was paying only about a third of book value."
+        }
+      ]
+    },
+    {
+      "id": "value-unpopular-large",
+      "title": "Unpopular large companies and the price of growth",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 7, 8 and 15 and Zweig's commentary on ch. 7",
+      "body": [
+        {
+          "type": "p",
+          "text": "Graham's first suggestion for the enterprising investor sounds dull: buy big, sound companies when nobody wants them. To see why, start with the popular alternative."
+        },
+        {
+          "type": "h",
+          "text": "Two problems with growth stocks"
+        },
+        {
+          "type": "p",
+          "text": "Growth stocks are shares of companies expected to increase earnings much faster than average. Graham saw two catches. Their prices already reflect good prospects, and the growth often fades just when everyone relies on it. The bigger a company becomes, the harder it is to repeat. As evidence he looked at professional funds that specialised in growth: over the ten years 1961–1970 they gained an average of 108%, against 105% for the S&P 500. All that effort bought almost nothing."
+        },
+        {
+          "type": "p",
+          "text": "The swings are severe too. Texas Instruments went from 5 to 256 in the 1950s while its earnings rose from 40 cents to $3.91, then dropped to 49 in 1962. IBM, the best of them all, lost half its price in 1961–62."
+        },
+        {
+          "type": "h",
+          "text": "Why large and unpopular can work"
+        },
+        {
+          "type": "p",
+          "text": "If the market overvalues what is exciting, it is likely to undervalue what is temporarily dull. Graham preferred **large** companies here for two reasons. They have the capital and the people to recover from trouble, and the market notices quickly when they do."
+        },
+        {
+          "type": "table",
+          "head": [
+            "$10,000 switched yearly, 1936–1962",
+            "Grew to"
+          ],
+          "rows": [
+            [
+              "The low-P/E stocks in the Dow",
+              "$66,900"
+            ],
+            [
+              "All 30 Dow stocks",
+              "$44,000"
+            ],
+            [
+              "The high-P/E stocks in the Dow",
+              "$25,300"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In the 34 one-year tests behind this table, carried out by the investment bank Drexel, the cheap group clearly beat the Dow in 25, matched it in six and lagged it in three. Zweig notes that the idea is now sold as the *Dogs of the Dow*."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "The rule did not always work, and Graham said so. It was unprofitable from 1917 to 1933, and buying low-multiplier Dow stocks at the end of 1968 turned out badly by mid-1971. A company can also be cheap because its earnings are at a temporary peak, so check the average, not just the latest year."
+        },
+        {
+          "type": "h",
+          "text": "The A&P story"
+        },
+        {
+          "type": "p",
+          "text": "The Great Atlantic & Pacific Tea Company was the largest retailer in America. Its stock sold at 494 in 1929, at 104 in 1932 and at 36 in 1938. At that low the whole company, preferred stock included, was priced at $126 million while it held $85 million in cash and $134 million of working capital. Why? A threatened tax on chain stores, one weaker year and a falling market. The next year the shares reached 117½."
+        },
+        {
+          "type": "p",
+          "text": "The second half matters just as much. By 1961 the split shares had climbed to the equivalent of 705, a full 30 times earnings, on hopes the record did not support. They then halved, and by 1972 sold at 18 after the company's first quarterly loss. Graham drew two morals: the market is often badly wrong, and most businesses change over the years, for better or worse. You need not watch a holding daily, but you should give it a hard look from time to time."
+        },
+        {
+          "type": "h",
+          "text": "Evidence against himself"
+        },
+        {
+          "type": "p",
+          "text": "Graham also tested single rules on 30-stock lists from the end of 1968 to mid-1971, when the S&P 500 was almost unchanged. Stocks picked at random fell 22% on average. Low-P/E lists fell less than high-P/E lists, but the best group of all was one he disliked: huge companies priced far above book value rose about 15%. He reported it anyway, and concluded that a **combination** of tests is safer than any single one."
+        },
+        {
+          "type": "chart",
+          "demo": "backtest-ma",
+          "caption": "A different kind of rule, but the same lesson: run it on one market, then press for a new random market. A rule that looked excellent in one period can fail in the next, as low-P/E buying did in 1968–71."
+        }
+      ],
+      "takeaways": [
+        "Growth is attractive, but its price usually says so already; growth funds barely matched the index in 1961–70.",
+        "Large, temporarily unpopular companies have the means to recover, and the market notices when they do.",
+        "Low-P/E Dow stocks beat the average in 25 of 34 one-year tests, yet failed in 1917–33 and 1968–71.",
+        "A&P shows the market wrong in both directions, and a good business that later declined.",
+        "Combine several tests rather than trusting one."
+      ],
+      "quiz": [
+        {
+          "q": "Why did Graham prefer large companies when buying unpopular stocks?",
+          "options": [
+            "They are protected by law from failing, so the price must recover in time",
+            "They pay a higher dividend than small companies in every part of the cycle",
+            "They always trade at a lower P/E than small companies in the same trade",
+            "They have the resources to recover, and the market responds when they do"
+          ],
+          "answer": 3,
+          "explain": "Smaller companies may lack the capital or management to recover, or may improve without anyone noticing."
+        },
+        {
+          "q": "How did specialist growth funds do against the S&P 500 in 1961–1970?",
+          "options": [
+            "They more than doubled its return",
+            "About the same: 108% against 105%",
+            "They lost half their value",
+            "They lagged by over 50 points"
+          ],
+          "answer": 1,
+          "explain": "Professional selection of growth stocks added almost nothing over the decade."
+        },
+        {
+          "q": "At A&P's 1938 low, what made the price remarkable?",
+          "options": [
+            "The whole company was valued below its working capital",
+            "The company had just missed its first dividend payment",
+            "The shares sold at more than twenty times their earnings",
+            "The company owed more to its banks than it was worth"
+          ],
+          "answer": 0,
+          "explain": "Preferred and common together sold for $126 million against $134 million of net current assets."
+        },
+        {
+          "q": "What did Graham conclude from tests that contradicted his own preference?",
+          "options": [
+            "Testing past data tells an investor nothing useful",
+            "A low price matters only when a stock is also small",
+            "A combination of tests is safer than any single rule",
+            "The simplest single rule is always the best to follow"
+          ],
+          "answer": 2,
+          "explain": "He reported that expensive giants had done best in that period but still advised combining several tangible criteria."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Drexel's low-P/E Dow stocks turned $10,000 into $66,900 between 1936 and 1962. What compound annual return is that over 26 years?",
+          "answer": 7.58,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "66,900 / 10,000 = 6.69. The 26th root of 6.69 is 1.0758, so 7.6% a year. The high-P/E group's $25,300 works out at only 3.6% a year."
+        },
+        {
+          "type": "calc",
+          "q": "In 1938 A&P's preferred and common stock together sold for $126 million against $134 million of working capital. What was the discount to working capital, in percent?",
+          "answer": 5.97,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "(134 − 126) / 134 = 5.97%. The stores, stock-turn and brand were being valued at less than nothing."
+        }
+      ]
+    },
+    {
+      "id": "value-special-situations",
+      "title": "Special situations: how Graham actually ran money",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 7, ch. 15 and Postscript, with Zweig's commentary",
+      "body": [
+        {
+          "type": "p",
+          "text": "Chapter 15 contains something rare in an investment book: a plain account of what the author did with his own fund. Graham-Newman and its forerunner ran from 1926 to 1956 and, by Graham's account, averaged about 20% a year. Its working methods are useful even if you never copy them."
+        },
+        {
+          "type": "h",
+          "text": "Four kinds of operation"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "What was bought",
+            "Where the profit came from"
+          ],
+          "rows": [
+            [
+              "Arbitrage",
+              "A security due to be exchanged for another in a merger or reorganisation, while selling the other",
+              "The gap between today's price and the terms of the deal"
+            ],
+            [
+              "Liquidation",
+              "Shares due to receive cash as a company is wound up",
+              "Payouts larger than the price paid"
+            ],
+            [
+              "Related hedge",
+              "A convertible bond or preferred stock, while selling short the common stock it converts into",
+              "The common falling much further than the convertible"
+            ],
+            [
+              "Net-current-asset bargains",
+              "At least 100 stocks, typically at two-thirds or less of net current assets",
+              "Prices returning to something sensible"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Arbitrages and liquidations had to meet two conditions: a calculated return of **20% a year or more**, and a judgement that the chance of success was **at least four in five**."
+        },
+        {
+          "type": "h",
+          "text": "Expected value, not excitement"
+        },
+        {
+          "type": "formula",
+          "text": "Expected result = (chance of success × gain) − (chance of failure × loss)",
+          "note": "Break-even chance = loss / (gain + loss). A deal with small upside needs a high chance of success."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Deal in 1970–71",
+            "Set-up",
+            "What happened"
+          ],
+          "rows": [
+            [
+              "Kayser-Roth / Borden",
+              "1⅓ Borden shares at $26 offered for each Kayser-Roth share at $28: about 24% gross",
+              "The directors said no; unwinding would have cost about 12%"
+            ],
+            [
+              "Aurora Plastics",
+              "$11 cash offered; shares at about $9",
+              "Bad results cut the price to $10½; still about 25% a year"
+            ],
+            [
+              "Universal-Marion",
+              "Winding up; book value about $28½, price $21½",
+              "A first payout of about $7, then the price sagged and the outcome was in doubt"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Three deals, one clear success. Graham's conclusion was that such situations are not attractive if entered at random, and that they had become a field for professionals. In 1970 alone there were about 5,000 merger announcements, and a growing share fell through because of regulators, shareholder opposition, changed markets or second thoughts. Zweig is blunter: merger arbitrage is wholly inappropriate for most individuals."
+        },
+        {
+          "type": "h",
+          "text": "The habit worth copying"
+        },
+        {
+          "type": "p",
+          "text": "Graham-Newman recorded the results of **each class of operation separately**. After ten years or more the records showed that two of them were not dependable enough, so the firm stopped: buying stocks that merely looked attractive on general analysis without being cheap against working capital, and hedging one company's stock against another's. From 1939 on it did only what its own numbers supported."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Keep score by method, not just by account. If you use three approaches, you need three records, each with costs included. The total can hide a loser for years."
+        },
+        {
+          "type": "h",
+          "text": "The exception that dwarfed the rule"
+        },
+        {
+          "type": "p",
+          "text": "The book's postscript tells of two partners, plainly Graham and Jerome Newman, who in 1948 put roughly a fifth to a quarter of their fund into half of one company because the price was moderate against earnings and assets. It was the insurer GEICO. The shares eventually rose more than two-hundredfold, and that single holding earned more than everything else they did in twenty years of careful work."
+        },
+        {
+          "type": "p",
+          "text": "Is the moral to bet big? Graham did not say so. He called it either one lucky break or one supremely shrewd decision, and asked whether anyone can tell them apart. Zweig points out that Graham had first satisfied himself that he could get his money back by liquidating the company, and that people who are not Graham need to diversify."
+        },
+        {
+          "type": "chart",
+          "demo": "kelly",
+          "caption": "Set the win chance to 80% with a gain twice the size of the loss, a deal that meets Graham's standard. Then drop the chance to 50% and to 33% and watch the case for the bet vanish."
+        }
+      ],
+      "takeaways": [
+        "Graham-Newman ran arbitrages, liquidations, related hedges and net-current-asset bargains.",
+        "Its test for deals: at least 20% a year and at least a four-in-five chance of success.",
+        "Expected value weighs the loss if a deal fails, not just the advertised gain.",
+        "It tracked every method separately and dropped the ones that did not pay.",
+        "Merger arbitrage today is a professional's field."
+      ],
+      "quiz": [
+        {
+          "q": "Which two conditions did Graham set for arbitrages and liquidations?",
+          "options": [
+            "A 20% annual return and at least an 80% chance of success",
+            "A P/E below 10 and dividends paid for the last 20 years",
+            "No bank debt and a written guarantee from the buyer",
+            "Buying by insiders and a price that has begun to rise"
+          ],
+          "answer": 0,
+          "explain": "He wanted both an attractive calculated return and a judgement that success was at least four times in five."
+        },
+        {
+          "q": "A deal offers a 10% gain if it closes and a 30% loss if it fails. What chance of success do you need just to break even?",
+          "options": [
+            "25%",
+            "33%",
+            "75%",
+            "50%"
+          ],
+          "answer": 2,
+          "explain": "Break-even chance = 30 / (10 + 30) = 75%. A small gain against a large loss needs near certainty."
+        },
+        {
+          "q": "What made the firm abandon two of its methods?",
+          "options": [
+            "New tax laws made both methods illegal for investment funds",
+            "Its own ten-year records showed the profits were not dependable",
+            "Their clients complained about the paperwork and the delays",
+            "The profits were so large that the partners had to share the ideas"
+          ],
+          "answer": 1,
+          "explain": "It measured each class of operation separately, which made the weak ones visible."
+        },
+        {
+          "q": "How does Graham's fund fit with its huge gain on GEICO?",
+          "options": [
+            "Proof that careful investors should put most of their money in one company",
+            "A mistake in the accounts that only became known after the fund had closed",
+            "A typical purchase below net current asset value, like a hundred others",
+            "A rare, well-checked exception that Graham would not promise others could repeat"
+          ],
+          "answer": 3,
+          "explain": "The price was moderate and the downside checked, but he openly asked whether it was luck or skill."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Borden offered 1⅓ of its shares, at $26, for each Kayser-Roth share trading at $28. What was the gross profit if the deal had closed at those prices, in percent of the Kayser-Roth price?",
+          "answer": 23.81,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "1.3333 × 26 = $34.67. (34.67 − 28) / 28 = 23.8%, before commissions."
+        },
+        {
+          "type": "calc",
+          "q": "An arbitrage has an 80% chance of gaining 24% and a 20% chance of losing 12%. What is its expected return, in percent?",
+          "answer": 16.8,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "0.80 × 24 − 0.20 × 12 = 19.2 − 2.4 = 16.8%. At a 50% chance it would be only 6%."
+        }
+      ]
+    },
+    {
+      "id": "value-convertibles-warrants",
+      "title": "Convertible bonds and warrants",
+      "minutes": 10,
+      "source": "The Intelligent Investor, ch. 16 and Zweig's commentary on ch. 16",
+      "body": [
+        {
+          "type": "p",
+          "text": "A **convertible** is a bond or preferred stock that you may exchange for a fixed number of common shares. It is sold as the best of both worlds: the safety of a bond plus a share in any rise. Graham's objection is simple. A clever form cannot make a bargain better for both sides, so something must have been given up."
+        },
+        {
+          "type": "h",
+          "text": "The basic arithmetic"
+        },
+        {
+          "type": "formula",
+          "text": "Conversion value = Shares received per bond × Share price",
+          "note": "Conversion premium = (Bond price − Conversion value) / Conversion value. Example: a $1,000 bond that converts into 40 shares at $25; if the stock is $30, conversion value is $1,200."
+        },
+        {
+          "type": "p",
+          "text": "In exchange for the option, holders accept a lower interest rate, a weaker claim if the company fails, or both. Zweig describes the result as bonds that behave like stocks: he put the correlation of convertibles with the S&P 500 at about 83%, and with Treasury bonds at only about 30%."
+        },
+        {
+          "type": "h",
+          "text": "Why new issues disappoint"
+        },
+        {
+          "type": "p",
+          "text": "Companies sell most of their convertibles late in a bull market, when share prices are high and buyers are cheerful. That timing alone produces poor results."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Average price fall",
+            "Ordinary ('straight') preferred",
+            "Convertible preferred"
+          ],
+          "rows": [
+            [
+              "New issues of 1946, to the low by mid-1947",
+              "About 9%",
+              "About 30%"
+            ],
+            [
+              "Samples of 20, December 1968 to December 1970",
+              "10% (rated A or better), 17% (lower)",
+              "29%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In that second period common stocks in the same kind of sample fell 33%, so the convertibles gave stock-like losses. Graham did not say convertibles are bad in themselves. Other things equal, the right to convert is worth having. But other things are seldom equal, because the feature is often there to sell an issue that lacks quality. His ideal was a well-secured convertible, on a stock you would want anyway, priced only slightly above conversion value. He expected to find that in a neglected older issue, not a new one."
+        },
+        {
+          "type": "h",
+          "text": "The awkward question: what do you do when it rises?"
+        },
+        {
+          "type": "p",
+          "text": "Suppose your bond, bought at 100, reaches 125. If you sell, you may watch it go on to 200. If you hold, you now own something nearly as risky as the stock. Eversharp's 4½% convertibles rose from 100 to at least 220. Several professional funds converted and kept the shares, which then fell until the original bond's equivalent was worth 27. Hence the old Wall Street saying: **never convert a convertible bond**. Converting gives up the prior claim that was the point of buying it."
+        },
+        {
+          "type": "h",
+          "text": "Warrants"
+        },
+        {
+          "type": "p",
+          "text": "A **warrant** is a long-term right, issued by the company itself, to buy new shares at a set price. Graham's language is unusually fierce: he called their spread a near fraud and a potential disaster. His reasoning was about value. The right to subscribe for new shares belongs to existing shareholders; splitting it off and selling it does not create anything, it only makes the ordinary shares worth less. In 1929 the warrants of American & Foreign Power were valued at over $1 billion. By 1932 that was $8 million, and in 1952 they were wiped out."
+        },
+        {
+          "type": "p",
+          "text": "To see a stock's real price, add the market value of all warrants, per share, to the share price. National General in 1971 looked cheap at $24.50 and 10.5 times earnings. Adding $18.80 of warrants per share made it $43.30 and over 18 times."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Today: warrants had nearly vanished from the main US exchanges when Zweig wrote in 2003, but they returned with blank-cheque companies (SPACs), especially in 2020–21, usually sold in units with the shares. Zweig's advice about such 'units' was to be deeply suspicious."
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-call",
+          "caption": "A convertible is roughly a bond plus this call option. The lower interest you accept is the premium. The option pays only if the stock rises well past the conversion price."
+        }
+      ],
+      "takeaways": [
+        "A convertible gives a claim on income plus an option on the stock; you pay with lower interest or quality.",
+        "Conversion value = shares per bond × share price.",
+        "Convertibles are mostly issued late in bull markets, which is why new ones tend to disappoint.",
+        "Converting gives up the protection you paid for.",
+        "Add the value of outstanding warrants to a share price before judging its P/E."
+      ],
+      "quiz": [
+        {
+          "q": "Why did Graham doubt that a convertible is the best of both worlds?",
+          "options": [
+            "Form alone cannot give both sides a better deal, so quality or yield is given up",
+            "The right to convert always expires before the shares have had time to rise much",
+            "Convertibles are sold only to banks, so small investors pay a higher price",
+            "The interest is paid in shares, so the holder never receives any cash"
+          ],
+          "answer": 0,
+          "explain": "The option has a cost. It is paid in lower interest, weaker security or both."
+        },
+        {
+          "q": "When do companies tend to issue most of their convertibles?",
+          "options": [
+            "During recessions",
+            "Just after a market bottom",
+            "At random",
+            "Near the end of bull markets"
+          ],
+          "answer": 3,
+          "explain": "High share prices make the conversion right look attractive to buyers and cheap capital look attractive to issuers."
+        },
+        {
+          "q": "What does an investor lose by converting a convertible bond into shares?",
+          "options": [
+            "The right to vote at the annual meeting",
+            "The prior claim to interest and repayment",
+            "Any chance of gaining from a higher price",
+            "The right to receive future dividends"
+          ],
+          "answer": 1,
+          "explain": "After conversion you hold only common stock, which ranks behind every lender."
+        },
+        {
+          "q": "A company has many warrants outstanding. How should you adjust the share price before working out its P/E?",
+          "options": [
+            "Subtract the yearly dividend per share",
+            "Divide it by the number of warrants issued",
+            "Add the market value of the warrants per share",
+            "Leave it as it is until they are exercised"
+          ],
+          "answer": 2,
+          "explain": "The warrants are part of what the market is paying for the equity, so ignoring them makes the stock look cheaper than it is."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A $1,000 bond converts into 24.24 shares. The stock trades at $5.66. What is the bond's conversion value?",
+          "answer": 137.2,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "24.24 × 5.66 = $137.20. In Zweig's example (DoubleClick, end of 2002) the bond itself traded at $881.30, so conversion was a very distant hope."
+        },
+        {
+          "type": "calc",
+          "q": "National General stood at $24.50 a share in June 1971, with warrants worth $18.80 per share and 1970 EPS of $2.33. What was the P/E after adding the warrants?",
+          "answer": 18.58,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "(24.50 + 18.80) / 2.33 = 43.30 / 2.33 = 18.6, against 10.5 on the quoted price alone."
+        }
+      ]
+    },
+    {
+      "id": "value-dividends-shareholders",
+      "title": "Dividends, buybacks and acting like an owner",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 19 and Zweig's commentary on ch. 19",
+      "body": [
+        {
+          "type": "p",
+          "text": "Buying a share makes you a part owner. Managers and directors work for you, and the company's cash is ultimately yours. Graham spent decades urging shareholders to behave that way, then cut most of the argument from his last edition because so few listened. Two questions survive: is the management reasonably efficient, and are ordinary outside shareholders getting a fair deal?"
+        },
+        {
+          "type": "h",
+          "text": "Who should keep the profit?"
+        },
+        {
+          "type": "p",
+          "text": "A company can pay its earnings out or keep them. The case for keeping them is that a good business can reinvest at a higher return than you can find elsewhere. The case against is that retained money may or may not ever show up as value, while a dividend is certainly real."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Graham's standard: ask for a normal payout, on the order of **two-thirds of earnings**, or else a clear demonstration that the profits kept back have produced a satisfactory rise in earnings per share."
+        },
+        {
+          "type": "p",
+          "text": "He found it illogical for a mediocre business to hold dividends down in order to expand. Expansion under the same management was likely to be more mediocrity."
+        },
+        {
+          "type": "formula",
+          "text": "Payout ratio = Dividends per share / Earnings per share",
+          "note": "In Graham's time 60% to 75% was usual. Zweig gives 34.1% for the S&P 500 at the end of 2002, after an all-time low of 25.3% in 2000."
+        },
+        {
+          "type": "h",
+          "text": "What later evidence says"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Arnott and Asness found that earnings grew faster in the ten years **after** high payouts than after low ones, by 3.9 percentage points a year on average. That is the reverse of what the 'keep it for growth' argument predicts.",
+            "Nissim and Ziv found that dividend increases were followed by higher profitability for at least four years.",
+            "A *BusinessWeek* study found that 61% of more than 300 large mergers in 1995–2001 destroyed wealth for the buyer's shareholders. Spare cash is easily wasted."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Buybacks"
+        },
+        {
+          "type": "p",
+          "text": "When a company buys its own shares, profit is divided among fewer of them and EPS rises. If the shares are cheap this is an excellent use of money, and it is more tax-friendly than a dividend. If they are expensive, the remaining owners are overpaying. In its 2000 fiscal year Oracle issued about 127 million shares to insiders and staff at an average of $3.53, then spent $5.3 billion, over half that year's revenue, buying back 290.7 million at an average of $18.26."
+        },
+        {
+          "type": "p",
+          "text": "Zweig explains the attraction. Buybacks hide the dilution caused by executives' stock options, and options become more valuable when a share price is jumpy, which dividends tend to calm."
+        },
+        {
+          "type": "h",
+          "text": "Splits and stock dividends"
+        },
+        {
+          "type": "p",
+          "text": "A two-for-one **split** doubles the share count and halves the price. Nothing of value has been created. A small **stock dividend** hands you extra shares to represent profit that was reinvested. Graham liked the second as a tangible record of what had been kept from you, though Zweig says the point has lost its force now that shares are electronic."
+        },
+        {
+          "type": "h",
+          "text": "Reading the proxy statement"
+        },
+        {
+          "type": "p",
+          "text": "Before each annual meeting the company sends a **proxy statement** listing pay, share ownership and deals between insiders and the company. Enron's 1999 proxy openly said that its finance chief ran partnerships buying assets from Enron itself. Look for:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Deals between the company and its own executives.",
+            "Option plans that would hand managers more than about 3% of the shares, Zweig's limit.",
+            "Old options cancelled and reissued at a lower price.",
+            "Pay that is not tied to beating similar companies over at least five years."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Today: most US dividends are taxed at the lower long-term capital gains rates, companies pay a 1% tax on share buybacks (since 2023), and shareholders get an advisory vote on executive pay (since 2011). If you own index funds, the fund company votes for you."
+        },
+        {
+          "type": "chart",
+          "demo": "compounding",
+          "caption": "Compare $10,000 growing at 7% with the same money growing at 5%, as if a 2% dividend were spent. Reinvested payouts do much of the work, whoever does the reinvesting."
+        }
+      ],
+      "takeaways": [
+        "You own the business: judge managers on efficiency and on fairness to outside owners.",
+        "Graham's rule: pay out about two-thirds, or prove that retained profit raised EPS.",
+        "Low payouts have not led to faster earnings growth on average.",
+        "Buybacks help only when the shares are cheap.",
+        "Read the proxy statement for conflicts of interest before and after you buy."
+      ],
+      "quiz": [
+        {
+          "q": "What did Graham say shareholders should demand from a company that pays small dividends?",
+          "options": [
+            "A stock split each year, so that the shares stay affordable",
+            "Proof that the retained profits have raised earnings per share",
+            "A seat on the board for every holder of more than 1%",
+            "A promise that the dividend will be doubled within five years"
+          ],
+          "answer": 1,
+          "explain": "Either a normal payout or a clear demonstration that reinvestment has worked."
+        },
+        {
+          "q": "A company buys back stock at a price far above its value. Who loses?",
+          "options": [
+            "Only the sellers",
+            "The tax authorities",
+            "Nobody, since EPS rises",
+            "The shareholders who remain"
+          ],
+          "answer": 3,
+          "explain": "EPS can rise even while value is wasted. The remaining owners have paid too much for the shares retired."
+        },
+        {
+          "q": "What did Arnott and Asness find about ten-year earnings growth?",
+          "options": [
+            "It was faster when payouts were high",
+            "It was faster when payouts were low",
+            "It had no link with payouts",
+            "It depended only on inflation"
+          ],
+          "answer": 0,
+          "explain": "Growth was 3.9 points a year higher after high payouts than after low ones."
+        },
+        {
+          "q": "Your stock splits two for one at $80. What do you own, apart from any market reaction?",
+          "options": [
+            "Twice as many shares at about $80 each",
+            "The same number of shares at about $160",
+            "Twice as many shares at about $40 each",
+            "Half as many shares at about $160 each"
+          ],
+          "answer": 2,
+          "explain": "A split changes the number of slices, not the size of the pie."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A company earns $4.50 a share and pays dividends of $1.80. What is its payout ratio, in percent?",
+          "answer": 40,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "1.80 / 4.50 = 40%. That is below Graham's two-thirds norm, so he would ask what the other 60% has produced."
+        },
+        {
+          "type": "calc",
+          "q": "A company earns $100 million and has 50 million shares. It buys back 10% of them and profit stays the same. By what percentage does EPS rise?",
+          "answer": 11.11,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "EPS goes from 100/50 = $2.00 to 100/45 = $2.22, a rise of 11.1%, with no improvement in the business."
+        }
+      ]
+    },
+    {
+      "id": "value-red-flags",
+      "title": "Red flags: case histories of failure",
+      "minutes": 11,
+      "source": "The Intelligent Investor, ch. 17 and Zweig's commentary on ch. 17",
+      "body": [
+        {
+          "type": "p",
+          "text": "Graham called these four cases extremely instructive because the warnings were visible **before** each collapse to anyone who did elementary checks. For each one, ask which figure would have saved you."
+        },
+        {
+          "type": "h",
+          "text": "Penn Central: ignored arithmetic"
+        },
+        {
+          "type": "p",
+          "text": "America's largest railroad went bankrupt in June 1970, two years after its shares hit 86½. Its interest was covered only 1.91 times in 1967 and 1.98 times in 1968; Graham's minimum for a railroad was five times before tax. It had paid almost no income tax for 11 years, which should have raised doubts about whether its reported profits were real. Its bonds could have been swapped at no cost for safer utility bonds with similar yields. He saw no excuse for professionals who still held either by the end of 1968."
+        },
+        {
+          "type": "formula",
+          "text": "Interest coverage = Earnings before interest and tax / Interest charges",
+          "note": "Graham's pre-tax averages over seven years: 7 for an industrial company, 5 for a railroad or retailer, 4 for a utility."
+        },
+        {
+          "type": "h",
+          "text": "Ling-Temco-Vought: growth by debt"
+        },
+        {
+          "type": "p",
+          "text": "Sales went from $7 million in 1958 to $2.8 billion in 1968, mainly through acquisitions. Debt passed $1.8 billion in 1969. Coverage fell from 5.4 times in 1967 to 1.02 in 1969 and 0.68 in 1970, and the stock from 169½ to 7⅛. Tangible value behind each share at the end of 1968 was about $3, although the balance sheet suggested $77."
+        },
+        {
+          "type": "h",
+          "text": "NVF: the minnow and the whale"
+        },
+        {
+          "type": "p",
+          "text": "NVF bought Sharon Steel, a company seven times its size, and paid with low-grade bonds and warrants. Its real equity shrank from $17.4 million to $2.2 million. The market priced the new bonds at no more than 42 cents on the dollar, a plain warning. Two years later the shares looked like the cheapest on the exchange, at twice earnings, until the year's final profit and the dilution were counted."
+        },
+        {
+          "type": "h",
+          "text": "AAA Enterprises: the hot issue"
+        },
+        {
+          "type": "p",
+          "text": "A seller of mobile homes added a franchised tax service and sold shares to the public in March 1969 at $13, about ten times book value. They doubled to $28, or 115 times record earnings. Within a year the company had lost nearly all the money it raised, and in January 1971 it filed for bankruptcy."
+        },
+        {
+          "type": "h",
+          "text": "Thirty years later"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Company",
+            "Warning in its own reports",
+            "Outcome"
+          ],
+          "rows": [
+            [
+              "Lucent (2000)",
+              "$1.5 billion lent to its own customers; $4.2 billion of goodwill for a firm with no sales",
+              "Stock from $51 to $1.26 by end of 2002"
+            ],
+            [
+              "Tyco (1997–2001)",
+              "'Nonrecurring' charges in four years out of five; around 200 acquisitions in one year",
+              "Down 71% in 2002"
+            ],
+            [
+              "AOL Time Warner (2000)",
+              "A company with a fifth of the assets took 55% of the merged firm",
+              "A $98.7 billion loss in 2002"
+            ],
+            [
+              "eToys (1999)",
+              "$30.6 million of sales in its life so far, valued at $7.8 billion",
+              "Bankrupt in March 2001"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The checklist"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Interest covered less than five times, or falling.",
+            "Rapid growth through acquisitions paid for with debt or inflated shares.",
+            "Little tangible equity once goodwill is removed.",
+            "Reported profit but no tax paid, or 'one-off' charges every year.",
+            "Customers buying with money the seller lent them.",
+            "The company's own bonds trading far below face value."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Graham's moral for professionals: do the elementary jobs first, before studying market movements or making elaborate calculations."
+        },
+        {
+          "type": "chart",
+          "demo": "bond-price",
+          "caption": "A bond's price is a second opinion on the company. Set a 5% coupon, then raise the yield until the price falls to about 42, as with NVF, and read off how large a return the market demanded for the risk."
+        }
+      ],
+      "takeaways": [
+        "Weak interest coverage warned of Penn Central years before it failed.",
+        "Growth bought with debt can disappear faster than it came.",
+        "Remove goodwill and count the dilution before trusting book value or a low P/E.",
+        "A profitable company that pays no tax needs an explanation.",
+        "Watch the bonds: a deep discount is the market's warning to shareholders."
+      ],
+      "quiz": [
+        {
+          "q": "Which simple test would have warned investors off Penn Central by 1968?",
+          "options": [
+            "A dividend yield that had fallen below that of its competitors",
+            "A P/E ratio lower than that of the average railroad stock",
+            "Interest coverage of about 2, far below Graham's minimum of 5",
+            "A fall in the number of shareholders over the last five years"
+          ],
+          "answer": 2,
+          "explain": "Coverage under two times for a railroad was, in Graham's words, totally inadequate, and it was printed in the bond guide."
+        },
+        {
+          "q": "Why was NVF's P/E of about 2 misleading?",
+          "options": [
+            "It left out dilution from warrants and poor final-quarter results",
+            "It was worked out with the price of the bonds, not of the shares",
+            "It ignored a large dividend that was about to be paid",
+            "It used sales per share where earnings per share were needed"
+          ],
+          "answer": 0,
+          "explain": "The full-year figure came out far lower, and exercise of the warrants would have spread it over many more shares."
+        },
+        {
+          "q": "A growing company lends its customers the money to buy its products. Why is that a warning?",
+          "options": [
+            "It is illegal",
+            "It lowers the current ratio to zero",
+            "It means margins are too high",
+            "Reported sales may turn into bad debts"
+          ],
+          "answer": 3,
+          "explain": "Lucent later wrote off $3.5 billion in 2001–02 for bad debts and customer financing."
+        },
+        {
+          "q": "What did Ling-Temco-Vought and Tyco have in common?",
+          "options": [
+            "Large losses from drilling for oil in foreign countries",
+            "Growth that came mainly from buying other companies",
+            "Steady growth from products invented in their own labs",
+            "A policy of never borrowing money for new projects"
+          ],
+          "answer": 1,
+          "explain": "Zweig calls such firms serial acquirers. The buying makes underlying performance very hard to see."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "In 1969 Ling-Temco-Vought earned $124.4 million before tax and interest and owed $122.6 million of interest. What was its interest coverage?",
+          "answer": 1.015,
+          "tolerance": 0.01,
+          "unit": "times",
+          "explain": "124.4 / 122.6 = 1.01. Graham wanted seven times for an industrial company. The table in the book rounds it to 1.02."
+        },
+        {
+          "type": "calc",
+          "q": "AAA Enterprises had 2.71 million shares before its offering and sold 200,000 new ones for the company. At $28 a share, what was the whole company valued at, in $ millions?",
+          "answer": 81.5,
+          "tolerance": 2.6,
+          "unit": "$ million",
+          "explain": "2.71 + 0.20 = 2.91 million shares × $28 = about $81.5 million. Graham gives roughly $84 million, for a company whose best year had earned $690,000."
+        }
+      ]
+    },
+    {
+      "id": "value-eight-pairs",
+      "title": "Good company, bad stock: lessons from eight pairs",
+      "minutes": 10,
+      "source": "The Intelligent Investor, ch. 18 and Zweig's commentary on ch. 18",
+      "body": [
+        {
+          "type": "p",
+          "text": "In Chapter 18 Graham set eight pairs of companies side by side, mostly neighbours on the exchange list. He admitted choosing them with some malice, so they prove nothing statistically. Their value is in training the eye to separate two questions people constantly merge: is this a good business, and is this a good price?"
+        },
+        {
+          "type": "h",
+          "text": "Five of Graham's pairs"
+        },
+        {
+          "type": "table",
+          "head": [
+            "The admired one",
+            "The ignored one",
+            "What happened next"
+          ],
+          "rows": [
+            [
+              "Realty Equities: assets grew from $6 million to $154 million in eight years; $37¾ in 1968 on a book value near $3.41",
+              "Real Estate Investment Trust: dividends since 1889, modest debt, priced about a quarter above book value",
+              "Realty Equities fell below $2; auditors refused to sign its accounts. The trust dipped in 1970 and recovered within a year"
+            ],
+            [
+              "H&R Block: over 100 times earnings, nearly 30 times tangible assets",
+              "Blue Bell (work clothes): 11 times earnings, four times Block's sales",
+              "By early 1971 Block was up about 35%, Blue Bell had more than doubled"
+            ],
+            [
+              "International Flavors: 55 times earnings, superb margins",
+              "International Harvester: 10.7 times, 41% below book value, poor returns",
+              "In 1970 Flavors fell 30%, Harvester 10%"
+            ],
+            [
+              "McGraw-Hill: 35 times earnings that were already falling",
+              "McGraw Edison: under half that multiple",
+              "By May 1970 McGraw-Hill was down to 10, under a fifth of its price two years before"
+            ],
+            [
+              "National General: a conglomerate at 69 times earnings once its warrants were counted",
+              "National Presto: 6.9 times earnings, no debt or warrants",
+              "General dropped to 9 from 60. Presto fell too, to below its net current assets"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What the pairs teach"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**A great business can be a poor stock.** H&R Block was excellent. Graham's only question was whether $300 million already paid for everything one could reasonably expect.",
+            "**A cheap stock can be a poor business.** He would not buy Harvester either. Earning 5.5% on its capital, it was too mediocre even at a discount.",
+            "**Popularity can last.** Block kept rising from a price he thought inflated. He took that as a warning against betting on a fall, since an overvalued stock can stay that way for a long time.",
+            "**Capital structure is part of the price.** Preferred stock with odd terms, several classes of warrant and half a dozen kinds of debt are signs in themselves.",
+            "**Good value still falls in a bad market.** Presto kept growing its profits and yet its shares sank to less than four times earnings in 1970. The buyer needed patience and other holdings.",
+            "**Swings are normal.** McGraw-Hill moved by at least three to two in one direction or the other in each of 13 consecutive years."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The same story in 2000"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Admired",
+            "Ignored",
+            "2000–2002"
+          ],
+          "rows": [
+            [
+              "Cisco: 219 times earnings in March 2000",
+              "Sysco (food supplies): 26 times",
+              "−75% against +56%"
+            ],
+            [
+              "Yahoo!: 3,264 times at the end of 1999",
+              "Yum! (KFC, Pizza Hut): about 9 times",
+              "−92% against +25%"
+            ],
+            [
+              "CMGI: a $40 billion internet 'incubator' with losses",
+              "Commerce Group (car insurance): under 10 times",
+              "−99% against +60%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Zweig's strangest case is Palm. When 3Com sold 5% of it to the public in March 2000, each 3Com share still carried 1.525 Palm shares, worth about $145. Yet 3Com closed at $81.81. Buyers were paying as if the rest of 3Com were worth **minus** $63 a share. Nobody needed a forecast to see that something was wrong, only multiplication."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Zweig's summary: a company can be good or bad, but a stock is only as good as its price, and prices keep changing."
+        },
+        {
+          "type": "p",
+          "text": "One more caution from Graham. Most analysts try to choose the stocks that will do best. He doubted this could be done reliably and preferred to look for the exceptional cases where price is well below value and the reasoning is clear. Most of the time the honest answer is that you cannot tell."
+        },
+        {
+          "type": "chart",
+          "demo": "relative-strength",
+          "caption": "Watch one stock's line against another's. Relative performance tells you which one is popular now. It does not tell you which one is worth its price."
+        }
+      ],
+      "takeaways": [
+        "Judge the business and the price as two separate questions.",
+        "A high price can absorb years of excellent results in advance.",
+        "Cheapness alone is not enough: weak profitability is a real defect.",
+        "Overvalued stocks can keep rising, so betting against them is dangerous.",
+        "Look for the few clear mispricings; do not try to rank everything."
+      ],
+      "quiz": [
+        {
+          "q": "What was Graham's main concern about H&R Block at the end of 1969?",
+          "options": [
+            "Its reported profits might have been false since the first year",
+            "The price might already include all the success one could expect",
+            "Its debts had grown faster than its revenue for several years",
+            "Its offices might be closed because of new tax legislation"
+          ],
+          "answer": 1,
+          "explain": "He accepted that the business was excellent. At over 100 times earnings, the question was what remained for the buyer."
+        },
+        {
+          "q": "Why did he not recommend International Harvester, although it sold 41% below book value?",
+          "options": [
+            "It earned too little on its capital to be attractive even at that price",
+            "It was too small to meet the size test for a defensive investor",
+            "It had never paid a dividend in more than fifty years of business",
+            "Its book value was made up almost entirely of patents and goodwill"
+          ],
+          "answer": 0,
+          "explain": "A discount to assets helps only if the assets earn something. Harvester made 5.5% on its equity."
+        },
+        {
+          "q": "Block's price rose a further 35% or so from a level Graham thought very high. What did he take from this?",
+          "options": [
+            "His valuation methods did not work and should have been abandoned",
+            "A growth stock is a sound purchase at any price if sales keep rising",
+            "Prices follow the trend, so recent winners should always be bought",
+            "Overvalued stocks can keep rising, so betting against them is risky"
+          ],
+          "answer": 3,
+          "explain": "He warned analysts and investors to be wary of selling good companies short, however high the quotation looked."
+        },
+        {
+          "q": "On 2 March 2000, 3Com shares closed below the value of the Palm shares they carried. What did this imply?",
+          "options": [
+            "Palm was a bargain",
+            "3Com had no other business",
+            "The market valued the rest of 3Com at less than zero",
+            "The exchange had misreported the prices"
+          ],
+          "answer": 2,
+          "explain": "1.525 × $95.06 = $144.97 of Palm per 3Com share, against a 3Com price of $81.81."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Each 3Com share carried 1.525 shares of Palm, which closed at $95.06. 3Com closed at $81.81. What per-share value was the market putting on everything else 3Com owned?",
+          "answer": -63.16,
+          "tolerance": 0.1,
+          "unit": "$",
+          "explain": "1.525 × 95.06 = $144.97. 81.81 − 144.97 = −$63.16. A solvent business cannot be worth less than nothing to its shareholders."
+        },
+        {
+          "type": "calc",
+          "q": "At the end of 1968 National General was quoted at $44¼, or $98 once its warrants were counted. It earned $1.42 a share. What was the P/E on the adjusted price?",
+          "answer": 69.0,
+          "tolerance": 0.1,
+          "unit": "",
+          "explain": "98 / 1.42 = 69.0, against 31 on the quoted price. National Presto, with higher profits and no warrants, sold at 6.9 times earnings."
+        }
+      ]
+    },
+    {
+      "id": "value-superinvestors",
+      "title": "Skill or luck? The Superinvestors",
+      "minutes": 10,
+      "source": "The Intelligent Investor, Appendix 1 (Warren Buffett, The Superinvestors of Graham-and-Doddsville, 1984)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Can value investors really beat the market, or are the famous ones just survivors of a big lottery? In a 1984 talk at Columbia University, printed as an appendix to the book, Warren Buffett took the question seriously. His argument is worth learning because it shows what good evidence of skill would look like."
+        },
+        {
+          "type": "h",
+          "text": "The coin-flipping contest"
+        },
+        {
+          "type": "p",
+          "text": "Imagine 225 million Americans each flip a coin every morning, and anyone who calls it wrong drops out. After 20 mornings about 215 people will have called 20 in a row. They will write books about their method. But 225 million orangutans would have produced the same 215 winners. So a long winning record, found afterwards among a huge crowd, proves very little."
+        },
+        {
+          "type": "h",
+          "text": "What would make it evidence?"
+        },
+        {
+          "type": "p",
+          "text": "Suppose 40 of the 215 winning orangutans came from one zoo. Then you would ask what the keeper feeds them. Buffett's claim was that an unlikely number of market-beating investors came from one small intellectual village, whose patriarch was Ben Graham. He was careful about four points:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Chosen in advance.** He said he had identified these people as superior investors years earlier, not by searching thousands of records afterwards.",
+            "**Not copying each other.** Their portfolios hardly overlapped. If a hundred people copy one caller, you have one result, not a hundred.",
+            "**Real, audited money.** Not a back-tested rule.",
+            "**Lower risk, not higher.** The group had done comparatively well in weak markets."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Record",
+            "Period",
+            "A year",
+            "S&P 500 or Dow"
+          ],
+          "rows": [
+            [
+              "Walter Schloss (partnership)",
+              "1956 to early 1984",
+              "21.3%",
+              "8.4% (S&P)"
+            ],
+            [
+              "Tweedy, Browne (overall)",
+              "1968–1983",
+              "20.0%",
+              "7.0% (S&P)"
+            ],
+            [
+              "Buffett Partnership (overall)",
+              "1957–1969",
+              "29.5%",
+              "7.4% (Dow)"
+            ],
+            [
+              "Sequoia Fund (net)",
+              "1970 to early 1984",
+              "17.2%",
+              "10.0% (S&P)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Note *overall*: the first three are before the managers' share of the profit. Schloss's limited partners received 16.1% a year and Buffett's 23.8%. Always ask whether a return is before or after fees."
+        },
+        {
+          "type": "h",
+          "text": "What they shared"
+        },
+        {
+          "type": "p",
+          "text": "Their styles differed greatly. Schloss owned over 100 stocks and hardly looked at the businesses. Charlie Munger held a handful and lived with wild years, including two losses of over 31% in a row. The common idea was the gap between the **value** of a business and the **price** of a small piece of it."
+        },
+        {
+          "type": "p",
+          "text": "Buffett's own illustration is the Washington Post Company in 1973: priced in the market at $80 million, when the assets could have been sold for at least $400 million. If the price had fallen to $40 million, the usual statistical measure of risk (beta) would have risen, though the purchase would have been safer. In value investing, he argued, a bigger expected reward can come with less risk. You do not buy something worth $83 million for $80 million. You leave a wide margin, as an engineer does with a bridge."
+        },
+        {
+          "type": "h",
+          "text": "How strong is the evidence?"
+        },
+        {
+          "type": "p",
+          "text": "Strong, but not conclusive. We have Buffett's word that he picked the names in advance. A few investors over about three decades is a small sample. Several worked with fairly small sums, and Buffett himself said size is the anchor of performance. The period also ended in 1984. The next module presents the opposing evidence, from thousands of funds, that most professionals fail to beat the market. Both can be true: skill can exist and still be rare and hard to identify beforehand."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Whenever you are shown a winning record, ask: how many others started? Who chose this one, and when? Before or after fees? How did it do in bad markets?"
+        },
+        {
+          "type": "chart",
+          "demo": "data-mining",
+          "caption": "This generates many random trading rules and shows you the best one. It looks brilliant on the past and usually ordinary afterwards: 215 lucky coin-flippers in chart form."
+        }
+      ],
+      "takeaways": [
+        "Among enough people, long winning streaks happen by chance alone.",
+        "Evidence of skill needs winners named in advance, acting independently, with a common cause.",
+        "The Graham group shared one idea, price against value, but held very different stocks.",
+        "A lower price can mean both more reward and less risk, which beta does not show.",
+        "Ask of any record: how many started, who chose it, and is it after fees?"
+      ],
+      "quiz": [
+        {
+          "q": "Why do 215 people with 20 correct coin calls in a row prove nothing about skill?",
+          "options": [
+            "With 225 million starting, chance alone would produce about that many",
+            "The coins had been weighted, so the result was arranged in advance",
+            "The winners copied each other, so they count as a single person",
+            "Coin calls take no effort, so nobody can become better at them"
+          ],
+          "answer": 0,
+          "explain": "225,000,000 / 2^20 is about 215. The winners were found afterwards among a huge crowd."
+        },
+        {
+          "q": "What did Buffett say made his group different from lucky survivors?",
+          "options": [
+            "They all owned the same few stocks for more than twenty years",
+            "They had never had a single year in which they lost money",
+            "He had identified them in advance and they acted independently",
+            "They used information that was not available to the public"
+          ],
+          "answer": 2,
+          "explain": "Naming people beforehand removes hindsight, and different portfolios mean several separate tests instead of one."
+        },
+        {
+          "q": "The Washington Post's price falls from $80 million to $40 million while its assets are still worth $400 million. In Buffett's view, the purchase is now:",
+          "options": [
+            "More risky, since the price has been volatile",
+            "Less risky and more rewarding",
+            "Equally risky",
+            "Impossible to judge"
+          ],
+          "answer": 1,
+          "explain": "Paying less for the same assets widens the margin of safety, whatever beta says."
+        },
+        {
+          "q": "A fund advertises 18% a year for ten years. Which question matters most?",
+          "options": [
+            "Has the manager won an award from other people in the industry?",
+            "Is the fund still open, and how soon will it close to new money?",
+            "Did it do better than the best-known index during last month?",
+            "How many similar funds did the firm start, and is the figure after fees?"
+          ],
+          "answer": 3,
+          "explain": "If the firm launched twenty and closed the losers, the survivor's record is partly luck, and a pre-fee figure is not what clients earned."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "If 225 million people each call a coin toss and the losers drop out, about how many are left after 20 tosses?",
+          "answer": 214.6,
+          "tolerance": 1,
+          "unit": "people",
+          "explain": "225,000,000 / 2^20 = 225,000,000 / 1,048,576 = about 215."
+        },
+        {
+          "type": "calc",
+          "q": "Buffett said the Washington Post sold for $80 million when its assets were worth at least $400 million. What was the margin of safety as a percentage of value?",
+          "answer": 80,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "(400 − 80) / 400 = 80%, far beyond the one-third margin of Graham's bargain test."
         }
       ]
     }

@@ -4,7 +4,7 @@
   "title": "Bollinger Bands",
   "level": "Intermediate",
   "icon": "bands",
-  "summary": "John Bollinger's own method: how the bands are built, what %b and BandWidth tell you, the Squeeze, walking the bands, M tops and W bottoms, and his three trading methods that pair the bands with volume indicators.",
+  "summary": "John Bollinger's own method: where bands came from, how his are built, how to choose their length and width, what %b and BandWidth tell you, the Squeeze, walking the bands, M tops and W bottoms, volume indicators, three trading methods, bands on indicators and day trading.",
   "sources": [
     {
       "book": "Bollinger on Bollinger Bands",
@@ -21,7 +21,7 @@
       "body": [
         {
           "type": "p",
-          "text": "Trading bands are lines drawn above and below some measure of central tendency. Bollinger distinguishes them from **envelopes** (drawn around the price structure, e.g. averages of highs and lows, often asymmetric) and **channels** (parallel lines touching key points). The history he traces is a search for the right *width*: Chester Keltner's 1960 Ten-Day Moving Average Rule (a 10-day average of the typical price plus/minus a 10-day average of the daily range), the fixed-percentage bands of the 1970s (e.g. a 21-day average × 1.05 and ÷ 1.05), and Marc Chaikin and Bob Brogan's Bomar Bands, which shifted the average so the bands held 85% of the past year's data."
+          "text": "Trading bands are lines drawn above and below some measure of central tendency. Bollinger distinguishes them from **envelopes** (drawn around the price structure, e.g. averages of highs and lows, often asymmetric) and **channels** (parallel lines touching key points). The history he traces is a search for the right *width*: Chester Keltner's 1960 Ten-Day Moving Average Rule (a 10-day average of the typical price plus/minus a 10-day average of the daily range), the fixed-percentage bands of the 1970s (e.g. a 21-day average × 1.05 and ÷ 1.05), and Marc Chaikin and Bob Brogan's Bomar Bands of the early 1980s, which set each band separately so that it held 85% of the past year's data on its own side of the average. The next lesson tells the story in full."
         },
         {
           "type": "p",
@@ -118,10 +118,10 @@
         {
           "q": "Why did Bollinger choose standard deviation over other volatility measures?",
           "options": [
-            "It is the easiest to compute by hand",
-            "Squaring deviations magnifies large moves, so the bands adapt quickly",
-            "It is bounded between 0 and 100",
-            "It ignores outliers"
+            "It is the easiest measure to compute by hand on a daily chart",
+            "Squaring makes large moves count more, so the bands adapt fast",
+            "It is always bounded between 0 and 100, so it is easy to compare",
+            "It ignores outliers, so one wild day cannot move the bands"
           ],
           "answer": 1,
           "explain": "Squaring makes large deviations count disproportionately, so the bands respond fast when price surges or collapses. Mean absolute deviation was considered and rejected because it is less adaptive."
@@ -151,10 +151,10 @@
         {
           "q": "You want a 6-period calculation for short-term trading. What does Bollinger suggest instead?",
           "options": [
-            "Use 6 periods with 1.5σ",
-            "Use an exponential average",
-            "Switch to a shorter bar interval (e.g. hourly bars) and keep the period near 20",
-            "Use percentage bands"
+            "Keep the daily bars and use 6 periods with 1.5σ bands",
+            "Use an exponential average, which needs fewer periods",
+            "Use shorter bars and keep the period near 20",
+            "Replace the bands with percentage bands at that length"
           ],
           "answer": 2,
           "explain": "Below 10 periods he recommends changing the bar interval rather than squeezing the calculation period."
@@ -162,10 +162,10 @@
         {
           "q": "Which statement about the middle band is consistent with the book?",
           "options": [
-            "An EMA is required for accuracy",
-            "A simple average is used because the standard deviation is computed around a simple average",
-            "The middle band should be the best crossover average",
-            "The middle band should be a 200-day average"
+            "It must be an exponential average, or the bands lag price",
+            "It is a simple average because σ is measured around one",
+            "It should be the average with the best crossover results",
+            "It should be a 200-day average, so that it shows the main trend"
           ],
           "answer": 1,
           "explain": "Internal consistency: σ is measured around an SMA, so the SMA is the logical center. An EMA works but adds a variable with no proven benefit."
@@ -187,6 +187,193 @@
           "tolerance": 0.01,
           "unit": "$",
           "explain": "For 10 periods the multiplier is 1.9. Lower = 100 − 1.9 × 2.50 = 100 − 4.75 = $95.25."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-history-bands",
+      "title": "Before Bollinger: forty years of bands and envelopes",
+      "minutes": 7,
+      "source": "Bollinger on Bollinger Bands, ch. 6 (History) and ch. 7 (Construction)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Bollinger spends a whole chapter on the people who drew lines around prices before he did. The story is worth knowing because each stage failed for a reason, and the reasons explain why today's bands look the way they do."
+        },
+        {
+          "type": "h",
+          "text": "Three words that are not the same"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Bands** are built above and below a central measure, such as an average.",
+            "**Envelopes** wrap the price structure itself, for example an average of the highs and an average of the lows. They need no centre line.",
+            "**Channels** are parallel straight lines drawn along the edges of a trend."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The site's Keltner and Donchian tools are often called channels, but by this definition Keltner's lines are bands and Donchian's are an envelope. Names on charting platforms are loose; look at the formula."
+        },
+        {
+          "type": "h",
+          "text": "The timeline"
+        },
+        {
+          "type": "table",
+          "head": [
+            "When",
+            "Who",
+            "Idea",
+            "What was missing"
+          ],
+          "rows": [
+            [
+              "1960",
+              "Wilfrid LeDoux",
+              "Twin-Line Chart joining monthly highs and monthly lows",
+              "Describes the past, gives no rule for width"
+            ],
+            [
+              "1960",
+              "Chester Keltner",
+              "10-day average of typical price ± 10-day average of the daily range",
+              "Range-based, designed for always being long or short"
+            ],
+            [
+              "1960s",
+              "Richard Donchian",
+              "Four-week rule: buy a new four-week high, sell a new four-week low",
+              "No middle; late by design"
+            ],
+            [
+              "1970",
+              "J. M. Hurst",
+              "Hand-drawn curves of constant width to show cycles",
+              "Two analysts draw two different curves"
+            ],
+            [
+              "Early 1970s",
+              "Many",
+              "Percentage bands: average × 1.05 and ÷ 1.05",
+              "Right width differs by stock and changes over time"
+            ],
+            [
+              "Early 1980s",
+              "Marc Chaikin and Bob Brogan",
+              "Bomar Bands: each side holds 85% of the past 250 days",
+              "Adaptive, but slow to react and heavy to compute"
+            ],
+            [
+              "1983",
+              "John Bollinger",
+              "Average ± a multiple of a *moving* standard deviation",
+              "See the warnings on statistics in the previous lesson"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Two side branches also matter. From 1966 Geraldine Weiss's newsletter drew valuation envelopes from **dividend yields**: a blue chip was cheap when its yield was near the top of its own historical range and dear when near the bottom. And the options analyst Jim Yates used **implied volatility** to mark six zones around a stock's price. Both ask Bollinger's question, *high or low compared with what?*, using something other than an average of prices."
+        },
+        {
+          "type": "h",
+          "text": "The step that mattered"
+        },
+        {
+          "type": "p",
+          "text": "Percentage bands had to be re-fitted for every stock and then re-fitted again when the market changed character. Bomar Bands solved that by letting the data choose the width, but with a one-year memory. Bollinger, who traded options and had been copying volatility formulas into an early home computer, first used a long-run volatility figure to set the percentages. Then he noticed that volatility itself moves. Recalculating the standard deviation over the same 20 days as the average made the width respond within days. The name came later, on air, when the host Bill Griffeth asked what the lines on the chart were called."
+        },
+        {
+          "type": "formula",
+          "text": "Percentage bands: upper = SMA × (1 + p), lower = SMA ÷ (1 + p)",
+          "note": "The lower line divides instead of multiplying, so each line is the same percentage above the one below it."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A 21-day average of $80 with 5% bands gives 80 × 1.05 = $84.00 and 80 ÷ 1.05 = $76.19. If the stock's 20-day standard deviation later doubles, those lines do not move apart at all. Bollinger Bands would double in width."
+        },
+        {
+          "type": "chart",
+          "demo": "keltner",
+          "caption": "Keltner-style bands use the average range. Compare their width in quiet and wild stretches with the Bollinger version below."
+        },
+        {
+          "type": "chart",
+          "demo": "bollinger",
+          "caption": "The same prices with a moving standard deviation. Look for the first few bars after a shock: this is where the two methods differ most."
+        }
+      ],
+      "takeaways": [
+        "Bands need a centre, envelopes wrap price, channels are parallel lines.",
+        "Percentage bands failed because one fixed width cannot suit every stock or every month.",
+        "Bomar Bands let data set the width; Bollinger made the width respond to recent volatility.",
+        "Dividend-yield envelopes and implied-volatility zones are cousins that ask the same question: high or low compared with what?"
+      ],
+      "quiz": [
+        {
+          "q": "What was the main practical fault of fixed 5% bands?",
+          "options": [
+            "They could not be drawn by hand on a chart",
+            "They required reliable daily volume data",
+            "They were wider above price than below it",
+            "The right width varied by stock and by time"
+          ],
+          "answer": 3,
+          "explain": "Someone had to find a suitable percentage for each issue by trial, and it went out of date as volatility changed."
+        },
+        {
+          "q": "How did Bomar Bands choose their width?",
+          "options": [
+            "From the implied volatility of options on the same stock, averaged over a year",
+            "Each side was set to hold 85% of the past year's data on that side",
+            "From the average daily range over the past 10 days, doubled",
+            "From a fixed 4% of the average"
+          ],
+          "answer": 1,
+          "explain": "Each band was set separately over 250 periods, so the pair could be lopsided: wide above and narrow below in a strong uptrend."
+        },
+        {
+          "q": "By Bollinger's definitions, an average of the highs and an average of the lows, drawn without a centre line, form what?",
+          "options": [
+            "An envelope",
+            "A channel",
+            "A Squeeze",
+            "A percentage band"
+          ],
+          "answer": 0,
+          "explain": "Envelopes surround the price structure and need no central measure."
+        },
+        {
+          "q": "What did Bollinger change after first using long-term volatility to set his percentages?",
+          "options": [
+            "He switched from a simple to an exponential average",
+            "He replaced closes with monthly highs and lows",
+            "He recalculated volatility over a moving window",
+            "He fixed the width so that it always held 85% of the data"
+          ],
+          "answer": 2,
+          "explain": "Making volatility a moving calculation, over the same window as the average, is what lets the bands widen and narrow quickly."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A 21-day average stands at $60. Using the 1970s percentage formula with p = 5%, where is the lower band?",
+          "answer": 57.14,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Lower = 60 ÷ 1.05 = $57.14. Multiplying by 0.95 would give $57.00, slightly further away in percentage terms."
+        },
+        {
+          "type": "calc",
+          "q": "The same stock has a 20-day standard deviation of $0.90, which later rises to $1.80 with the average still $60. By how many dollars does the full distance between the 2σ Bollinger Bands grow?",
+          "answer": 3.6,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Full width = 4σ. At first 4 × 0.90 = $3.60; later 4 × 1.80 = $7.20. It grows by $3.60, while 5% bands would not move."
         }
       ]
     },
@@ -288,10 +475,10 @@
         {
           "q": "A stock makes a lower absolute low than last month, but %b at the new low is +0.2 while %b at the earlier low was −0.1. How does Bollinger read this?",
           "options": [
-            "A new relative low: bearish",
+            "A new relative low, which is bearish",
             "A higher relative low: a potential W bottom",
-            "Meaningless, because %b is bounded",
-            "A Squeeze"
+            "It has no meaning, because %b is a bounded indicator",
+            "The start of a Squeeze, because the readings are close"
           ],
           "answer": 1,
           "explain": "Highs and lows are judged relative to the bands. The first low was outside the lower band, the second inside it, so the second is relatively higher."
@@ -299,9 +486,9 @@
         {
           "q": "What does BandWidth measure?",
           "options": [
-            "Trend direction",
-            "Volume relative to its average",
-            "Where price sits inside the bands",
+            "The direction and strength of the current trend",
+            "The day's volume relative to its 50-day average",
+            "Where the last price sits between the two bands",
             "The width of the bands relative to the middle band"
           ],
           "answer": 3,
@@ -339,6 +526,186 @@
       ]
     },
     {
+      "id": "bollinger-length-width",
+      "title": "Choosing the length and the width",
+      "minutes": 8,
+      "source": "Bollinger on Bollinger Bands, ch. 3 (Time Frames), ch. 5 (Be Your Own Master), ch. 7 (Construction)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The defaults, 20 periods and 2 standard deviations, are a starting point. Bollinger gives a way to check whether they suit the security in front of you, and it is not the way most people optimise an average."
+        },
+        {
+          "type": "h",
+          "text": "Start with your time frame"
+        },
+        {
+          "type": "p",
+          "text": "He divides the work into three. The **long** frame gives the background: is the market helping or hurting? The **intermediate** frame is where you study the security and make the decision. The **short** frame is only for placing the order. A position trader might use weekly, daily and hourly bars; a day trader might use hourly, 10-minute and tick bars. Set the bands on the intermediate chart, because that is where the decision is made, and return to that chart once the order is filled. Managing a weekly idea on a 10-minute chart is a common way to be shaken out of it."
+        },
+        {
+          "type": "h",
+          "text": "The pullback test for length"
+        },
+        {
+          "type": "p",
+          "text": "The right average is **descriptive** of the intermediate trend. It is not the average that gives the best crossover signals. Bollinger's test looks at one spot on the chart:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Find a clear bottom that became an uptrend.",
+            "Look at the first pullback after price moved up through the average.",
+            "If the average gave support near the low of that pullback, the length is about right.",
+            "If price cut straight through the average, it is too short: lengthen it.",
+            "If price turned up long before reaching the average, it is too long: shorten it.",
+            "Repeat on several turns, and in downtrends with rallies, before settling."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "A quick starting guess from the book's notes: if you already know a good crossover length for this market, try about **double** it. A 10-day crossover suggests testing a 20-day base."
+        },
+        {
+          "type": "h",
+          "text": "Then the width"
+        },
+        {
+          "type": "p",
+          "text": "Once the length is set, choose the multiplier so the bands contain a steady share of closes. In Bollinger's tests on six markets, each with eight to ten years of daily data, he aimed for about 89%. The answers were close to each other at every length:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Length",
+            "Multiplier",
+            "Older guidance"
+          ],
+          "rows": [
+            [
+              "10",
+              "1.9",
+              "1.5"
+            ],
+            [
+              "20",
+              "2.0",
+              "2.0"
+            ],
+            [
+              "50",
+              "2.1",
+              "2.5"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You can run the same check by hand. Count the closes in a long sample, count those inside the bands and divide. With 250 closes, 28 outside means 222 / 250 = 88.8% inside, which is right in his range. If only 80% are inside, widen; if 97% are, tighten. Use a long sample, because in a few weeks of strong trend the figure can be far off with perfectly good settings."
+        },
+        {
+          "type": "h",
+          "text": "What not to do"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Do not optimise both numbers for profit.** Trying 20 lengths and 10 widths is 200 tests, and the winner is probably luck. Match the average to the trend first, then the width to containment. Neither step looks at profit.",
+            "**Do not go below 10 or above 50 periods.** Change the bar size instead: a 5-day view is better drawn as about 35 hourly bars.",
+            "**Do not use a different setting for every stock** without a strong reason. Results that hold at 18, 20 and 22 are worth more than a peak at 21."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "bollinger",
+          "caption": "Set the length to 10, 20 and 50. At each one, check whether the average catches the first pullback in the rally, then adjust the multiplier."
+        },
+        {
+          "type": "chart",
+          "demo": "sma",
+          "caption": "Judge the average on its own first. Does it describe the swing you care about, or is price crossing it every few days?"
+        }
+      ],
+      "takeaways": [
+        "Set the bands on the chart where you make decisions, then use a shorter one only for orders.",
+        "Good length: the average supports the first pullback after a trend change.",
+        "Crossed constantly means too short; never reached means too long.",
+        "Set the width so about 88-89% of closes fall inside, measured over a long sample.",
+        "Fit to the trend and to containment, never to past profit."
+      ],
+      "quiz": [
+        {
+          "q": "After a new uptrend starts, price pulls back and slices straight through your 12-day average before rallying again. This keeps happening. What does Bollinger's test suggest?",
+          "options": [
+            "Lengthen the average",
+            "Shorten the average",
+            "Widen the bands to 3σ",
+            "Switch to an exponential average"
+          ],
+          "answer": 0,
+          "explain": "An average that is crossed on ordinary pullbacks is too short to describe the intermediate trend."
+        },
+        {
+          "q": "Which average should form the middle band?",
+          "options": [
+            "The one with the best crossover profits last year",
+            "The 200-day average, because institutions watch it",
+            "The one that best describes the intermediate trend",
+            "The shortest one your platform allows"
+          ],
+          "answer": 2,
+          "explain": "The base should be descriptive. The best crossover average is normally much shorter."
+        },
+        {
+          "q": "Why does Bollinger suggest hourly bars instead of a 5-day average?",
+          "options": [
+            "Hourly bars are always less noisy than daily bars, so signals improve",
+            "Too few data points: change the bar, not the length",
+            "Exchanges do not publish the data needed for a 5-day average",
+            "Hourly bands can be drawn without any volume data"
+          ],
+          "answer": 1,
+          "explain": "Below about 10 periods the calculation has too few points. Changing the bar interval keeps 20 or more."
+        },
+        {
+          "q": "You find that 80% of 500 closes fall inside your 20-day bands. What is the containment check telling you?",
+          "options": [
+            "The bands are too wide and should be tightened",
+            "The bands are ideal and need no change",
+            "The average is too long for this trend",
+            "The bands are somewhat too narrow here"
+          ],
+          "answer": 3,
+          "explain": "The target is about 88-89%. A lower share inside means the multiplier could be raised a little."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Over 400 daily closes, 46 fall outside your bands. What percentage is contained?",
+          "answer": 88.5,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "(400 − 46) / 400 = 354 / 400 = 88.5%, in line with the 88-89% Bollinger found for 20-period, 2σ bands."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "pullback-ma",
+          "q": "Price has turned up, moved above its average and is now pulling back towards it. What result would show that the average's length suits this trend?",
+          "options": [
+            "Price falls well below the average and stays there",
+            "Price turns up near the average",
+            "Price never comes back to the average",
+            "The average turns down before price does"
+          ],
+          "answer": 1,
+          "explain": "Support near the average on the first pullback is Bollinger's sign that the length describes the trend."
+        }
+      ]
+    },
+    {
       "id": "bollinger-squeeze-method-1",
       "title": "The Squeeze and Method I (volatility breakout)",
       "minutes": 9,
@@ -351,7 +718,7 @@
         {
           "type": "callout",
           "tone": "rule",
-          "text": "Simplest definition used in the book: a Squeeze is triggered when BandWidth drops to its lowest level in six months."
+          "text": "Simplest definition used in the book: call it a Squeeze once BandWidth is lower than at any time in the past six months."
         },
         {
           "type": "p",
@@ -442,10 +809,10 @@
         {
           "q": "What is a head fake?",
           "options": [
-            "A gap that is filled the same day",
-            "A brief move in the wrong direction at the end of a Squeeze before the real move",
-            "A band tag confirmed by volume",
-            "A false MFI reading"
+            "An opening gap that is filled again before the end of the same day",
+            "A brief false move at the end of a Squeeze",
+            "A tag of a band that is confirmed by rising volume",
+            "A false reading of MFI caused by one very large trade"
           ],
           "answer": 1,
           "explain": "Price feints one way, often tagging a band, and then surges the other way."
@@ -467,11 +834,11 @@
           "type": "chart",
           "task": "predict",
           "scenario": "bollinger-squeeze",
-          "q": "BandWidth just hit a six-month low. Price ticks down to the lower band for one day on light volume while Accumulation Distribution keeps rising, then closes above the upper band on heavy volume. What does the book suggest?",
+          "q": "The chart shows a long, narrow range with BandWidth near its six-month low. Suppose price dips to the lower band for one day on light volume while Accumulation Distribution keeps rising, then closes above the upper band on heavy volume. What does the book suggest?",
           "options": [
-            "The dip was likely a head fake; the upside breakout is the real move under Method I",
-            "Short the lower-band tag immediately",
-            "Ignore the breakout because the Squeeze is over",
+            "The dip was probably a head fake; Method I goes with the upside breakout",
+            "The first signal counts: go short on the tag of the lower band and hold through the breakout",
+            "Ignore the breakout, because the Squeeze is already over",
             "Sell the upper-band close as overbought"
           ],
           "answer": 0,
@@ -548,10 +915,10 @@
         {
           "q": "Price closes above the upper band for the third time in two weeks, and 21-day II% is strongly positive. How does Bollinger interpret this?",
           "options": [
-            "Sell: three tags make a top",
+            "A sell signal, because three tags complete a top",
             "Continuation: a confirmed walk up the band",
-            "Reversal: II% always lags",
-            "A Squeeze"
+            "A reversal, because II% always lags behind price",
+            "A Squeeze that is about to break downward"
           ],
           "answer": 1,
           "explain": "Confirmed closes outside the band are continuation signals. A sell needs a non-confirmation."
@@ -559,10 +926,10 @@
         {
           "q": "Where does support often come from during a walk up the band?",
           "options": [
-            "The lower band",
-            "The 200-day average",
-            "The middle band, if it describes the intermediate trend",
-            "Round numbers"
+            "The lower band, where buyers have acted before",
+            "The 200-day average, whatever the length of the bands",
+            "The middle band, if well chosen",
+            "The nearest round number below the last close"
           ],
           "answer": 2,
           "explain": "A well-chosen average tends to hold pullbacks, offering entries with good risk/reward."
@@ -570,10 +937,10 @@
         {
           "q": "An upper-band tag is accompanied by a negative 21-day II% reading. What is this?",
           "options": [
-            "An action signal associated with the end of a trend",
-            "A continuation signal",
-            "A buy signal",
-            "An irrelevant reading"
+            "A signal associated with the end of a trend",
+            "A continuation signal, because the band was reached",
+            "A buy signal, because the indicator is oversold",
+            "An irrelevant reading, because tags never matter"
           ],
           "answer": 0,
           "explain": "An opposing indicator reading at a tag is a non-confirmation, which is a warning or sell condition."
@@ -581,13 +948,37 @@
         {
           "q": "What does Bollinger say about counting three legs in a trend?",
           "options": [
-            "It is a law: always exit after the third leg",
-            "It is a useful guideline, but trends often have more legs, so watch for price failing to reach the bands",
-            "It applies only to downtrends",
-            "It replaces the need for indicators"
+            "It is a law: always leave the trade when the third leg ends",
+            "A useful guideline, but many trends have more legs",
+            "It applies to downtrends only, because fear moves in threes",
+            "It replaces indicators once the second leg is complete"
           ],
           "answer": 1,
           "explain": "He treats Elliott-style counts as guidelines and warns against dogmatism."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "uptrend",
+          "q": "In this advance, suppose price has closed above the upper band three times in a month, 21-day II% has stayed clearly positive at every tag, and each pullback has held near the 20-day average. What is the book's reading?",
+          "options": [
+            "Three tags complete a top, so sell the next one",
+            "A Squeeze is in progress and direction is unknown",
+            "A confirmed walk up the band: treat the tags as continuation",
+            "The average is too short and should be ignored"
+          ],
+          "answer": 2,
+          "explain": "Confirmed tags are continuation evidence, and an average that holds the pullbacks is doing its job. The warning would be a tag, or a new high short of the band, with II% negative."
+        },
+        {
+          "type": "calc",
+          "q": "On one day of a walk the upper band is $103, the lower band is $93 and the stock closes at $104. What is %b?",
+          "answer": 1.1,
+          "tolerance": 0.005,
+          "unit": "",
+          "explain": "%b = (104 − 93) / (103 − 93) = 11 / 10 = 1.10. The close is above the upper band by 10% of the band's width: strength, not automatically a sell."
         }
       ]
     },
@@ -607,7 +998,7 @@
         },
         {
           "type": "p",
-          "text": "In 1971 Robert Levy classified price action into five-point patterns using volatility-based swings. In the early 1980s Arthur Merrill refined the idea using an 8% filter and ordered the patterns into **16 M shapes and 16 W shapes**, ranked by the sequence of the five points from high to low. M1 is strongly falling, M8/M9 are flat, and M16 is strongly rising; likewise for W1 to W16. Merrill mapped traditional names onto them:"
+          "text": "In 1971 Robert Levy classified price action into five-point patterns using volatility-based swings, and found no significant forecasting power. In the early 1980s Arthur Merrill revived the idea with an 8% filter, reported better results and ordered the patterns into **16 M shapes and 16 W shapes**, ranked by the sequence of the five points from high to low. M1 is strongly falling, M8/M9 are flat, and M16 is strongly rising; likewise for W1 to W16. Merrill mapped traditional names onto them:"
         },
         {
           "type": "table",
@@ -679,7 +1070,7 @@
         {
           "type": "callout",
           "tone": "rule",
-          "text": "A high made outside the bands followed by a new high made inside the bands is always suspect, especially if the second high fails to tag the upper band."
+          "text": "Distrust a higher high that stays inside the bands when the high before it was outside them, and more so if the second one never touches the upper band."
         },
         {
           "type": "p",
@@ -697,10 +1088,10 @@
         {
           "q": "The first low of a potential W closes below the lower band. The retest makes a slightly lower price low but stays above the lower band. How does the book classify it?",
           "options": [
-            "Invalid: the price low is lower",
-            "A relatively higher low that can be a valid W bottom",
-            "A head-and-shoulders top",
-            "A Squeeze"
+            "Invalid, because the second price low is below the first",
+            "A relatively higher low: a valid W is possible",
+            "A head-and-shoulders top with a sloping neckline",
+            "A Squeeze, because both lows are near the band"
           ],
           "answer": 1,
           "explain": "Relative to the bands, the second low is higher. An absolute W2 can be a relative W4."
@@ -714,15 +1105,15 @@
             "An 8% filter"
           ],
           "answer": 3,
-          "explain": "Merrill used a fixed 8% filter; Levy had used volatility. Bollinger prefers a combination."
+          "explain": "Merrill used a fixed 8% filter; Levy had used each stock's volatility. Bollinger filters with his square-root-of-price boxes and uses volatility to project the size of the next move."
         },
         {
           "q": "After identifying a valid W, what entry trigger does Bollinger recommend?",
           "options": [
-            "Buy the next tag of the lower band",
-            "A rally day with greater-than-average range and volume",
-            "Wait for %b to exceed 1.2",
-            "Buy when BandWidth hits a six-month low"
+            "The next tag of the lower band, whatever the volume",
+            "A rally day with large range and volume",
+            "The first close at which %b is greater than 1.2",
+            "The day BandWidth reaches a six-month low"
           ],
           "answer": 1,
           "explain": "'Buy strength': an expansion day confirms the diagnosis."
@@ -730,10 +1121,10 @@
         {
           "q": "In the three-pushes-to-a-high pattern, what typically happens on the third push?",
           "options": [
-            "It makes a big new high outside the upper band",
-            "It fails to tag the upper band, with diminishing volume",
-            "Volume surges",
-            "It breaks the lower band"
+            "It makes a big new high well outside the upper band",
+            "It fails to tag the upper band, on lower volume",
+            "It reaches the upper band again while volume surges",
+            "It falls through the lower band without a pause"
           ],
           "answer": 1,
           "explain": "Each push is weaker: outside the band, then a tag, then a failure to reach it, portraying waning momentum."
@@ -753,6 +1144,188 @@
           ],
           "answer": 1,
           "explain": "This is the W bottom Bollinger describes: a low outside the band, a rally to the middle band, then a relatively higher retest."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-five-point-patterns",
+      "title": "Filtering swings and naming the Ms and Ws",
+      "minutes": 8,
+      "source": "Bollinger on Bollinger Bands, ch. 11 (Five-Point Patterns), ch. 12 (W-Type Bottoms), ch. 13 (M-Type Tops)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Before you can call something a W, you must decide which wiggles count. That decision is a **filter**: ignore any move smaller than a chosen size. Two people looking at one chart with different filters will honestly see different patterns."
+        },
+        {
+          "type": "h",
+          "text": "Which filter?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Fixed points** suit futures, where margin is per contract and a point is worth the same money at any price. They are poor for stocks: one point is 10% of a $10 stock and 1% of a $100 stock.",
+            "**Fixed percentages** are the usual stock choice. In the book's era most people used between 2% and 10%.",
+            "**Square root of price** is Bollinger's own compromise. Low-priced stocks tend to move more in percentage terms than high-priced ones, and a square-root rule allows for that."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Bollinger Box = 0.17 × √price;   a reversal needs 3 boxes",
+          "note": "A curve he fitted to traditional point-and-figure box sizes. At $25 the box is 0.17 × 5 = $0.85 and a reversal is $2.55, about 10%. At $100 it is $1.70 and $5.10, about 5%."
+        },
+        {
+          "type": "p",
+          "text": "Compare the traditional box table, which jumps at certain prices. A three-box reversal was 1.5 points for a $19 stock (about 8%) but 3 points for a $20 stock (15%). The smooth curve removes that jump."
+        },
+        {
+          "type": "h",
+          "text": "Five points, 32 shapes"
+        },
+        {
+          "type": "p",
+          "text": "Once the small moves are removed, any four consecutive swings connect **five points**. If the first swing is up you have an M; if it is down, a W. Arthur Merrill numbered 16 of each from the most falling (M1, W1) to the most rising (M16, W16). You do not need to memorise them. Three questions do most of the work:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Is the last low (or high) above, level with or below the one before it?",
+            "Is the middle point of the shape breaking out of the earlier range, or stuck inside it?",
+            "Where did each point sit **relative to the bands**?"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Reading the right-hand side of a W"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Second low is...",
+            "Typical feeling",
+            "What often happens in the chart"
+          ],
+          "rows": [
+            [
+              "Higher (W4, W5, W10)",
+              "Frustration: buyers wait for a retest that never comes",
+              "Rallies away and leaves them behind"
+            ],
+            [
+              "About equal",
+              "Satisfaction: the buyers got their price",
+              "An orderly retest"
+            ],
+            [
+              "Lower (W2, W3, W8)",
+              "Fear: holders are stopped out at the worst moment",
+              "A shake-out; Wyckoff called it a spring"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The last row is where the bands earn their keep. A second low that is lower in dollars but **inside** the lower band, after a first low outside it, has a higher %b. In absolute terms it is a W2. Relative to the bands it behaves like a W4."
+        },
+        {
+          "type": "h",
+          "text": "Ms arrive in groups"
+        },
+        {
+          "type": "p",
+          "text": "Tops usually take several Ms. A typical sequence starts with strongly rising shapes near the end of the advance (M15 or M14), passes through flatter ones (M12 or M7), and ends with falling ones (M1 or M3) as the first leg down begins. A head and shoulders is a chain of overlapping Ms like this."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Be careful with claims about these shapes. Levy tested 32 five-point patterns in 1971 and found no significant forecasting power. Merrill reported positive results with an 8% filter. Bollinger later reported good results from his own commercial service. None of that is an independent modern test, so treat the shapes as a way to describe a chart, and rely on confirmation and stops."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-double-bottom",
+          "caption": "Name the five points of the W. Is the second low higher, equal or lower? Which moves would vanish if you only counted swings of 8% or more?"
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-triple-top",
+          "caption": "A top made of overlapping Ms. Mark each group of five points in turn."
+        }
+      ],
+      "takeaways": [
+        "A filter decides which swings exist; choose it before you name a pattern.",
+        "Percentage or square-root filters suit stocks; fixed points suit futures.",
+        "Bollinger Box = 0.17 × √price, with a three-box reversal.",
+        "Five points give 16 Ms and 16 Ws; the relative height of the last point matters most.",
+        "A lower second low that stays inside the band is relatively higher."
+      ],
+      "quiz": [
+        {
+          "q": "Why is a fixed one-point filter a poor choice for stocks?",
+          "options": [
+            "Exchanges do not quote stock prices in whole points",
+            "It ignores the volume behind each of the swings",
+            "A point is 10% of $10 but only 1% of $100",
+            "It can only detect W patterns and misses the Ms"
+          ],
+          "answer": 2,
+          "explain": "A filter should mean the same thing in economic terms at every price level."
+        },
+        {
+          "q": "What does a W with a clearly higher second low often reflect?",
+          "options": [
+            "Buyers waiting for a retest that never comes",
+            "Holders who panic and sell at fresh new lows",
+            "A market with too little volume to form a pattern",
+            "The last stage of a long and tired uptrend"
+          ],
+          "answer": 0,
+          "explain": "The missed retest leaves would-be buyers behind, and their late buying can feed the rally."
+        },
+        {
+          "q": "What did Robert Levy conclude from his 1971 test of five-point patterns?",
+          "options": [
+            "W patterns predicted rallies reliably",
+            "Only the M patterns worked",
+            "An 8% filter was best",
+            "He found no significant forecasting power"
+          ],
+          "answer": 3,
+          "explain": "Levy's lasting contribution was the classification. The positive claims came later, from Merrill and from Bollinger's own service."
+        },
+        {
+          "q": "Point 2 of a W closes below the lower band. Point 4 is $0.40 lower but stays inside the band. How should it be described?",
+          "options": [
+            "An invalid W, because the low was undercut",
+            "An absolute W2 that is a relative W4",
+            "A strongly rising W16",
+            "A triangle"
+          ],
+          "answer": 1,
+          "explain": "In dollars the second low is lower; measured by %b it is higher."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock trades at $64. Using 0.17 × √price for the box and a three-box reversal, how many dollars must price move against the current swing to count as a new one?",
+          "answer": 4.08,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "√64 = 8. Box = 0.17 × 8 = $1.36. Three boxes = 3 × 1.36 = $4.08, about 6.4% of the price."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "triple-bottom",
+          "q": "After a decline, price tests roughly the same low three times with rallies in between, so the swings form two overlapping Ws. Which pattern is this?",
+          "options": [
+            "Descending triangle",
+            "Triple bottom",
+            "Bear flag",
+            "Head and shoulders top"
+          ],
+          "answer": 1,
+          "explain": "Three lows near one level make two Ws that share a middle low: a triple bottom. Check each low against the lower band, not only against the others."
         }
       ]
     },
@@ -835,12 +1408,12 @@
         {
           "type": "formula",
           "text": "Accumulation Distribution (AD) = (Close − Open) / (High − Low) × Volume",
-          "note": "Bollinger's version, credited to Larry Williams, is close-versus-open, the same idea as a candlestick's body."
+          "note": "Bollinger's version, credited to Larry Williams, is close-versus-open, the same idea as a candlestick's body. Careful: the 'Accumulation/Distribution line' on most platforms today is Marc Chaikin's, which uses the close's place in the range, so it matches II in this table, not AD."
         },
         {
           "type": "formula",
           "text": "MFI = 100 − 100 / (1 + positive price×volume sum / negative price×volume sum)",
-          "note": "Gene Quong and Avram Soudek: RSI with volume. Use 80/20 as benchmarks (not 70/30) because MFI swings more widely. Common lengths: 9 or 14."
+          "note": "Gene Quong and Avrum Soudack: RSI with volume. Use 80/20 as benchmarks (not 70/30) because MFI swings more widely. Common lengths: 9 or 14."
         },
         {
           "type": "p",
@@ -863,6 +1436,11 @@
           "type": "chart",
           "demo": "mfi",
           "caption": "Compare MFI readings at successive upper-band tags. Weaker readings at each tag are the cautions that come before an outright sell."
+        },
+        {
+          "type": "chart",
+          "demo": "intraday-intensity",
+          "caption": "Bollinger Bands with Intraday Intensity % below. At each tag of a band, note whether II% is on the same side of zero as the tag."
         }
       ],
       "takeaways": [
@@ -876,10 +1454,10 @@
         {
           "q": "Why does Bollinger prefer volume indicators for confirming band tags?",
           "options": [
-            "They are always leading",
-            "Volume adds an independent variable; momentum and trend indicators reuse price information",
-            "They are bounded 0-100",
-            "They work only on daily charts"
+            "Volume indicators always turn before price does, on every time frame",
+            "Volume is independent of the price data the bands use",
+            "They are bounded between 0 and 100, unlike momentum indicators",
+            "They need no settings, so they cannot be over-fitted"
           ],
           "answer": 1,
           "explain": "Using price-derived indicators duplicates what the eye already sees on the chart, and the bands already contain trend and volatility."
@@ -938,10 +1516,198 @@
       ]
     },
     {
+      "id": "bollinger-volume-families",
+      "title": "Eight volume indicators in four families",
+      "minutes": 8,
+      "source": "Bollinger on Bollinger Bands, ch. 18 (Volume Indicators), Tables 18.1-18.4",
+      "body": [
+        {
+          "type": "p",
+          "text": "The last lesson named the four volume indicators Bollinger uses most. This one places them in the full table of eight, so that you can recognise what any volume study is measuring and avoid using two that say the same thing."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Family",
+            "Question it asks",
+            "Indicators (authors as credited in the book)"
+          ],
+          "rows": [
+            [
+              "Change in price from period to period",
+              "Did we close up or down, and on how much volume?",
+              "On Balance Volume (Frank Vignola, Joe Granville); Volume-Price Trend (David Markstein)"
+            ],
+            [
+              "Change in volume from period to period",
+              "What does price do on busy days and on quiet days?",
+              "Negative and Positive Volume Index (Paul and Richard Dysart)"
+            ],
+            [
+              "Structure inside the period",
+              "Where did the close fall within the bar?",
+              "Intraday Intensity (David Bostian); Accumulation Distribution (Larry Williams)"
+            ],
+            [
+              "Volume weighting",
+              "Do volume-weighted figures agree with plain ones?",
+              "Money Flow Index (Gene Quong, Avrum Soudack); Volume-Weighted MACD (Buff Dormeier)"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The formulas"
+        },
+        {
+          "type": "formula",
+          "text": "OBV: add the day's volume if the close is up, subtract it if the close is down",
+          "note": "All of the volume counts, however small the price change."
+        },
+        {
+          "type": "formula",
+          "text": "V-PT: add volume × percentage change in price",
+          "note": "A softer OBV. A 0.1% gain adds a tenth of what a 1% gain adds on equal volume."
+        },
+        {
+          "type": "formula",
+          "text": "NVI: add the price change only when volume FALLS. PVI: add it only when volume RISES.",
+          "note": "NVI follows quiet days, traditionally linked with informed money; PVI follows busy days, linked with the crowd."
+        },
+        {
+          "type": "formula",
+          "text": "II = (2C − H − L) / (H − L) × V;   AD = (C − O) / (H − L) × V",
+          "note": "II ignores the open. AD ignores where the range lies and looks at the candle's body."
+        },
+        {
+          "type": "formula",
+          "text": "VWMACD = 12-period volume-weighted average − 26-period volume-weighted average;   signal = 9-period EMA",
+          "note": "Same lengths as standard MACD. Volume-weighted averages take the place of the usual exponential ones, so heavy-volume days count for more."
+        },
+        {
+          "type": "h",
+          "text": "Open or closed"
+        },
+        {
+          "type": "p",
+          "text": "The first three families can be drawn **open**, as a running total from the first bar on the chart. An open line has no fixed scale, so its value means nothing; you compare its slope with price. A **closed** version sums only the last n bars and swings around zero. To compare stocks, normalise it:"
+        },
+        {
+          "type": "formula",
+          "text": "II% = (n-day sum of II) ÷ (n-day sum of volume) × 100",
+          "note": "It can only lie between −100 and +100. Bollinger usually uses 21 days for II% and often a shorter span for AD%."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Three days of II: +4,000, −1,000 and +3,000 shares, with volumes of 10,000, 8,000 and 12,000. Sum of II = 6,000; sum of volume = 30,000; three-day II% = 20%. On average the close sat above the middle of the range, weighted by volume."
+        },
+        {
+          "type": "h",
+          "text": "Which to choose"
+        },
+        {
+          "type": "p",
+          "text": "Bollinger found the last two families the most useful in the markets of his day. OBV had been hugely popular, but he thought period-to-period comparisons had lost some value. The practical rule is one from structure and, if you want a second opinion, one from weighting. Using OBV together with V-PT, or II with the platform's A/D line, only repeats one opinion."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**Two traps.** A bar with no range (H = L) makes II and AD divide by zero; software sets the value to 0. And a stock that gaps up and then drifts to a close near its low shows *negative* II on a day it rose sharply. II sees only the bar itself, never the gap. That is exactly why the Money Flow Index, which compares one day with the next, can disagree with it."
+        },
+        {
+          "type": "chart",
+          "demo": "intraday-intensity",
+          "caption": "II% as an oscillator. Shorten the period and see how the readings become more extreme."
+        },
+        {
+          "type": "chart",
+          "demo": "ad-line",
+          "caption": "The open, cumulative form. Ignore the number on the axis and compare its slope with price."
+        },
+        {
+          "type": "chart",
+          "demo": "obv",
+          "caption": "OBV on the same idea of cumulative volume, but all-or-nothing. Where does it disagree with the A/D line?"
+        }
+      ],
+      "takeaways": [
+        "Volume studies fall into four families: price change, volume change, bar structure and volume weighting.",
+        "Two indicators from one family give one opinion.",
+        "Open forms are read by slope; closed forms by level.",
+        "Dividing by total volume (II%, AD%) makes stocks comparable.",
+        "Structure indicators miss gaps; know that before you trust a divergence."
+      ],
+      "quiz": [
+        {
+          "q": "A stock closes up 0.2% on very heavy volume. Which indicator credits the entire day's volume as buying?",
+          "options": [
+            "Volume-Price Trend",
+            "Negative Volume Index",
+            "On Balance Volume",
+            "Intraday Intensity"
+          ],
+          "answer": 2,
+          "explain": "OBV adds all of the volume for any up close. V-PT would scale it by the small percentage change."
+        },
+        {
+          "q": "When does the Negative Volume Index change?",
+          "options": [
+            "On days when volume is lower than the day before",
+            "On days when price falls",
+            "On days when volume is higher than the day before",
+            "Every day"
+          ],
+          "answer": 0,
+          "explain": "NVI accumulates price changes on quiet days only. PVI does the same for busy days."
+        },
+        {
+          "q": "A stock gaps up 5% at the open and closes at the low of its day, still up 3%. What will Intraday Intensity show?",
+          "options": [
+            "Strongly positive, because price rose",
+            "Zero, because of the gap",
+            "It cannot be calculated",
+            "Its most negative factor, −1 × volume"
+          ],
+          "answer": 3,
+          "explain": "II only looks at where the close sits in the day's range. A close at the low gives a factor of −1."
+        },
+        {
+          "q": "Which pair gives two different kinds of information?",
+          "options": [
+            "OBV and Volume-Price Trend",
+            "II% and the Money Flow Index",
+            "II and a Chaikin-style A/D line",
+            "MFI and VWMACD"
+          ],
+          "answer": 1,
+          "explain": "II% belongs to bar structure and MFI to volume weighting. Each of the other pairs comes from a single family."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Over 21 days a stock's Intraday Intensity sums to −1.8 million shares and its volume to 12 million shares. What is the 21-day II%?",
+          "answer": -15,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "−1.8 / 12 = −0.15, or −15%. Closes have mostly been in the lower half of the daily range, weighted by volume."
+        },
+        {
+          "type": "calc",
+          "q": "Volume today is 2,000,000 shares and price rose 1.5%. How many shares does Volume-Price Trend add?",
+          "answer": 30000,
+          "tolerance": 1,
+          "unit": "shares",
+          "explain": "2,000,000 × 0.015 = 30,000. OBV would have added all 2,000,000."
+        }
+      ]
+    },
+    {
       "id": "bollinger-methods-rules",
       "title": "Methods II and III, and the 15 basic rules",
       "minutes": 9,
-      "source": "Bollinger on Bollinger Bands, ch. 19 (Method II), ch. 20 (Method III), ch. 21 (Normalizing Indicators), ch. 22 (15 Basic Rules)",
+      "source": "Bollinger on Bollinger Bands, ch. 19 (Method II), ch. 20 (Method III), ch. 21 (Normalizing Indicators), Part VI (15 Basic Rules)",
       "body": [
         {
           "type": "p",
@@ -1050,9 +1816,9 @@
         {
           "q": "Price tags the upper band (%b = 0.97) while 20-day AD% is −8%. Under systematic Method III, what is the setup?",
           "options": [
-            "A short setup: upper-band tag with a negative indicator",
-            "A Method II buy",
-            "A continuation signal",
+            "A short setup: a tag with a negative indicator",
+            "A Method II buy, because %b is above 0.8",
+            "A continuation signal, because the band was reached",
             "No setup: AD% must be below −20%"
           ],
           "answer": 0,
@@ -1061,10 +1827,10 @@
         {
           "q": "Why does rule 4 advise against confirming band signals with a trend or volatility indicator?",
           "options": [
-            "They are too slow",
-            "They are illegal in some markets",
-            "They do not work on stocks",
-            "The bands already contain trend (the average) and volatility (σ)"
+            "They react too slowly to be of any use with bands",
+            "They were designed for futures and fail on stocks",
+            "They need more price history than most charts show",
+            "The bands already contain trend and volatility"
           ],
           "answer": 3,
           "explain": "Using them again duplicates information already in the bands."
@@ -1072,9 +1838,9 @@
         {
           "q": "What is the main practical weakness of Method II, and Bollinger's fix?",
           "options": [
-            "Too many whipsaws; use wider bands",
-            "Late entry; treat signals as alerts and buy the first pullback",
-            "It only works on weekly charts; use daily",
+            "Too many whipsaws; use wider bands and a longer MFI period",
+            "Late entry; use the signal as an alert and buy a pullback",
+            "It works only on weekly charts; switch from daily to weekly bars",
             "It needs a Squeeze; wait for one"
           ],
           "answer": 1,
@@ -1089,6 +1855,370 @@
           "tolerance": 0.05,
           "unit": ":1",
           "explain": "Risk = 40 − 37.50 = $2.50. Reward = 50 − 40 = $10. Ratio = 10 / 2.5 = 4 to 1, the kind of setup Bollinger highlights."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-normalized-indicators",
+      "title": "Putting bands on an indicator",
+      "minutes": 7,
+      "source": "Bollinger on Bollinger Bands, ch. 21 (Normalizing Indicators)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Fixed lines at 70 and 30 assume an indicator behaves the same way in every market. It does not. In a strong advance RSI can swing between about 40 and 80 for months and never reach 30, so a trader waiting for 'oversold' never buys. In a long decline it may live between 20 and 60. Bollinger's answer is to treat the indicator as if it were a price, draw bands on it, and let the bands define high and low."
+        },
+        {
+          "type": "h",
+          "text": "How to do it"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Plot the indicator, for example 14-period RSI.",
+            "Add a simple average of the **indicator's** values, normally longer than you would use for price.",
+            "Add bands a multiple of the indicator's own standard deviation away.",
+            "Adjust until about 85-90% of readings fall inside.",
+            "Read 'high' as a tag of the upper band and 'low' as a tag of the lower one, wherever those bands happen to be."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Indicator",
+            "Average length",
+            "Multiplier"
+          ],
+          "rows": [
+            [
+              "9-period RSI",
+              "40",
+              "2.0"
+            ],
+            [
+              "14-period RSI",
+              "50",
+              "2.1"
+            ],
+            [
+              "10-period MFI",
+              "40",
+              "2.0"
+            ],
+            [
+              "21-period Intraday Intensity",
+              "40",
+              "2.0"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These are his trial values, not rules. To check the length, look at how far the average wanders. If the average itself keeps travelling into the top or bottom quarter of the indicator's scale, it is too short and the bands are chasing. If it barely moves, it is too long and you have almost rebuilt fixed lines."
+        },
+        {
+          "type": "h",
+          "text": "Then turn it into %b"
+        },
+        {
+          "type": "formula",
+          "text": "Normalised RSI = (RSI − lower band) / (upper band − lower band)",
+          "note": "The same %b formula, with RSI in place of price. 1.0 means RSI is at its own upper band, 0 at its lower band."
+        },
+        {
+          "type": "p",
+          "text": "Now every indicator speaks one language. An MFI of 74 and an RSI of 61 cannot be compared directly. A normalised MFI of 0.95 and a normalised RSI of 0.70 can: the first is close to the top of its recent range, the second is not. It also makes non-confirmation easy to write as a rule:"
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Possible unconfirmed strength: %b of price above 0.9 while %b of the indicator is below 0.3. Possible unconfirmed weakness: the reverse."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "In a bull market RSI has an upper band at 78 and a lower band at 46. RSI pulls back to 48. On the fixed scale that is a dull, neutral reading. Normalised, it is (48 − 46) / (78 − 46) = 0.06: low for this market right now."
+        },
+        {
+          "type": "h",
+          "text": "What you gain and what you give up"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Gain:** thresholds that follow the market from bull ranges to bear ranges with no judgement needed.",
+            "**Gain:** the same rule can scan many stocks, because every reading is on one scale.",
+            "**Cost:** two more numbers to choose, and therefore more ways to overfit. Start with the table and change little.",
+            "**Cost:** you lose the absolute message. If RSI falls from a bull range to a bear range, the bands follow it down and the change of regime, which is news in itself, disappears from view. Keep the raw indicator on the chart as well."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Bollinger points out that indicator readings are not normally distributed. Stochastics even bunch at the extremes. So do not expect 95% of readings inside 2σ, and do not attach a probability to a tag."
+        },
+        {
+          "type": "chart",
+          "demo": "rsi",
+          "caption": "Look at one long trend. Where would bands around a 50-bar average of RSI sit, compared with the fixed 70 and 30 lines?"
+        },
+        {
+          "type": "chart",
+          "demo": "percent-b",
+          "caption": "The %b of price. Imagine the same line drawn for RSI and look for places where they would disagree."
+        }
+      ],
+      "takeaways": [
+        "Bands on an indicator replace fixed overbought and oversold lines with ones that adapt.",
+        "Use longer averages on indicators than on price: about 40-50 periods.",
+        "Aim for 85-90% of readings inside the bands.",
+        "%b of an indicator puts every study on one scale and makes divergence programmable.",
+        "Keep the raw indicator visible, because adaptive bands hide a change of regime."
+      ],
+      "quiz": [
+        {
+          "q": "In a strong bull market, why can the fixed RSI level of 30 be a poor guide?",
+          "options": [
+            "RSI cannot be calculated in a strong trend",
+            "RSI may bottom near 40 for months",
+            "The 30 line is valid only for weekly charts",
+            "The 30 line has to be combined with volume"
+          ],
+          "answer": 1,
+          "explain": "RSI's working range shifts upward in a bull market, so the fixed line is never touched."
+        },
+        {
+          "q": "The average of your RSI keeps swinging into the top and bottom quarter of the scale. What is the fix?",
+          "options": [
+            "Lengthen the average",
+            "Narrow the bands",
+            "Use closing prices instead",
+            "Shorten RSI itself to 5 periods"
+          ],
+          "answer": 0,
+          "explain": "An average that travels that far is following the indicator too closely. A longer one stays nearer the middle."
+        },
+        {
+          "q": "Price has %b of 0.97 and MFI has %b of 0.25. What does this suggest?",
+          "options": [
+            "Confirmed strength, since both are positive",
+            "A Squeeze, since the readings are far apart",
+            "A calculation error, since the two must agree",
+            "Strength that money flow does not confirm"
+          ],
+          "answer": 3,
+          "explain": "Price is at the top of its range while the volume-based measure is in the lower part of its own range."
+        },
+        {
+          "q": "What information can adaptive indicator bands hide?",
+          "options": [
+            "Whether the last bar closed above its open",
+            "The date on which the indicator was first plotted",
+            "A shift from a bull range to a bear range",
+            "The number of periods used in the indicator"
+          ],
+          "answer": 2,
+          "explain": "The bands follow the indicator down, so each reading looks normal even though the regime has changed."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "RSI is 72. The upper band drawn on RSI is 76 and the lower band is 44. What is the normalised RSI (its %b)?",
+          "answer": 0.875,
+          "tolerance": 0.003,
+          "unit": "",
+          "explain": "(72 − 44) / (76 − 44) = 28 / 32 = 0.875. High for this market, but not at its upper band, although 72 is above the fixed 70 line."
+        },
+        {
+          "type": "calc",
+          "q": "An indicator's 50-period average is 55 and its standard deviation is 9. With a 2.1 multiplier, where is the lower band?",
+          "answer": 36.1,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "55 − 2.1 × 9 = 55 − 18.9 = 36.1."
+        }
+      ]
+    },
+    {
+      "id": "bollinger-day-trading",
+      "title": "Using the bands within the day",
+      "minutes": 7,
+      "source": "Bollinger on Bollinger Bands, ch. 22 (Day Trading) and ch. 7 (Construction)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The bands work on any bar size, but short bars bring problems that daily charts do not have: thin bars, overnight gaps and volume that follows the clock. Bollinger's chapter on day trading is mostly about dealing with those before thinking about signals."
+        },
+        {
+          "type": "h",
+          "text": "First, choose bars that work"
+        },
+        {
+          "type": "p",
+          "text": "The shortest usable bar is the shortest one that still looks like a proper bar. If most bars open at one end of their range and close at the other, or have hardly any range at all, there are too few trades in each. The high, low and close then tell you little, and so do the bands. Lengthen the interval until ordinary bars have a body and some shadow on both sides. An active stock might allow 1- or 5-minute bars, a quiet one may need 30 minutes."
+        },
+        {
+          "type": "formula",
+          "text": "20 bars × minutes per bar = the memory of your bands",
+          "note": "On 5-minute bars, 20 bars is 100 minutes. A standard US session of 390 minutes holds 78 such bars."
+        },
+        {
+          "type": "p",
+          "text": "Hourly charts have a snag, since 6.5 hours is not a whole number of bars. Bollinger's solution for US stocks is to count the first half hour, 9:30 to 10:00, as a bar of its own, giving 7 bars a day."
+        },
+        {
+          "type": "h",
+          "text": "Two styles, opposite trades"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Fade the extremes",
+            "Trade the breakout"
+          ],
+          "rows": [
+            [
+              "Market",
+              "Trading range, flat average",
+              "After a Squeeze, bands very narrow"
+            ],
+            [
+              "Entry",
+              "Price goes well outside a band, then shows the first sign of failing",
+              "Price breaks out of the narrow range"
+            ],
+            [
+              "Stop",
+              "Just beyond the extreme just made",
+              "Other side of the range, or a trailing Parabolic"
+            ],
+            [
+              "Target",
+              "Middle band first, then the opposite band",
+              "Let it run; leave on an opposite-band tag"
+            ],
+            [
+              "Bands",
+              "Standard 20 and 2",
+              "Often shorter and tighter, such as 15 and 1.5"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Do not mix the columns. Fading the first close outside the bands after a Squeeze means standing in front of the trade that the other style is taking. A look at BandWidth before anything else tells you which column you are in."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A range trade on 10-minute bars. Upper band 50.60, middle 50.00, lower 49.40. Price spikes to 50.85 and the next bar closes back at 50.55. Short 50.55, stop 50.90, first target 50.00. Risk 0.35, reward 0.55, ratio about 1.6 to 1 **before costs**. With 0.02 of spread and slippage on each side, risk is 0.39, reward 0.51 and the ratio is 1.3 to 1."
+        },
+        {
+          "type": "h",
+          "text": "Volume within the day"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Volume is U-shaped.** The open and the close are busy and midday is quiet. Compare a bar's volume with the same time on other days, not with the bar before it.",
+            "**Choice of indicator.** Bollinger found that indicators comparing bar with bar, MFI and VWMACD, worked better inside the day than II and AD, which depend on the close of each bar. The close of a 10:20 bar has none of the meaning of the day's final close."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The gap problem"
+        },
+        {
+          "type": "p",
+          "text": "At today's open, the last 20 bars mostly belong to yesterday. A gap makes the standard deviation jump, and the bands balloon for the next 20 bars. During that time a tag means very little. You can wait until 20 new bars have formed (100 minutes on a 5-minute chart), or use a market that trades nearly around the clock."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "The book dates from 2002. Costs, speed and competition within the day have all changed since then, and studies of retail day traders in several countries have found that most lose money after costs. Try any intraday method on paper, with realistic costs, for a long time first."
+        },
+        {
+          "type": "chart",
+          "demo": "bollinger-squeeze",
+          "caption": "The breakout column. Note how narrow the bands are before the move, and imagine fading that first close outside."
+        },
+        {
+          "type": "chart",
+          "demo": "bollinger",
+          "caption": "The range column. Look for a spike outside the band that fails at once, then check whether price reaches the middle band."
+        }
+      ],
+      "takeaways": [
+        "Use the shortest bars that still have real bodies and shadows.",
+        "Fading extremes and trading breakouts are opposite methods; BandWidth tells you which one applies.",
+        "Within the day, compare volume with the same time on other days.",
+        "A gap distorts the bands for about 20 bars.",
+        "Costs take a far larger share of a 0.5-point target than of a 5-point one."
+      ],
+      "quiz": [
+        {
+          "q": "Most of a stock's 1-minute bars open at the low and close at the high, or the reverse. What does Bollinger advise?",
+          "options": [
+            "Keep the bars and widen the bands to 3σ",
+            "Trade only in the first hour, when volume is high",
+            "Lengthen the bars until they look normal",
+            "Replace the bands with a hand-drawn trend line"
+          ],
+          "answer": 2,
+          "explain": "Such bars contain too few trades to carry information, and bands built on them are unreliable."
+        },
+        {
+          "q": "BandWidth on your 5-minute chart is the narrowest for days, and price closes above the upper band. Which style fits?",
+          "options": [
+            "Breakout: go with the move",
+            "Fade: short it back to the average",
+            "Neither: band tags never matter",
+            "Fade, with a wider stop"
+          ],
+          "answer": 0,
+          "explain": "After a Squeeze a close outside the bands is a breakout signal. Fading belongs in a range with normal-width bands."
+        },
+        {
+          "q": "At 12:30 a stock trades half the volume it did at 9:35. What can you conclude?",
+          "options": [
+            "Interest has collapsed and the trend is over",
+            "Little: midday volume is normally lower",
+            "A breakout is about to fail for lack of buyers",
+            "The bands must be widened until volume returns"
+          ],
+          "answer": 1,
+          "explain": "Intraday volume is U-shaped. The fair comparison is 12:30 on other days."
+        },
+        {
+          "q": "After an overnight gap, why should early band tags be treated with caution?",
+          "options": [
+            "Exchanges delay price data for the first few bars",
+            "Overnight gaps are always filled within the first hour",
+            "The bands are not plotted until the session is half over",
+            "The gap itself inflates the standard deviation"
+          ],
+          "answer": 3,
+          "explain": "Until about 20 new bars have formed, much of the measured volatility is the gap itself."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You use 20-period bands on 15-minute bars in a 390-minute session. After a gap at the open, how many minutes pass before all 20 bars belong to today?",
+          "answer": 300,
+          "tolerance": 0.5,
+          "unit": "minutes",
+          "explain": "20 × 15 = 300 minutes, or 5 of the 6.5 hours. On 15-minute bars a gap affects most of the day."
+        },
+        {
+          "type": "calc",
+          "q": "You short at 82.40 with a stop at 82.70 and a target at 81.80. Spread and slippage cost 0.03 on entry and 0.03 on exit. What is the reward-to-risk ratio after costs?",
+          "answer": 1.5,
+          "tolerance": 0.01,
+          "unit": ":1",
+          "explain": "Risk = 0.30 + 0.06 = 0.36. Reward = 0.60 − 0.06 = 0.54. Ratio = 0.54 / 0.36 = 1.5 to 1, down from 2 to 1 before costs."
         }
       ]
     }

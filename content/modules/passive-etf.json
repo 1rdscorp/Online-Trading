@@ -4,7 +4,7 @@
   "title": "Passive Investing, Index Funds and ETFs",
   "level": "Beginner",
   "icon": "etf",
-  "summary": "Richard Ferri's evidence-based case for passive investing: why most active funds lose, how fees compound against you, how index funds and ETFs work, and how a fixed asset allocation with rebalancing and steady contributions beats the urge to time the market.",
+  "summary": "Richard Ferri's evidence-based case for passive investing: why most active funds lose, how alpha and beta separate skill from risk, why dead funds and lucky streaks mislead, how costs compound, how index funds and ETFs work in every market, and how a written plan, a fixed allocation and honest measurement keep you on course.",
   "sources": [
     {
       "book": "The Power of Passive Investing",
@@ -26,7 +26,7 @@
       "body": [
         {
           "type": "p",
-          "text": "Richard Ferri frames the debate as two rival camps. Active managers believe research and skill let them beat the market. Passive investors simply hold the market through index funds. Ferri's book reviews nearly a century of studies and concludes that, after costs, the active camp has lost in every category, style and continent he examined."
+          "text": "Richard Ferri frames the debate as two rival camps. Active managers believe research and skill let them beat the market. Passive investors simply hold the market through index funds. Ferri's book reviews nearly a century of studies and concludes that, over long periods and after costs, the active camp as a group has lost in the categories, styles and regions he examined. Some funds win, and in some short periods most do, but not in a way that anyone could rely on."
         },
         {
           "type": "h",
@@ -44,7 +44,7 @@
           "type": "list",
           "items": [
             "**Cowles, 1933**: Alfred Cowles tracked 16 financial services from 1928 to 1932. On average they trailed the Dow by 1.4% a year; 6 beat it and 10 lagged. Insurance company portfolios showed a similar result. Ferri notes the roughly **1-to-2 win-loss ratio** recurs throughout history.",
-            "**Vanguard 500, 1976-2009**: of about 260 active U.S. stock funds alive when the first index fund launched, roughly half had closed or merged by 2009. Among the 136 survivors, the index fund ranked in the 34th percentile, and only about 12% of funds beat it over 25 years once dead funds were counted.",
+            "**Vanguard's index fund against its 1976 rivals**: of about 260 active U.S. stock funds alive when the first index fund launched, roughly half had closed or merged by 2009. Among the 136 survivors, the index fund ranked in the 34th percentile over the 25 years 1985-2009. Once dead funds are counted, fewer than 15% beat it, and about 12% if sales charges are included.",
             "**Carhart, 1997**: in a survivorship-free database of 1,892 funds (1962-1993), last year's winners tended to do well only for about one more year, and costs explained most of the predictable differences. Carhart found no evidence of skilled managers.",
             "**Fama and French**: across 3,156 funds (1984-2006), the number of winners was about what luck alone would produce."
           ]
@@ -96,6 +96,11 @@
         },
         {
           "type": "callout",
+          "tone": "tip",
+          "text": "Has it changed since 2010? S&P's SPIVA scorecards count dead funds too, and they still show close to nine in ten US large-company funds behind the S&P 500 over 15 years and longer."
+        },
+        {
+          "type": "callout",
           "tone": "book",
           "text": "Charles Ellis called active management a 'loser's game' in 1975. Ferri's point is not that managers are unintelligent. The industry attracts brilliant people; there are simply too many of them competing for too few opportunities, and they charge too much."
         },
@@ -115,10 +120,10 @@
         {
           "q": "What is the basis of William Sharpe's argument, as Ferri presents it?",
           "options": [
-            "Index funds hold better companies",
-            "Active managers trade too slowly",
+            "Active managers trade so slowly that prices have already moved before they can act on their research",
+            "Index funds own better companies than active funds, so their returns before costs must also be higher",
             "Before costs the average active dollar earns the market return, so after higher costs it must trail passive",
-            "Markets are always perfectly efficient"
+            "Prices are always exactly right, so no manager can ever find a stock that is worth more than it costs"
           ],
           "answer": 2,
           "explain": "It is arithmetic: all investors together earn the market return before costs, and active costs are higher."
@@ -148,10 +153,10 @@
         {
           "q": "What happened to the top 10 large-blend funds of 2008 in 2009, in Ferri's Morningstar example?",
           "options": [
-            "They stayed in the top 10",
+            "They stayed near the top: nine of the ten were in the best quarter",
             "They finished on average 458th of 552, and the top fund came last",
-            "They all closed",
-            "They matched the category average exactly"
+            "They were all closed or merged with other funds before the end of the year",
+            "They finished on average close to the middle, 276th out of 552"
           ],
           "answer": 1,
           "explain": "The 2008 leaders collapsed in the rankings in 2009, illustrating the lack of persistence."
@@ -180,10 +185,366 @@
       ]
     },
     {
+      "id": "passive-alpha-beta",
+      "title": "Alpha, beta and the first fund studies",
+      "minutes": 10,
+      "source": "The Power of Passive Investing, ch. 2 and 3",
+      "body": [
+        {
+          "type": "p",
+          "text": "Index funds were not invented by people who disliked fund managers. They came out of research by economists who were trying to **find** the skilled ones. This lesson explains the tools they built, because you will meet them in every fund report."
+        },
+        {
+          "type": "h",
+          "text": "Can forecasters forecast?"
+        },
+        {
+          "type": "p",
+          "text": "Alfred Cowles put that question in 1933. The last lesson mentioned one of his four tests. The other three were no kinder: 25 fire insurance companies' stock portfolios lagged the Dow by 1.2% a year, and 24 market newsletters by about 4%. The fourth checked a famous chart reader, William Hamilton of the *Wall Street Journal*, whose Dow Theory editorials from 1904 to 1929 made 90 market calls. Forty-five were right and 45 were wrong. Following them earned 12% a year when the market returned 15.5%."
+        },
+        {
+          "type": "h",
+          "text": "You must adjust for risk"
+        },
+        {
+          "type": "p",
+          "text": "In the 1950s Harry Markowitz argued that risk belongs to the **portfolio**, not only to each holding. That raised an awkward question about fund managers. If one beats the market in a rising decade simply by holding wilder stocks, is that skill? A fair comparison needs a measure of risk."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Term",
+            "Plain meaning",
+            "Who"
+          ],
+          "rows": [
+            [
+              "Market risk",
+              "The part you cannot remove by adding more stocks",
+              "Markowitz, Sharpe"
+            ],
+            [
+              "Beta",
+              "How strongly a fund moves with the market. The market itself is 1.0",
+              "William Sharpe, 1964"
+            ],
+            [
+              "Treynor ratio",
+              "Return above cash divided by beta",
+              "Jack Treynor, 1965"
+            ],
+            [
+              "Sharpe ratio",
+              "Return above cash divided by the standard deviation of returns",
+              "William Sharpe, 1966"
+            ],
+            [
+              "Alpha",
+              "Return above what the fund's beta would lead you to expect",
+              "Michael Jensen, 1967"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Alpha = Fund return − [Cash rate + Beta × (Market return − Cash rate)]",
+          "note": "Example: cash 3%, market 9%, fund beta 1.3. Expected return = 3 + 1.3 × 6 = 10.8%. A fund that made 11% has an alpha of only 0.2%, although it 'beat the market' by 2 points."
+        },
+        {
+          "type": "h",
+          "text": "What they found"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Sharpe, 34 funds, 1954–1963**: 11 did better than the Dow after risk and expenses, 23 did worse. Lower-cost funds tended to do better.",
+            "**Jensen, 115 funds, 1945–1964**: 39 beat the market on a risk-adjusted basis and 76 did not. The average fund trailed by about 1.1% a year.",
+            "**Bogle, 1975**: working by hand, he compared 30 years of fund returns with the S&P 500. The gap was 1.5% a year, almost exactly the funds' costs."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In each case there was about one winner for every two losers, and no sign that the winners had more than luck. The professors concluded that most people would be better off owning the market. Fund companies replied, correctly at the time, that you could not buy the market."
+        },
+        {
+          "type": "h",
+          "text": "From theory to product"
+        },
+        {
+          "type": "p",
+          "text": "In 1976 you could. Bogle's young firm, Vanguard, opened the first index fund for the public. Brokers disliked it because the sales commission was lower than usual, and one year later it held just $17 million, not even enough to buy all 500 stocks. It passed $100 million in 1982. The idea spread only after the bull market of the 1980s, when the fund beat about three quarters of active funds over a few years."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Alpha describes the past. It cannot separate skill from luck, and it says nothing certain about next year. A few years of positive alpha is what you would expect to see for some funds by chance alone."
+        },
+        {
+          "type": "h",
+          "text": "How to use this"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "When a fund claims to beat an index, look up its beta or its standard deviation first.",
+            "Ask whether the index is the right one. A fund of small companies should not be compared with the S&P 500.",
+            "Subtract every fee, including sales charges.",
+            "Only then ask how many years the record covers and how many similar funds have vanished."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "diversification",
+          "caption": "Raise the number of stocks from 1 to 50. The part of risk that disappears is non-market risk. The floor that remains is market risk, which is what beta measures."
+        }
+      ],
+      "takeaways": [
+        "Researchers set out to find skilled managers and found too few to explain by anything but luck.",
+        "Beta measures sensitivity to the market; alpha is the return left over after allowing for it.",
+        "A fund can beat the market and still have no alpha if it took more risk.",
+        "In early studies about one fund in three beat the market after costs.",
+        "The first public index fund began in 1976 and took years to be accepted."
+      ],
+      "quiz": [
+        {
+          "q": "A fund with a beta of 1.4 rises 13% when the market rises 10%. Cash earned 2%. What is the best reading?",
+          "options": [
+            "It shows clear skill, because it beat the market by 3 points",
+            "It earned slightly less than its risk would lead you to expect",
+            "It took no market risk, because its return was above the index",
+            "It must be an index fund, because the two returns are close"
+          ],
+          "answer": 1,
+          "explain": "Expected return = 2 + 1.4 × (10 − 2) = 13.2%. The fund made 13%, so its alpha is −0.2%."
+        },
+        {
+          "q": "What was the original aim of the academics who studied fund returns in the 1960s?",
+          "options": [
+            "To identify managers with real skill",
+            "To launch index funds of their own",
+            "To ban active management",
+            "To raise the fees of good funds"
+          ],
+          "answer": 0,
+          "explain": "They hoped to find and copy successful methods. The lack of evidence for skill was a surprise."
+        },
+        {
+          "q": "What did Cowles find about William Hamilton's 90 Dow Theory calls?",
+          "options": [
+            "Nearly all were right",
+            "Only the sell signals worked",
+            "They doubled the market's return",
+            "Half were profitable and half were not"
+          ],
+          "answer": 3,
+          "explain": "45 right and 45 wrong is what tossing a coin would give, and following them trailed simply holding the market."
+        },
+        {
+          "q": "What does the Sharpe ratio divide by?",
+          "options": [
+            "The beta of the fund to the market",
+            "The yearly expense ratio of the fund",
+            "The standard deviation of returns",
+            "The number of stocks in the portfolio"
+          ],
+          "answer": 2,
+          "explain": "The Treynor ratio divides by beta. The Sharpe ratio uses total volatility."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Cash earns 3%, the market returns 9%, and a fund with a beta of 1.2 returns 9.5%. What is its alpha, in percent?",
+          "answer": -0.7,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "Expected = 3 + 1.2 × (9 − 3) = 10.2%. Alpha = 9.5 − 10.2 = −0.7%. The fund beat the index but not after allowing for its risk."
+        },
+        {
+          "type": "calc",
+          "q": "A fund returns 10% with a standard deviation of 16%. Cash earns 2%. What is its Sharpe ratio?",
+          "answer": 0.5,
+          "tolerance": 0.005,
+          "unit": "",
+          "explain": "(10 − 2) / 16 = 0.50."
+        }
+      ]
+    },
+    {
+      "id": "passive-persistence-survivorship",
+      "title": "Do winners keep winning? Persistence and dead funds",
+      "minutes": 10,
+      "source": "The Power of Passive Investing, ch. 2, 3 and 7",
+      "body": [
+        {
+          "type": "p",
+          "text": "Everyone has read that past performance does not guarantee future results. Yet past performance is how most people choose a fund. Two questions decide whether that makes sense. Do good funds stay good? And are we even seeing all the funds that tried?"
+        },
+        {
+          "type": "h",
+          "text": "Persistence: a short-lived effect"
+        },
+        {
+          "type": "p",
+          "text": "Researchers have looked hard for 'hot hands'. They found a little. A 1993 study of 165 growth funds saw good performance continue for up to four quarters. Mark Carhart's larger study, already mentioned, found that last year's winners tended to do well for one more year and no longer. Part of the reason was not the manager at all: the fund already owned stocks that had been rising, and rising stocks tend to carry on for a while."
+        },
+        {
+          "type": "p",
+          "text": "The reverse is more dependable. Funds that are persistently **bad**, usually with high costs, tend to stay bad."
+        },
+        {
+          "type": "p",
+          "text": "Standard & Poor's repeats the test regularly. Take the best quarter of funds, wait three or five years, and see where they are. If skill persisted, most would still be near the top. By chance alone, about 25% would be. The study Ferri quotes, for periods to September 2009, showed a spread among surviving funds that could hardly be told from chance."
+        },
+        {
+          "type": "h",
+          "text": "Survivorship bias: the funds you do not see"
+        },
+        {
+          "type": "p",
+          "text": "Failing funds are closed, or merged into better ones, and their records disappear from the list. If you then average the funds that are left, you get a figure that no investor could have earned in advance. Ferri notes that adding the dead funds back can lower the average return by as much as one percentage point a year."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Ranking at the start",
+            "Gone within 5 years (to Sept. 2009)"
+          ],
+          "rows": [
+            [
+              "Best quarter",
+              "11%"
+            ],
+            [
+              "Second quarter",
+              "22%"
+            ],
+            [
+              "Third quarter",
+              "28%"
+            ],
+            [
+              "Worst quarter",
+              "42%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The numbers over a lifetime are startling. John Bogle followed the 355 general stock funds that existed in 1970. By the end of 2009, **243 of them had gone**, which is 68%. Carhart estimated that the funds that vanished had lagged by about 4% a year before the end."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "In late 1976 there were about 260 US stock funds. By 2009, 136 were left. Among those survivors, one third beat Vanguard's index fund over 25 years. When the missing funds are counted, Ferri puts the figure at under 15%, and lower again after sales charges and tax."
+        },
+        {
+          "type": "h",
+          "text": "Why hot funds cool"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Luck runs out.** With thousands of funds, some must have five good years by chance.",
+            "**Styles rotate.** A fund of small value stocks looks brilliant when small value stocks lead, and dull when they do not.",
+            "**Money arrives.** One study found that a first five-star rating brought in 53% more new money than normal. A larger fund has fewer stocks it can buy without moving their prices."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Do star ratings help? Morningstar's own research director reported in 2010 that low expenses predicted results better than its stars. The stars did help to predict which funds would **survive**. So a sensible use of ratings, and of long poor records, is to avoid the worst, not to find the best."
+        },
+        {
+          "type": "h",
+          "text": "The same trap elsewhere"
+        },
+        {
+          "type": "p",
+          "text": "Survivorship bias turns up in many places on this site. A chart pattern tested only on companies that still exist, a list of 'stocks that rose 100 times', and a newsletter that shows only its winning trades all leave out the failures. Before you accept a record, ask: **where are the dead ones?**"
+        },
+        {
+          "type": "chart",
+          "demo": "data-mining",
+          "caption": "Each dot is a fund manager with no skill. Raise the number tested to 300 and look at the best one's test result, then at its result on new data. That is a hot fund, before and after you buy it."
+        }
+      ],
+      "takeaways": [
+        "Good performance persists for about a year at most; persistently poor performance is more dependable.",
+        "Closed and merged funds disappear from the averages and make the survivors look better.",
+        "Of 355 US stock funds in 1970, 243 were gone by 2009.",
+        "Ratings and past returns are more useful for avoiding bad funds than for finding good ones.",
+        "Whenever you see a record, ask what was left out."
+      ],
+      "quiz": [
+        {
+          "q": "If fund performance were pure chance, what share of today's top quarter would be in the top quarter in the next period?",
+          "options": [
+            "About 50%",
+            "About 75%",
+            "About 25%",
+            "None"
+          ],
+          "answer": 2,
+          "explain": "Random reshuffling puts a quarter of them in each quarter of the table. The figures Ferri quotes were very close to that for surviving funds."
+        },
+        {
+          "q": "Why does ignoring closed funds raise the average reported return?",
+          "options": [
+            "Most closed funds had performed badly",
+            "Closed funds paid no tax",
+            "Closed funds were larger",
+            "Index funds are never closed"
+          ],
+          "answer": 0,
+          "explain": "Carhart found that they lagged by about 4% a year before they disappeared."
+        },
+        {
+          "q": "What can a fund's strong record over one year most reasonably tell you?",
+          "options": [
+            "It is likely to stay among the leaders for the next ten years",
+            "It may do a little better for up to another year, before costs",
+            "Its manager has a skill that other managers do not have",
+            "It took less risk than the funds that it has beaten"
+          ],
+          "answer": 1,
+          "explain": "Carhart found short momentum that faded after a year, and sales charges or trading costs can remove it."
+        },
+        {
+          "q": "A newsletter shows its 20 best trades. What should you ask for?",
+          "options": [
+            "Its 20 most recent winning trades",
+            "The age and training of the editor",
+            "A chart of the best trade of all",
+            "All of its trades, including the losers"
+          ],
+          "answer": 3,
+          "explain": "A selected list has the same flaw as a list of surviving funds."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Of 355 funds in 1970, 243 had closed or merged by the end of 2009. What percentage survived?",
+          "answer": 31.55,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "355 − 243 = 112 survivors. 112 / 355 = 31.5%."
+        },
+        {
+          "type": "calc",
+          "q": "Ten funds start a decade. Six survive and return 8% a year on average. Four closed after averaging 3% a year. Giving each fund equal weight, by how many percentage points does the survivors' average overstate the average of all ten?",
+          "answer": 2,
+          "tolerance": 0.01,
+          "unit": "points",
+          "explain": "All ten: (6 × 8 + 4 × 3) / 10 = 60 / 10 = 6%. The survivors show 8%, which is 2 points too high."
+        }
+      ]
+    },
+    {
       "id": "passive-costs",
       "title": "Costs and the expense drag",
       "minutes": 10,
-      "source": "The Power of Passive Investing, ch. 1, 6 and 7; The Intelligent Investor, Zweig's commentary on ch. 9",
+      "source": "The Power of Passive Investing, ch. 1, 6, 7 and 8; The Intelligent Investor, Zweig's commentary on ch. 9",
       "body": [
         {
           "type": "p",
@@ -227,6 +588,11 @@
               "ETFs usually distribute even less"
             ]
           ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "These are Ferri's 2010 figures. Costs have fallen since: many broad index funds now charge under 0.1%, and the average dollar in active US stock funds pays roughly 0.6% to 0.7%. The gap is smaller, but it still decides the average result."
         },
         {
           "type": "h",
@@ -278,7 +644,7 @@
         }
       ],
       "takeaways": [
-        "Typical index funds cost about 0.2% a year; typical active funds about 0.9% to 1.2%.",
+        "In Ferri's 2010 figures index funds cost about 0.2% a year and active funds about 0.9% to 1.2%; both are lower today.",
         "Active funds trail their benchmarks by roughly their fees; expenses predict performance better than star ratings.",
         "Fees compound: one percentage point over 30 years can cost about a quarter of your ending wealth.",
         "Trading, taxes and timing errors add hidden costs on top of the expense ratio."
@@ -299,9 +665,9 @@
           "q": "What did Morningstar's Russell Kinnel find, as cited by Ferri?",
           "options": [
             "Expense ratios predicted future performance better than star ratings",
-            "Star ratings predict returns better than fees",
-            "Fees have no relationship with returns",
-            "Five-star funds always outperform"
+            "Star ratings predicted future performance better than expense ratios",
+            "Neither ratings nor expenses had any link with future performance",
+            "Funds with five stars always beat the average fund in their category"
           ],
           "answer": 0,
           "explain": "Kinnel found that the cheapest quintile funds beat the most expensive in every asset class and that expenses beat star ratings as a predictor."
@@ -309,10 +675,10 @@
         {
           "q": "Why does Ferri say low fees do not help you pick an active fund that beats the index?",
           "options": [
-            "Low-fee funds are illegal",
-            "Low-fee funds take more risk",
+            "Low-fee active funds usually take far more risk than the index they follow",
+            "Low-fee active funds pay higher taxes, which cancels the saving in fees",
             "Many low-fee active funds are closet index funds, so they rarely beat the index",
-            "Fees are refunded at year-end"
+            "Low-fee active funds raise their fees as soon as they have beaten the index"
           ],
           "answer": 2,
           "explain": "Cheap active funds tend to deliver near-index returns; the top performers had about average fees."
@@ -321,11 +687,11 @@
           "q": "In Ferri's Table 8.1, an investor who uses active funds AND tactical timing should expect to trail an all-index strategic portfolio by about:",
           "options": [
             "0.2% a year",
-            "1% a year",
             "2% a year",
+            "1% a year",
             "5% a year"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Roughly 1% for active funds plus 1% for timing, about 2 percentage points a year."
         }
       ],
@@ -352,7 +718,7 @@
       "id": "passive-index-funds-etfs",
       "title": "Index funds, ETFs and benchmarks",
       "minutes": 10,
-      "source": "The Power of Passive Investing, Preface and ch. 1, 3, 5 and 11; The Intelligent Investor, Zweig's commentary on ch. 1 and 14",
+      "source": "The Power of Passive Investing, Preface and ch. 1, 3, 5, 8, 10 and 11; The Intelligent Investor, Zweig's commentary on ch. 1 and 14",
       "body": [
         {
           "type": "p",
@@ -392,7 +758,7 @@
             [
               "Costs",
               "Low expense ratio; often no commission at the fund company",
-              "Low expense ratio; brokerage commission and spread per trade"
+              "Low expense ratio; a spread on each trade, plus a commission at some brokers (most large US online brokers have charged none since 2019)"
             ],
             [
               "Taxes",
@@ -426,7 +792,7 @@
         {
           "type": "steps",
           "items": [
-            "Pick the asset classes first (see the next lesson), then one broad fund for each.",
+            "Pick the asset classes first (see the lesson on allocation and rebalancing), then one broad fund for each.",
             "Prefer funds tracking broad, cap-weighted benchmarks such as total U.S. market, total international and total bond market.",
             "Compare expense ratios: two funds tracking the same index can differ because of fees and structure.",
             "Check tracking error: Ferri recounts that Vanguard's Total Bond Market Index Fund lagged its index by 2 points in 2002 after its managers made a discretionary bet.",
@@ -475,10 +841,10 @@
         {
           "q": "Why does Ferri say ETFs tend to be more tax-efficient than traditional index funds?",
           "options": [
-            "They never hold stocks with gains",
+            "They are exempt from tax on capital gains under a special law of 1993",
             "Their structure lets the manager rid the fund of shares with unrealized gains",
-            "They are exempt from all taxes",
-            "They distribute all gains monthly"
+            "They pay out all of their gains every month, so none are left to be taxed",
+            "They hold only stocks that pay no dividends, so there is nothing to tax"
           ],
           "answer": 1,
           "explain": "The ETF structure allows low-basis shares to be removed, which reduces or eliminates capital gains distributions."
@@ -487,11 +853,11 @@
           "q": "How does Ferri classify a fund that tracks a 'strategy index' built from quantitative stock-selection rules?",
           "options": [
             "As pure passive investing",
-            "As active management in disguise",
             "As a bond fund",
-            "As a benchmark"
+            "As a benchmark",
+            "As active management in disguise"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "He calls strategy indexes active management in drag, created to capitalise on indexing's popularity, usually with higher fees."
         }
       ],
@@ -507,10 +873,579 @@
       ]
     },
     {
+      "id": "passive-every-market",
+      "title": "Does indexing work in bonds, small stocks and abroad?",
+      "minutes": 10,
+      "source": "The Power of Passive Investing, ch. 4 and 5",
+      "body": [
+        {
+          "type": "p",
+          "text": "A common reply to the evidence is: 'Fine for big American companies, which everybody studies. But in smaller or foreign markets a good manager can still find bargains.' It is a reasonable idea. What do the figures say?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Market",
+            "Study or period",
+            "Active funds that beat the benchmark"
+          ],
+          "rows": [
+            [
+              "US bonds",
+              "41 surviving funds, ten years to 1988",
+              "8 of 41, about one in five"
+            ],
+            [
+              "International stocks",
+              "Several regions, ten years to 2008",
+              "About 35% of surviving funds"
+            ],
+            [
+              "Canadian stocks",
+              "163 funds, 1985–1996",
+              "61 of 163, about 37%"
+            ],
+            [
+              "US property trusts (REITs)",
+              "30 funds, ten years to 2009",
+              "About one in three"
+            ],
+            [
+              "US small companies",
+              "Five years to 2009",
+              "About 42% of surviving funds"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The pattern repeats, with some variety. Most of these figures leave out funds that had closed, so the true odds were lower."
+        },
+        {
+          "type": "h",
+          "text": "Bonds: little room, high fees"
+        },
+        {
+          "type": "p",
+          "text": "One bond of good quality behaves much like another, so bond funds in the same category earn similar returns before costs. That makes the fee decisive. In the first major study, the winners were ahead by only about 0.5% a year and the losers behind by 1.2%. A later study of 2,353 bond funds from 1991 to 2008 found an average shortfall of 0.9%, close to their 0.8% average cost."
+        },
+        {
+          "type": "h",
+          "text": "Small companies: wider spread, not better odds"
+        },
+        {
+          "type": "p",
+          "text": "Returns of small-company funds are scattered far more widely. In Ferri's sample the average winner beat the index fund by 2.1% a year, more than twice as much as for large companies. But the average loser trailed by 2.8%. More dispersion gives a manager a bigger chance to win **and** a bigger chance to lose. It does not add up to more skill."
+        },
+        {
+          "type": "h",
+          "text": "An index can be badly designed"
+        },
+        {
+          "type": "p",
+          "text": "Ferri is honest about an exception. For years active funds did beat the Russell 2000, a popular small-company index. One reason was the index itself. It is rebuilt every June by a known rule, so traders could guess which stocks would enter, buy them first and sell them to the index funds at a higher price. Vanguard moved its small-company fund to a different index in 2004 and its ranking improved."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "So 'it is an index fund' does not end the inquiry. Look at how the index chooses its members, how often it changes and how many stocks it holds."
+        },
+        {
+          "type": "h",
+          "text": "When active managers look their best"
+        },
+        {
+          "type": "p",
+          "text": "**Dunn's Law**, named after a friend of the writer William Bernstein, says that when an asset class does well, its index fund does even better against active funds. When the class does badly, active funds look good. The reason is **impurity**: a 'large value' fund usually owns some mid-sized or growth companies. If large value does worst that year, those strangers help."
+        },
+        {
+          "type": "p",
+          "text": "In the three years to 2009, 81% of large-value funds beat the simple large-value index, a triumph for active management. After Morningstar adjusted for the funds' real mix of size and style, the share fell to about 36%."
+        },
+        {
+          "type": "h",
+          "text": "Working out a fair pay-off"
+        },
+        {
+          "type": "formula",
+          "text": "Break-even gain = Average loss × (Chance of losing / Chance of winning)",
+          "note": "With two losers for each winner and an average loss of 1.7% a year, winners would have to gain 3.4% a year for a fair bet. Ferri's model shows about 1.1%."
+        },
+        {
+          "type": "p",
+          "text": "This is the most useful idea in the book. Low odds alone do not make a poor bet; a lottery with a big enough prize could be fair. Active funds offer low odds **and** a small prize."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Today: S&P's regular SPIVA scorecards continue this count. Results vary from year to year, and in some years most small-company or bond funds do win. Over 15 years and longer, clear majorities of active funds have trailed in nearly all categories."
+        },
+        {
+          "type": "chart",
+          "demo": "diversification",
+          "caption": "Set volatility to 25% for a large company, then 45% for a small one. Small stocks scatter more, which is why results of small-company funds do too."
+        }
+      ],
+      "takeaways": [
+        "In bonds, foreign stocks, property and small companies, most active funds have also trailed over longer periods.",
+        "In bonds the fee explains nearly all of the difference between funds.",
+        "Wider dispersion raises both the best and the worst results, not the average.",
+        "Index design matters: the rebuilding rule of the Russell 2000 cost its followers money.",
+        "A fair bet needs a prize that matches the odds, and active funds have not offered one."
+      ],
+      "quiz": [
+        {
+          "q": "Why do fees matter even more for bond funds than for stock funds?",
+          "options": [
+            "Bond funds pay out no interest until maturity, so the fee comes from the principal",
+            "There are no bond index funds, so investors cannot avoid paying a manager",
+            "Bond funds earn similar returns before costs, so the fee decides the order",
+            "Bond managers trade much more often than stock managers and need higher pay"
+          ],
+          "answer": 2,
+          "explain": "With a narrow range of results, a 0.7% higher fee is very hard to make up."
+        },
+        {
+          "q": "Small-company fund results are more spread out. What follows?",
+          "options": [
+            "Bigger wins and bigger losses are both possible",
+            "Most small-company funds beat the index",
+            "Small-company indexes cannot be tracked",
+            "Fees no longer matter"
+          ],
+          "answer": 0,
+          "explain": "In Ferri's sample the average winner gained 2.1% and the average loser lost 2.8%."
+        },
+        {
+          "q": "In a year when large value stocks do worst, many large-value funds beat their index. What is the likely cause?",
+          "options": [
+            "Managers become more skilled in bad years",
+            "Their fees fall",
+            "The index stops being calculated",
+            "They also hold other kinds of stock"
+          ],
+          "answer": 3,
+          "explain": "This is Dunn's Law. An impure fund gets help from holdings outside its own style."
+        },
+        {
+          "q": "Why did the Russell 2000 disadvantage funds that followed it?",
+          "options": [
+            "It held only 20 stocks, so a single failure had a large effect",
+            "Traders could predict its yearly changes and buy ahead of the funds",
+            "It gave the greatest weight to the stocks with the highest share price",
+            "It was changed every day, so the funds could never keep up with it"
+          ],
+          "answer": 1,
+          "explain": "The funds had to buy newcomers at raised prices and sell leavers at depressed ones."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Suppose 1 fund in 5 beats its bond index, and the average loser trails by 1.2% a year. By how much a year would the average winner have to beat the index to make the bet fair?",
+          "answer": 4.8,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "Losers outnumber winners 4 to 1. 1.2 × 4 = 4.8% a year. In the study the winners gained about 0.5%."
+        },
+        {
+          "type": "calc",
+          "q": "In a sample, 42% of small-company funds beat the index fund by an average of 2.1% a year and 58% trailed by 2.8%. What was the average difference from the index fund, in percent a year?",
+          "answer": -0.742,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "0.42 × 2.1 − 0.58 × 2.8 = 0.882 − 1.624 = −0.74% a year."
+        }
+      ]
+    },
+    {
+      "id": "passive-factors",
+      "title": "Size, value and momentum: when 'skill' is a tilt",
+      "minutes": 10,
+      "source": "The Power of Passive Investing, ch. 4, 5 and 10",
+      "body": [
+        {
+          "type": "p",
+          "text": "Suppose a manager beats the market for ten years by owning small, cheap companies. Is it stock-picking talent, or would any basket of small, cheap companies have done the same? Since the 1980s researchers have been able to answer that, and the answer changed the whole debate."
+        },
+        {
+          "type": "h",
+          "text": "Three patterns"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Factor",
+            "What the studies found",
+            "Main names"
+          ],
+          "rows": [
+            [
+              "Size",
+              "Over 1936–1975, the smallest fifth of NYSE companies earned about 5% a year more than their beta could explain, though not steadily",
+              "Rolf Banz, 1981"
+            ],
+            [
+              "Value",
+              "Over 1963–1990, stocks with high book value for their price beat those with low by more than 5% a year",
+              "Fama and French, 1992"
+            ],
+            [
+              "Momentum",
+              "Over 1965–1989, stocks that led for the past 3 to 12 months tended to keep leading for up to a year",
+              "Jegadeesh and Titman, 1993"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Value is Graham's old idea, now measured across thousands of companies. Why should it pay? Some say these companies are weaker, so buyers demand a reward for risk. Others say that people overpay for exciting growth stories. Ferri's view is that the exact reason matters less than the fact that the effect showed up in many countries."
+        },
+        {
+          "type": "h",
+          "text": "The three-factor test"
+        },
+        {
+          "type": "p",
+          "text": "Fama and French found that beta alone explains roughly 70% of a diversified portfolio's return. Add size and value and the figure rises to about 95%. So most of what a fund does can be predicted from three numbers, without knowing the manager's name."
+        },
+        {
+          "type": "formula",
+          "text": "Fund return ≈ Cash + Market part + Size part + Value part + Alpha",
+          "note": "If alpha is close to zero, a cheap mix of index funds could have done the same job."
+        },
+        {
+          "type": "p",
+          "text": "Mark Carhart added momentum as a fourth factor. After all four, his average fund trailed by 1.8% a year, near its costs. In a later study of 3,156 funds, roughly a third came out ahead of the model, with a typical gain of 0.6% a year against a typical loss of 1.2% for the rest."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A fund returned 10% a year when the total market returned 8%. It held mainly small value stocks, and an index fund of small value stocks returned 10.4%. Its manager beat the market but lost to a plain, cheaper copy of the same strategy."
+        },
+        {
+          "type": "h",
+          "text": "Momentum on paper and in practice"
+        },
+        {
+          "type": "p",
+          "text": "Momentum needs constant trading, because the leaders change. Every change costs spread, impact and perhaps tax. Ferri noted in 2010 that the effect appears to exist on paper but that it was still open whether a real fund could keep it. When a trend breaks, momentum portfolios can lose heavily in weeks."
+        },
+        {
+          "type": "h",
+          "text": "Strategy indexes and 'smart beta'"
+        },
+        {
+          "type": "p",
+          "text": "From 2003, fund companies packaged these ideas as **strategy indexes**: rules that weight stocks by dividends, by accounting figures or by complex models. Ferri objects to the label. A rule designed to beat the market is an active decision, even if a computer follows it, and in his day such funds cost two or three times as much as ordinary index funds."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Check the fee against a plain fund of the same style.",
+            "Ask when the rule was invented. A splendid record from before the launch date is a back-test, not a result.",
+            "Expect long droughts. A tilt that wins over 40 years can lose for ten."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Since the book: value stocks lagged growth stocks in the US for most of 2007–2020, and small companies trailed large ones for much of the 2010s and early 2020s. Researchers disagree on whether the rewards have shrunk because everyone now knows about them. Treat a factor as a possible extra with real risk, not as free money."
+        },
+        {
+          "type": "h",
+          "text": "Do you need this?"
+        },
+        {
+          "type": "p",
+          "text": "No. A total-market fund holds small, value and momentum stocks in proportion to their size. A tilt is a choice to differ from the market, and it makes sense only for someone who will hold it through years of trailing."
+        },
+        {
+          "type": "chart",
+          "demo": "relative-strength",
+          "caption": "Set the stock's edge to 0 and beta to 1.5, then press New example. When the index rises, the stock tends to rise more; when it falls, it tends to fall more. That is risk at work, not skill."
+        }
+      ],
+      "takeaways": [
+        "Small and value stocks, and recent winners, have earned more in long samples, unevenly.",
+        "Market, size and value together explain about 95% of a diversified portfolio's return.",
+        "A manager's outperformance often turns out to be a tilt you could buy cheaply.",
+        "Momentum requires heavy trading, and costs can absorb it.",
+        "'Strategy' indexes are active choices; compare fees and beware of back-tests."
+      ],
+      "quiz": [
+        {
+          "q": "A manager beats the total market but trails an index of the same kind of stocks. What does this suggest?",
+          "options": [
+            "The manager has a rare skill in choosing single stocks",
+            "The gain came from the style, not from stock selection",
+            "The index of similar stocks was calculated in error",
+            "The fund took no risk that the market did not take"
+          ],
+          "answer": 1,
+          "explain": "A cheaper index fund of the same style would have earned more."
+        },
+        {
+          "q": "About how much of a diversified portfolio's return did Fama and French explain with three factors?",
+          "options": [
+            "25%",
+            "50%",
+            "70%",
+            "95%"
+          ],
+          "answer": 3,
+          "explain": "Beta alone explains about 70%. Adding size and value lifts it to about 95%."
+        },
+        {
+          "q": "Why might a strategy index's splendid past record mean little?",
+          "options": [
+            "Much of it may be a back-test from before the fund existed",
+            "Index rules may not be changed once they are published",
+            "The record of an index includes all of the fund fees",
+            "Its record is always measured in a foreign currency"
+          ],
+          "answer": 0,
+          "explain": "Rules are often chosen because they looked good on old data. The data-mining lesson explains why this disappoints."
+        },
+        {
+          "q": "Why is momentum hard for a fund to capture?",
+          "options": [
+            "It works only for bonds and gold, not stocks",
+            "It requires information from company insiders",
+            "It needs frequent trading, which costs money",
+            "It is illegal to buy stocks after a long rise"
+          ],
+          "answer": 2,
+          "explain": "The list of leaders changes constantly, and each switch pays spread, impact and perhaps tax."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Cash returns 2%. A fund's market part adds 6%, its size part 0.8% and its value part 1.1%. The fund returned 9.3%. What is its alpha, in percent?",
+          "answer": -0.6,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "2 + 6 + 0.8 + 1.1 = 9.9%. Alpha = 9.3 − 9.9 = −0.6%."
+        },
+        {
+          "type": "calc",
+          "q": "A factor earns 2.5% a year before costs. Its portfolio turns over 150% a year and each full round trip costs 0.8%. The fund charges 0.4% more than a plain index fund. How much of the 2.5% is left, in percent?",
+          "answer": 0.9,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "Trading: 1.5 × 0.8% = 1.2%. 2.5 − 1.2 − 0.4 = 0.9% a year, before tax and before the possibility that the factor itself fades."
+        }
+      ]
+    },
+    {
+      "id": "passive-goals-policy",
+      "title": "From goals to a written policy",
+      "minutes": 11,
+      "source": "The Power of Passive Investing, ch. 10 and 11",
+      "body": [
+        {
+          "type": "p",
+          "text": "Which funds should I buy? Ferri says that is the fourth question, not the first. You need to know what the money is for, when you will need it and how large a loss you can live with. Then you write it down."
+        },
+        {
+          "type": "h",
+          "text": "Begin at the end"
+        },
+        {
+          "type": "p",
+          "text": "List the large costs you expect: education, a home, children, retirement, gifts and what you wish to leave behind. For each one write the **amount in today's money** and the **date**. Then list what will pay for it: future earnings, a state or company pension, and savings. Investments only have to cover the gap."
+        },
+        {
+          "type": "p",
+          "text": "Your most valuable asset when young is usually **human capital**, your ability to earn. It needs insurance against illness, disability and death before you worry about fund choice."
+        },
+        {
+          "type": "h",
+          "text": "Two pots"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pot",
+            "Purpose",
+            "Suitable holdings"
+          ],
+          "rows": [
+            [
+              "Short-term",
+              "Bills, emergencies and known costs within a year or so",
+              "Savings accounts, money market funds, short certificates of deposit"
+            ],
+            [
+              "Long-term",
+              "Goals many years away",
+              "A fixed mix of stock and bond index funds"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Filling the first pot is what lets you leave the second alone when markets fall."
+        },
+        {
+          "type": "h",
+          "text": "How big must the pot be?"
+        },
+        {
+          "type": "p",
+          "text": "Work in **real** terms, after inflation. If you want to spend a steady real amount from savings for a number of years, this formula gives the sum you need at the start."
+        },
+        {
+          "type": "formula",
+          "text": "Pot needed = Yearly spending × [1 − (1 + r)^−n] / r",
+          "note": "r = real return as a decimal, n = years. With r = 2% and n = 30, the factor is 22.4: to spend $40,000 a year in today's money for 30 years you need about $896,000."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Ferri's own shortcut is 16 times yearly spending, lasting about 33 years. That works only if spending stays level in dollars while the pot earns 5%. With 3% inflation and rising withdrawals, 16 times lasts only about 20 years. Always check whether a retirement rule is real or nominal."
+        },
+        {
+          "type": "p",
+          "text": "Real markets do not pay an even return. A bad run in the first years of retirement hurts far more than the same run later, so leave a margin and be ready to spend a little less after poor years."
+        },
+        {
+          "type": "h",
+          "text": "The investment policy statement"
+        },
+        {
+          "type": "p",
+          "text": "An **IPS** is one or two pages. Its real job, as Charles Ellis puts it, is to protect your portfolio from yourself. It should state:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The goals, with amounts and dates.",
+            "The target mix, and how far it may drift before you act.",
+            "How investments are chosen, for example 'broad index funds costing under 0.2%'.",
+            "How new money is added and dividends are used.",
+            "When you will review it, such as once a year in the same month.",
+            "The few reasons that justify a change."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Good and bad reasons to change it"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Good reasons",
+            "Bad reasons"
+          ],
+          "rows": [
+            [
+              "Your needs or family situation have changed",
+              "The market has fallen"
+            ],
+            [
+              "A long rise has brought you close to your goal, so you can take less risk",
+              "The market has risen and everyone is buying"
+            ],
+            [
+              "A decline has shown that you took more risk than you can bear: make one small, permanent cut",
+              "A forecast you read this morning"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ferri estimates that fewer than half of all plans are fully carried out, and fewer than one in ten is kept for more than five years. A simple plan that you follow beats a perfect one in a drawer."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Decide your level of risk after a fall, not after a rise. If you have never lived through one, assume you are less brave than you think."
+        },
+        {
+          "type": "chart",
+          "demo": "compounding",
+          "caption": "Enter your savings, your monthly amount, a return and inflation. Use the 'today's dollars' figure as your answer: that is the one to compare with the pot you need."
+        }
+      ],
+      "takeaways": [
+        "Start with goals, dates and amounts in today's money; choose funds last.",
+        "Keep a short-term pot so that you never have to sell long-term holdings in a slump.",
+        "Check whether a retirement rule assumes real or nominal returns; the difference is large.",
+        "Write a one-page policy with target mix, drift limits and reasons for change.",
+        "A plan that is followed is worth more than a perfect plan that is not."
+      ],
+      "quiz": [
+        {
+          "q": "What is the main purpose of a written investment policy?",
+          "options": [
+            "To guarantee a minimum return over the years",
+            "To show the tax office how you invest",
+            "To keep you to your plan when emotions run high",
+            "To record your forecasts for the market"
+          ],
+          "answer": 2,
+          "explain": "Ellis describes it as protecting your portfolio from yourself."
+        },
+        {
+          "q": "Which of these is a sound reason to change the target mix?",
+          "options": [
+            "You are close to your goal and no longer need to take as much risk",
+            "Stocks have fallen 15% in a month and may well fall much further",
+            "A friend has made a large profit in gold since the start of the year",
+            "A famous investor has said on television that a crash is on its way"
+          ],
+          "answer": 0,
+          "explain": "Changes should come from your own needs or an honest rethink about risk, not from market news."
+        },
+        {
+          "q": "A rule says 'save 16 times your yearly spending'. What should you check first?",
+          "options": [
+            "Whether it was first printed in a book or a newspaper",
+            "Whether it allows for spending that rises with inflation",
+            "Whether your spending is higher than that of your friends",
+            "Whether the market has gone up since it was published"
+          ],
+          "answer": 1,
+          "explain": "Level withdrawals and rising withdrawals give very different lifetimes for the same pot."
+        },
+        {
+          "q": "Why keep a separate short-term pot?",
+          "options": [
+            "So that part of your money always earns the highest return",
+            "So that you can buy more stocks whenever you expect a rise",
+            "So that you no longer need any bonds in the long-term pot",
+            "So that a job loss or a bill does not force a sale after a fall"
+          ],
+          "answer": 3,
+          "explain": "Cash is there to protect the long-term holdings from being sold at a bad moment."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You want to spend $30,000 a year in today's money for 25 years. Your savings earn 2% a year above inflation. How large a pot do you need at the start (withdrawals at the end of each year)?",
+          "answer": 585704,
+          "tolerance": 1500,
+          "unit": "$",
+          "explain": "Factor = (1 − 1.02^−25) / 0.02 = (1 − 0.6095) / 0.02 = 19.52. 30,000 × 19.52 = about $585,700."
+        },
+        {
+          "type": "calc",
+          "q": "A cost of $20,000 in today's money falls due in 15 years. If inflation is 3% a year, how many dollars will you need then?",
+          "answer": 31159,
+          "tolerance": 30,
+          "unit": "$",
+          "explain": "20,000 × 1.03^15 = 20,000 × 1.5580 = $31,159. The purchasing power is the same."
+        }
+      ]
+    },
+    {
       "id": "passive-allocation-rebalancing",
       "title": "Asset allocation and rebalancing",
       "minutes": 11,
-      "source": "The Power of Passive Investing, ch. 6, 8, 10 and 11; The Intelligent Investor, ch. 4",
+      "source": "The Power of Passive Investing, ch. 6 and 8-11; The Intelligent Investor, ch. 4",
       "body": [
         {
           "type": "p",
@@ -545,7 +1480,7 @@
         {
           "type": "callout",
           "tone": "tip",
-          "text": "Ferri on risk level: choose an allocation conservative enough that you will stick with it in a crash. If a bear market makes you desperate to act, make a small permanent cut to stocks, perhaps 10 percentage points, rather than selling everything."
+          "text": "Ferri on risk level: choose an allocation conservative enough that you will stick with it in a crash. If a bear market makes you desperate to act, make a small permanent cut to stocks, perhaps 10%, rather than selling everything."
         },
         {
           "type": "h",
@@ -566,19 +1501,24 @@
         {
           "type": "callout",
           "tone": "book",
-          "text": "Ferri's 'Disciplined Diane' rebalanced at the start of 2009, moving about $10,000 from her bond ETF into her stock ETF at the bottom of the crash. Friends who sold stocks in fear (Panicky Pete, Nervous Nelly) ended 2009 well behind her."
+          "text": "Ferri's 'Disciplined Diane' rebalanced at the start of 2009, moving about $10,000 from her bond ETF into her stock ETF about two months before the market's low. Over 2008 and 2009 together she was down 4.3%. Her friends in the story, who froze or sold in fear, lost between 6.9% and 16.5%."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "The extra return is not guaranteed. In a long rise in stocks, rebalancing keeps moving money out of the winner and you end with **less** than if you had left it alone. What it does dependably is hold your risk near the level you chose."
         },
         {
           "type": "chart",
-          "demo": "diversification",
-          "caption": "Set a 60/40 or 45/15/40 mix and compare the range of yearly results with an all-stock portfolio. The goal is a risk level you will actually hold through a bear market."
+          "demo": "rebalancing",
+          "caption": "Set stocks to 60% and press New market history a few times. Without rebalancing the stock share drifts upward and the worst drawdown grows. Compare final wealth too: rebalancing does not always win."
         }
       ],
       "takeaways": [
         "Two decisions: allocation and fund selection. Ferri recommends passive on both.",
         "Strategic (fixed) allocation beats tactical shifting, which costs about 1% a year on average.",
         "Write an Investment Policy Statement with targets and rebalancing rules.",
-        "Rebalancing sells high and buys low without forecasts: about 0.9 points a year in 2000-2009, about 0.3 long term."
+        "Rebalancing keeps risk under control; the extra return varies (Ferri: about 0.9 points a year in 2000-2009, about 0.3 long term) and can be negative."
       ],
       "quiz": [
         {
@@ -595,10 +1535,10 @@
         {
           "q": "Why does Ferri call tactical asset allocation a zero-sum game?",
           "options": [
-            "Because markets earn the same total whether people shift or not, so one investor's well-timed move is another's badly timed one",
-            "Because it has no costs",
-            "Because it always breaks even",
-            "Because the government taxes all gains"
+            "Because the market's total return is fixed: one investor's well-timed move is another's badly timed one",
+            "Because gains and losses from shifting cancel out over time for each investor, who ends with zero",
+            "Because the tax on each profitable shift is always equal to the profit that was made from it",
+            "Because stocks and bonds always move in opposite directions, so a gain in one is a loss in the other"
           ],
           "answer": 0,
           "explain": "Shifting money does not change total market returns; gains from good timing come from someone else's poor timing, before costs."
@@ -606,21 +1546,21 @@
         {
           "q": "How large did Ferri estimate the long-run benefit of rebalancing, net of trading costs?",
           "options": [
-            "About 0.3 percentage points a year",
             "About 3% a year",
+            "About 0.3 percentage points a year",
             "Zero",
             "About 0.9% a year in every decade"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "The 2000-2009 benefit was about 0.9 points because of high volatility; over the long term he puts it near 0.3 points."
         },
         {
           "q": "Why does Ferri leave commodities out of his long-term allocations?",
           "options": [
-            "They are too hard to buy",
-            "They are illegal in retirement accounts",
+            "They move exactly like bonds, so they add nothing to the mixture",
+            "They cannot be bought through a fund, only by storing the goods",
             "They produce no income or growth and have lagged inflation after costs",
-            "They are perfectly correlated with bonds"
+            "They are not allowed in retirement accounts in the United States"
           ],
           "answer": 2,
           "explain": "His asset-class tests include an expected return above inflation; commodities fail it after trading and storage costs."
@@ -646,10 +1586,186 @@
       ]
     },
     {
+      "id": "passive-active-mix",
+      "title": "Mixing active and passive: does core and explore work?",
+      "minutes": 10,
+      "source": "The Power of Passive Investing, ch. 6, 8 and 9; The Intelligent Investor, Zweig's commentary on ch. 5 and 14",
+      "body": [
+        {
+          "type": "p",
+          "text": "Many people accept the case for index funds and still want some excitement. Their advisers offer a compromise: keep a **core** in index funds and **explore** with the rest. Is it a sensible balance or just a slower way to lose?"
+        },
+        {
+          "type": "h",
+          "text": "More active funds, worse odds"
+        },
+        {
+          "type": "p",
+          "text": "You might expect ten active funds to be safer than one. In a sense they are: the range of results gets narrower. But it narrows around the **average** active result, which is below the index by about the extra cost. The more funds you own, the more certain that shortfall becomes."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Ferri's simulation over five years",
+            "Beat the all-index portfolio",
+            "Trailed by 0.5% a year or more"
+          ],
+          "rows": [
+            [
+              "5 active funds",
+              "16%",
+              "63%"
+            ],
+            [
+              "10 active funds",
+              "8%",
+              "70%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "He then helped the active side. Suppose 40% of funds could beat the index, not 30%. The odds for a ten-fund portfolio rose only to about 18%. Suppose the costliest tenth of funds were removed first. They rose by 2 points."
+        },
+        {
+          "type": "p",
+          "text": "A test on real funds told the same story. He built 25,000 portfolios of three surviving funds each: US stocks, foreign stocks and bonds, over 15 years to 2009. On average 38% of the individual funds beat their index fund, but only **27%** of the three-fund portfolios did. That was with the closed funds and sales charges left out, which flattered the active side."
+        },
+        {
+          "type": "h",
+          "text": "Ferri: core and pay more"
+        },
+        {
+          "type": "p",
+          "text": "He gives the compromise his own name, *core and pay more*. The core will earn about the market return. The exploring part has higher costs and no better odds merely because it is small. A half-finished move to indexing, he adds, usually slides back."
+        },
+        {
+          "type": "h",
+          "text": "Zweig: ten percent is fine"
+        },
+        {
+          "type": "p",
+          "text": "Zweig is more relaxed. Put 90% of your stock money in a total-market index fund and pick stocks with the other 10% if you enjoy it. The pastime may teach you something, and the limit makes sure that mistakes cannot do much harm. Graham's separate account for speculation serves the same purpose."
+        },
+        {
+          "type": "formula",
+          "text": "Effect on the total = Share of the portfolio × Extra return of that share",
+          "note": "A 10% slice that trails by 3% a year costs the whole portfolio 0.3% a year. A 50% slice would cost 1.5%."
+        },
+        {
+          "type": "p",
+          "text": "So the disagreement is less about the numbers than about you. Can you keep the slice at 10% after it has doubled? Will you stop feeding it after it has halved?"
+        },
+        {
+          "type": "h",
+          "text": "If you do explore"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Write the limit down**, for example 10% of stock money, and take the excess out when it is passed.",
+            "**Never top it up** from the core.",
+            "**Keep a separate record**, with all costs, against an index fund of the same type.",
+            "**Set a date** at which you will judge it, at least five years away, and decide now what you will do if it trails.",
+            "**Do not call it an investment plan.** It is tuition or entertainment."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Several funds of the same type do not spread your risk; together they can become an expensive index fund. If you own six large-company US funds, add up their holdings: you probably own the market, at several times the price."
+        },
+        {
+          "type": "h",
+          "text": "One fund can be enough"
+        },
+        {
+          "type": "p",
+          "text": "Mixing does make sense in one way: across **asset classes**. A US stock index fund, an international one and a bond fund are three different things. Combining them changes the risk. Combining three managers who fish in the same pond mostly does not."
+        },
+        {
+          "type": "chart",
+          "demo": "data-mining",
+          "caption": "Set the number of rules to 1 and press New rules a few times, then to 100. With many active bets there is always a winner to admire. You would have had to choose it in advance."
+        }
+      ],
+      "takeaways": [
+        "Adding active funds narrows results around a below-index average, so the odds get worse.",
+        "In Ferri's test only 27% of three-fund active portfolios beat the index portfolio, even without dead funds.",
+        "A small slice limits the damage: cost to the total = size of slice × its shortfall.",
+        "If you explore, fix a limit, never top it up and keep a separate record.",
+        "Diversify across asset classes, not across managers doing the same job."
+      ],
+      "quiz": [
+        {
+          "q": "Why do ten active funds have a lower chance of beating the index than one?",
+          "options": [
+            "Fund companies charge higher fees to people who own more than one of their funds",
+            "Their combined result moves closer to the active average, which is below the index",
+            "Each manager sees what the others are buying and pushes up the prices of the stocks",
+            "Index funds rise whenever active funds are sold, which happens more with ten funds"
+          ],
+          "answer": 1,
+          "explain": "Luck averages out as you add funds, and the extra cost remains."
+        },
+        {
+          "q": "A 10% slice of your portfolio trails the index by 4% a year. What does it cost the whole portfolio?",
+          "options": [
+            "0.4% a year",
+            "0.04% a year",
+            "4% a year",
+            "14% a year"
+          ],
+          "answer": 0,
+          "explain": "0.10 × 4% = 0.4%."
+        },
+        {
+          "q": "What do Ferri and Zweig disagree about?",
+          "options": [
+            "Whether costs matter",
+            "Whether index funds are sound",
+            "Whether to borrow money for stocks",
+            "Whether a small active slice is acceptable"
+          ],
+          "answer": 3,
+          "explain": "Ferri would drop it altogether. Zweig accepts up to 10% as an experiment."
+        },
+        {
+          "q": "You own five US large-company active funds. What is the most likely problem?",
+          "options": [
+            "You cannot sell all of them on the same trading day",
+            "They hold no stocks in common, so the risk is too high",
+            "Together they resemble the index at a much higher price",
+            "They are concentrated in one company or one industry"
+          ],
+          "answer": 2,
+          "explain": "With hundreds of overlapping holdings, the group behaves like the market less a larger fee."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Your portfolio is 80% in index funds costing 0.05% and 20% in active funds costing 0.95%. What is the average yearly cost, in percent?",
+          "answer": 0.23,
+          "tolerance": 0.005,
+          "unit": "%",
+          "explain": "0.80 × 0.05 + 0.20 × 0.95 = 0.04 + 0.19 = 0.23%, more than four times the cost of the index funds alone."
+        },
+        {
+          "type": "calc",
+          "q": "You start with $90,000 in index funds and $10,000 in your own stock picks. The index funds gain 10% and your picks gain 60%. How much must you move out of the picks to return them to 10% of the total?",
+          "answer": 4500,
+          "tolerance": 1,
+          "unit": "$",
+          "explain": "Index: $99,000. Picks: $16,000. Total $115,000, and 10% of that is $11,500. Move 16,000 − 11,500 = $4,500 into the index funds."
+        }
+      ]
+    },
+    {
       "id": "passive-behavior-dca",
       "title": "Behavioral pitfalls, the timing gap and dollar-cost averaging",
       "minutes": 11,
-      "source": "The Power of Passive Investing, ch. 8 and 9; The Intelligent Investor, ch. 5 and Zweig's commentary on ch. 8",
+      "source": "The Power of Passive Investing, ch. 8-10; The Intelligent Investor, ch. 5 and Zweig's commentary on ch. 5 and 8",
       "body": [
         {
           "type": "p",
@@ -677,6 +1793,11 @@
           ]
         },
         {
+          "type": "callout",
+          "tone": "tip",
+          "text": "The exact size of the gap is disputed. DALBAR's method has been criticised for exaggerating it, and recent Morningstar studies put it near 1 point a year. All agree on the direction."
+        },
+        {
           "type": "p",
           "text": "Zweig shows the same reflex in Graham's Mr. Market terms: average 401(k) contributions were 8.6% of pay in 1999, near the peak, and had dropped to 7% by 2002 after a three-year decline. The cheaper stocks became, the less people wanted them."
         },
@@ -697,7 +1818,7 @@
             ],
             [
               "Winner's curse",
-              "A few lucky wins are mistaken for skill, so risk-taking increases"
+              "Ferri's term: a few lucky wins are mistaken for skill, so risk-taking increases. (In economics the phrase means overpaying to win an auction.)"
             ],
             [
               "Bad accounting",
@@ -709,7 +1830,7 @@
             ],
             [
               "Endowment effect",
-              "Holding losers too long and selling winners too soon (Odean's study of 10,000 accounts)"
+              "Holding losers too long and selling winners too soon (Odean's study of 10,000 accounts), today usually called the **disposition effect**"
             ],
             [
               "Procrastination",
@@ -743,7 +1864,7 @@
       ],
       "takeaways": [
         "Investors' dollar-weighted returns trail their funds' time-weighted returns because of buy-high, sell-low timing.",
-        "DALBAR and Morningstar put the timing gap anywhere from about 1.5 to 5 points a year.",
+        "DALBAR put the timing gap of stock-fund investors at about 5 points a year, Morningstar the gap of all fund investors at about 1.5; newer studies find about 1 point.",
         "Overconfidence, bad accounting, selective memory and procrastination keep people from going passive.",
         "Dollar-cost averaging and automatic rebalancing turn discipline into a routine."
       ],
@@ -751,10 +1872,10 @@
         {
           "q": "What is the difference between time-weighted and dollar-weighted returns?",
           "options": [
-            "Dollar-weighted reflects when your money was actually invested; time-weighted assumes a single initial investment",
-            "Time-weighted includes your deposits and withdrawals; dollar-weighted does not",
-            "They are always identical",
-            "Dollar-weighted ignores dividends"
+            "Dollar-weighted reflects when your money was invested; time-weighted assumes one sum at the start",
+            "Time-weighted reflects when your money went in and out; dollar-weighted ignores all deposits",
+            "Dollar-weighted leaves out dividends and fees; time-weighted includes both of them",
+            "There is no difference, because both divide the final value by the total amount invested"
           ],
           "answer": 0,
           "explain": "A fund's published return is time-weighted; your personal dollar-weighted return depends on the timing of your cash flows."
@@ -773,21 +1894,21 @@
         {
           "q": "Why did the Beardstown Ladies' reported return turn out to be wrong?",
           "options": [
-            "They used leverage",
+            "They had borrowed money and left out the interest",
+            "They compared bonds with an index of stocks",
             "Monthly dues were counted as investment gains",
-            "They held only bonds",
-            "Their broker stole funds"
+            "They left out the stocks that had lost money"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Contributions were added as if they were returns, inflating a true 9.1% to a reported 23.4%."
         },
         {
           "q": "With dollar-cost averaging, your average cost per share is usually:",
           "options": [
-            "Higher than the average price",
+            "Higher than the simple average of the purchase prices",
             "Lower than the simple average of the purchase prices",
-            "Exactly equal to the lowest price",
-            "Unrelated to the prices"
+            "Exactly equal to the lowest price during the period",
+            "Equal to the price on the day of the first purchase"
           ],
           "answer": 1,
           "explain": "A fixed dollar amount buys more shares at low prices, which pulls the average cost below the average price."
@@ -795,9 +1916,9 @@
         {
           "q": "What did Tomlinson's study, cited by Graham, find about dollar-cost averaging in the Dow stocks?",
           "options": [
-            "Half the periods lost money",
-            "It underperformed lump-sum investing in every period",
-            "It only worked after 1949",
+            "About half of the 23 ten-year periods showed a loss even five years after the end",
+            "Every period did worse than investing the whole sum on the first day of the period",
+            "Only the periods that ended after 1949 showed a profit; the earlier ones all lost",
             "Every one of 23 ten-year periods showed a profit at the end or within five years"
           ],
           "answer": 3,
@@ -820,6 +1941,381 @@
           "tolerance": 0.5,
           "unit": "$",
           "explain": "After year one: 1,000 × 1.15 = $1,150. Add $1,000 → $2,150. After year two: 2,150 × 0.90 = $1,935. You invested $2,000, so you lost $65 even though the fund's time-weighted return was about +1.7% a year."
+        }
+      ]
+    },
+    {
+      "id": "passive-measuring-results",
+      "title": "Measuring your own results honestly",
+      "minutes": 9,
+      "source": "The Power of Passive Investing, ch. 8, 9 and 10",
+      "body": [
+        {
+          "type": "p",
+          "text": "Ask people how their investments did last year and most will give a number that is too high. In one survey a group of architects overestimated the past year's returns of their workplace retirement funds by an average of 5.1 percentage points. Members of an investors' association, who should have known better, overestimated by 3.4 points. If you want to know whether your approach works, you need a method."
+        },
+        {
+          "type": "h",
+          "text": "Step 1: remove your deposits"
+        },
+        {
+          "type": "p",
+          "text": "The most famous error belongs to the Beardstown Ladies, the investment club whose reported 23.4% a year turned out to be 9.1%, because monthly dues had been counted as gains. An account that grows from $10,000 to $14,000 has not earned 40% if you paid in $3,000."
+        },
+        {
+          "type": "formula",
+          "text": "Approximate return = (End − Start − Deposits) / (Start + ½ × Deposits)",
+          "note": "A quick one-year estimate for deposits spread evenly through the year. Count withdrawals as negative deposits. Here: (14,000 − 10,000 − 3,000) / (10,000 + 1,500) = 8.7%."
+        },
+        {
+          "type": "p",
+          "text": "For several years use a spreadsheet's XIRR function, which takes every date and amount and gives your **dollar-weighted** return. Many brokers also show a **time-weighted** one. Use the first to see how you did, and the second to judge the fund or method apart from your timing."
+        },
+        {
+          "type": "h",
+          "text": "Step 2: choose the right yardstick"
+        },
+        {
+          "type": "p",
+          "text": "Ferri describes meeting an adviser who boasted of beating the S&P 500 by 4% a year over the 2000s. The accounts held Treasury bonds, commodities and foreign stocks. Why compare them with US large companies? Because in that decade the S&P 500 was easy to beat."
+        },
+        {
+          "type": "p",
+          "text": "A fair benchmark holds the same kinds of assets in the same proportions. If yours is a mixture, build a **composite**:"
+        },
+        {
+          "type": "formula",
+          "text": "Composite return = Σ (Target weight × Index return)",
+          "note": "For 60% US stocks, 40% US bonds: if the stock index returned 12% and the bond index 3%, the composite is 0.6 × 12 + 0.4 × 3 = 8.4%."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Your portfolio",
+            "A suitable yardstick"
+          ],
+          "rows": [
+            [
+              "US large companies",
+              "S&P 500, with dividends"
+            ],
+            [
+              "All US stocks",
+              "A total US market index"
+            ],
+            [
+              "60% stocks, 40% bonds",
+              "A 60/40 mix of a stock and a bond index"
+            ],
+            [
+              "Small companies",
+              "A small-company index"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Use a **total return** index, with dividends included. The Dow or S&P 500 number in the news is a price index and leaves dividends out, so beating it may only mean that you collected your dividends."
+        },
+        {
+          "type": "h",
+          "text": "Step 3: count everything"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fund expenses, commissions, spreads and adviser fees.",
+            "Taxes you paid on gains and dividends.",
+            "Accounts you have closed. Dropping your failures is survivorship bias at home.",
+            "Cash that sat waiting. It is part of the result."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Step 4: read the gap correctly"
+        },
+        {
+          "type": "p",
+          "text": "An index fund should trail its index by about its fee. If it differs by much more, find out why. Ferri's example is a bond index fund that fell 2 percentage points behind in 2002, because its managers had been allowed to take a side bet on corporate bonds."
+        },
+        {
+          "type": "p",
+          "text": "For your own picks, one year says almost nothing. If your results swing around the benchmark by 10 points a year, an average lead of 2 points would need about a hundred years to stand out clearly from luck. That is not a reason to give up measuring. It is a reason to be modest about a good year."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Once a year, on a fixed date, write four numbers on one line: your return, the composite benchmark, total costs and the largest fall during the year. Five lines teach more than five hundred looks at an app."
+        },
+        {
+          "type": "chart",
+          "demo": "equity-sim",
+          "caption": "Twenty accounts with the same method and the same edge. If you had only one of these lines, could you tell whether the method was good?"
+        }
+      ],
+      "takeaways": [
+        "Take deposits and withdrawals out before you calculate a return.",
+        "Compare with a benchmark that holds the same assets in the same proportions, dividends included.",
+        "Count all costs, taxes, idle cash and closed accounts.",
+        "An index fund should trail its index by about its fee.",
+        "A single year, good or bad, is mostly noise."
+      ],
+      "quiz": [
+        {
+          "q": "Your account went from $20,000 to $26,000 and you added $5,000 during the year. What did you earn, roughly?",
+          "options": [
+            "About 4%",
+            "About 25%",
+            "About 30%",
+            "About 20%"
+          ],
+          "answer": 0,
+          "explain": "Gain = 26,000 − 20,000 − 5,000 = $1,000, on an average balance of about $22,500: 4.4%."
+        },
+        {
+          "q": "An adviser compares a portfolio of bonds and foreign stocks with the S&P 500. What is wrong?",
+          "options": [
+            "The S&P 500 may be used only by index funds, not by advisers",
+            "Bonds and foreign stocks have no index of their own to use",
+            "The benchmark holds different assets from the portfolio",
+            "The S&P 500 includes dividends, but bonds do not pay any"
+          ],
+          "answer": 2,
+          "explain": "A composite with the same mix would show whether the adviser added anything."
+        },
+        {
+          "q": "You beat the S&P 500 price index by 1% while collecting 1.5% in dividends. What does that mean?",
+          "options": [
+            "You beat the market by 2.5% once dividends are added",
+            "You trailed the index once dividends are counted",
+            "You matched the market exactly over the whole year",
+            "You took less risk than the market during the year"
+          ],
+          "answer": 1,
+          "explain": "If the index also yields about 1.5%, its total return was about 0.5% higher than yours."
+        },
+        {
+          "q": "How should you view a year in which you beat your benchmark by 6 points?",
+          "options": [
+            "As proof of skill",
+            "As a reason to borrow and invest more",
+            "As an error in the index",
+            "As weak evidence that needs many more years"
+          ],
+          "answer": 3,
+          "explain": "Yearly differences are so noisy that one good result tells you very little."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Your target is 50% US stocks, 20% international stocks and 30% bonds. In one year these indexes return 14%, 6% and −2%. What is the composite benchmark return, in percent?",
+          "answer": 7.6,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "0.5 × 14 + 0.2 × 6 + 0.3 × (−2) = 7.0 + 1.2 − 0.6 = 7.6%."
+        },
+        {
+          "type": "calc",
+          "q": "You start the year with $50,000, add $6,000 spread evenly and finish with $59,180. What is your approximate return, in percent?",
+          "answer": 6,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Gain = 59,180 − 50,000 − 6,000 = $3,180. Average balance = 50,000 + 3,000 = $53,000. 3,180 / 53,000 = 6.0%."
+        }
+      ]
+    },
+    {
+      "id": "passive-trusts-advisers",
+      "title": "Looking after other people's money",
+      "minutes": 10,
+      "source": "The Power of Passive Investing, ch. 12, 13 and 14",
+      "body": [
+        {
+          "type": "p",
+          "text": "You may never manage a pension fund. But you may be asked to join a charity's committee, look after a relative's trust, or run a small company's retirement plan. You almost certainly depend on people who do. The rules for them also show what to demand from anyone who advises you. This lesson describes US law in general terms and is not legal advice."
+        },
+        {
+          "type": "h",
+          "text": "What a fiduciary owes"
+        },
+        {
+          "type": "p",
+          "text": "A **fiduciary** must act only in the interest of the people whose money it is. US states base their trust laws on model acts: one for private trusts (UPIA, 1994) and one for charities and endowments (UPMIFA). Company retirement plans fall under a federal law, **ERISA**, of 1974. The themes are shared:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Judge each holding as part of the **whole portfolio**, not on its own.",
+            "**Diversify**, unless there is a special reason not to.",
+            "Keep **costs** down. The commentary to the trust act says plainly that wasting beneficiaries' money is imprudent.",
+            "Weigh risk against return for these particular people.",
+            "Avoid conflicts of interest, and disclose those that remain.",
+            "Write down what you decided and why."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The law judges **conduct, not results**. A careful process that is followed by a market fall is not a breach. A lucky bet with no process may be one."
+        },
+        {
+          "type": "h",
+          "text": "Is indexing required?"
+        },
+        {
+          "type": "p",
+          "text": "No. The trust act carefully avoids calling it the only prudent approach. But its reasoning places a burden on anyone who departs from it: extra cost and extra risk need a realistic prospect of extra return. Ferri argues that, given the evidence in his book, most trustees could not show one."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "The US government's own staff plan, the Thrift Savings Plan, offers a small set of index funds and ready-made mixtures. Ferri reports a cost of 0.028% a year in his time, or 28 cents for each $1,000. He holds it up as a model for company plans."
+        },
+        {
+          "type": "h",
+          "text": "Where committees go wrong"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**They hire yesterday's winner.** A study of 3,400 pension plans found that managers were hired after good years and then did no better than the ones who had been fired.",
+            "**They swap funds.** In 43 company plans, the dropped funds later tended to do better than their replacements.",
+            "**They hold beauty pageants**, as people in the trade call them, and choose the most charming presenter.",
+            "**They let someone else's sales plan decide.** Bundled retirement packages can look free to the employer while the staff pay through costly funds.",
+            "**They fall for certainty.** Many charities lost money with Bernard Madoff, whose steady high returns should have been the warning."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A large case began in 2008, when a Walmart employee sued over the funds in the company's $10 billion retirement plan. It claimed that staff had been charged about $140 million too much over six years, because retail share classes were used where cheaper institutional ones existed. The parties settled in 2011 without any admission of wrongdoing."
+        },
+        {
+          "type": "h",
+          "text": "Who is advising you?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Registered investment adviser",
+            "Broker's representative"
+          ],
+          "rows": [
+            [
+              "Paid by",
+              "A fee from you",
+              "Commissions or fees through the firm"
+            ],
+            [
+              "Duty",
+              "Fiduciary",
+              "In Ferri's day, only 'suitability'"
+            ],
+            [
+              "Where to check",
+              "SEC adviser search, Form ADV",
+              "FINRA BrokerCheck"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ferri compares it with buying a car. A Chevrolet salesman will sell you a suitable Chevrolet. A consultant you pay yourself must tell you if a Ford fits you better."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Today: since June 2020 US brokers must follow Regulation Best Interest when they recommend something to ordinary customers. It is stricter than 'suitable' but still not identical to a full fiduciary duty at all times. Ask: 'Will you act as my fiduciary in everything you do for me, and will you put that in writing?'"
+        },
+        {
+          "type": "h",
+          "text": "Checks for your own workplace plan"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Find the expense ratio of each fund and mark the cheapest broad ones.",
+            "Look for a stock index fund, an international one, a bond one or a low-cost target-date fund.",
+            "Ask whether the plan uses the cheapest share class.",
+            "If the choice is poor, write politely to the plan's trustees. They have a legal duty to monitor it."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "expense-drag",
+          "caption": "Enter 0.05% for a well-run plan and 1.2% for a poor one, over a 40-year career. The difference belongs to the employee."
+        }
+      ],
+      "takeaways": [
+        "A fiduciary must put the beneficiaries first, diversify, control costs and document decisions.",
+        "The law looks at the process, not at whether the investment went up.",
+        "Indexing is not compulsory, but costly active choices need a good written reason.",
+        "Committees tend to hire recent winners, with no benefit afterwards.",
+        "Ask any adviser how they are paid and whether they are always your fiduciary."
+      ],
+      "quiz": [
+        {
+          "q": "A trustee followed a careful, diversified, documented process and the portfolio fell 20% with the market. How does US trust law generally see it?",
+          "options": [
+            "As a breach, since the beneficiaries lost part of the money",
+            "As a breach, unless the trustee pays back half of the loss",
+            "As acceptable, since conduct is judged and not the outcome",
+            "As acceptable, but only if the trust recovers within a year"
+          ],
+          "answer": 2,
+          "explain": "Prudence is tested by how decisions were made at the time."
+        },
+        {
+          "q": "What did studies of pension plans find about replacing managers after poor results?",
+          "options": [
+            "The new managers did no better than the old ones",
+            "The new managers doubled returns",
+            "Costs always fell",
+            "The old managers went out of business"
+          ],
+          "answer": 0,
+          "explain": "Hiring after good performance and firing after bad is performance chasing by professionals."
+        },
+        {
+          "q": "Why did Ferri like the federal Thrift Savings Plan?",
+          "options": [
+            "It offers the largest choice of funds of any plan in the US",
+            "It guarantees that nobody can lose money in the stock market",
+            "It lets staff move their money as often as they like, free of charge",
+            "It offers a few broad index options at a very low cost"
+          ],
+          "answer": 3,
+          "explain": "Simple, broad and cheap is his whole argument in one plan."
+        },
+        {
+          "q": "Which question best reveals a conflict of interest?",
+          "options": [
+            "How long have you worked here, and what did you do before that?",
+            "Who pays you, and how does it change if I choose another product?",
+            "Where do you think the stock market will be a year from today?",
+            "How many clients does your firm have, and where are its offices?"
+          ],
+          "answer": 1,
+          "explain": "If the income depends on which product you buy, the advice may be shaped by it."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A company plan holds $4,000,000 and its funds cost 0.95% a year. Comparable index funds cost 0.08%. How many dollars a year would the staff save by switching?",
+          "answer": 34800,
+          "tolerance": 1,
+          "unit": "$",
+          "explain": "0.95 − 0.08 = 0.87%. 4,000,000 × 0.0087 = $34,800 a year, and the savings compound."
+        },
+        {
+          "type": "calc",
+          "q": "A charity has an endowment of $2,000,000 and spends 4.5% of it each year. If inflation is 2.5% and total costs are 0.3%, what return before costs does it need to keep its purchasing power, in percent (simple addition)?",
+          "answer": 7.3,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "4.5 + 2.5 + 0.3 = 7.3% a year. A cost of 1.3% instead would raise the hurdle to 8.3%."
         }
       ]
     }

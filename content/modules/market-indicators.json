@@ -1,0 +1,1559 @@
+{
+  "id": "market-indicators",
+  "order": 20,
+  "title": "Market breadth, sentiment and seasonality",
+  "level": "Intermediate",
+  "icon": "volume",
+  "summary": "Tools that look at the whole market instead of one chart: how many stocks take part in a move, where the volume goes, what investors feel and how they are positioned, what money and the Federal Reserve are doing, what the calendar really shows, and how to pick strong sectors and stocks.",
+  "sources": [
+    {
+      "book": "Technical Analysis of the Financial Markets",
+      "author": "John J. Murphy",
+      "year": 1999
+    },
+    {
+      "book": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.)",
+      "author": "Charles D. Kirkpatrick II & Julie R. Dahlquist",
+      "year": 2010
+    },
+    {
+      "book": "The Handbook of Technical Analysis",
+      "author": "Mark Andrew Lim",
+      "year": 2015
+    }
+  ],
+  "lessons": [
+    {
+      "id": "mi-advance-decline-line",
+      "title": "Market breadth and the advance-decline line",
+      "minutes": 11,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 18 (Stock Market Indicators); Kirkpatrick & Dahlquist, ch. 8 (Measuring Market Strength); Lim, The Handbook of Technical Analysis, ch. 22",
+      "body": [
+        {
+          "type": "p",
+          "text": "A market index is an average, and averages hide things. In a capitalisation-weighted index a few giant companies can lift the number while most stocks fall. **Breadth** asks a different question: how many stocks are taking part? Every trading day each stock on an exchange advances, declines or stays unchanged, and those counts are published after the close."
+        },
+        {
+          "type": "h",
+          "text": "One day, two stories"
+        },
+        {
+          "type": "p",
+          "text": "Murphy prints the internals of a sample day on the New York Stock Exchange (NYSE) in the late 1990s. The Dow rose 0.16%, so the headline said \"up\". Underneath, more stocks fell than rose, and most of the other indexes were lower."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Measure",
+            "Value that day"
+          ],
+          "rows": [
+            [
+              "Advancing issues",
+              "1,327"
+            ],
+            [
+              "Declining issues",
+              "1,559"
+            ],
+            [
+              "Unchanged",
+              "546"
+            ],
+            [
+              "Net advances",
+              "1,327 − 1,559 = −232"
+            ],
+            [
+              "Dow / S&P 500 / Nasdaq / Russell 2000",
+              "+0.16% / −0.07% / −0.92% / −0.89%"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Building the line"
+        },
+        {
+          "type": "formula",
+          "text": "AD line today = AD line yesterday + (advancing issues − declining issues)",
+          "note": "The starting number is arbitrary, so the level means nothing. Only the direction, and how it compares with the index, matters."
+        },
+        {
+          "type": "p",
+          "text": "Analysts plot the line under the index and compare the two. In a healthy advance both make new highs together. Murphy compares it to a battle: the big averages are the generals and the broad list of stocks is the troops. Trouble starts when the generals press on and the troops stay behind."
+        },
+        {
+          "type": "chart",
+          "demo": "breadth",
+          "caption": "The top two panels are the pair to watch. With the rally narrow, the index keeps making new highs while the advance-decline line has already turned down. Move the first slider to 0 and the warning disappears."
+        },
+        {
+          "type": "h",
+          "text": "How good is the warning?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**It tends to come early.** Kirkpatrick and Dahlquist list breadth divergences before the 1929 crash, and before the 1987 crash, when the line peaked in the spring and the market in late August. It also diverged before the 2007 top.",
+            "**It can be missing.** They note no such divergence at the 1937 and 1980 peaks. A line that confirms is not a promise of safety.",
+            "**It is mostly a tool for tops.** At market bottoms, positive divergences in the line have rarely been reliable.",
+            "**It is not a timing tool.** Months can pass between the divergence and the top, so Lim insists that price must confirm: wait for a broken trendline or support level in the index itself."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Using the line with an average"
+        },
+        {
+          "type": "p",
+          "text": "Ned Davis Research compared the NYSE line with its own 32-week moving average, using weekly data from 1965 to 2010. When the ratio of the two was above 1.04, the NYSE Composite rose at 19.3% a year. When it was below 0.97, the index fell at 11.2% a year. These are past averages measured on the same data that suggested the levels, so read them as description, not as a forecast."
+        },
+        {
+          "type": "h",
+          "text": "What bends the line"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Listings that are not operating companies.** Bond funds, preferred shares and exchange-traded funds trade on the NYSE too, and they follow interest rates more than business. Many analysts prefer a common-stock-only line.",
+            "**Built-in drift.** Kirkpatrick and Dahlquist describe a downward bias in the line over the long run, worst on Nasdaq, where weak companies are listed and later vanish. They suggest comparing highs only inside one market cycle.",
+            "**Daily is not weekly.** A stock can fall on three days, rise on two and still close the week higher. A weekly line is therefore not the sum of five daily readings, and the two can disagree."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Do not confuse this with the *accumulation/distribution* line, which is also shortened to \"A/D line\". That one uses the price and volume of a single security. The advance-decline line counts stocks across a whole market."
+        }
+      ],
+      "takeaways": [
+        "Breadth counts how many stocks take part in a move. An index alone can hide a narrow market.",
+        "The advance-decline line adds each day's advances minus declines to a running total. Its level is arbitrary; its direction is what counts.",
+        "A new index high without a new high in the line is an early warning, sometimes by many months, and needs confirmation from price.",
+        "The warning is absent at some tops and unreliable at bottoms.",
+        "Funds and preferred shares distort exchange-wide data, so check what is being counted."
+      ],
+      "quiz": [
+        {
+          "q": "An index closes at a new high for the year. The advance-decline line made its own high three months ago and is now clearly lower. What is the sensible reading?",
+          "options": [
+            "The index data must be wrong, because the two cannot disagree",
+            "A top is certain within days, so sell at once",
+            "Fewer stocks are carrying the advance, so watch price for confirmation",
+            "The line is only behind schedule, so a new high in it is certain to follow soon"
+          ],
+          "answer": 2,
+          "explain": "This is a negative breadth divergence. It has come before several major tops, but with lead times of months and with exceptions, so price has to confirm it."
+        },
+        {
+          "q": "What does the absolute level of the advance-decline line, for example 45,200, tell you?",
+          "options": [
+            "Nothing on its own, because it depends on where the count began",
+            "The number of stocks that are in an uptrend of their own at that moment",
+            "That the market is overvalued",
+            "The number of shares that traded today"
+          ],
+          "answer": 0,
+          "explain": "The line is a cumulative sum from an arbitrary start. Two data services can show very different numbers and the same shape."
+        },
+        {
+          "q": "Why do many analysts keep a common-stock-only version of the line?",
+          "options": [
+            "Because preferred shares trade so rarely that they never change in price",
+            "Because it always rises faster",
+            "Because the exchange stopped publishing the full version",
+            "Because bond funds and similar listings follow interest rates"
+          ],
+          "answer": 3,
+          "explain": "A large share of NYSE listings are not operating companies. When rates move, they can push the all-issues line up or down for reasons unrelated to the stock market."
+        },
+        {
+          "q": "In the sample day from Murphy's book, the Dow gained 0.16% while net advances were −232. What does that show?",
+          "options": [
+            "That volume was unusually heavy",
+            "That the average stock did worse than the headline index",
+            "That the Dow was calculated wrongly",
+            "That a bear market had begun"
+          ],
+          "answer": 1,
+          "explain": "The Dow holds only 30 stocks. On that day more NYSE stocks fell than rose. One day is not a trend, but a long series of such days is how a divergence is built."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An advance-decline line stands at 12,400. Over the next three days the counts are: 1,700 up and 1,250 down; 1,100 up and 1,900 down; 1,480 up and 1,520 down. Where is the line after the third day?",
+          "answer": 12010,
+          "tolerance": 0,
+          "unit": "",
+          "explain": "Net advances are +450, −800 and −40, which add up to −390. 12,400 − 390 = 12,010. If the index rose over the same three days, breadth did not support it."
+        }
+      ]
+    },
+    {
+      "id": "mi-mcclellan-breadth-thrust",
+      "title": "The McClellan oscillator, the summation index and breadth thrusts",
+      "minutes": 11,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 18; Kirkpatrick & Dahlquist, ch. 8; Lim, The Handbook of Technical Analysis, ch. 22",
+      "body": [
+        {
+          "type": "p",
+          "text": "The advance-decline line is good for the big picture but slow. In 1969 Sherman and Marian McClellan turned the same daily counts into an oscillator that shows whether breadth is speeding up or slowing down. If you know MACD you know the construction already: a fast exponential average minus a slow one, applied to net advances instead of price."
+        },
+        {
+          "type": "h",
+          "text": "The oscillator"
+        },
+        {
+          "type": "formula",
+          "text": "McClellan oscillator = 19-day EMA of (A − D) − 39-day EMA of (A − D)",
+          "note": "The McClellans called these the 10% and 5% trends, because the EMA smoothing factors are 2 ÷ 20 = 0.10 and 2 ÷ 40 = 0.05."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Above zero:** recent breadth is better than its longer trend, which is positive for the short to intermediate term. **Below zero:** the reverse.",
+            "**Extremes:** readings around +100 and −100 are treated as overbought and oversold in Murphy's description. Kirkpatrick and Dahlquist mention ±100 to ±150.",
+            "**Divergences:** a lower high in the oscillator against a higher high in the index is a warning, as with any momentum tool."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "breadth",
+          "caption": "The bottom panel is a McClellan oscillator built from this market's advances minus declines. Find where it crosses zero, then see what the advance-decline line was doing on that day."
+        },
+        {
+          "type": "h",
+          "text": "Correcting for a growing market"
+        },
+        {
+          "type": "p",
+          "text": "About 1,500 issues traded on the NYSE in 1960 and more than 3,000 in 2000, so the same mood produces much bigger raw numbers today. The fix is to divide by the number of stocks that moved. Lim and Kirkpatrick and Dahlquist both recommend it, and most services now publish it."
+        },
+        {
+          "type": "formula",
+          "text": "Ratio-adjusted net advances = (A − D) ÷ (A + D) × 1,000",
+          "note": "With 1,800 up and 1,200 down: 600 ÷ 3,000 × 1,000 = +200. The same mood in a market half the size gives the same +200."
+        },
+        {
+          "type": "h",
+          "text": "The summation index"
+        },
+        {
+          "type": "p",
+          "text": "Add up every daily oscillator reading and you get the **McClellan summation index**. It moves slowly and is used for the main trend. It rises while the oscillator is above zero and falls while it is below, so it turns on exactly the day the oscillator crosses zero. In the classic version the neutral level is +1,000; in ratio-adjusted versions it is 0. Check which one your chart uses before you read the level."
+        },
+        {
+          "type": "h",
+          "text": "Breadth thrusts"
+        },
+        {
+          "type": "p",
+          "text": "Most overbought readings are a reason for caution. A breadth **thrust** is the exception: buying so broad and sudden, usually just after a decline, that it has tended to mark the start of an advance and not the end of one."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Thrust rule",
+            "Signal",
+            "What the source reports"
+          ],
+          "rows": [
+            [
+              "10-day advances ÷ 10-day declines",
+              "above 1.91",
+              "Ned Davis Research, 1947-2010: 30 signals; average gain of 17.9% over the next year; one failure, a loss of 5.6%"
+            ],
+            [
+              "Zweig's 10-day average of A ÷ (A + D), as given by Kirkpatrick and Dahlquist",
+              "above 0.659 buys, below 0.366 sells",
+              "No signal between 1994 and their 2010 edition"
+            ],
+            [
+              "Zweig's own better-known version",
+              "from under 0.40 to over 0.615 within ten trading days",
+              "Rare: years can pass between signals"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The first two rules are close relatives. A ratio of 1.91 advances for each decline is the same as 1.91 ÷ 2.91 = 0.656 of all the stocks that moved."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Kirkpatrick and Dahlquist found that many short-term breadth rules with excellent records **stopped working around 2000**. They suspect changes such as decimal prices and the growing number of listings that are not operating companies. Thirty signals in 63 years is also a small sample. Retest any breadth rule on recent data before you give it weight."
+        }
+      ],
+      "takeaways": [
+        "The McClellan oscillator is the 19-day EMA minus the 39-day EMA of net advances, the same design as MACD.",
+        "Zero-line crossings show the direction of short-term breadth; ±100 marks stretched readings.",
+        "The summation index adds up the oscillator and turns when the oscillator crosses zero.",
+        "Ratio adjustment makes readings comparable across years with different numbers of listed stocks.",
+        "A breadth thrust is a rare burst of very broad buying that has tended to come early in advances."
+      ],
+      "quiz": [
+        {
+          "q": "What is the McClellan oscillator made from?",
+          "options": [
+            "The 19-day and 39-day averages of an index's closing price",
+            "Two exponential averages of advances minus declines",
+            "Up volume divided by down volume",
+            "The number of new highs minus new lows"
+          ],
+          "answer": 1,
+          "explain": "It takes the difference between a 19-day and a 39-day EMA of net advances. It has the same structure as MACD, but its input is breadth and not price."
+        },
+        {
+          "q": "On which day does the summation index turn from falling to rising?",
+          "options": [
+            "When the index makes a new high",
+            "When the oscillator reaches −100",
+            "When advances outnumber declines for the first day in a week",
+            "When the oscillator moves from below zero to above zero"
+          ],
+          "answer": 3,
+          "explain": "The summation index is the running total of the oscillator. It rises only while the values added to it are positive."
+        },
+        {
+          "q": "A trader compares raw McClellan readings from 1965 with readings from 2005. What is the main problem?",
+          "options": [
+            "The number of listed stocks had grown, so raw differences are larger",
+            "The oscillator did not work before 1969",
+            "Exponential averages lose accuracy with age",
+            "Declining stocks were not counted in 1965"
+          ],
+          "answer": 0,
+          "explain": "The 1965 figures can be calculated from old data, but a market with twice as many issues gives about twice the net advances for the same mood. Ratio adjustment removes the problem."
+        },
+        {
+          "q": "Why is a breadth thrust treated as bullish when other overbought readings call for caution?",
+          "options": [
+            "Because it can only happen when the index is at a new high that volume has confirmed",
+            "Because it uses volume",
+            "Because very broad, sudden buying has tended to come at the start of advances",
+            "Because it has never failed"
+          ],
+          "answer": 2,
+          "explain": "The figures quoted for the 1.91 rule show one failure in 30 signals and average gains over the next year. It is a tendency from a small sample, not a law."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "On one day 1,800 stocks advance and 1,200 decline. What is the ratio-adjusted net advance figure, using (A − D) ÷ (A + D) × 1,000?",
+          "answer": 200,
+          "tolerance": 0.5,
+          "unit": "",
+          "explain": "(1,800 − 1,200) ÷ (1,800 + 1,200) × 1,000 = 600 ÷ 3,000 × 1,000 = 200. Unchanged stocks are left out."
+        },
+        {
+          "type": "calc",
+          "q": "Yesterday the 10% trend (19-day EMA) of net advances was +20 and the 5% trend (39-day EMA) was −10. Today net advances are +520. What is today's McClellan oscillator?",
+          "answer": 53.5,
+          "tolerance": 0.1,
+          "unit": "",
+          "explain": "New EMA = old × (1 − factor) + today × factor. 10% trend: 20 × 0.90 + 520 × 0.10 = 70. 5% trend: −10 × 0.95 + 520 × 0.05 = 16.5. Oscillator = 70 − 16.5 = +53.5. It was +30 yesterday, so breadth is improving."
+        }
+      ]
+    },
+    {
+      "id": "mi-arms-index-volume-breadth",
+      "title": "Up and down volume: the Arms index, TICK and 90% days",
+      "minutes": 11,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 18; Kirkpatrick & Dahlquist, ch. 8; Lim, The Handbook of Technical Analysis, ch. 22",
+      "body": [
+        {
+          "type": "p",
+          "text": "Counting stocks treats a tiny company and a giant alike. The next step is to ask where the trading went. **Up volume** is the volume in stocks that rose on the day, and **down volume** is the volume in stocks that fell. A simple use is a running total of up volume minus down volume, read exactly like the advance-decline line. The best-known use puts both sets of numbers in one ratio."
+        },
+        {
+          "type": "h",
+          "text": "The Arms index, or TRIN"
+        },
+        {
+          "type": "formula",
+          "text": "Arms index = (Advances ÷ Declines) ÷ (Up volume ÷ Down volume)",
+          "note": "Created by Richard Arms. Also called TRIN, the short-term trading index."
+        },
+        {
+          "type": "p",
+          "text": "The scale is upside down, which catches out most beginners. **Below 1.0** means rising stocks are getting more than their share of volume, which is bullish. **Above 1.0** means falling stocks are getting more than their share, which is bearish."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Murphy's sample NYSE day: 1,327 stocks up, 1,559 down, up volume 248.2 million shares, down volume 279.6 million. (1,327 ÷ 1,559) ÷ (248.2 ÷ 279.6) = 0.851 ÷ 0.888 = 0.96. More stocks fell than rose, yet the risers drew slightly more volume than their number would suggest, so the reading is almost neutral."
+        },
+        {
+          "type": "h",
+          "text": "Smoothing and extremes"
+        },
+        {
+          "type": "p",
+          "text": "A single day is noisy, so analysts average it over ten days. Read that average contrarily: a lot of panic selling is found near lows. In Murphy's account a 10-day average above 1.20 is oversold and below 0.70 is overbought. For a single day, Kirkpatrick and Dahlquist quote Alphier and Kuhn's 1987 rule: a close above 2.65 is a sign of panic, and buying it and holding for a year had a good record. After 2000 it had given just two signals, one win and one loss, by the time they wrote."
+        },
+        {
+          "type": "h",
+          "text": "A flaw in the formula"
+        },
+        {
+          "type": "p",
+          "text": "Suppose 1,000 stocks rise and 100 fall, with 1,000,000 shares of up volume and 200,000 of down volume. That is plainly a strong day. But the index is (1,000 ÷ 100) ÷ (1,000,000 ÷ 200,000) = 10 ÷ 5 = 2.00, a \"very bearish\" number. The Arms index compares two ratios, so it can mislead when both are extreme. Look at the raw counts before trusting a strange reading. Averaging the four inputs separately before dividing, a version called the Open Arms index, reduces the problem."
+        },
+        {
+          "type": "h",
+          "text": "The TICK"
+        },
+        {
+          "type": "p",
+          "text": "The **TICK** counts, at one instant, the stocks whose last trade was at a higher price minus those whose last trade was lower. It is an intraday snapshot for short-term traders. Murphy's day closed at −135. Kirkpatrick and Dahlquist treat extreme readings as contrary signals."
+        },
+        {
+          "type": "h",
+          "text": "Desmond's 90% days"
+        },
+        {
+          "type": "p",
+          "text": "Paul Desmond won the 2002 Charles H. Dow Award for a study of how major bottoms form. A **90% downside day** is one where at least 90% of the day's volume, and at least 90% of all points gained and lost, are on the downside."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "One such day alone is a warning that investors are in a mood to panic.",
+            "Important declines usually contain two or more, often 30 or more trading days apart.",
+            "The bottom is signalled when buyers come back with equal force: a 90% *upside* day, or two 80% upside days in a row.",
+            "In half of his cases that upside day came within five trading days of the low. The longer it takes, the more sceptical you should be."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "volume",
+          "caption": "Up and down volume carry the idea of this chart from one stock to the whole market. Ask on which side the heavy bars appear."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Computer trading and exchange-traded funds move whole baskets of stocks together, so days on which 90% of volume is on one side have become more common than in the decades Desmond studied. Treat the definition as useful and the old hit rates with care."
+        }
+      ],
+      "takeaways": [
+        "The Arms index divides the advance-decline ratio by the up-down volume ratio. Below 1.0 is bullish, above 1.0 is bearish.",
+        "Its smoothed extremes are read contrarily: very high readings mean panic and tend to appear near lows.",
+        "The formula can give a misleading number on days when both ratios are extreme.",
+        "TICK is an instant count of upticks minus downticks, useful only for very short-term work.",
+        "Desmond's method looks for panic selling first and equally strong buying second."
+      ],
+      "quiz": [
+        {
+          "q": "The Arms index closes at 0.65. What does that mean for the day?",
+          "options": [
+            "Falling stocks took more than their share of volume",
+            "Exactly 65% of stocks rose",
+            "Rising stocks took more than their share of volume",
+            "The market is oversold"
+          ],
+          "answer": 2,
+          "explain": "The index is inverted. A value below 1.0 means the up-down volume ratio is larger than the advance-decline ratio, so volume favoured the risers."
+        },
+        {
+          "q": "A 10-day average of the Arms index climbs to 1.35. How would Murphy's guidelines describe it?",
+          "options": [
+            "Oversold, which is a potentially bullish condition",
+            "Overbought, which is a potentially bearish condition",
+            "Neutral, because it is close to 1.0",
+            "Invalid, because the index cannot exceed 1.0"
+          ],
+          "answer": 0,
+          "explain": "High readings mean that volume has been pouring into falling stocks. Averaged over ten days, above 1.20 has been treated as oversold."
+        },
+        {
+          "q": "On a day when 1,000 stocks rise and 100 fall, the Arms index reads 2.00. What should you conclude?",
+          "options": [
+            "Large investors were selling to the public behind the scenes",
+            "The data must be wrong",
+            "A crash is near",
+            "The ratio is misleading here, so check the raw counts"
+          ],
+          "answer": 3,
+          "explain": "Ten times as many stocks rose as fell, and up volume was five times down volume. The day was strong. The index is high only because the volume ratio was less extreme than the count ratio."
+        },
+        {
+          "q": "In Desmond's work, what signals that panic selling has probably ended?",
+          "options": [
+            "A single 90% downside day",
+            "A 90% upside day, or two 80% upside days in a row",
+            "A full week in which neither side reaches 90% of the volume",
+            "An Arms index of exactly 1.0"
+          ],
+          "answer": 1,
+          "explain": "The downside days show panic. The turn is confirmed only when demand returns with comparable strength."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "On a given day 1,327 stocks advance and 1,559 decline. Up volume is 248,215 thousand shares and down volume is 279,557 thousand. What is the Arms index, to two decimals?",
+          "answer": 0.96,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Advance-decline ratio = 1,327 ÷ 1,559 = 0.851. Volume ratio = 248,215 ÷ 279,557 = 0.888. 0.851 ÷ 0.888 = 0.96, the figure printed in Murphy's book."
+        },
+        {
+          "type": "calc",
+          "q": "Total up and down volume on a day is 4.0 billion shares, of which 3.7 billion is down volume. What percentage of the volume is on the downside?",
+          "answer": 92.5,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "3.7 ÷ 4.0 = 92.5%. The volume half of Desmond's test is met. The day counts as a 90% downside day only if points lost are also at least 90% of all points gained and lost."
+        }
+      ]
+    },
+    {
+      "id": "mi-new-highs-percent-above-average",
+      "title": "New highs, new lows and the percentage of stocks above their average",
+      "minutes": 10,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 10 and 18; Kirkpatrick & Dahlquist, ch. 8; Lim, The Handbook of Technical Analysis, ch. 22",
+      "body": [
+        {
+          "type": "p",
+          "text": "Daily advances and declines are noisy: a stock that rises one cent counts the same as one that breaks out of a year-long base. Two other measures count something that lasts longer. One asks how many stocks are at the edge of their yearly range. The other asks how many are above their own moving average."
+        },
+        {
+          "type": "h",
+          "text": "New highs and new lows"
+        },
+        {
+          "type": "p",
+          "text": "Each day the exchanges report how many stocks reached a new 52-week high or low. In a sound uptrend new highs far outnumber new lows, and the number of new highs grows as the index climbs. Watch for these changes:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Fewer new highs on each index peak.** Ned Davis Research found that in 13 bull markets the weekly count of new highs peaked a median of 33.6 weeks before the market did. Leadership was thinning out more than seven months early.",
+            "**New lows expanding while the index is still near its high.** The weak part of the market is already in a decline of its own.",
+            "**New lows shrinking on a second test of a low.** Selling is drying up. This is one of the more useful signs near bottoms."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "High-low index = 10-day average of [New highs ÷ (New highs + New lows)] × 100",
+          "note": "The version described by Lim. Above 50 means highs outnumber lows. Murphy's sample NYSE day had 78 highs and 43 lows: 78 ÷ 121 = 64.5 for that day."
+        },
+        {
+          "type": "p",
+          "text": "Alexander Elder's version is simpler still: new highs minus new lows, plotted as bars around zero. Murphy also shows 10-day averages of the two counts plotted against each other."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Before 1978 the NYSE counted new highs and lows from the start of the *calendar* year and not over a rolling 52 weeks, so counts in January and in December were not comparable. Kirkpatrick and Dahlquist warn that very long charts mix the two methods."
+        },
+        {
+          "type": "h",
+          "text": "When both are high at once"
+        },
+        {
+          "type": "p",
+          "text": "Norman Fosback's *high-low logic index* takes the smaller of new highs and new lows as a share of all issues. A large value means many stocks are breaking out *and* many are breaking down, which is a sign of a market pulling apart. The dramatically named **Hindenburg omen** combines the same idea with other conditions. It has come before several declines and before many declines that never happened, so treat it as a yellow light at best."
+        },
+        {
+          "type": "h",
+          "text": "Percentage of stocks above a moving average"
+        },
+        {
+          "type": "p",
+          "text": "This measure counts how many stocks are in uptrends of their own. It runs from 0 to 100, so it acts like an oscillator for the whole market."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Measure",
+            "Overbought",
+            "Oversold"
+          ],
+          "rows": [
+            [
+              "% above 10-week (50-day) average",
+              "above 70 (Lim uses 80)",
+              "below 30"
+            ],
+            [
+              "% above 30-week (about 150-day) average",
+              "above 70",
+              "below 30"
+            ],
+            [
+              "Bullish percent index (stocks on point and figure buy signals)",
+              "above 80",
+              "below 30"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Reaching the zone is not the signal. **Turning out of it is.** Murphy looks for a move back below 70 or back above 30, and Lim asks for a turn of three to five points. The reason is that strong bull markets can hold above 70 for months, as any oscillator can in a strong trend."
+        },
+        {
+          "type": "chart",
+          "demo": "breadth",
+          "caption": "The third panel shows the share of stocks above their 50-day average. Compare it at the index's first strong high and at its last one. Raise the weight of the ten largest stocks and the index hides the weakness even better."
+        },
+        {
+          "type": "p",
+          "text": "Lim adds a useful caution about context. A reading of 60% on the way *up* from 20% describes a recovering market. The same 60% on the way *down* from 90% while the index sits at its high describes a market that is losing its members. The direction and the comparison with the index matter more than the number."
+        }
+      ],
+      "takeaways": [
+        "Healthy advances show many new highs and few new lows. A falling count of new highs at each index peak is an early warning.",
+        "In one long study, new highs peaked a median of about 34 weeks before the market.",
+        "Many new highs and many new lows together mean a split market.",
+        "The percentage of stocks above their 50-day or 30-week average works like a market-wide oscillator, with zones near 70 and 30.",
+        "Act on the turn out of the zone, not on the first touch."
+      ],
+      "quiz": [
+        {
+          "q": "An index makes three rising peaks over eight months. The number of new 52-week highs at each peak is 420, then 260, then 110. What does this suggest?",
+          "options": [
+            "Momentum is improving",
+            "Fewer and fewer stocks are leading the advance",
+            "New lows must be rising by the same amount",
+            "The data should be ignored until the index falls 20%"
+          ],
+          "answer": 1,
+          "explain": "The index is being carried by a shrinking group. In the Ned Davis Research study the count of new highs usually peaked months before the market itself."
+        },
+        {
+          "q": "The percentage of stocks above their 30-week average reaches 74. According to Murphy, what completes the sell warning?",
+          "options": [
+            "A rise to 100",
+            "One full year above 70",
+            "Any close above 75",
+            "A move back below 70"
+          ],
+          "answer": 3,
+          "explain": "Strong markets can stay above 70 for a long time. The warning comes when the measure leaves the zone again."
+        },
+        {
+          "q": "On the same day an exchange reports an unusually large number of new highs and an unusually large number of new lows. What does the high-low logic index say about it?",
+          "options": [
+            "The trend is strong and uniform",
+            "The two cancel out, so nothing is happening",
+            "The market is divided, which has often been an unhealthy sign",
+            "Trading volume must have been low"
+          ],
+          "answer": 2,
+          "explain": "In a uniform trend one of the two counts is close to zero. When the smaller of the two is large, different parts of the market are going in opposite directions."
+        },
+        {
+          "q": "Why should a chart of new highs and lows from 1970 be compared with today's only with care?",
+          "options": [
+            "The counting method changed in 1978",
+            "New lows were not reported before that year",
+            "Only the thirty Dow stocks were counted then",
+            "The counts were weekly averages at the time"
+          ],
+          "answer": 0,
+          "explain": "Before 1978 the count started again each January. A \"new high\" in February meant the best price of two months, not of a full year."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "On one day there are 78 new highs and 43 new lows. What is the new-high share, New highs ÷ (New highs + New lows), as a percentage?",
+          "answer": 64.5,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "78 ÷ (78 + 43) = 78 ÷ 121 = 64.5%. The high-low index averages ten such daily values."
+        }
+      ]
+    },
+    {
+      "id": "mi-sentiment-contrary-opinion",
+      "title": "Sentiment and contrary opinion: surveys, put/call ratios and the VIX",
+      "minutes": 12,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 7 and 10; Kirkpatrick & Dahlquist, ch. 7 (Sentiment); Lim, The Handbook of Technical Analysis, ch. 23",
+      "body": [
+        {
+          "type": "p",
+          "text": "Suppose almost everyone is bullish and already holds stocks. Who is left to buy? That is the logic of **contrary opinion**, which Humphrey Neill set out in a 1954 book. A one-sided market has used up its fuel, so a small piece of bad news can start a large decline. The rule does not say the crowd is always wrong. It says the crowd is most exposed when it agrees with itself."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Sentiment is useful at **extremes** and almost useless in between. During the long middle of a trend the crowd is right. Lim stresses that even well-informed participants are contrarians only near tops and bottoms."
+        },
+        {
+          "type": "h",
+          "text": "Asking people"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Investors Intelligence** has sorted investment newsletters into bulls, bears and \"correction\" since 1963. Murphy's guide: more than 55% bulls is a negative sign, and fewer than 35% is a positive one.",
+            "**Market Vane's Bullish Consensus** surveys advisers in the futures markets. In Murphy's account readings above 75% are overbought and below 25% oversold.",
+            "**AAII** asks individual investors where stocks will be in six months. Ned Davis Research (1987-2010) compared bulls with bulls plus bears: when the smoothed share was above 65%, the S&P 500 then *fell* at 2.8% a year. At 59.5% or below it rose at more than 9% a year."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Surveys are cheap to give and easy to misread. Kirkpatrick and Dahlquist quote a 1988 study by Solt and Statman that found no significant relationship between newsletter sentiment and later returns."
+        },
+        {
+          "type": "h",
+          "text": "Watching what people pay for"
+        },
+        {
+          "type": "p",
+          "text": "A **put** gains when prices fall and a **call** gains when they rise. The **put/call ratio** is put volume divided by call volume. It is read contrarily: heavy put buying means fear, and fear is common near lows. The normal level differs between equity-only and index-options ratios, because institutions use index puts as insurance. So compare a 10-day average with its own past range, not with a magic number such as 1.0."
+        },
+        {
+          "type": "p",
+          "text": "The **VIX** measures the volatility that S&P 500 option prices imply for the next 30 days. It usually moves opposite to the index, because demand for protection rises when prices fall."
+        },
+        {
+          "type": "table",
+          "head": [
+            "VIX level, Dec 1996 - Jul 2010",
+            "S&P 500, annualised",
+            "Share of the time"
+          ],
+          "rows": [
+            [
+              "Above 28.5",
+              "+37.7%",
+              "17%"
+            ],
+            [
+              "21.5 to 28.5",
+              "−1.7%",
+              "32%"
+            ],
+            [
+              "21.5 and below",
+              "−1.3%",
+              "51%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "That table, from Ned Davis Research in Kirkpatrick and Dahlquist, supports one half of the story only. Fear paid on average. Calm did *not* mean a crash was near, because calm markets can stay calm for years. The average also hides 2008, when a buyer at 30 watched the VIX go above 80."
+        },
+        {
+          "type": "chart",
+          "demo": "bandwidth",
+          "caption": "Volatility bunches: quiet spells and violent spells each tend to persist, then give way to the other. The VIX shows the same rhythm, with fast spikes up and slow drifts down."
+        },
+        {
+          "type": "h",
+          "text": "Three habits for reading sentiment"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Wait for an extreme compared with the last few years, not with a number from a book.",
+            "Look for agreement between a survey, an options measure and price, because each fails alone.",
+            "Let price confirm. A record number of bears is a reason to watch for a reversal, not a reversal."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "A softer signal is the magazine cover. When general news magazines put a roaring bull on the front, the story is known to everyone. Research quoted by Kirkpatrick and Dahlquist found that markets often kept going for a few weeks and then, in about 80% of cases, reversed within a year."
+        },
+        {
+          "type": "p",
+          "text": "Sentiment tools have a better record at bottoms than at tops. Fear arrives quickly and burns out. Optimism builds slowly and can last."
+        }
+      ],
+      "takeaways": [
+        "Contrary opinion rests on fuel: when everyone has bought, few buyers are left.",
+        "Use sentiment only at extremes, measured against its own recent history, and wait for price to confirm.",
+        "A high put/call ratio and a high VIX mean fear, which has been more common near lows.",
+        "A low VIX is not a sell signal; calm can last for years.",
+        "Survey evidence is mixed. Some studies find no useful link with later returns."
+      ],
+      "quiz": [
+        {
+          "q": "Newsletter bulls stand at 48%, in the middle of their range for the past five years. What does contrary opinion say?",
+          "options": [
+            "Sell, because nearly half are bullish",
+            "Buy, because fewer than half are bullish",
+            "Sell short, because the crowd is always wrong about the market",
+            "Nothing useful, because this is not an extreme"
+          ],
+          "answer": 3,
+          "explain": "Contrary opinion applies when sentiment is one-sided. In the middle of the range, follow the trend."
+        },
+        {
+          "q": "Why is a very high put/call ratio considered potentially bullish?",
+          "options": [
+            "It shows widespread fear, and much of the selling may already be done",
+            "Puts are bought mostly by insiders",
+            "It proves that prices are below fair value, because puts are bought by professionals",
+            "High put volume forces the index to rise"
+          ],
+          "answer": 0,
+          "explain": "Fearful traders buy puts. When most people who want to sell or hedge have done so, little selling pressure is left. It is a condition, not a trigger."
+        },
+        {
+          "q": "In the 1996-2010 VIX table, what happened when the VIX was at or below 21.5?",
+          "options": [
+            "The S&P 500 crashed soon afterwards",
+            "The S&P 500 rose at almost 38% a year",
+            "Average returns were slightly negative, not disastrous",
+            "The VIX could not be calculated"
+          ],
+          "answer": 2,
+          "explain": "The average was −1.3% a year for half of all days. That is dull and not disastrous. It means that calm on its own tells you little about timing."
+        },
+        {
+          "q": "Which step should come last, before acting on a sentiment extreme?",
+          "options": [
+            "Checking whether other surveys agree",
+            "Seeing the price trend itself turn",
+            "Measuring it against recent history",
+            "Reading more opinions"
+          ],
+          "answer": 1,
+          "explain": "Sentiment can stay extreme while a trend runs on. A break in the price trend is what turns a condition into a signal."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A survey shows 48% bulls, 24% bears and 28% expecting a correction. What is the bull share, Bulls ÷ (Bulls + Bears), in percent?",
+          "answer": 66.7,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "48 ÷ (48 + 24) = 48 ÷ 72 = 66.7%. Leaving out the undecided makes readings easier to compare from week to week."
+        },
+        {
+          "type": "calc",
+          "q": "On one day 1,150,000 puts and 1,000,000 calls trade. What is the put/call ratio?",
+          "answer": 1.15,
+          "tolerance": 0.005,
+          "unit": "",
+          "explain": "1,150,000 ÷ 1,000,000 = 1.15. Whether that is high depends on the recent range of the same ratio, so compare it with a 10-day average and the past year."
+        }
+      ]
+    },
+    {
+      "id": "mi-commitments-insiders-short-interest",
+      "title": "Following the money: Commitments of Traders, insiders, short interest and margin debt",
+      "minutes": 11,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 7; Kirkpatrick & Dahlquist, ch. 7 (Sentiment); Lim, The Handbook of Technical Analysis, ch. 23",
+      "body": [
+        {
+          "type": "p",
+          "text": "Surveys record what people say. Positions record what they have done. Several official reports show who holds what, and they let you ask a sharper question than \"is the crowd bullish?\": *which* crowd?"
+        },
+        {
+          "type": "h",
+          "text": "Commitments of Traders"
+        },
+        {
+          "type": "p",
+          "text": "US regulators collect the positions of large futures traders and publish them in the **Commitments of Traders** (COT) report. The classic version has three groups:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Commercials** (hedgers): businesses that produce or use the commodity.",
+            "**Large speculators:** funds and other big traders, who tend to follow trends.",
+            "**Small traders:** everyone below the reporting limit."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Murphy's guide is that commercials tend to be right at major turning points and the other two groups wrong. Look for the commercials heavily positioned one way and both speculative groups the other way, at levels that are extreme for *that* market. Commercials are often early, because they buy as prices fall and sell as prices rise."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Test the rule market by market. Research by Changyun Wang (2000), quoted by Kirkpatrick and Dahlquist, found the opposite pattern in S&P 500 futures. There the *large speculators* were on the right side more often and the hedgers were a weak contrary signal."
+        },
+        {
+          "type": "p",
+          "text": "Today the report comes out every Friday with positions as of the previous Tuesday, so the news is always three days old. Newer versions split the groups further, for example by separating swap dealers from producers."
+        },
+        {
+          "type": "h",
+          "text": "Corporate insiders"
+        },
+        {
+          "type": "p",
+          "text": "Directors, officers and large holders must report their trades in their own company's shares. In the US the deadline is now two business days. **Buying is more informative than selling.** An insider sells to pay for a house or to spread risk, but usually buys for one reason. Kirkpatrick and Dahlquist quote Vickers, which treats a sell/buy ratio under 2.25 as favourable for the market. Note what that implies: more than two sales for each purchase is still normal. Look for several insiders buying the same company at the same time."
+        },
+        {
+          "type": "h",
+          "text": "Short interest"
+        },
+        {
+          "type": "formula",
+          "text": "Short interest ratio = Shares sold short ÷ Average daily volume",
+          "note": "Also called days to cover: how many days of normal volume it would take for every short seller to buy back."
+        },
+        {
+          "type": "p",
+          "text": "Each share sold short must be bought back one day. A heavily shorted stock therefore has a pool of future buyers, and if the price starts to rise they may all rush at once. That is a **short squeeze**. In January 2021 GameStop rose from under $20 to an intraday high above $480 in one month, partly for this reason, and then lost most of the gain within days."
+        },
+        {
+          "type": "p",
+          "text": "High short interest is not a buy signal by itself. Short sellers are often well informed, and hedging through options and convertible bonds adds short positions that say nothing about the company. For the market as a whole, Kirkpatrick and Dahlquist quote a 69-year test (1932-2000) in which a short-interest rule made money but did worse than simply holding stocks."
+        },
+        {
+          "type": "h",
+          "text": "Borrowed money and idle cash"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Margin debt** is what investors borrow against their shares. It rises in confident markets and falls hard in declines, when forced selling adds to the damage. It climbs along with prices for years, so a record high in dollars means little. Kirkpatrick and Dahlquist think it has lost much of its value, since leverage now hides in derivatives.",
+            "**Mutual fund cash:** high cash levels have tended to occur near market bottoms, because it is money waiting to be used. Interest rates must be allowed for, since funds hold more cash when cash pays well."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Source",
+            "Shows",
+            "Main weakness"
+          ],
+          "rows": [
+            [
+              "COT report",
+              "Futures positions by type of trader",
+              "Days old; behaviour differs by market"
+            ],
+            [
+              "Insider filings",
+              "Trades by people who know the firm",
+              "Sales are often personal"
+            ],
+            [
+              "Short interest",
+              "Future forced buyers",
+              "Includes hedges; short sellers may be right"
+            ],
+            [
+              "Margin debt",
+              "Use of borrowed money",
+              "Rises with prices; misses derivatives"
+            ],
+            [
+              "Mutual fund cash",
+              "Fuel not yet used",
+              "Depends on interest rates"
+            ]
+          ]
+        }
+      ],
+      "takeaways": [
+        "COT data split futures traders into hedgers, large speculators and small traders. Only extremes, compared with the same market's history, are useful.",
+        "In commodity markets hedgers have tended to be right at turns. In S&P 500 futures one study found the reverse.",
+        "Insider buying says more than insider selling.",
+        "Short interest ÷ average daily volume gives days to cover. A high value is fuel for a squeeze, not proof that one is coming.",
+        "All of these are background conditions. None gives an entry date."
+      ],
+      "quiz": [
+        {
+          "q": "In a commodity market, commercials hold their largest net long position in five years while both speculative groups are heavily short. How would Murphy read it?",
+          "options": [
+            "As proof that the price will rise tomorrow",
+            "As a possible bottom in the making, to be confirmed by the chart",
+            "As bearish, because hedgers lose on their futures when they are right about prices",
+            "As meaningless, because the groups always disagree"
+          ],
+          "answer": 1,
+          "explain": "Extreme, opposite positions with the commercials long are the pattern he looks for near lows. Commercials buy into weakness and can be early, so the chart supplies the timing."
+        },
+        {
+          "q": "Why does a cluster of insider purchases carry more weight than a cluster of insider sales?",
+          "options": [
+            "Sales do not have to be reported",
+            "Purchases are always larger than sales, so they move the price more",
+            "Insiders are not allowed to sell",
+            "Sales have many personal reasons; purchases usually have one"
+          ],
+          "answer": 3,
+          "explain": "Taxes, diversification and living costs all lead to selling. Buying with one's own money normally reflects a view about the company."
+        },
+        {
+          "q": "A stock has a days-to-cover figure of 12. Which statement is correct?",
+          "options": [
+            "The stock will rise for 12 days",
+            "Twelve percent of its shares are sold short",
+            "Covering every short would take about 12 days of average volume",
+            "The short sellers must buy back within 12 days"
+          ],
+          "answer": 2,
+          "explain": "The ratio measures how crowded the exit would be. It contains no deadline and no direction."
+        },
+        {
+          "q": "A headline says margin debt has reached a record in dollars. Why is that weak evidence of a market top?",
+          "options": [
+            "It tends to rise with share prices, so records are common",
+            "The figure is published only once a year",
+            "Margin buyers are mostly professionals, who have usually been right at tops",
+            "It counts only loans used to sell shares short"
+          ],
+          "answer": 0,
+          "explain": "Compare it with market value or look at its rate of change. A dollar record during a long advance is what you would expect."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A company has 12,000,000 shares sold short and trades 1,500,000 shares on an average day. What is its short interest ratio, in days?",
+          "answer": 8,
+          "tolerance": 0.01,
+          "unit": "days",
+          "explain": "12,000,000 ÷ 1,500,000 = 8 days of average volume to cover every short position."
+        },
+        {
+          "type": "calc",
+          "q": "A COT report shows that large speculators hold 182,000 long contracts and 245,500 short contracts. What is their net position? (Use a minus sign for net short.)",
+          "answer": -63500,
+          "tolerance": 0,
+          "unit": "contracts",
+          "explain": "182,000 − 245,500 = −63,500, so they are net short. Compare the number with the past few years for this market before calling it extreme."
+        }
+      ]
+    },
+    {
+      "id": "mi-flow-of-funds-fed",
+      "title": "Money, interest rates and the Federal Reserve",
+      "minutes": 11,
+      "source": "Kirkpatrick & Dahlquist, ch. 10 (Flow of Funds); Murphy, Technical Analysis of the Financial Markets, ch. 17",
+      "body": [
+        {
+          "type": "p",
+          "text": "Stocks need money to go up. Flow-of-funds analysis asks how much is available, what it costs and whether it is becoming easier or harder to get. It sits between technical and economic analysis. It says little about next week and more about the background for the coming year."
+        },
+        {
+          "type": "h",
+          "text": "How plentiful is money?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Money supply against stock prices.** M2 is cash plus deposits and similar accounts. When M2 is large compared with the value of the stock market, there is plenty that could move into shares. When it is small, much of the money is already in.",
+            "**Bank lending.** Ned Davis Research data for 1948-2010 show a warning in *excess*. When bank loans grew more than 13% in a year, the Dow lost 0.6% a year. When they grew 5.5% or less, it gained 11.5% a year. Fast lending goes with an overheated economy and rising rates.",
+            "**Short-term rates.** From 1968 to 2010 the S&P 500 rose at 13.3% a year when three-month Treasury bill yields were at least 0.61 points lower than a year before. It slipped 0.3% a year when they were at least 0.74 points higher."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The direction of interest rates has mattered more than their level. Falling rates cut companies' costs and make bonds and deposits less attractive next to shares."
+        },
+        {
+          "type": "h",
+          "text": "Two old rules about the central bank"
+        },
+        {
+          "type": "p",
+          "text": "The Federal Reserve (the \"Fed\") sets the policy rate that guides all short-term US rates. Two simple rules follow its actions."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "**Three steps and a stumble** (Edson Gould): after the Fed tightens three times in a row, stocks are likely to suffer a serious setback. In the record given by Kirkpatrick and Dahlquist, the median decline that followed was 17%."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "**Two tumbles and a jump** (Norman Fosback): after two easing moves in a row, stocks tend to rise. The same source gives an accuracy of 84% since 1915."
+        },
+        {
+          "type": "p",
+          "text": "Both were written when the Fed changed three things: its rate, the reserves banks must hold and the margin needed to buy shares. Today the first is what counts. US reserve requirements have been zero since March 2020 and the stock margin requirement has been 50% since 1974. The timing is loose as well. In 2022 the third increase came in June, when the S&P 500 had already fallen most of the way to its October low."
+        },
+        {
+          "type": "h",
+          "text": "The yield curve"
+        },
+        {
+          "type": "p",
+          "text": "The yield curve compares short-term with long-term interest rates. Long rates are normally higher, because lenders want pay for waiting. When the Fed pushes short rates above long ones, the curve is **inverted**. Banks, which borrow short and lend long, earn less and lend less."
+        },
+        {
+          "type": "table",
+          "head": [
+            "30-year yield minus 3-month yield, 1948-2010",
+            "S&P 500, annualised"
+          ],
+          "rows": [
+            [
+              "Above 1.1 points",
+              "+10.8%"
+            ],
+            [
+              "Below zero (inverted)",
+              "−7.2%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Inversions have come two to six quarters before US recessions, according to Kirkpatrick and Dahlquist. The record is good but not perfect. The curve inverted in 2022 and stayed that way for about two years, while the economy kept growing and stocks rose strongly in 2023 and 2024."
+        },
+        {
+          "type": "chart",
+          "demo": "bond-price",
+          "caption": "Bond prices fall when yields rise. The longer the bond, the bigger the move, which is why long bonds react most to changes in inflation and Fed policy."
+        },
+        {
+          "type": "h",
+          "text": "When the model fails"
+        },
+        {
+          "type": "p",
+          "text": "The so-called *Fed model* compares the earnings yield of the stock market (expected earnings ÷ price) with the yield on 10-year Treasury notes and calls stocks cheap when they yield more. Critics point out that it compares a real claim on companies with a fixed money payment, and it gave poor signals for long periods."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Kirkpatrick and Dahlquist report that money indicators failed badly in 1998-2002 and again in 2007-2009. In the second case the Fed cut rates quickly and stocks still halved, because banks would not lend. Easy money helps only when someone is willing to borrow and spend it."
+        },
+        {
+          "type": "p",
+          "text": "Use these measures as wind, not as a steering wheel. When rates are falling and the index trend is up, both agree. When they disagree, price has the last word."
+        }
+      ],
+      "takeaways": [
+        "Falling short-term rates and an upward-sloping yield curve have been a good background for stocks; rapid tightening and an inverted curve have been a poor one.",
+        "Three Fed increases in a row have often been followed by a setback, and two cuts in a row by an advance.",
+        "Very fast growth in bank lending has been a warning, not a blessing.",
+        "Timing is loose, and the indicators failed in 1998-2002 and 2007-2009.",
+        "Treat money and rates as background and let price trends decide."
+      ],
+      "quiz": [
+        {
+          "q": "What does \"three steps and a stumble\" say?",
+          "options": [
+            "Stocks rise for three months after a rate cut",
+            "Stocks usually rise after the third rate increase, because the economy is strong",
+            "The third year of a presidency is weak",
+            "After three tightening moves in a row, stocks are at risk of a serious fall"
+          ],
+          "answer": 3,
+          "explain": "Edson Gould's rule links repeated Fed tightening with later stock market trouble. Its timing is loose, since the fall may start before or well after the third step."
+        },
+        {
+          "q": "The three-month Treasury bill yields more than the 30-year bond. What is this called, and what has it often come before?",
+          "options": [
+            "A steep curve; an economic boom",
+            "An inverted curve; a recession",
+            "A flat curve; lower inflation only",
+            "A normal curve; nothing in particular"
+          ],
+          "answer": 1,
+          "explain": "Short rates above long rates squeeze bank profits and lending. Recessions have often followed within a few quarters, although not on a fixed schedule."
+        },
+        {
+          "q": "Why did easy money fail to stop the 2007-2009 decline, according to the authors?",
+          "options": [
+            "The Fed was raising rates throughout the decline and began to cut only in 2009",
+            "Bond yields could not be measured",
+            "Banks were unwilling to lend, so cheap money did not reach borrowers",
+            "M2 fell to zero"
+          ],
+          "answer": 2,
+          "explain": "Lower rates work through credit. When lenders fear losses, the link breaks. That is why money indicators must be checked against price."
+        },
+        {
+          "q": "In the 1948-2010 data, which backdrop went with the *weakest* average stock returns?",
+          "options": [
+            "Bank loans growing more than 13% in a year",
+            "Bank loans growing 5.5% or less",
+            "Bill yields more than 0.61 points lower than a year ago",
+            "A 30-year yield more than 1.1 points above the bill yield"
+          ],
+          "answer": 0,
+          "explain": "Very fast loan growth went with a slightly negative average return. The other three conditions went with returns of 10% a year or more."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A 30-year Treasury bond yields 4.6% and a 3-month bill yields 5.2%. What is the spread (30-year minus 3-month) in percentage points? Use a minus sign if it is negative.",
+          "answer": -0.6,
+          "tolerance": 0.01,
+          "unit": "points",
+          "explain": "4.6 − 5.2 = −0.6 points. The curve is inverted by 60 basis points."
+        },
+        {
+          "type": "calc",
+          "q": "Under the Fed model, fair value = expected earnings ÷ bond yield. Expected index earnings are $60 and the 10-year yield is 5%. The index stands at 1,380. By what percentage is it above the model's fair value?",
+          "answer": 15,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "Fair value = 60 ÷ 0.05 = 1,200. 1,380 ÷ 1,200 − 1 = 15%. If the yield fell to 4.3%, fair value would jump to about 1,395 with no change in earnings, which shows how sensitive the model is."
+        }
+      ]
+    },
+    {
+      "id": "mi-seasonality-presidential-cycle",
+      "title": "Seasonality, the four-year cycle and calendar effects",
+      "minutes": 11,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 14 (Time Cycles); Kirkpatrick & Dahlquist, ch. 9 (Temporal Patterns and Cycles)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Some markets have seasons for solid reasons. Grain is harvested once a year, and heating oil is burned in winter. Others, such as stocks, show calendar patterns that are harder to explain. This lesson looks at the best-known ones and at how to tell a real effect from an accident."
+        },
+        {
+          "type": "h",
+          "text": "Seasons in commodities and bonds"
+        },
+        {
+          "type": "p",
+          "text": "A seasonal study adds up what a price did in each month over many years. Murphy's examples come from markets up to the late 1990s:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Soybeans** and other crops tend to be dear in early summer, when the weather can still ruin the crop, and cheap near the harvest.",
+            "**Crude oil** has tended to peak around October, as stocks are built before winter.",
+            "**Treasury bonds** have tended to do better in the second half of the year."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A seasonal tendency is an average. In any single year a drought, a war or a recession can reverse it. Murphy uses seasonals as a filter for trades the chart already supports, never as a reason to trade alone. Since they are widely known, part of the effect may be in the price before the date arrives."
+        },
+        {
+          "type": "h",
+          "text": "The stock market's year"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**November to January** has been the strongest three-month stretch and **September** the weakest month, in Murphy's figures.",
+            "**\"Sell in May\":** most of the long-run gain has come between October and April. Kirkpatrick and Dahlquist consider it fairly consistent. Weaker does not mean negative, though. Someone who sold every May missed several strong summers and paid tax and costs each time.",
+            "**The January barometer** says that as January goes, so goes the year. Kirkpatrick and Dahlquist conclude it has *no* predictive value. January is part of the year, so an up January gives the year a head start, and most years are up anyway.",
+            "**The January effect** is a different claim: that small stocks beat large ones in January. It was strong for decades, then faded once it was widely known.",
+            "**The Monday effect:** Mondays used to be weak. Dahlquist's own study found no difference from other days in recent years."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The four-year cycle"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist call the four-year cycle the most widely accepted cycle in US stocks. In their table of the Dow since 1896, lows came an average of **47.2 months** apart. The average decline was 33% and the average advance 100%. It lines up with presidential elections:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Year of the term",
+            "Sum of yearly changes since 1904 (Murphy)"
+          ],
+          "rows": [
+            [
+              "Election year",
+              "+224%"
+            ],
+            [
+              "Year after the election",
+              "+72%"
+            ],
+            [
+              "Midterm year",
+              "+63%"
+            ],
+            [
+              "Year before the election",
+              "+217%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "One explanation is political: governments like a strong economy when people vote. Since 1965, 9 of the 13 major lows up to 2009 came in the midterm year and none in the election year. The low of March 2020 then did fall in an election year, and the low of October 2022 in a midterm year. The pattern is a tendency, and one exception was enough to end the word \"none\"."
+        },
+        {
+          "type": "chart",
+          "demo": "dpo",
+          "caption": "Removing the trend makes any rhythm easier to see. Look for evenly spaced lows, then ask whether you would have seen the pattern before it happened."
+        },
+        {
+          "type": "h",
+          "text": "Real or lucky?"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Is there a reason?** A harvest is a reason. \"It worked on Tuesdays\" is not.",
+            "**How many independent cases?** A century holds only about 25 presidential terms.",
+            "**How many patterns were tried?** Test 100 calendar rules and about five will look significant by luck.",
+            "**Compared with what?** Stocks rise in most years, so any \"up\" forecast looks clever.",
+            "**Did it survive publication?** The January and Monday effects did not."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "A striking match between two series is not a cause. Kirkpatrick and Dahlquist mention researchers who linked prices with sunspots and rainfall. If you search long enough, something will always fit."
+        }
+      ],
+      "takeaways": [
+        "Commodity seasons have physical causes but fail in individual years. Use them as a filter.",
+        "US stocks have been stronger from November to April and in the second half of presidential terms.",
+        "The January barometer shows no forecasting power once the market's usual upward drift is allowed for.",
+        "The January small-stock effect and the Monday effect faded after they became known.",
+        "Before you trust a calendar rule, ask for a reason, a sample size and a fair comparison."
+      ],
+      "quiz": [
+        {
+          "q": "A friend says: \"When January is up, the year is up about 80% of the time, so January predicts the year.\" What is the best reply?",
+          "options": [
+            "Most years are up anyway, and January is itself part of the year",
+            "January has fallen in most years, so the case is rare",
+            "An 80% hit rate over many years is proof that the forecast works",
+            "The figure should be measured from the first trading week"
+          ],
+          "answer": 0,
+          "explain": "Compare it with the base rate. If the market rises in most years whatever January does, a high hit rate shows no skill."
+        },
+        {
+          "q": "In the figures Murphy gives, which part of the presidential term has been strongest?",
+          "options": [
+            "The two years after the election",
+            "The midterm year alone",
+            "The year before the election and the election year",
+            "All four years were about equal"
+          ],
+          "answer": 2,
+          "explain": "The yearly changes since 1904 sum to +217% and +224% for those two years, against +72% and +63% for the other two."
+        },
+        {
+          "q": "How does Murphy suggest using a seasonal tendency in a commodity?",
+          "options": [
+            "Buy on the date regardless of the chart",
+            "Not at all, because every seasonal average is random and none has a physical cause",
+            "Double the position in that month",
+            "As a filter that supports or questions a trade the chart already suggests"
+          ],
+          "answer": 3,
+          "explain": "The average hides years in which the season failed. When the chart and the season agree the case is better. When they disagree, be careful."
+        },
+        {
+          "q": "What is the main weakness of the evidence for the four-year cycle?",
+          "options": [
+            "The average cycle length has never been measured",
+            "There are only a couple of dozen cases in a century",
+            "It exists only in small stocks, which few people can trade",
+            "The lows were all found in the same decade"
+          ],
+          "answer": 1,
+          "explain": "One observation every four years makes a small sample, so a few unusual cases can change the averages."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Assume the market rises between February and December in 70% of all years, whatever January did. January is up in 60 of 100 years. In how many of those 60 years would you expect February to December to rise too, by chance alone?",
+          "answer": 42,
+          "tolerance": 0.1,
+          "unit": "years",
+          "explain": "60 × 0.70 = 42. The \"January rule\" looks 70% accurate although January carries no information at all in this example. A rule is useful only if it beats the base rate."
+        },
+        {
+          "type": "calc",
+          "q": "Kirkpatrick and Dahlquist give an average of 47.2 months between four-year-cycle lows and 32.0 months from low to high. What percentage of the average cycle is spent rising?",
+          "answer": 67.8,
+          "tolerance": 0.2,
+          "unit": "%",
+          "explain": "32.0 ÷ 47.2 = 67.8%. Advances take about two thirds of the cycle, which is another way of saying that declines are shorter and faster."
+        }
+      ]
+    },
+    {
+      "id": "mi-relative-strength-selection",
+      "title": "Choosing sectors and stocks by relative strength",
+      "minutes": 11,
+      "source": "Kirkpatrick & Dahlquist, ch. 21 (Selection of Markets and Issues); Murphy, Technical Analysis of the Financial Markets, ch. 17-18; Lim, The Handbook of Technical Analysis, ch. 24",
+      "body": [
+        {
+          "type": "p",
+          "text": "Breadth and sentiment tell you about the market. Relative strength helps with the next question: *what* to look at. It compares one security with another, or with an index. It is not the Relative Strength Index (RSI), which compares a security only with its own past."
+        },
+        {
+          "type": "h",
+          "text": "The ratio line"
+        },
+        {
+          "type": "formula",
+          "text": "Relative strength line = Price of the stock ÷ Price of the index",
+          "note": "Rising: the stock is doing better than the index. Falling: it is doing worse. Trendlines, moving averages and support levels can be drawn on it."
+        },
+        {
+          "type": "chart",
+          "demo": "relative-strength",
+          "caption": "Change the stock's yearly edge and its beta. With a negative trend in both, the ratio can still rise if the stock falls less than the index."
+        },
+        {
+          "type": "p",
+          "text": "Lim points out two traps:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Outperforming is not the same as rising.** A stock that loses 10% while the index loses 25% has a rising line and still loses money. Always look at the price chart too.",
+            "**Use a ratio, not a difference.** Suppose the index goes from 100 to 110 and the stock from 50 to 55. Both gained 10%. The ratio stays at 0.50, which is right. The gap in points widens from 50 to 55, which suggests underperformance that did not happen."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Top-down selection"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Check the direction of the whole market. In a falling market most stocks fall, strong ones included.",
+            "Rank sectors by relative strength against the index, and keep the leaders.",
+            "Rank stocks inside those sectors against the sector.",
+            "Use ordinary chart analysis for entry, stop and exit."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist also accept the bottom-up route: screen every stock by relative strength and see which sectors keep appearing. They warn against rigid tables of which sector \"should\" lead at each stage of the economy, since real cycles rarely follow the script."
+        },
+        {
+          "type": "h",
+          "text": "Does it work? The evidence"
+        },
+        {
+          "type": "p",
+          "text": "Relative strength has more academic support than most ideas in technical analysis, where it is called **momentum**. Jegadeesh and Titman (1993) ranked US stocks on their past 3 to 12 months. The winners went on to beat the losers by about 1% a month over the following year. In months 13 to 60 much of that advantage was given back. Rouwenhorst found the same pattern in 12 European markets in 1998. Fama and French, defenders of efficient markets, reported in 1996 that momentum was the one anomaly their model could not explain."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Momentum has violent bad spells. When markets rebounded in 2009 the beaten-down losers rose far more than the former winners. Robert Levy, who studied the subject in the 1960s, had already warned that strong stocks can fall hardest in the last stage of a decline. Costs matter too, because the ranking changes every month."
+        },
+        {
+          "type": "h",
+          "text": "Ways to measure it"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Method",
+            "How it works",
+            "Comment"
+          ],
+          "rows": [
+            [
+              "Percentage change",
+              "Rank all stocks by their 6-month change",
+              "Simple; used in the 1993 study"
+            ],
+            [
+              "Ratio line",
+              "Stock ÷ index, watch the trend",
+              "Visual; good for one stock at a time"
+            ],
+            [
+              "Levy",
+              "Price ÷ its own 131-day (26-week) average, then rank",
+              "Adjusts to each stock's own level"
+            ],
+            [
+              "Alpha",
+              "Weekly return left after allowing for the market's move",
+              "Separates strength from mere volatility"
+            ],
+            [
+              "Percentile rating",
+              "12-month change with extra weight on the last 3 months, ranked 0-99",
+              "William O'Neil's approach"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The exact formula matters less than the **lookback period**. Three to twelve months has worked best. Over a few weeks prices tend to snap back, and over several years leaders tend to fade."
+        }
+      ],
+      "takeaways": [
+        "Relative strength compares one security with another; RSI compares a security with its own past.",
+        "A rising ratio line means outperformance, which can still mean losing money in a falling market.",
+        "Use ratios, not point differences.",
+        "Studies since 1993 find that 3-12 month winners kept winning for about a year, then gave much of it back.",
+        "Rank first, then use the price chart for timing and risk. Momentum can reverse violently."
+      ],
+      "quiz": [
+        {
+          "q": "A stock's relative strength line rises steadily through a bear market while the stock drops 12%. What happened?",
+          "options": [
+            "The calculation is wrong, because the line cannot rise",
+            "The stock is overbought",
+            "The index fell by more than the stock did",
+            "Trading volume increased"
+          ],
+          "answer": 2,
+          "explain": "The line measures relative performance. Losing less than the index makes the ratio rise although the owner still lost money."
+        },
+        {
+          "q": "Which past period has worked best for ranking stocks by momentum?",
+          "options": [
+            "One day to one week",
+            "Three to twelve months",
+            "Three to five years",
+            "The whole life of the company"
+          ],
+          "answer": 1,
+          "explain": "The studies agree on roughly 3 to 12 months. Very short periods tend to reverse, and so do periods of several years."
+        },
+        {
+          "q": "The index moves from 200 to 220 and a stock moves from 40 to 44. What does the relative strength line do?",
+          "options": [
+            "It stays flat, because both rose by 10%",
+            "It rises, because the stock went up",
+            "It falls, because the index gained more points",
+            "It cannot be calculated from these figures"
+          ],
+          "answer": 0,
+          "explain": "40 ÷ 200 = 0.20 and 44 ÷ 220 = 0.20. Comparing points (20 against 4) would mislead you."
+        },
+        {
+          "q": "What did the losers of the previous decline do when the market rebounded in 2009?",
+          "options": [
+            "They kept falling while the previous winners soared",
+            "They moved exactly with the index",
+            "They fell less than the market in the rebound",
+            "They rose much more than the previous winners"
+          ],
+          "answer": 3,
+          "explain": "That is a momentum crash. Rankings based on the past year point the wrong way at sharp turning points, so relative strength needs risk control like any other method."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock closes at $66 and its 131-day moving average is $60. What is its Levy relative strength figure (price ÷ average)?",
+          "answer": 1.1,
+          "tolerance": 0.005,
+          "unit": "",
+          "explain": "66 ÷ 60 = 1.10. The figure means little alone. Levy ranked all stocks by it and looked at the strongest group."
+        },
+        {
+          "type": "calc",
+          "q": "A stock goes from $80 to $92 while the index goes from 4,000 to 4,200. By what percentage does the relative strength ratio change?",
+          "answer": 9.52,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Start: 80 ÷ 4,000 = 0.02000. End: 92 ÷ 4,200 = 0.021905. Change = 0.021905 ÷ 0.02000 − 1 = 9.52%. The stock gained 15% and the index 5%, and 1.15 ÷ 1.05 = 1.0952."
+        }
+      ]
+    }
+  ]
+}
