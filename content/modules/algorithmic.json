@@ -4,7 +4,7 @@
   "title": "Algorithmic Trading: Mean Reversion, Momentum & Risk",
   "level": "Advanced",
   "icon": "robot",
-  "summary": "Build and judge systematic strategies the way a quant does: avoid the backtesting traps that inflate results, test for mean reversion and momentum, trade Bollinger-band and pairs models, and size positions with the Kelly formula, following Ernest Chan's Algorithmic Trading.",
+  "summary": "Build and judge systematic strategies the way a quant does: avoid the backtesting traps that inflate results, test for mean reversion and momentum, trade pairs, stock baskets, futures and opening gaps, and control leverage and drawdowns, following Ernest Chan's Algorithmic Trading.",
   "sources": [
     {
       "book": "Algorithmic Trading: Winning Strategies and Their Rationale",
@@ -126,10 +126,10 @@
         {
           "q": "A long-only strategy buys the stocks that fell most yesterday. The database contains only companies listed today. How is the backtest likely to be distorted?",
           "options": [
-            "Returns are understated",
-            "Returns are overstated, because the stocks that fell and later went bankrupt are missing",
-            "There is no effect on a long-only strategy",
-            "Only volatility is affected"
+            "Returns are understated, because the winners have been taken out",
+            "Returns are overstated, because fallen stocks that went bankrupt are missing",
+            "There is no distortion, because the strategy never sells short",
+            "Only volatility is distorted; the average return is correct"
           ],
           "answer": 1,
           "explain": "Survivorship bias is most dangerous for long-only mean-reversion strategies: the worst outcomes (delistings) are silently excluded from the data."
@@ -137,10 +137,10 @@
         {
           "q": "Why does Chan prefer linear models?",
           "options": [
-            "They always have higher returns",
-            "They work only on ETFs",
-            "They need no out-of-sample testing",
-            "They have fewer free parameters and are less susceptible to data-snooping bias"
+            "They produce higher returns than nonlinear models",
+            "They can be applied to ETFs as well as to single stocks",
+            "They do not need any out-of-sample testing",
+            "They have fewer free parameters, so less data-snooping bias"
           ],
           "answer": 3,
           "explain": "Nonlinear models are more complicated and usually carry more parameters, so they fit past noise more easily. A linear approximation usually exists, and a good reason is needed not to use it."
@@ -155,6 +155,24 @@
           ],
           "answer": 2,
           "explain": "MOC orders are routed to the primary exchange auction. Consolidated closes can be odd small prints on other venues, and mean-reversion backtests that trade at those outliers look unrealistically good."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock closed at $60.00 yesterday and splits 3-for-1 before today's open, at which it trades at $20.40. Using split-adjusted prices, what is the overnight return, in percent?",
+          "answer": 2,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Divide yesterday's close by 3: $60 ÷ 3 = $20.00. The return is 20.40 ÷ 20.00 − 1 = +2%. Without the adjustment the backtest would show a false loss of 66%."
+        },
+        {
+          "type": "calc",
+          "q": "A futures contract you hold closes at 101 on the roll date, and the next contract closes at 103 on the same day. To back-adjust prices so that daily profit and loss stay correct, how many points must you add to all earlier prices of the old contract?",
+          "answer": 2,
+          "tolerance": 0.01,
+          "unit": "points",
+          "explain": "103 − 101 = 2 points. Adding 2 to the old series removes the artificial jump at the roll, so P&L stays right. Percentage returns are then slightly wrong; for those you would multiply old prices by 103/101 instead."
         }
       ]
     },
@@ -192,7 +210,32 @@
         },
         {
           "type": "p",
-          "text": "Alternatives to the Gaussian assumption include Monte Carlo methods: generate simulated price series with the same moments (mean, volatility, skew, kurtosis) as the real data, run the strategy on each, and see how often random data does as well. Chan's TU (2-year Treasury note future) momentum example shows the value: a random series with the same kurtosis but no serial correlation matched the strategy's return in about 12% of simulations, which reveals that fat tails alone can favor momentum rules."
+          "text": "The Gaussian assumption is only one choice. Chan tests a momentum strategy on TU (the 2-year Treasury note future) in three ways:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Method",
+            "Result for the TU strategy"
+          ],
+          "rows": [
+            [
+              "Gaussian formula",
+              "Test statistic 2.93, so p is below 0.01"
+            ],
+            [
+              "10,000 random return series with the same mean, volatility, skew and kurtosis as the real data",
+              "1,166 did at least as well: p ≈ 0.12"
+            ],
+            [
+              "100,000 runs with the same trades placed on random dates",
+              "None did as well: p is close to 0"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The answers differ because the null hypotheses differ. The second test shows that fat tails alone can flatter a momentum rule. The third shows that the strategy's timing was better than chance. Always ask which kind of luck a p-value rules out."
         },
         {
           "type": "h",
@@ -216,7 +259,7 @@
         {
           "type": "chart",
           "demo": "backtest-ma",
-          "caption": "Read the backtest statistics: compare the strategy's Sharpe ratio and maximum drawdown with buy-and-hold over the same period, not just its total return."
+          "caption": "The demo reports return, round trips, winning trades and maximum drawdown, but no Sharpe ratio. Compare the smoothness of the two equity lines by eye. A strategy that earns less than buy-and-hold with much smaller falls may still have the higher Sharpe ratio."
         }
       ],
       "takeaways": [
@@ -424,10 +467,10 @@
         {
           "q": "Regression gives λ = +0.01 for a spread. What should you conclude?",
           "options": [
-            "It mean-reverts with a 69-day half-life",
-            "Its half-life is 0.01 days",
-            "It is stationary with high certainty",
-            "It is not mean reverting; do not trade it with a mean-reversion strategy"
+            "It reverts to the mean with a 69-day half-life",
+            "Its half-life is a small fraction of a day",
+            "It is stationary with a high level of certainty",
+            "It is not mean reverting, so do not trade it as if it were"
           ],
           "answer": 3,
           "explain": "A positive λ means deviations grow rather than decay. The half-life formula only makes sense for negative λ."
@@ -516,8 +559,8 @@
         },
         {
           "type": "chart",
-          "demo": "bollinger",
-          "caption": "The bands are the moving average ± k standard deviations, so price touching a band is the same as a z-score of ±k. For mean reversion, a close below the lower band is a buy signal and a return to the middle band is the exit."
+          "demo": "pairs-spread",
+          "caption": "Two prices wander, but their spread keeps coming back. Change the entry level and the look-back and count the round trips. Then stretch the half-life: the slower the spread returns, the fewer trades you complete."
         },
         {
           "type": "h",
@@ -527,9 +570,9 @@
           "type": "list",
           "items": [
             "**Scaling in** (entries at z = 1, 2, 3...) feels natural, and Schoenberg and Corwin proved that in a backtest a single \"all-in\" level always beats it. Chan still finds scaling in useful live, because volatility and probabilities change over time.",
-            "**Price spreads, log-price spreads or ratios**: use prices for a fixed number of shares, log prices for fixed market values, and ratios often for currency pairs. A Kalman filter can update the hedge ratio, mean and standard deviation dynamically.",
+            "**Price spreads, log-price spreads or ratios**: use prices for a fixed number of shares, log prices for fixed market values, and ratios often for currency pairs. A Kalman filter (see the lesson on it) can update the hedge ratio, mean and standard deviation dynamically.",
             "**Data errors** inflate mean-reversion backtests (a bad tick looks like a deviation that instantly reverts) but not momentum backtests. Spread strategies are especially sensitive.",
-            "**Momentum filters help.** In Chan's Buy-on-Gap model, stocks that gapped down more than one standard deviation are bought only if they opened above their 20-day moving average, and positions are closed at the close. Small, liquidity-driven drops revert; drops caused by news often do not."
+            "**Momentum filters help.** In Chan's Buy-on-Gap model, a stock is bought at the open if it opens more than one standard deviation (of its last 90 daily returns) below the *previous day's low*, but only if it is still above its 20-day moving average. It is sold at the close. Small, liquidity-driven drops revert; drops caused by news often do not."
           ]
         },
         {
@@ -571,10 +614,10 @@
         {
           "q": "Why did the GLD/GDX pair stop cointegrating after mid-2008, according to Chan?",
           "options": [
-            "Gold stopped trading on exchanges",
-            "The pair was never cointegrated",
-            "GDX changed its index provider",
-            "High oil prices raised gold miners' costs, so their shares lagged gold"
+            "Gold stopped trading on the main exchanges",
+            "The two had never really been cointegrated",
+            "GDX changed the index that it was tracking",
+            "High oil prices raised gold miners' costs"
           ],
           "answer": 3,
           "explain": "Oil peaked around $145 on July 14, 2008. Adding USO to the portfolio restored cointegration, supporting the explanation."
@@ -582,10 +625,10 @@
         {
           "q": "What did Schoenberg and Corwin show about scaling into Bollinger-band positions?",
           "options": [
-            "Scaling in always maximizes backtest returns",
-            "A single optimal entry level (\"all-in\") always beats multiple entry levels in a backtest",
-            "Scaling in eliminates drawdowns",
-            "Scaling in only works with momentum strategies"
+            "Scaling in gives the highest backtest return",
+            "In a backtest, one optimal entry level always beats several",
+            "Scaling in removes most of the drawdown",
+            "Scaling in works only with momentum strategies"
           ],
           "answer": 1,
           "explain": "In backtests, all-in at one level is never beaten by averaging in. Chan notes scaling in can still help live, where volatility and probabilities shift."
@@ -593,13 +636,536 @@
         {
           "q": "Why are data errors more dangerous for mean-reversion backtests than for momentum backtests?",
           "options": [
-            "A bad tick looks like a large deviation that immediately reverts, creating fake profitable trades",
-            "Momentum strategies do not use prices",
-            "Mean-reversion strategies trade less often",
-            "Data errors only occur in futures"
+            "A bad tick looks like a deviation that reverts at once: a fake profit",
+            "Momentum strategies react to news and make no use of past prices",
+            "Mean-reversion strategies trade less often, so each error weighs more",
+            "Data errors occur mainly in futures, where few momentum traders work"
           ],
           "answer": 0,
           "explain": "The erroneous price triggers an entry, and the next correct price looks like a reversion, which inflates the backtest."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A spread trades at 4.10. Its moving average is 5.00 and its moving standard deviation is 0.60. What is the z-score?",
+          "answer": -1.5,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "z = (4.10 − 5.00) ÷ 0.60 = −1.5. With an entry threshold of 1 this is a signal to buy the spread."
+        },
+        {
+          "type": "calc",
+          "q": "You are long one unit of the spread Y − 1.2X. You bought Y at $70 and shorted 1.2 shares of X at $50. You exit when Y is at $73 and X is at $51. What is your profit per unit, before costs?",
+          "answer": 1.8,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Y gained $3. The short in X lost 1.2 × $1 = $1.20. Profit = 3 − 1.20 = $1.80. Check: the spread went from 70 − 60 = 10 to 73 − 61.20 = 11.80."
+        }
+      ]
+    },
+    {
+      "id": "algo-johansen-portfolios",
+      "title": "Johansen portfolios: when two assets are not enough",
+      "minutes": 11,
+      "source": "Algorithmic Trading, ch. 2 (Johansen Test; Linear Mean-Reverting Trading on a Portfolio) and ch. 3 (Trading Pairs Using Price Spreads, Log Price Spreads, or Ratios)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The regression test in the previous lesson has two limits. It handles only pairs, and it can give a different answer when you swap the two series. The **Johansen test** has neither problem. It takes a whole group of price series and reports how many independent stationary combinations they contain, and how to build them."
+        },
+        {
+          "type": "h",
+          "text": "The idea without matrix algebra"
+        },
+        {
+          "type": "p",
+          "text": "For one series, the ADF test asks whether today's *level* helps to predict tomorrow's *change*. Johansen asks the same of several series at once: do the current levels of A, B and C together predict the next changes of A, B and C? If they do, some mix of the three is being pulled back toward a mean."
+        },
+        {
+          "type": "p",
+          "text": "The number of independent mixes is called **r**. The software tests \"r is 0\", then \"r is at most 1\", and so on. Each claim that is rejected adds one more relationship. Two statistics are reported, named *trace* and *eigen*. As with other tests, you compare each with its critical value."
+        },
+        {
+          "type": "h",
+          "text": "Reading the output"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Eigenvectors are the recipes.** Each one lists the number of shares of every asset, positive for long and negative for short.",
+            "**Eigenvalues are the strengths.** The largest one belongs to the mix that returns to its mean fastest. That is normally the one to trade."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "**EWA, EWC and IGE.** Chan adds IGE, a fund of natural-resource stocks, to the Australia and Canada ETFs. The best recipe is to hold 0.76 shares of EWA and 0.22 of IGE for every 1.05 shares of EWC sold short. The half-life of this mix is 23 days. A linear strategy (position = minus the z-score) earned 12.6% a year with a Sharpe ratio of 1.4. The recipe was fitted on the same data as the test, so expect less in real use."
+        },
+        {
+          "type": "h",
+          "text": "Shares or dollars?"
+        },
+        {
+          "type": "p",
+          "text": "What you feed into the test decides what the recipe means. Chan shows that this is a practical choice, not a detail."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Input",
+            "The recipe gives",
+            "What you must do"
+          ],
+          "rows": [
+            [
+              "Prices",
+              "Fixed numbers of **shares**",
+              "Nothing between signals"
+            ],
+            [
+              "Logarithms of prices",
+              "Fixed **dollar amounts**",
+              "Rebalance every day to keep the amounts constant"
+            ],
+            [
+              "Ratio of two prices",
+              "A plain 1-to-1 ratio",
+              "Suitable only if equal dollar amounts really do cointegrate; a common choice for currency pairs"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "He compares all three on GLD and USO, the gold and oil funds. With a changing hedge ratio, price spreads earned 10.9% a year and log spreads 9%, with Sharpe ratios of 0.59 and 0.5. The simple ratio lost money. These two assets are not truly cointegrated, so this is a stress test rather than a good trade."
+        },
+        {
+          "type": "chart",
+          "demo": "pairs-spread",
+          "caption": "This demo has two assets and one fixed recipe: +1 share of Y and −1.2 shares of X. A Johansen portfolio works in the same way with three or more lines. Only the recipe is longer."
+        },
+        {
+          "type": "h",
+          "text": "The price of complexity"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Every added asset gives the test more freedom to find a mix that fitted the past by accident.",
+            "More legs mean more commissions and more spreads to cross.",
+            "Keep to assets with an economic link. Two commodity economies and a resource fund make sense together. Twelve random tickers do not.",
+            "Estimate the recipe on one period and test it on the next."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "A good statistic says the mix *was* stationary. Only an economic reason suggests why it might *stay* that way."
+        }
+      ],
+      "takeaways": [
+        "The Johansen test handles several series and does not depend on their order.",
+        "r counts the independent stationary combinations.",
+        "Eigenvectors give hedge ratios; the largest eigenvalue marks the fastest-reverting mix.",
+        "Price inputs fix shares; log-price inputs fix dollar amounts and need daily rebalancing.",
+        "More assets raise both costs and the risk of a lucky fit."
+      ],
+      "quiz": [
+        {
+          "q": "What advantage does the Johansen test have over the regression-based CADF test?",
+          "options": [
+            "It works without any historical prices",
+            "It gives the same answer whatever the order of the series",
+            "It guarantees that the pair will stay cointegrated",
+            "It removes the transaction costs of trading several assets"
+          ],
+          "answer": 1,
+          "explain": "With CADF you must choose a dependent variable, and the choice can change the result. Johansen treats all series alike and also handles more than two."
+        },
+        {
+          "q": "Which combination from the Johansen output would you normally trade?",
+          "options": [
+            "The one with the largest eigenvalue",
+            "The one with the most assets held long",
+            "The one with the smallest eigenvalue",
+            "The average of all the combinations"
+          ],
+          "answer": 0,
+          "explain": "A larger eigenvalue means a stronger pull toward the mean and a shorter half-life, so there are more round trips."
+        },
+        {
+          "q": "You run the test on log prices. What do the hedge ratios represent?",
+          "options": [
+            "Fixed numbers of shares that never change",
+            "Annual returns of each separate asset",
+            "The probability that each asset will rise over the next month",
+            "Dollar amounts that must be kept constant by rebalancing"
+          ],
+          "answer": 3,
+          "explain": "The change in a log price is a return, and a return multiplied by a dollar amount is a profit. Constant dollar amounts require trading as prices move."
+        },
+        {
+          "q": "A 12-asset portfolio passes the test with an excellent statistic. Why be careful?",
+          "options": [
+            "The Johansen test works only on two assets",
+            "Large portfolios of stocks can never revert to a mean",
+            "With so many weights to fit, a good match can be luck",
+            "The test ignores all past prices"
+          ],
+          "answer": 2,
+          "explain": "Each weight is a fitted parameter. The more there are, the easier it is to fit noise, so an out-of-sample check matters even more."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A Johansen recipe is +0.76 shares of A, −1.05 shares of B and +0.22 shares of C. Prices are A = $25, B = $30, C = $40. What is the market value of one unit of this portfolio? (Negative means the shorts are worth more than the longs.)",
+          "answer": -3.7,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "0.76 × 25 = 19.00. −1.05 × 30 = −31.50. 0.22 × 40 = 8.80. Sum = 19.00 − 31.50 + 8.80 = −$3.70. It is this number that should wander around a stable mean."
+        },
+        {
+          "type": "calc",
+          "q": "A log-price spread needs $10,000 long in A and $10,000 short in B at all times. Today A rises 3% and B rises 1%. How many dollars of A must you sell to restore the long side?",
+          "answer": 300,
+          "tolerance": 1,
+          "unit": "$",
+          "explain": "The position in A has grown to $10,300, so you sell $300. On the short side you owe $10,100 and buy back $100. This daily trimming is what log spreads require."
+        }
+      ]
+    },
+    {
+      "id": "algo-kalman-filter",
+      "title": "The Kalman filter: a hedge ratio that learns",
+      "minutes": 10,
+      "source": "Algorithmic Trading, ch. 3 (Kalman Filter as Dynamic Linear Regression; Kalman Filter as Market-Making Model)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Hedge ratios drift. A simple cure is to recalculate the ratio over the last 20 or 60 days. That method has two flaws. A day counts fully until it leaves the window and then not at all, so the ratio can jump for no current reason. And you must pick the window length. The **Kalman filter** is a smoother alternative. It updates a running estimate a little each day, and more when it is less certain."
+        },
+        {
+          "type": "h",
+          "text": "Two things it keeps apart"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**What you can see**: today's price of asset Y.",
+            "**What you cannot see**: the true hedge ratio and the true average of the spread. Both may wander slowly from day to day."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Each day the filter goes through the same loop."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Predict.** Take yesterday's hedge ratio and spread average, look at today's price of X, and forecast the price of Y.",
+            "**Compare.** The forecast error is e = actual Y − predicted Y.",
+            "**Correct.** Move the hidden estimates in the direction that would have made the error smaller. How far is set by the *Kalman gain*."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "New estimate = old estimate + K × e",
+          "note": "K is the Kalman gain. It is large when the filter is unsure of its estimate, and small when prices are noisy."
+        },
+        {
+          "type": "h",
+          "text": "A strategy for free"
+        },
+        {
+          "type": "p",
+          "text": "The filter gives everything a Bollinger-band strategy needs. The error e is the distance of the spread from its expected value. The filter also estimates the normal size of that error, √Q. Chan's rule is therefore short:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Buy the spread when e is below −√Q.",
+            "Short the spread when e is above +√Q.",
+            "Exit when e comes back inside the range."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "On EWA and EWC the filter's hedge ratio moved around 1, and the backtest showed 26.2% a year with a Sharpe ratio of 2.4. Chan is open about the weak point: he chose both of the filter's settings \"with the benefit of hindsight\". Read the figure as a demonstration, not as an expected return."
+        },
+        {
+          "type": "h",
+          "text": "The setting that matters: delta"
+        },
+        {
+          "type": "p",
+          "text": "In Chan's version, a number called **delta** between 0 and 1 says how fast the hidden values are allowed to change."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Delta",
+            "Behaviour"
+          ],
+          "rows": [
+            [
+              "0",
+              "The ratio is constant, as in ordinary regression"
+            ],
+            [
+              "Very small (he uses 0.0001)",
+              "The ratio drifts slowly"
+            ],
+            [
+              "Near 1",
+              "The ratio chases the latest price and the estimates become useless"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So the filter does not remove parameters. It replaces a window length with delta and one noise setting. Both should be chosen on training data and then tested on data they have not seen."
+        },
+        {
+          "type": "chart",
+          "demo": "pairs-spread",
+          "caption": "Here the hedge ratio is fixed at 1.2 and the look-back slider plays the role of delta. A short look-back adapts quickly but treats real deviations as normal. A long one is steady but slow to notice change."
+        },
+        {
+          "type": "h",
+          "text": "A second use: tracking a fair price"
+        },
+        {
+          "type": "p",
+          "text": "Applied to a single mean-reverting price, the filter estimates its current average. Chan describes a trading version that also looks at **trade size**. Large trades are treated as better information, so they move the estimate more. A market maker can quote around that moving average. The result is similar to a volume-weighted average price that puts extra weight on recent trades."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "A filter that adapts will also adapt to a pair that is falling apart. The spread may look normal every day while the hedge ratio wanders off. Watch the ratio itself. If it drifts steadily in one direction, the relationship may be gone."
+        }
+      ],
+      "takeaways": [
+        "The Kalman filter updates its hedge ratio daily without a hard window edge.",
+        "It predicts, measures the error, and corrects by gain × error.",
+        "The error and its normal size act like a z-score for entries and exits.",
+        "Delta sets how fast the ratio may change and must be tested out of sample.",
+        "A steadily drifting hedge ratio is a warning about the pair."
+      ],
+      "quiz": [
+        {
+          "q": "What are the hidden variables in Chan's pairs application?",
+          "options": [
+            "The prices of the two assets",
+            "The commissions and the bid-ask spread on both legs",
+            "The hedge ratio and the average of the spread",
+            "The trader's entry and exit times"
+          ],
+          "answer": 2,
+          "explain": "Prices can be observed. The true hedge ratio and spread average cannot, so the filter infers them from prices."
+        },
+        {
+          "q": "The filter predicts Y = 50.0, but Y trades at 50.8. What does the filter do?",
+          "options": [
+            "It ignores the error and keeps the old estimates",
+            "It moves its estimates by a fraction of the 0.8 error",
+            "It sets the hedge ratio back to zero and restarts",
+            "It moves its estimates by the full 0.8, whatever the noise"
+          ],
+          "answer": 1,
+          "explain": "The Kalman gain decides how much of the error is treated as news about the relationship and how much as noise."
+        },
+        {
+          "q": "What happens when delta is set to zero?",
+          "options": [
+            "The hedge ratio becomes a constant",
+            "The hedge ratio changes wildly each day",
+            "The filter stops producing any forecast",
+            "The strategy no longer needs asset X"
+          ],
+          "answer": 0,
+          "explain": "Delta controls how much the hidden values may change. With no change allowed, the method becomes ordinary regression."
+        },
+        {
+          "q": "Why should the Sharpe ratio of 2.4 in the example be read with caution?",
+          "options": [
+            "The Kalman filter cannot be used on ETFs",
+            "The example covers only two trading days of real price data",
+            "The ratio was calculated without any losses",
+            "The filter's settings were chosen after seeing the data"
+          ],
+          "answer": 3,
+          "explain": "Chan says so himself. Settings chosen in hindsight make a backtest look better than live trading would."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A filter tracks the average of a price. Its old estimate is 40.00, the new price is 41.50 and the Kalman gain is 0.2. What is the new estimate?",
+          "answer": 40.3,
+          "tolerance": 0.005,
+          "unit": "",
+          "explain": "Error = 41.50 − 40.00 = 1.50. New estimate = 40.00 + 0.2 × 1.50 = 40.30."
+        },
+        {
+          "type": "calc",
+          "q": "Your filter holds a hedge ratio of 1.1 and an intercept (spread average) of 2.0. X trades at 30 and Y at 34.2. What is the forecast error e = actual Y − predicted Y?",
+          "answer": -0.8,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Predicted Y = 2.0 + 1.1 × 30 = 35.0. e = 34.2 − 35.0 = −0.8. If √Q were 0.6, e would be below −√Q and the rule would buy the spread."
+        }
+      ]
+    },
+    {
+      "id": "algo-stock-reversal",
+      "title": "Mean reversion with stocks: gaps, baskets and index arbitrage",
+      "minutes": 11,
+      "source": "Algorithmic Trading, ch. 4 (Mean Reversion of Stocks and ETFs)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Pairs of single stocks look like the natural home of mean reversion. Chan found that most of them disappoint: pairs that cointegrate in one period often fail in the next. One company wins a contract, another loses its chief executive, and the old relationship ends. Three other ways of using stocks have worked better for him."
+        },
+        {
+          "type": "h",
+          "text": "Why stock pairs are hard"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Company news** moves one leg permanently. Losses from broken pairs can exceed the profits from the rest.",
+            "**Short selling** is limited. Borrowed shares can be recalled at the worst time, forcing you to buy back at a loss.",
+            "**Tiny quotes.** The size shown at the best price is often only a few hundred shares, so backtests at quoted prices are too optimistic.",
+            "**Narrower spreads.** US stocks have been priced in cents since 2001. That shrank the profits of pairs traders, who act much like market makers."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "1. Buy on gap"
+        },
+        {
+          "type": "p",
+          "text": "Some stocks revert only at certain hours. Chan's rule for S&P 500 stocks works within a single day:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Find stocks that open below the previous day's low by more than one standard deviation of their daily returns.",
+            "Keep only those still above their 20-day average.",
+            "Buy up to ten with the largest gaps, and sell them all at the close."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The idea is that nervous sellers push some prices too far at the open. The moving-average filter helps to avoid companies with really bad news. The backtest showed 8.7% a year with a Sharpe ratio of 1.5 from May 2006 to April 2012. His list of stocks had survivorship bias, and nobody can both see the opening price and trade at it. In practice you must use pre-market prices and accept some error."
+        },
+        {
+          "type": "chart",
+          "demo": "gap-exhaustion",
+          "caption": "A gap that fades. Buy-on-gap bets on this kind of reversal after a *downward* gap. The next lessons on momentum show the opposite bet. The size of the gap and the reason behind it decide which is more plausible."
+        },
+        {
+          "type": "h",
+          "text": "2. A long-short basket"
+        },
+        {
+          "type": "p",
+          "text": "Instead of asking whether each stock returns to its own average, ask whether *losers catch up with winners*. This is **cross-sectional mean reversion**. Khandani and Lo give a rule with no parameters. Each day, compare every stock's return with the average of the group:"
+        },
+        {
+          "type": "formula",
+          "text": "Weight = −(stock return − average return) ÷ sum of all absolute differences",
+          "note": "Yesterday's losers are bought and winners are shorted. The sizes of all positions add up to 100% of capital."
+        },
+        {
+          "type": "p",
+          "text": "Because longs and shorts balance, the general direction of the market hardly matters. On S&P 500 stocks from 2007 to 2011, Chan's test gave 13.7% a year with a Sharpe ratio of 1.3. It earned 30% in the crisis year 2008. A version traded from open to close showed 73% and a Sharpe ratio of 4.7. Both are *before* costs, and this rule trades hundreds of stocks every day."
+        },
+        {
+          "type": "h",
+          "text": "3. Index arbitrage with a subset"
+        },
+        {
+          "type": "p",
+          "text": "An index fund and *all* its stocks move together so closely that nothing is left to earn. A subset leaves a wider spread. Chan picked the 98 stocks that cointegrated with SPY in 2007 and traded that basket against SPY. From 2008 to April 2012 this earned 4.5% a year with a Sharpe ratio of 1.3, and results weakened over time. He suggests choosing the stocks again at regular intervals."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Costs decide everything here. If a daily strategy earns 0.05% a day before costs and trading takes 0.05%, the result is zero, whatever the Sharpe ratio said. These figures are old, before costs, and widely known. Treat them as ideas to test."
+        }
+      ],
+      "takeaways": [
+        "Single-stock pairs often break because company news is permanent.",
+        "Buy-on-gap buys oversold openings that are still above their 20-day average.",
+        "Cross-sectional reversal buys the day's relative losers and shorts its winners.",
+        "A basket built from part of an index can be traded against the index fund.",
+        "Fast reversal strategies depend on low trading costs."
+      ],
+      "quiz": [
+        {
+          "q": "Why does the buy-on-gap rule require the stock to be above its 20-day average?",
+          "options": [
+            "To make sure that the stock pays a dividend",
+            "To avoid stocks that are falling for a serious reason",
+            "To find the stocks with the smallest trading volume that day",
+            "To raise the number of trades on each day"
+          ],
+          "answer": 1,
+          "explain": "It is a momentum filter on a reversal strategy. Small drops from panic tend to revert more often than drops caused by real bad news."
+        },
+        {
+          "q": "In the long-short basket, which stock gets the largest long position?",
+          "options": [
+            "The one that beat the group average by the most",
+            "The one with the highest share price at the previous close",
+            "The one whose return equalled the average",
+            "The one that trailed the group average by the most"
+          ],
+          "answer": 3,
+          "explain": "The weight is minus the difference from the average. The biggest laggard therefore gets the biggest positive weight."
+        },
+        {
+          "q": "Why trade a subset of the index stocks against the index fund?",
+          "options": [
+            "The full basket would be illegal to trade",
+            "A subset always has a higher return than the fund",
+            "The full basket tracks the fund too closely to leave a profit",
+            "A subset removes the need to hold any short position in the fund"
+          ],
+          "answer": 2,
+          "explain": "Index arbitrage with all stocks is crowded and needs extreme speed. A subset drifts further away and gives slower traders something to trade."
+        },
+        {
+          "q": "A daily reversal strategy shows a Sharpe ratio of 4.7 before costs. What should you check first?",
+          "options": [
+            "How much of the return remains after realistic costs",
+            "Whether the market rose over the same period",
+            "Whether the same strategy also works on currency pairs",
+            "How to double the leverage of the strategy"
+          ],
+          "answer": 0,
+          "explain": "The strategy replaces its whole portfolio each day. Even a small cost per trade, repeated every day, can erase the profit."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Four stocks returned +3%, +1%, −1% and −3% today. Using the cross-sectional rule, what share of capital goes into the biggest loser, in percent?",
+          "answer": 37.5,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "The average is 0%. The absolute differences are 3 + 1 + 1 + 3 = 8. The loser's weight is −(−3 − 0) ÷ 8 = 0.375, or 37.5% long. The biggest winner gets −37.5%, a short position."
+        },
+        {
+          "type": "calc",
+          "q": "Yesterday a stock's low was $50.00. The standard deviation of its daily returns is 2%. Below what opening price does the buy-on-gap rule count it as a candidate?",
+          "answer": 49,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "50.00 × (1 − 1 × 0.02) = $49.00. It must also be above its 20-day average to qualify."
         }
       ]
     },
@@ -653,7 +1219,7 @@
         {
           "type": "chart",
           "demo": "backtest-ma",
-          "caption": "A moving-average rule is a simple time-series momentum strategy: long above the average, short or flat below. Try a long average (e.g., 200 days) and notice how few independent signals it gives. That is one reason momentum Sharpe ratios are modest."
+          "caption": "Set the fast average to 2 and the slow one to 200. The rule is then close to \"long when price is above its 200-day average, otherwise in cash\", a simple time-series momentum strategy. Notice how few independent signals it gives. That is one reason momentum Sharpe ratios are modest."
         },
         {
           "type": "h",
@@ -702,10 +1268,10 @@
         {
           "q": "According to Chan, why do many futures show time-series momentum over long horizons?",
           "options": [
-            "Futures have no transaction costs",
-            "Futures are always mean reverting",
-            "The sign of roll returns (contango or backwardation) tends to persist for long periods",
-            "Exchanges limit daily moves"
+            "Futures can be traded with almost no transaction costs",
+            "Futures prices always return to the spot price in the end",
+            "The sign of the roll return tends to persist for long periods",
+            "Exchanges limit how far a contract can move in one day"
           ],
           "answer": 2,
           "explain": "Spot returns change sign quickly, but roll returns keep the same sign for long stretches. When roll returns dominate, total returns become serially correlated."
@@ -713,10 +1279,10 @@
         {
           "q": "Why are stop-losses natural for momentum strategies but awkward for mean-reversion strategies?",
           "options": [
-            "Momentum strategies never lose money",
-            "A losing momentum trade means momentum has reversed, so exiting is consistent with the signal; a mean-reversion loss means the entry signal is getting stronger",
-            "Stop-losses only work on futures",
-            "Mean-reversion strategies have no drawdowns"
+            "Momentum strategies have so few losing trades that a stop is seldom hit",
+            "A loss contradicts a momentum signal but strengthens a mean-reversion one",
+            "Stops can be placed on futures, and most momentum strategies trade futures",
+            "Mean-reversion strategies have no drawdowns large enough to need a stop"
           ],
           "answer": 1,
           "explain": "For momentum, a reversed signal effectively acts as a stop. For mean reversion, a further move away from the mean is exactly when the model says the trade is more attractive."
@@ -731,6 +1297,750 @@
           ],
           "answer": 3,
           "explain": "Momentum's upside is unlimited and its losses are cut, so black swans and high kurtosis help. The years right after crises have been some of momentum's worst (\"momentum crashes\")."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A future closed at 98 one day and at 104 exactly 250 days later. A TU-style rule (250-day look-back, 25-day hold, 1/25 of capital per day) has given the same signal every day for the last 25 days. What net position does the account hold, in percent of capital? (Negative = short.)",
+          "answer": 100,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explain": "104 is above 98, so the signal is long. Each day adds 1/25 = 4% of capital and keeps it for 25 days. With 25 identical signals the pieces add up to 25 × 4% = 100% long."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "downtrend",
+          "q": "A time-series momentum rule holds this market long if its return over the look-back is positive and short if it is negative. What does it do at the end of this chart?",
+          "options": [
+            "It is long, because the price has become cheap",
+            "It is flat, because momentum rules only buy",
+            "It is long, because the fall must soon reverse",
+            "It is short, because the past return is negative"
+          ],
+          "answer": 3,
+          "explain": "Time-series momentum looks only at the market's own past return. Buying because a price has fallen is mean reversion, the opposite bet. The chart is generated and does not predict any real market."
+        }
+      ]
+    },
+    {
+      "id": "algo-roll-returns",
+      "title": "Roll returns: contango, backwardation and who earns them",
+      "minutes": 11,
+      "source": "Algorithmic Trading, ch. 5 (Roll Returns, Backwardation, and Contango) and ch. 6 (Extracting Roll Returns through Future versus ETF Arbitrage)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A futures price must meet the spot price on the day the contract expires. If the two differ today, that gap has to close, even if the spot price never moves. The gain or loss from this closing gap is the **roll return**. Many traders who are right about the commodity lose money because they forget it."
+        },
+        {
+          "type": "formula",
+          "text": "Total return of a future ≈ spot return + roll return",
+          "note": "You earn or pay the roll return simply by holding the contract. It does not depend on whether you actually \"roll\" into the next one."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Backwardation",
+            "Contango"
+          ],
+          "rows": [
+            [
+              "Shape",
+              "Near contracts cost **more** than far ones",
+              "Near contracts cost **less** than far ones"
+            ],
+            [
+              "As time passes, a contract tends to",
+              "Rise toward spot",
+              "Fall toward spot"
+            ],
+            [
+              "Roll return for a buyer",
+              "Positive",
+              "Negative"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How large is it?"
+        },
+        {
+          "type": "p",
+          "text": "Chan estimated average yearly returns for several US-traded futures. His data end in 2012, and the start dates differ."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Future",
+            "Spot return",
+            "Roll return"
+          ],
+          "rows": [
+            [
+              "Brazilian real",
+              "−2.7%",
+              "+10.8%"
+            ],
+            [
+              "Corn",
+              "+2.8%",
+              "−12.8%"
+            ],
+            [
+              "Crude oil (WTI)",
+              "+7.3%",
+              "−7.1%"
+            ],
+            [
+              "Copper",
+              "+5.0%",
+              "+7.7%"
+            ],
+            [
+              "2-year Treasury note",
+              "0.0%",
+              "+3.2%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Look at crude oil. The spot price rose, but a buyer of futures kept almost none of it. Corn is worse: spot rose slightly while the holder of the futures lost about 10% a year."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "**An expensive lesson.** Energy-company shares (XLE) cointegrate with the *spot* price of oil. In 2006 Chan traded them against crude oil *futures*. The futures leg bled roll return, the spread did not revert, and he lost more than $100,000."
+        },
+        {
+          "type": "h",
+          "text": "Why it creates momentum"
+        },
+        {
+          "type": "p",
+          "text": "The sign of the roll return changes slowly. Corn in contango this month is likely to be in contango next month. That gives a steady push in one direction, and Chan regards it as the main reason why trends persist in futures. A plain momentum rule often works because it ends up on the paying side of the roll."
+        },
+        {
+          "type": "p",
+          "text": "You can also use it directly. For the 2-year Treasury future he goes long when the annual roll return is above +3% and short when it is below −3%. That earned 2.5% a year with a Sharpe ratio of 2.1 from 2009 to August 2012, before leverage."
+        },
+        {
+          "type": "h",
+          "text": "Removing the noise of the spot price"
+        },
+        {
+          "type": "p",
+          "text": "Spot moves are usually much larger than the roll. To isolate the roll, hold the opposite position in something that follows spot but has little or no roll of its own:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Oil:** in contango, short the futures fund USO and buy XLE; in backwardation, do the reverse. Result: 16% a year, Sharpe ratio about 1, from April 2006 to April 2012.",
+            "**Gold:** buying GLD and shorting gold futures earned 1.9% a year. That is about the cost of borrowing the money, so nothing was left.",
+            "**Volatility:** VIX futures were in contango about three quarters of the time, with an average roll near −50% a year. Chan shorts them against a short position in stock-index futures as a hedge. This earned 6.9% a year with a Sharpe ratio of 1."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**Since the book.** On 5 February 2018 VIX futures jumped so much that XIV, a popular product that shorted them, lost over 90% of its value in a day and was closed. In April 2020 a US crude oil contract traded below zero, and USO has since spread its holdings over several contract months. Steady roll income can hide a rare, enormous loss."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Compare the long-term chart of a futures-based commodity fund with the spot price of the commodity. If the fund lags year after year, look at contango before you blame the fees."
+        }
+      ],
+      "takeaways": [
+        "A futures return is the spot return plus the roll return.",
+        "Backwardation pays the buyer; contango charges the buyer.",
+        "Roll returns can be larger than spot returns and change sign slowly.",
+        "Persistent roll returns are a main source of momentum in futures.",
+        "Selling volatility for roll income carries the risk of a sudden, very large loss."
+      ],
+      "quiz": [
+        {
+          "q": "Spot oil is $80, next month's future is $81 and the one after that $82. What market is this?",
+          "options": [
+            "Backwardation, so a buyer earns a positive roll return",
+            "Contango, so a buyer earns a positive roll return",
+            "Contango, so a buyer faces a negative roll return",
+            "Backwardation, so a buyer faces a negative roll return"
+          ],
+          "answer": 2,
+          "explain": "Far contracts cost more than near ones. As each contract nears expiry it slides down toward spot, and the buyer pays for that slide."
+        },
+        {
+          "q": "The spot price of a commodity stays the same for a year while the market is in steady backwardation. How does the holder of futures do?",
+          "options": [
+            "They gain, because each contract rises toward spot",
+            "They lose, because each contract falls toward spot",
+            "They break even, because spot has not moved",
+            "They lose, because every new contract must be bought again"
+          ],
+          "answer": 0,
+          "explain": "In backwardation the future starts below spot and has to climb to meet it. The total return is the roll return alone."
+        },
+        {
+          "q": "Why did Chan's 2006 trade of energy shares against oil futures fail?",
+          "options": [
+            "Energy shares have no connection with oil",
+            "Futures cannot be sold short by individuals",
+            "The spot price of oil fell while energy shares kept rising",
+            "The futures lost roll return that the shares did not share"
+          ],
+          "answer": 3,
+          "explain": "The shares cointegrated with the spot price, not with the futures. The roll return drove the two legs steadily apart."
+        },
+        {
+          "q": "Why does the slow change in the sign of roll returns produce momentum?",
+          "options": [
+            "It makes futures prices jump at random every day",
+            "It pushes a future the same way for many months",
+            "It keeps all contracts at the same price",
+            "It forces hedgers to close positions daily"
+          ],
+          "answer": 1,
+          "explain": "A steady gain or loss in one direction is what a trend rule detects. When the sign finally changes, the trend can end."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "The near contract trades at 100 and the contract one month later at 98. Estimate the annual roll return as ln(near ÷ far) × 12, in percent.",
+          "answer": 24.2,
+          "tolerance": 0.3,
+          "unit": "%",
+          "explain": "ln(100 ÷ 98) = 0.0202. Times 12 = 0.242, or about +24.2% a year. The market is in backwardation, so the roll return for a buyer is positive."
+        },
+        {
+          "type": "calc",
+          "q": "Over a year the spot price of a commodity rises 6%, while its futures have a roll return of −9%. Approximately what does a buyer of the futures earn, in percent?",
+          "answer": -3,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "Total return ≈ spot return + roll return = 6 − 9 = −3%. The buyer was right about the direction and still lost."
+        }
+      ]
+    },
+    {
+      "id": "algo-currency-calendar-spreads",
+      "title": "Currency pairs and futures spreads",
+      "minutes": 11,
+      "source": "Algorithmic Trading, ch. 5 (Mean Reversion of Currencies and Futures)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Currencies and futures have advantages for spread traders: deep markets, low costs and long trading hours. They also hide two costs that stock traders never meet, **overnight interest** and **roll return**. This lesson covers the first, and shows which futures spreads really do revert."
+        },
+        {
+          "type": "h",
+          "text": "Building a currency pair"
+        },
+        {
+          "type": "p",
+          "text": "In EUR.USD, the euro is the *base* currency and the dollar the *quote* currency. A price of 1.10 means one euro costs 1.10 dollars, and profit is counted in dollars. To trade two currencies against each other as a spread, both legs must be counted in the same money. That is why Chan pairs AUD.USD with **CAD.USD**, not with the usual USD.CAD. He takes one divided by USD.CAD to get it."
+        },
+        {
+          "type": "p",
+          "text": "Using a hedge ratio recalculated from the last 250 days (Johansen) and a 20-day look-back, he found 11% a year with a Sharpe ratio of 1.6 from December 2009 to April 2012. Trading the ready-made cross AUD.CAD assumes a hedge ratio of exactly one. That earned only 6.2% with a Sharpe ratio of 0.54."
+        },
+        {
+          "type": "h",
+          "text": "Rollover interest"
+        },
+        {
+          "type": "p",
+          "text": "Holding a currency position past 5 p.m. New York time means lending one currency and borrowing the other."
+        },
+        {
+          "type": "formula",
+          "text": "Daily interest on a long position ≈ (base rate − quote rate) ÷ 365",
+          "note": "If you are short, the sign is reversed."
+        },
+        {
+          "type": "p",
+          "text": "Trades normally settle after two business days. A position held through Wednesday's cut-off is therefore charged or paid for **three days**, to cover the weekend. For pairs that settle in one day, such as USD.CAD, this falls on Thursday. In a trade that lasts hours it hardly matters. In one that lasts months, the interest can be bigger than the price move."
+        },
+        {
+          "type": "h",
+          "text": "Calendar spreads: a trap with an exception"
+        },
+        {
+          "type": "p",
+          "text": "A **calendar spread** is long one expiry and short another of the *same* future. It seems certain to revert, since both legs follow the same asset. But if you compare the two prices, the spot price cancels out. What remains depends only on the roll return:"
+        },
+        {
+          "type": "formula",
+          "text": "ln(far price) − ln(near price) = −(annual roll return) × (years between the two expiries)",
+          "note": "The spread reverts only if the roll return itself moves around a stable average."
+        },
+        {
+          "type": "p",
+          "text": "In crude oil it did. The 12-month spread was stationary with a half-life of about 36 days, and a linear strategy earned 8.3% a year with a Sharpe ratio of 1.3 from 2008 to August 2012. A similar spread in VIX futures gave 17.7% and 1.5 from October 2008 to April 2012, but did poorly before that."
+        },
+        {
+          "type": "chart",
+          "demo": "pairs-spread",
+          "caption": "Set the half-life to 36 days, as in Chan's crude oil example, and the look-back to about the same. Compare the number of trades with a 5-day half-life."
+        },
+        {
+          "type": "h",
+          "text": "Spreads between different futures"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**The crack spread** (3 crude oil against 2 gasoline and 1 heating oil) follows the business of a refinery. It *sounds* like it should revert. In Chan's test it did not. A good story is not a statistical test.",
+            "**VIX futures and stock-index futures** move in opposite directions, so the \"spread\" is long both or short both. The line that linked them changed after 2008. Chan used only the later period, where the strategy earned 12.3% a year with a Sharpe ratio of 1.4."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "That last point deserves suspicion. Choosing the period in which a relationship looks good is itself a form of data snooping. Chan's VIX hedge ratio was fitted on 500 days and then tested on what followed. Do the same, and stop trading when the line shifts again."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Before you trade any spread, write down what each leg earns or costs per day when prices do not move: interest, roll and financing. If you cannot fill in the numbers, the backtest cannot either."
+        }
+      ],
+      "takeaways": [
+        "Express both currency legs in the same quote currency.",
+        "Currency positions earn or pay the interest difference every night, three times on Wednesday for most pairs.",
+        "A calendar spread depends on the roll return, not on the spot price.",
+        "Some plausible spreads, such as the crack spread, failed the test for mean reversion.",
+        "Include interest and roll in every backtest of currencies and futures."
+      ],
+      "quiz": [
+        {
+          "q": "Why does Chan convert USD.CAD into CAD.USD before pairing it with AUD.USD?",
+          "options": [
+            "So that the pair can be traded at the weekend",
+            "Because USD.CAD cannot be traded by private investors",
+            "So that both legs are counted in the same currency",
+            "To avoid paying any interest on the position"
+          ],
+          "answer": 2,
+          "explain": "One point in AUD.USD is worth US dollars, but one point in USD.CAD is worth Canadian dollars. A spread between them would mix units."
+        },
+        {
+          "q": "The base currency yields 1% and the quote currency 4%. You hold a long position for a year and the exchange rate does not move. What happens?",
+          "options": [
+            "You lose about 3%",
+            "You gain about 3%",
+            "You break even",
+            "You gain about 5%"
+          ],
+          "answer": 0,
+          "explain": "You earn 1% on the currency you hold and pay 4% on the one you borrowed. The interest difference works against you."
+        },
+        {
+          "q": "What decides whether a calendar spread is mean-reverting?",
+          "options": [
+            "Whether the spot price moves around a stable average",
+            "Whether the roll return moves around a stable average",
+            "Whether both contracts expire on the same day",
+            "Whether the exchange offers low commissions"
+          ],
+          "answer": 1,
+          "explain": "The spot price affects both legs equally and cancels out. The roll return is what remains."
+        },
+        {
+          "q": "What does the crack-spread example teach?",
+          "options": [
+            "Refineries never make a profit from crude oil",
+            "Spreads with three legs can never be traded",
+            "Any energy spread will revert if you wait for long enough",
+            "A sensible economic story still has to pass a test"
+          ],
+          "answer": 3,
+          "explain": "The link between crude oil and its products is real, yet the spread did not revert in Chan's data. Story and statistics are both needed."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You are long a currency pair worth $100,000. The base rate is 5% and the quote rate is 2%. You hold through a Wednesday cut-off, which counts for three days. How much interest do you receive, using a 365-day year?",
+          "answer": 24.66,
+          "tolerance": 0.1,
+          "unit": "$",
+          "explain": "Yearly difference = 5% − 2% = 3%, or $3,000. Per day: 3,000 ÷ 365 = $8.22. Three days: $24.66. Real brokers pay less than this because they add their own margin."
+        },
+        {
+          "type": "calc",
+          "q": "The roll return of a future is −6% a year (contango). Using the formula in the lesson, by about how many percent (log difference) is the contract expiring 12 months later more expensive than the near one?",
+          "answer": 6,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "ln(far) − ln(near) = −(−6%) × 1 year = +6%. In contango the far contract costs more, which agrees with the sign."
+        }
+      ]
+    },
+    {
+      "id": "algo-intraday-momentum",
+      "title": "Intraday momentum: gaps, news and closing flows",
+      "minutes": 11,
+      "source": "Algorithmic Trading, ch. 7 (Intraday Momentum Strategies: Opening Gap, News-Driven Momentum, Leveraged ETF Strategy)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The momentum strategies of the last lessons hold for weeks. That brings few independent trades, and long bad spells after a crisis. Chan shows that momentum also exists *within* one day. Many short trades give a better test of the idea, and nothing is held overnight. The trade must still have a reason. Three of his examples have a clear one."
+        },
+        {
+          "type": "h",
+          "text": "1. Opening gap: stops set off together"
+        },
+        {
+          "type": "p",
+          "text": "When a market has been closed, stop orders pile up. If it opens far from the last range, many are triggered at once and push price further. Chan's rule for a European stock-index future (FSTX) is:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Buy if the open is **above yesterday's high** by at least 0.1 standard deviation of daily returns.",
+            "Sell short if it is **below yesterday's low** by the same margin.",
+            "Close the position at the end of the day."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This earned about 13% a year with a Sharpe ratio of 1.4 from July 2004 to May 2012. A version for GBP.USD, with 5 a.m. New York time as the \"open\", gave 7.2% and 1.3."
+        },
+        {
+          "type": "chart",
+          "demo": "gap-breakaway",
+          "caption": "The gap opens above the old range and the move goes on. Compare the buy-on-gap idea for single stocks, which bets that a gap will *fade*. Both can be true in different markets, because a different group is doing the forced trading."
+        },
+        {
+          "type": "h",
+          "text": "2. Earnings news: letting the market judge"
+        },
+        {
+          "type": "p",
+          "text": "After a company reports, its price tends to keep drifting in the direction of the first jump. This **post-earnings announcement drift** (PEAD) has been known since 1968. Chan's version needs no opinion about the report itself:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Choose S&P 500 companies that reported after yesterday's close and before today's open.",
+            "Buy at the open if the overnight return is above +0.5 standard deviation of normal overnight returns. Sell short if it is below −0.5.",
+            "Exit at the close of the same day."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "From January 2011 to April 2012 it earned 6.7% a year with a Sharpe ratio of 1.5. Holding overnight made results *worse*. In studies ten to twenty years older, the drift had lasted for days. As more people trade an effect, it tends to become shorter and smaller."
+        },
+        {
+          "type": "h",
+          "text": "3. Leveraged funds: buyers with no choice"
+        },
+        {
+          "type": "p",
+          "text": "A fund that promises three times the daily return must return to exactly three times leverage every evening. After a rise it has to **buy**. After a fall it has to **sell**. Funds that promise *minus* three times must also buy after a rise, because they have to cut their short positions. All of this happens near the close, always in the direction of the day's move."
+        },
+        {
+          "type": "p",
+          "text": "Chan's rule: if the real-estate fund DRN is up more than 2% fifteen minutes before the close, buy it and sell at the close. If it is down more than 2%, do the opposite. This gave 15% a year with a Sharpe ratio of 1.8, but only from October 2011 to October 2012. One year is a very short test."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "**How big is the push?** A study by Cheng and Madhavan, quoted by Chan, looked at January 2009, when such funds held about $19 billion. A 1% move in the S&P 500 would have forced trades equal to roughly 17% of all market-on-close volume."
+        },
+        {
+          "type": "h",
+          "text": "What the three have in common"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Strategy",
+            "Who must trade?",
+            "When does it fade?"
+          ],
+          "rows": [
+            [
+              "Opening gap",
+              "Holders of stop orders",
+              "When fewer stops sit near the old range"
+            ],
+            [
+              "Earnings drift",
+              "Investors reacting slowly",
+              "As computers read news faster"
+            ],
+            [
+              "Leveraged funds",
+              "Fund managers rebalancing",
+              "If the funds shrink, or others trade ahead of them"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Every figure here is before costs, over the period named. Short holding periods mean small profits per trade, so a slightly worse fill can remove all of it. You also need exact times for prices and announcements. A single wrong time stamp can make a useless rule look brilliant."
+        }
+      ],
+      "takeaways": [
+        "Intraday momentum gives more independent trades and no overnight risk.",
+        "Opening gaps beyond the old range can continue when stop orders are triggered.",
+        "Earnings drift has shortened from days to hours as traders exploited it.",
+        "Leveraged and inverse funds both trade in the direction of the day's move near the close.",
+        "Every such edge depends on someone who has to trade, and can disappear with them."
+      ],
+      "quiz": [
+        {
+          "q": "The market has risen 3% today. What must an *inverse* (−3×) fund do near the close?",
+          "options": [
+            "Sell, to increase its short position",
+            "Buy, to reduce its short position",
+            "Nothing, because it profits from falls",
+            "Close down until the market falls again"
+          ],
+          "answer": 1,
+          "explain": "The fund lost money on its shorts, so its equity is smaller and it may hold only a smaller short position. It buys back the difference. Bull and bear funds therefore push the same way."
+        },
+        {
+          "q": "In Chan's earnings strategy, who decides whether the news is good or bad?",
+          "options": [
+            "An analyst who reads each report",
+            "The company's own press department",
+            "The average of last year's earnings",
+            "The overnight price reaction"
+          ],
+          "answer": 3,
+          "explain": "The rule only compares the overnight move with its normal size. It does not need any earnings figures."
+        },
+        {
+          "q": "What does Chan suggest as the cause of opening-gap momentum?",
+          "options": [
+            "Many stop orders triggered at the open",
+            "A legal limit on trading before noon",
+            "Dividends that are paid overnight",
+            "Index funds that rebalance every morning"
+          ],
+          "answer": 0,
+          "explain": "Stops collected while the market was closed all become active together. Each execution can push price into the next group of stops."
+        },
+        {
+          "q": "Older studies found earnings drift lasting days, but Chan's test found it gone by the close. What is a likely reason?",
+          "options": [
+            "Companies stopped publishing their earnings",
+            "Stocks no longer move at all after an earnings report",
+            "More traders exploit it, so prices adjust faster",
+            "Modern price data leave out the opening trade"
+          ],
+          "answer": 2,
+          "explain": "A known and tradable effect attracts capital. The first traders take the profit earlier and earlier, and the horizon shrinks."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "gap-breakaway",
+          "q": "This market opened well above yesterday's high. Following Chan's FSTX opening-gap rule, what position do you take at the open?",
+          "options": [
+            "Long, until the close of the day",
+            "Short, because gaps must always be filled",
+            "Long, and hold for the next few months",
+            "None, because the rule only trades down gaps"
+          ],
+          "answer": 0,
+          "explain": "The rule follows the direction of the gap and always exits at the end of the day. The chart is a generated example. On real markets many such days lose."
+        },
+        {
+          "type": "calc",
+          "q": "A 3× leveraged fund has $100 million of equity and holds $300 million of stocks. The index rises 2%. How many million dollars of stock must the fund buy to be back at 3× leverage?",
+          "answer": 12,
+          "tolerance": 0.1,
+          "unit": "million $",
+          "explain": "The stocks gain 2% × 300 = $6 million, so holdings are $306 million and equity is $106 million. Target = 3 × 106 = $318 million. The fund must buy 318 − 306 = $12 million."
+        }
+      ]
+    },
+    {
+      "id": "algo-high-frequency-orderflow",
+      "title": "Order books, order flow and high-frequency tricks",
+      "minutes": 10,
+      "source": "Algorithmic Trading, ch. 7 (High-Frequency Strategies)",
+      "body": [
+        {
+          "type": "p",
+          "text": "You will probably never run a high-frequency strategy. You will meet these traders every time you place an order. Knowing how they think explains why quotes disappear, why stops at round numbers get hit, and why a simple order can cost more than you expect."
+        },
+        {
+          "type": "h",
+          "text": "The order book in one minute"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The **bid** is the highest price buyers offer. The **ask** is the lowest price sellers accept.",
+            "A **limit order** waits in the book at its price. A **market order** takes what is there now.",
+            "The **tick** is the smallest price step, often one cent in US stocks."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If many more shares are waiting at the bid than at the ask, the next move is more likely to be up. High-frequency traders build on that small imbalance."
+        },
+        {
+          "type": "h",
+          "text": "Three strategies Chan describes"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Name",
+            "What they do",
+            "What it needs"
+          ],
+          "rows": [
+            [
+              "Ratio trade",
+              "Join a large bid; get part of each fill; sell one tick higher",
+              "A market that shares fills among all orders at a price"
+            ],
+            [
+              "Ticking (quote matching)",
+              "Bid one tick above a large buyer and use that buyer as a safety net",
+              "A gap between bid and ask of more than two ticks"
+            ],
+            [
+              "Stop hunting",
+              "Push price through an obvious level to set off stop orders, then close the position in the rush",
+              "Many stops at the same visible place"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ticking shows the logic best. The trader buys one tick above the large bid and offers one tick below the ask. If the price does not move, they can sell to the large buyer and lose only one tick plus fees. The risk is that the large bid vanishes. It may even have been bait."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**Know where the line is.** Chan also describes traders who show large orders they plan to cancel, to fake buying pressure. In the United States, bidding or offering with the intent to cancel before execution is called **spoofing**. The Dodd-Frank Act of 2010 made it an offence in futures markets, and such behaviour is also prosecuted as manipulation in stocks. People have gone to prison for it. It is described here so you can recognize it, not copy it."
+        },
+        {
+          "type": "h",
+          "text": "Order flow: who is in a hurry?"
+        },
+        {
+          "type": "p",
+          "text": "**Order flow** is volume with a sign. If a trader buys 100 shares at the ask, order flow is +100. If a trader sells 100 at the bid, it is −100. Traders with fresh information cannot wait, so they use market orders. A run of positive order flow suggests that someone knows something, or at least believes it. Chan cites research showing that order flow helps to predict short-term price moves in the same direction."
+        },
+        {
+          "type": "formula",
+          "text": "Order flow = volume bought at the ask − volume sold at the bid",
+          "note": "You need tick-by-tick data. Spot currency dealers do not report trades, so currency futures are often used instead."
+        },
+        {
+          "type": "p",
+          "text": "This is not the same as On-Balance Volume, which gives the *whole* day's volume one sign, taken from the closing price. Order flow signs every single trade."
+        },
+        {
+          "type": "h",
+          "text": "What it means for an ordinary trader"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Use limit orders** when the gap between bid and ask is wide. A market order in a thin stock is a gift to faster traders.",
+            "**Do not read too much into a large quote.** It can be cancelled in a thousandth of a second.",
+            "**Place stops where your idea is wrong**, not at the round number where everybody else has theirs.",
+            "**Do not compete on speed.** Chan notes that high-frequency traders can profit only from slower ones. A holding period of days or weeks makes you a less attractive target."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Before you trust any backtest that uses limit orders, ask: \"Would my order really have been filled?\" Prices that only *touch* your limit often leave you unfilled, and you miss exactly the trades that would have won."
+        },
+        {
+          "type": "chart",
+          "demo": "line-vs-candle",
+          "caption": "A daily bar hides the whole fight between bids and asks. Two days with the same open, high, low and close can have opposite order flow."
+        }
+      ],
+      "takeaways": [
+        "A large imbalance between bid and ask sizes gives a small hint about the next tick.",
+        "Displayed orders can vanish, so they are weak evidence.",
+        "Order flow is signed volume and shows which side is in a hurry.",
+        "Showing orders you intend to cancel is illegal spoofing in the United States.",
+        "Ordinary traders do better with limit orders, less obvious stops and longer horizons."
+      ],
+      "quiz": [
+        {
+          "q": "A trader buys 500 shares at the ask and another sells 200 at the bid. What is the net order flow?",
+          "options": [
+            "+700",
+            "+300",
+            "−300",
+            "+500"
+          ],
+          "answer": 1,
+          "explain": "Buying at the ask counts as positive and selling at the bid as negative: 500 − 200 = +300."
+        },
+        {
+          "q": "Why does a ticking trader want to bid just above a large existing order?",
+          "options": [
+            "They are legally required to improve on every quote they see",
+            "The large order guarantees that the price will rise",
+            "The large order pays their trading commission",
+            "They can sell to that large buyer if the price does not rise"
+          ],
+          "answer": 3,
+          "explain": "The big bid limits the loss to about one tick plus fees. It is only a safety net while it stays in place."
+        },
+        {
+          "q": "Why do informed traders tend to use market orders?",
+          "options": [
+            "Their information loses value if they wait",
+            "Market orders are free of all charges",
+            "Market orders are hidden from everybody else",
+            "Limit orders are reserved for market makers"
+          ],
+          "answer": 0,
+          "explain": "Paying the spread is worth it when the price is about to move. That urgency is what order flow reveals."
+        },
+        {
+          "q": "Which habit makes a stop order most exposed to stop hunting?",
+          "options": [
+            "Placing it at the price where your trade idea is wrong",
+            "Using a small position",
+            "Placing it just below an obvious round number",
+            "Trading in a very liquid market"
+          ],
+          "answer": 2,
+          "explain": "Obvious levels collect many stops. A cluster is worth pushing price toward, while a single stop at an unusual level is not."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock is quoted 20.00 bid and 20.05 ask. A ticking trader buys at 20.01 and sells at 20.04. Fees are $0.005 per share for each side. What is the profit per share, in cents?",
+          "answer": 2,
+          "tolerance": 0.05,
+          "unit": "cents",
+          "explain": "Gross profit = 20.04 − 20.01 = 3 cents. Fees = 2 × 0.5 = 1 cent. Net = 2 cents. If the sale fails and the trader sells at 20.00 instead, the result is −1 − 1 = −2 cents."
+        },
+        {
+          "type": "calc",
+          "q": "In five trades a stock shows: 300 bought at the ask, 100 sold at the bid, 400 bought at the ask, 200 sold at the bid, 500 sold at the bid. What is the cumulative order flow, in shares?",
+          "answer": -100,
+          "tolerance": 0.5,
+          "unit": "shares",
+          "explain": "+300 − 100 + 400 − 200 − 500 = −100. The last large sale turned the balance slightly negative."
         }
       ]
     },
@@ -752,6 +2062,11 @@
           "type": "formula",
           "text": "f = m / s²",
           "note": "Optimal leverage when returns are Gaussian: m = mean excess return, s² = variance of excess returns (use the same period, e.g., both annualized)."
+        },
+        {
+          "type": "formula",
+          "text": "For a bet that wins or loses fixed amounts: f = W − (1 − W) ÷ R",
+          "note": "W = probability of winning, R = average win ÷ average loss. Here f is the share of capital risked per bet, not leverage. This version is standard but is not derived in Chan's chapter."
         },
         {
           "type": "p",
@@ -789,12 +2104,12 @@
         },
         {
           "type": "p",
-          "text": "Finally, **leading risk indicators** try to avoid dangerous periods instead of reacting to them. Candidates include the VIX (35 is a common high-risk threshold), the TED spread, HYG, and order flow. Effects differ by strategy: after a VIX close above 35, Chan's buy-on-gap model actually earned more (17.2% annualized versus about 8.7% overall), while his FSTX opening-gap momentum strategy fell from about 13% to 2.6%, a clear signal to stand aside. Beware of data snooping when testing such indicators."
+          "text": "Finally, **leading risk indicators** try to avoid dangerous periods instead of reacting to them. Candidates include the VIX (35 is a common high-risk threshold), the TED spread (LIBOR minus T-bill rate; discontinued since LIBOR ended in 2023), HYG, and order flow. Effects differ by strategy: after a VIX close above 35, Chan's buy-on-gap model actually earned more (17.2% annualized versus about 8.7% overall), while his FSTX opening-gap momentum strategy fell from about 13% to 2.6%, a clear signal to stand aside. Beware of data snooping when testing such indicators."
         },
         {
           "type": "chart",
-          "demo": "position-size",
-          "caption": "Position sizing turns a leverage or risk decision into a number of shares. Change the account size and risk inputs and watch how quickly exposure grows: leverage multiplies both gains and drawdowns."
+          "demo": "kelly",
+          "caption": "This calculator uses the version of Kelly for simple bets that either win or lose. Find the growth peak, then double the risk: growth falls back to about zero. Beyond that point a winning system loses money."
         }
       ],
       "takeaways": [
@@ -819,10 +2134,10 @@
         {
           "q": "Why do many traders use half-Kelly instead of full Kelly?",
           "options": [
-            "Full Kelly ignores returns",
-            "Half-Kelly always produces higher growth",
-            "Overestimating leverage can lead to ruin, while underestimating it only lowers growth",
-            "Brokers require it by law"
+            "Full Kelly leaves the expected return out of the formula",
+            "Half-Kelly produces a higher growth rate than full Kelly",
+            "Too much leverage can ruin you; too little only slows growth",
+            "Brokers are required by law to limit clients to half-Kelly"
           ],
           "answer": 2,
           "explain": "Estimation error and non-Gaussian returns make full Kelly dangerous. The cost of being too conservative is mild by comparison."
@@ -841,10 +2156,10 @@
         {
           "q": "How does Chan recommend setting a stop-loss for a mean-reverting strategy?",
           "options": [
-            "Very tight, at 1% below entry",
-            "Wider than the backtest's maximum intraday drawdown, so it never triggers in the backtest but guards against a regime change",
-            "Never use stops for any strategy",
-            "At the opposite Bollinger band"
+            "Very tight, about 1% below the entry price on every trade",
+            "Wider than the backtest's worst intraday drawdown",
+            "No stop at all, because stops always hurt such strategies",
+            "At the opposite Bollinger band from the point of entry"
           ],
           "answer": 1,
           "explain": "Tight stops contradict the mean-reversion signal and lower returns while the series keeps reverting, but a distant stop protects against the series turning into a trend."
@@ -866,6 +2181,185 @@
           "tolerance": 1,
           "unit": "$",
           "explain": "New equity = $90,000, so the target portfolio is 5 × $90,000 = $450,000. The portfolio is now $490,000, so sell $40,000 (Chan's Example 8.1)."
+        }
+      ]
+    },
+    {
+      "id": "algo-drawdown-stops-indicators",
+      "title": "Drawdown limits in practice: simulation, CPPI and warning lights",
+      "minutes": 10,
+      "source": "Algorithmic Trading, ch. 8 (Risk Management: Maximum Drawdown, Constant Proportion Portfolio Insurance, Stop Loss, Risk Indicators)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The previous lesson gave the tools: Kelly leverage, CPPI, stops and risk indicators. This one puts numbers on them. The question is simple to ask. If you can accept a loss of at most half your account, how much leverage can you use?"
+        },
+        {
+          "type": "h",
+          "text": "Halving leverage does not halve the drawdown"
+        },
+        {
+          "type": "p",
+          "text": "Chan takes one of his currency strategies and simulates 100,000 days with the same average, volatility, skew and fat tails. The growth-maximizing leverage is about 19. Then he looks at the worst fall:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Leverage",
+            "Maximum drawdown in the simulation"
+          ],
+          "rows": [
+            [
+              "Full (about 19)",
+              "99.9%"
+            ],
+            [
+              "Half (about 9.6)",
+              "96.3%"
+            ],
+            [
+              "One seventh (about 2.7)",
+              "About 50%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Drawdowns compound, so they do not shrink in proportion. One more number matters. The worst single day in the simulation was −3.31%. Any leverage above 1 ÷ 0.0331 = 30.2 would have wiped out the account on that day."
+        },
+        {
+          "type": "formula",
+          "text": "Leverage that ruins you in one period = 1 ÷ worst one-period loss",
+          "note": "Stay far below it. The worst day so far is not the worst day possible."
+        },
+        {
+          "type": "h",
+          "text": "Simulated or real history?"
+        },
+        {
+          "type": "p",
+          "text": "Using the *actual* backtest returns, leverage of about 13 would have kept the drawdown near 49%. The gap between 13 and 2.7 is the gap between a short history and 100,000 imaginary days. Real history is too short to contain the worst case. Simulation contains disasters that may be rarer than any trading career, and it loses any link between one day and the next. Chan suggests choosing something between the two."
+        },
+        {
+          "type": "chart",
+          "demo": "equity-sim",
+          "caption": "Raise the risk per trade and compare the average maximum drawdown with the median result. Look for the point where extra risk adds pain but no more gain."
+        },
+        {
+          "type": "h",
+          "text": "CPPI against simply using less"
+        },
+        {
+          "type": "p",
+          "text": "Two traders both want to lose no more than 50%. The first runs the *whole* account at half the optimal leverage. The second uses CPPI: half the account is traded at full leverage and the other half stays in cash. On day one they hold the same position. After losses they differ, because CPPI cuts its position much faster."
+        },
+        {
+          "type": "p",
+          "text": "In Chan's simulation both grew at nearly the same daily rate (0.2525% and 0.2484%). The first suffered a drawdown of about 90%. The CPPI account stayed under 50%."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "CPPI works only if you can trade while losses build up. It cannot help when a market opens far below last night's close. Out-of-the-money options bought before the close can cover that gap, at a cost. CPPI should also be applied to one strategy at a time. In a pooled account, winners hide the loser that ought to be shut down."
+        },
+        {
+          "type": "h",
+          "text": "Two different stop-losses"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A **position stop** closes one trade. You are free to trade again tomorrow.",
+            "A **strategy stop** ends the whole strategy at a chosen drawdown. It can be used only once, so Chan prefers CPPI, which winds a strategy down gradually."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For mean-reversion trades a position stop usually hurts the backtest. Chan still wants one, set *wider* than the worst loss in the test. It then costs nothing in normal times and acts only when the price has stopped reverting."
+        },
+        {
+          "type": "h",
+          "text": "Warning lights"
+        },
+        {
+          "type": "p",
+          "text": "Risk indicators are useful only if they come **before** the loss. They must also be tested on your own strategy. When the VIX had closed above 35, Chan's buy-on-gap strategy did *better* the next day, while his opening-gap strategy almost stopped earning. The same signal means \"go\" for one and \"stop\" for the other."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Write three numbers on your trading plan: the largest drawdown you accept, the leverage that keeps you inside it under *simulated* bad luck, and the drawdown at which you stop trading the strategy."
+        }
+      ],
+      "takeaways": [
+        "Cutting leverage in half reduces drawdown by far less than half.",
+        "Leverage above 1 ÷ worst one-period loss means ruin.",
+        "History understates the worst case; long simulations may overstate it.",
+        "CPPI gave similar growth to reduced leverage with a much smaller drawdown in Chan's simulation.",
+        "Test every risk indicator on the strategy it is meant to protect."
+      ],
+      "quiz": [
+        {
+          "q": "In Chan's simulation, what happened to the maximum drawdown when leverage was cut from 19 to 9.6?",
+          "options": [
+            "It fell only slightly, from 99.9% to 96.3%",
+            "It fell by half, from 99.9% to about 50%",
+            "It disappeared completely after the cut",
+            "It rose slightly, because smaller positions recover more slowly"
+          ],
+          "answer": 0,
+          "explain": "At such high leverage, losses in a row still destroy nearly everything. He had to go down to about 2.7 to reach 50%."
+        },
+        {
+          "q": "A trader sets aside 50% of the account in cash and trades the rest at full Kelly leverage. After losses, no cash is moved in. What is this?",
+          "options": [
+            "Half-Kelly on the whole account",
+            "A separate position stop on every single trade",
+            "Constant proportion portfolio insurance",
+            "Cross-sectional mean reversion"
+          ],
+          "answer": 2,
+          "explain": "The sub-account shrinks with losses, so the position falls quickly. On a new high, the split is reset."
+        },
+        {
+          "q": "Where does Chan suggest placing the stop on a mean-reversion strategy?",
+          "options": [
+            "As close to the entry price as possible, to keep losses small",
+            "At the average price, to lock in the gain",
+            "Nowhere, because prices always revert",
+            "Wider than the worst loss seen in the backtest"
+          ],
+          "answer": 3,
+          "explain": "A tight stop sells at the best moment to buy. A very wide one acts only if the behaviour of the price has changed for good."
+        },
+        {
+          "q": "Your new risk indicator would have avoided the last three crashes. What is the main danger?",
+          "options": [
+            "It cannot be calculated once markets are open",
+            "It may have been picked because it fits those few crashes",
+            "It will cut the number of days on which the strategy can trade",
+            "It proves that the strategy has no edge at all"
+          ],
+          "answer": 1,
+          "explain": "Three events are a tiny sample, and many indicators can be tried. That is data snooping. Test it on other periods and other strategies."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "The worst day of a strategy was a loss of 4% without leverage. At what leverage would that single day have wiped out the account?",
+          "answer": 25,
+          "tolerance": 0.1,
+          "unit": "times",
+          "explain": "1 ÷ 0.04 = 25. At 25 times leverage, a 4% loss costs 100% of equity. The safe level is far lower, because a worse day can come."
+        },
+        {
+          "type": "calc",
+          "q": "You have $100,000 and use CPPI with a maximum drawdown of 20% and leverage 5 on the sub-account. The first position then loses 5%. How large should the new position be?",
+          "answer": 75000,
+          "tolerance": 50,
+          "unit": "$",
+          "explain": "Sub-account = $20,000, so the first position is $100,000. A 5% loss costs $5,000 and leaves $15,000. New position = 5 × 15,000 = $75,000. Running leverage 1 on the whole account would have left $95,000 in the market."
         }
       ]
     }

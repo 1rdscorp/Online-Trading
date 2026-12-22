@@ -100,7 +100,7 @@
 
   /* ---------- formatting ---------- */
   const two = n => String(n).padStart(2, '0');
-  function fmtDate(c, t) { const d = new Date(t), M = MON(); return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + (c.opts.intraday ? ' ' + two(d.getHours()) + ':' + two(d.getMinutes()) : ''); }
+  function fmtDate(c, t) { return c.dateStr(t); }
   function fmtDur(ms) {
     ms = Math.abs(ms); if (ms < 36e5) return Math.round(ms / 6e4) + 'm';
     if (ms < 864e5) { const hh = Math.floor(ms / 36e5), mm = Math.round((ms % 36e5) / 6e4); return hh + 'h' + (mm ? ' ' + mm + 'm' : ''); }

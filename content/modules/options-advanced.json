@@ -1,0 +1,1894 @@
+{
+  "id": "options-advanced",
+  "order": 16.5,
+  "title": "Advanced Options: Adjustment, Repair and Portfolios",
+  "level": "Advanced",
+  "icon": "option",
+  "summary": "What to do after the trade is on: delta-neutral adjustment, repairing losers, protecting winners and using margin. Then how a systematic trader selects options, measures portfolio risk, divides capital and tests a strategy.",
+  "sources": [
+    {
+      "book": "The Options Course: High Profit & Low Stress Trading Methods, 2nd Ed.",
+      "author": "George A. Fontanills",
+      "year": 2005
+    },
+    {
+      "book": "The Options Course Workbook, 2nd Ed.",
+      "author": "George A. Fontanills",
+      "year": 2005
+    },
+    {
+      "book": "The Option Trader Handbook: Strategies and Trade Adjustments",
+      "author": "George M. Jabbour & Philip H. Budwick",
+      "year": 2004
+    },
+    {
+      "book": "Automated Option Trading: Create, Optimize, and Test Automated Trading Systems",
+      "author": "Sergey Izraylevich & Vadim Tsudikman",
+      "year": 2012
+    }
+  ],
+  "lessons": [
+    {
+      "id": "oa-delta-neutral-adjustment",
+      "title": "Delta-neutral adjustment: a worked trade",
+      "minutes": 11,
+      "source": "Fontanills, The Options Course, ch. 11 (Increasing Your Profits with Adjustments); Options Course Workbook, ch. 11. The expiration comparison was computed by the course",
+      "body": [
+        {
+          "type": "p",
+          "text": "The strategies module explained *when* to adjust a delta-neutral position. This lesson follows one of Fontanills's trades move by move, then asks a question he leaves out: compared with doing nothing, what did the adjustments bring?"
+        },
+        {
+          "type": "h",
+          "text": "The trade"
+        },
+        {
+          "type": "p",
+          "text": "XYZ is $90. Buy 500 shares (+500 deltas) and ten July 90 puts at 2.75 (10 × −50 = −500). Net delta is zero. The most you can lose is the put premium, **$2,750**, if the stock sits at 90 at expiration."
+        },
+        {
+          "type": "table",
+          "head": [
+            "XYZ",
+            "Put price",
+            "Put delta",
+            "Position before",
+            "Adjustment",
+            "Position after"
+          ],
+          "rows": [
+            [
+              "90",
+              "2.75",
+              "−50",
+              "500 − 500 = 0",
+              "None",
+              "500 shares, 10 puts"
+            ],
+            [
+              "95",
+              "2.00",
+              "−35",
+              "500 − 350 = +150",
+              "Sell 150 shares",
+              "350 shares, 10 puts"
+            ],
+            [
+              "105",
+              "1.625",
+              "−25",
+              "350 − 250 = +100",
+              "Sell 100 shares",
+              "250 shares, 10 puts"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "At $105 the shares have earned 150 × 5 + 100 × 15 + 250 × 15 = $6,000. The puts have lost (2.75 − 1.625) × 1,000 = $1,125. Net profit: **$4,875**."
+        },
+        {
+          "type": "formula",
+          "text": "Shares to trade = −(share deltas + option delta × 100 × contracts)",
+          "note": "A positive answer means buy, a negative one sell. Option delta as a decimal, for example −0.35."
+        },
+        {
+          "type": "h",
+          "text": "What did adjusting cost or bring?"
+        },
+        {
+          "type": "p",
+          "text": "Without adjustments the profit at $105 would have been 500 × 15 − 1,125 = $6,375. Selling on the way up gave away $1,500. So was it a mistake? Look at expiration, holding each version from here:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "XYZ at expiration",
+            "Never adjusted",
+            "Adjusted twice"
+          ],
+          "rows": [
+            [
+              "75",
+              "+$4,750",
+              "+$10,750"
+            ],
+            [
+              "90",
+              "−$2,750",
+              "−$500"
+            ],
+            [
+              "105",
+              "+$4,750",
+              "+$3,250"
+            ],
+            [
+              "120",
+              "+$12,250",
+              "+$7,000"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Adjusting is not free money. It **exchanges** profit in a continuing trend for protection against a reversal. If the stock swings back and forth, each swing is banked. If it runs in one direction, you would have done better to leave it alone."
+        },
+        {
+          "type": "h",
+          "text": "Why it can pay at all: gamma against theta"
+        },
+        {
+          "type": "p",
+          "text": "A position that is long options has positive gamma: it grows longer as the stock rises and shorter as it falls. Re-hedging therefore always sells high and buys low. The fee for this privilege is time decay."
+        },
+        {
+          "type": "formula",
+          "text": "Daily result ≈ ½ × gamma × (move)² − daily decay",
+          "note": "For a delta-neutral, long-option position. Both terms use the same number of contracts and shares."
+        },
+        {
+          "type": "p",
+          "text": "Under Black-Scholes the two terms balance when the stock moves by about its implied volatility divided by √252 on each trading day. At 32 percent IV that is roughly 2 percent a day. If the stock really moves more than this, re-hedging wins. If it moves less, decay wins. A delta-neutral trade is thus a bet that **realised volatility will differ from implied volatility**."
+        },
+        {
+          "type": "p",
+          "text": "If you are short options, everything flips. You collect decay, but each hedge buys high and sells low, and a gap can cost many days of income at once."
+        },
+        {
+          "type": "h",
+          "text": "Practical rules from the book"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Use some size. With 100 shares and 2 options there is little to adjust. Fontanills would rather take a 20 percent profit on such a trade and close it.",
+            "Buy at-the-money options: they are the most liquid and have the tightest spreads.",
+            "If volatility jumps after a fast move, closing the whole trade may beat adjusting it, because you can sell the options while they are inflated.",
+            "Do not sell the protection because you 'feel' a turn. In 2000 Fontanills sold five of twenty Nortel puts after a small bounce, and the stock kept falling. He calls it a terrible decision."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Every adjustment pays a bid-ask spread. Set a band, such as ±100 deltas, and ignore anything smaller."
+        },
+        {
+          "type": "chart",
+          "demo": "option-pricer",
+          "caption": "Set stock and strike to 90 and note the put delta. Raise the stock to 95, then 105, and work out how many shares ten puts would need as a hedge each time."
+        }
+      ],
+      "takeaways": [
+        "Adjust by trading the number of shares that brings total delta back to zero.",
+        "Adjusting trades away trend profit for protection against a reversal.",
+        "Long options: positive gamma pays for time decay only if the stock moves enough.",
+        "Delta-neutral trading is a bet on realised against implied volatility."
+      ],
+      "quiz": [
+        {
+          "q": "You hold 500 shares and ten puts with a delta of −0.30 each. What brings you back to neutral?",
+          "options": [
+            "Buy 200 shares",
+            "Sell 200 shares",
+            "Sell 300 shares",
+            "Buy 300 shares"
+          ],
+          "answer": 1,
+          "explain": "500 − 300 = +200 deltas, so sell 200 shares."
+        },
+        {
+          "q": "After two upward adjustments the stock keeps rising. Compared with never adjusting, you have:",
+          "options": [
+            "More profit",
+            "The same profit",
+            "A guaranteed loss",
+            "Less profit"
+          ],
+          "answer": 3,
+          "explain": "You own fewer shares in a rising stock. The benefit of adjusting appears when the move reverses."
+        },
+        {
+          "q": "You are delta neutral and long options. What makes you money apart from a rise in IV?",
+          "options": [
+            "The stock moving more than IV implied",
+            "The stock staying close to the strike",
+            "The passage of time by itself",
+            "A fall in the trading volume"
+          ],
+          "answer": 0,
+          "explain": "Gamma gains grow with the square of the move and must exceed the daily decay."
+        },
+        {
+          "q": "What happens when a trader who is SHORT options re-hedges after each move?",
+          "options": [
+            "He sells high and buys low",
+            "He has no gamma, so no hedging is needed",
+            "He buys high and sells low",
+            "He collects the bid-ask spread"
+          ],
+          "answer": 2,
+          "explain": "Short gamma means the hedge always chases the market. The decay collected is his pay for that."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You are short 1,000 shares and long 20 calls. The calls' delta rises to 0.65 each. How many shares must you sell to be delta neutral?",
+          "answer": 300,
+          "tolerance": 0,
+          "unit": "shares",
+          "explain": "20 × 65 = +1,300; −1,000 from the short stock; net +300, so sell 300 more shares."
+        },
+        {
+          "type": "calc",
+          "q": "Fontanills's second example: short 1,000 shares at 30, 300 at 35 and 300 at 40, and long 20 calls bought at 3.50. With the stock at 40 the calls are worth 19. What is the total profit in dollars?",
+          "answer": 19500,
+          "tolerance": 1,
+          "unit": "$",
+          "explain": "Calls: (19 − 3.50) × 2,000 = $31,000. Shares: −10,000 − 1,500 − 0 = −$11,500. Total $19,500."
+        }
+      ]
+    },
+    {
+      "id": "oa-repairing-a-losing-stock",
+      "title": "Repairing a losing stock position",
+      "minutes": 9,
+      "source": "Jabbour & Budwick, The Option Trader Handbook, ch. 3 (Stock Repair Strategy); Fontanills, The Options Course, ch. 11 (911 Strategies)",
+      "body": [
+        {
+          "type": "p",
+          "text": "You bought at $100 and the stock is $87. The usual choices are hold, sell, or buy more. Options offer a fourth: lower your breakeven without new money and without more risk on the way down. It has a price, and it is not always the right choice."
+        },
+        {
+          "type": "h",
+          "text": "Three tests for a repair"
+        },
+        {
+          "type": "p",
+          "text": "Fontanills's '911' rules say that a repair should do three things: reduce the breakeven, tie up no additional capital, and leave room for profit without adding risk. Averaging down fails two of them. Buying 100 more shares at 90 after buying at 100 brings the breakeven to 95, but it needs $9,000 and doubles the loss if the stock keeps falling."
+        },
+        {
+          "type": "h",
+          "text": "The stock repair"
+        },
+        {
+          "type": "p",
+          "text": "The Handbook adds a 1 by 2 call spread to the shares. The stock was bought at 100 and now trades at 87. For each 100 shares:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Buy one 85 call at 5.25.",
+            "Sell two 95 calls at 2.75 each.",
+            "Net credit: 5.50 − 5.25 = 0.25."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "There is no naked call here. One short call is covered by the 85 call and the other by the shares."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Stock at expiration",
+            "Just hold",
+            "Repaired",
+            "Averaged down (200 shares, cost 93.50)"
+          ],
+          "rows": [
+            [
+              "75",
+              "−$2,500",
+              "−$2,475",
+              "−$3,700"
+            ],
+            [
+              "85",
+              "−$1,500",
+              "−$1,475",
+              "−$1,700"
+            ],
+            [
+              "92.375",
+              "−$763",
+              "$0",
+              "−$225"
+            ],
+            [
+              "95",
+              "−$500",
+              "+$525",
+              "+$300"
+            ],
+            [
+              "100",
+              "$0",
+              "+$525",
+              "+$1,300"
+            ],
+            [
+              "110",
+              "+$1,000",
+              "+$525",
+              "+$3,300"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Repair breakeven = [stock cost + lower strike − net credit] ÷ 2",
+          "note": "Between the strikes you gain on the shares and on the lower call together, two for one. Here (100 + 85 − 0.25) ÷ 2 = 92.375."
+        },
+        {
+          "type": "formula",
+          "text": "Maximum profit = (upper strike − stock cost) + (upper − lower strike) + net credit",
+          "note": "Here −5 + 10 + 0.25 = 5.25 per share, at 95 or above."
+        },
+        {
+          "type": "h",
+          "text": "What you give up"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**No protection.** Below 85 you lose just as a holder does. The repair works only if the stock recovers part of the way.",
+            "**No big recovery.** The profit stops at 95. Above 105.25 you would have been better off holding.",
+            "**Time.** The full result arrives only at expiration. If the stock touches 95 next week, the spread shows only a small part of its value."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "When it fits, and when it does not"
+        },
+        {
+          "type": "p",
+          "text": "It fits one opinion: the stock will recover *modestly* before the options expire. If you expect it to fall further, sell. If you expect a full rebound, hold. The Handbook also warns never to sell more calls than you can cover. A third short call would bring in more cash and turn a repair into an unlimited risk."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "First ask the harder question: if you had cash instead of these shares, would you buy this stock today? If not, no option structure mends that. Selling is also a repair."
+        },
+        {
+          "type": "p",
+          "text": "A second check is the price. The repair is possible for no cost because the two calls sold pay for the one bought. When the stock has fallen a long way, no upper strike that is useful to you will bring in enough. Then a repair would need a debit, or a much longer expiration."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "The same trade on a stock that has not fallen is a way to boost a small rise. With the stock at 100, buy one 100 call at 5 and sell two 105 calls at 2.75: a 0.50 credit and a maximum profit of 10.50 at 105, instead of 5."
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-spread",
+          "caption": "This shows only one of the spreads inside the repair: buy the 85 call at 5.25, sell the 95 call at 2.75. The second short call is covered by your shares and pays for the rest."
+        }
+      ],
+      "takeaways": [
+        "A good repair lowers the breakeven without new capital or extra downside risk.",
+        "Stock repair = 100 shares + 1 lower call − 2 higher calls, near zero cost.",
+        "It doubles your gain between the strikes, caps it above, and protects nothing below.",
+        "Averaging down adds capital and risk.",
+        "If you would not buy the stock today, sell it instead of repairing it."
+      ],
+      "quiz": [
+        {
+          "q": "Which test does averaging down fail?",
+          "options": [
+            "It lowers the breakeven",
+            "It keeps upside potential",
+            "It needs no extra capital",
+            "It can be done with one order"
+          ],
+          "answer": 2,
+          "explain": "Buying more shares does lower the breakeven, but needs new money and increases the loss if the fall continues."
+        },
+        {
+          "q": "In the stock repair, what covers the second short call?",
+          "options": [
+            "The shares you already own",
+            "The long call",
+            "Cash in the account",
+            "Nothing, it is naked"
+          ],
+          "answer": 0,
+          "explain": "One short call is offset by the long lower-strike call, the other by the 100 shares."
+        },
+        {
+          "q": "The repaired stock keeps falling to 70. How does the repair do?",
+          "options": [
+            "It limits the loss to the credit",
+            "It gains from the short calls' premium",
+            "It loses twice as fast as the shares",
+            "About the same as holding"
+          ],
+          "answer": 3,
+          "explain": "All calls expire worthless. Only the 0.25 credit separates it from holding."
+        },
+        {
+          "q": "Which forecast suits a stock repair?",
+          "options": [
+            "A strong rally above the old high",
+            "A modest recovery before expiration",
+            "A further decline",
+            "No opinion at all"
+          ],
+          "answer": 1,
+          "explain": "The profit is made between the strikes and capped above. A strong rally favours holding, a decline selling."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Stock bought at 60 now trades at 50. You buy one 50 call at 3.00 and sell two 55 calls at 1.50. What is the breakeven at expiration?",
+          "answer": 55,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Net cost 0. Breakeven = (60 + 50) ÷ 2 = 55."
+        },
+        {
+          "type": "calc",
+          "q": "Stock bought at 100. You buy one 85 call at 5.25 and sell two 95 calls at 2.75. What is the maximum profit in dollars per 100 shares?",
+          "answer": 525,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "At 95: stock −5, call spread +10, credit 0.25 = 5.25, or $525."
+        }
+      ]
+    },
+    {
+      "id": "oa-repairing-a-losing-option",
+      "title": "Repairing a losing option trade",
+      "minutes": 10,
+      "source": "Jabbour & Budwick, The Option Trader Handbook, ch. 5 (Adjusting a Long Call) and ch. 6 (Adjusting Vertical Spreads); Fontanills, The Options Course, ch. 11",
+      "body": [
+        {
+          "type": "p",
+          "text": "A long call loses in two ways, through price and through time. When the stock drifts down you can close, hold and hope, or change the trade. The Handbook gives several changes. All of them can be judged with one honest question."
+        },
+        {
+          "type": "h",
+          "text": "Repair 1: roll down into a bull call spread"
+        },
+        {
+          "type": "p",
+          "text": "You bought a 45 call at 2.50. The stock slips to $42.50, the 45 call is worth 1.50 and the 40 call costs 3.00. Sell **two** 45 calls (one closes yours, one is new) and buy one 40 call. The cost is zero, and you own a 40/45 bull call spread."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "Position",
+              "Long 45 call",
+              "Long 40 call, short 45 call"
+            ],
+            [
+              "Total paid",
+              "2.50",
+              "2.50"
+            ],
+            [
+              "Breakeven",
+              "47.50",
+              "42.50"
+            ],
+            [
+              "Max loss",
+              "$250",
+              "$250"
+            ],
+            [
+              "Max profit",
+              "Unlimited",
+              "$250"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The breakeven falls to where the stock is now. In exchange the large profit is gone. That is fair if your forecast has changed from 'strong rally' to 'small recovery'."
+        },
+        {
+          "type": "h",
+          "text": "Repair 2: the ratio"
+        },
+        {
+          "type": "p",
+          "text": "Another case: the 45 call was bought at 2.75. The stock is $41.75, the 45 call 1.25 and the 40 call 2.75. Compare two choices:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Action",
+            "Total cost",
+            "Breakeven(s)",
+            "Max profit",
+            "Risk above"
+          ],
+          "rows": [
+            [
+              "Sell two 45s, buy one 40",
+              "3.00",
+              "43",
+              "$200",
+              "None"
+            ],
+            [
+              "Sell three 45s, buy one 40",
+              "1.75",
+              "41.75 and 48.25",
+              "$325 at 45",
+              "**Unlimited**"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The ratio looks better on the way down and near 45, but it leaves one naked call. A takeover bid could then cost many times the original premium. It breaks the rule that a repair must not add risk."
+        },
+        {
+          "type": "h",
+          "text": "Repair 3: change sides"
+        },
+        {
+          "type": "p",
+          "text": "If you now think the stock will fall, sell a lower call against the one you own. A 45 call bought at 2.25 with the stock at $43 becomes a bear call spread by selling the 40 call at 3.75. The net credit is 1.50 and breakeven 41.50. But the maximum loss rises from $225 to (5 − 1.50) × 100 = **$350**. This is a new bearish trade, not a repair."
+        },
+        {
+          "type": "h",
+          "text": "Repairing a spread"
+        },
+        {
+          "type": "p",
+          "text": "For a losing bull call spread the Handbook does something similar. COST 35/40 bought at 1.75, stock at $32: sell two 35 calls at 1.25 and buy one 30 call at 2.50, for no cost. The result is long the 30, short the 35, short the 40, often called a **Christmas tree** or ladder. Breakevens are 31.75 and 43.25, with a maximum profit of $325 between 35 and 40. Again the second short call is naked above 43.25."
+        },
+        {
+          "type": "p",
+          "text": "For losing **credit** spreads the authors see no worthwhile adjustment. Their advice is to close them at the planned stop."
+        },
+        {
+          "type": "h",
+          "text": "The honest question"
+        },
+        {
+          "type": "p",
+          "text": "Your past loss is gone whichever button you press. The market does not know your entry price. So a repair is good only if you would open the resulting position **today, at today's prices, with no history**."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Repair 1 leaves a 40/45 spread. Its price today is 3.00 − 1.50 = 1.50, with 3.50 to gain if the stock ends above 45. If you would gladly buy that spread now, make the change. If you would not, sell the 45 call for 1.50 and keep the money."
+        },
+        {
+          "type": "p",
+          "text": "That view also shows the cost of repairing. By closing you keep $150 for certain. By repairing you put that $150 at risk again."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Rolling to a later month to 'give it time' is a second purchase. It adds money to a forecast that has already been wrong once. Do it only if your reason for the trade is still intact."
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-spread",
+          "caption": "Enter Repair 1 as it looks from today: buy the 40 call at 3.00, sell the 45 call at 1.50, stock 42.50. Would you open this trade?"
+        }
+      ],
+      "takeaways": [
+        "Rolling down into a spread lowers the breakeven and gives up the large profit.",
+        "Ratio repairs look cheap because they add a naked option.",
+        "Changing to a bear spread is a new trade and may raise the maximum loss.",
+        "Judge every repair as a new position at today's prices."
+      ],
+      "quiz": [
+        {
+          "q": "You own one 45 call. You sell two 45 calls and buy one 40 call. What do you hold?",
+          "options": [
+            "A 40/45 bull call spread",
+            "A 40/45 bear call spread",
+            "A naked 45 call",
+            "A calendar spread"
+          ],
+          "answer": 0,
+          "explain": "One sale closes the old call, the other is the short leg. You are long the 40 and short the 45."
+        },
+        {
+          "q": "What is wrong with the ratio repair?",
+          "options": [
+            "It raises the lower breakeven",
+            "It cannot be placed as one order",
+            "It adds unlimited risk above",
+            "It costs more than the simple roll"
+          ],
+          "answer": 2,
+          "explain": "Its cost is lower because an extra, uncovered call was sold."
+        },
+        {
+          "q": "Why should your original entry price not decide whether to repair?",
+          "options": [
+            "Brokers do not show it",
+            "The past loss is the same whatever you do now",
+            "It is always lower than today's price",
+            "Taxes are based on it"
+          ],
+          "answer": 1,
+          "explain": "Only what can still happen from today's prices matters. The entry price is a sunk cost."
+        },
+        {
+          "q": "According to the Handbook, what should you do with a credit spread that has gone wrong?",
+          "options": [
+            "Double the number of spreads",
+            "Buy the stock",
+            "Roll it down twice",
+            "Close it at the planned exit"
+          ],
+          "answer": 3,
+          "explain": "The authors find no attractive adjustment for losing credit spreads."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A 45 call bought at 2.75 is repaired by selling two 45 calls at 1.25 and buying one 40 call at 2.75. What is the new breakeven at expiration?",
+          "answer": 43,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "The repair costs 2.75 − 2.50 = 0.25, total 3.00. Breakeven = 40 + 3 = 43."
+        },
+        {
+          "type": "calc",
+          "q": "A 45 call bought at 2.25 is turned into a bear call spread by selling the 40 call at 3.75. What is the maximum loss in dollars?",
+          "answer": 350,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "Net credit = 3.75 − 2.25 = 1.50. Max loss = (5 − 1.50) × 100 = $350."
+        }
+      ]
+    },
+    {
+      "id": "oa-adjusting-winners",
+      "title": "Adjusting winners: locking in without leaving",
+      "minutes": 10,
+      "source": "Jabbour & Budwick, The Option Trader Handbook, ch. 3 (Protective Put; Call Replacement), ch. 5 (Adjusting a Long Call) and ch. 6 (Vertical Spreads); Fontanills, The Options Course, ch. 11. Comparisons computed by the course",
+      "body": [
+        {
+          "type": "p",
+          "text": "A winning trade raises a pleasant problem: take the money, or stay for more? Options allow a third answer. You can fix a minimum profit and keep part of the upside. Each version below sells something in exchange, so look for what is given up."
+        },
+        {
+          "type": "h",
+          "text": "Long call → free spread"
+        },
+        {
+          "type": "p",
+          "text": "A YHOO 45 call was bought at 1.25. The stock rises to $49 and the 50 call trades at 2.00. Sell the 50 call. You have now taken in 0.75 more than you paid."
+        },
+        {
+          "type": "table",
+          "head": [
+            "YHOO at expiration",
+            "45 call",
+            "Short 50 call",
+            "Cash",
+            "Profit"
+          ],
+          "rows": [
+            [
+              "45 or lower",
+              "0",
+              "0",
+              "+0.75",
+              "+$75"
+            ],
+            [
+              "48",
+              "3",
+              "0",
+              "+0.75",
+              "+$375"
+            ],
+            [
+              "50 or higher",
+              "5+",
+              "0 or loss",
+              "+0.75",
+              "+$575"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The trade cannot lose any more. But compare it with simply closing. With the stock at 49 the 45 call is worth at least 4.00, so selling it earns $275 or more, for certain. The spread earns less than that if YHOO ends below 47. 'Risk-free' is true only if you forget the open profit you are putting back at risk."
+        },
+        {
+          "type": "h",
+          "text": "Bull call spread → butterfly"
+        },
+        {
+          "type": "p",
+          "text": "A COST 35/40 call spread was bought at 1.75. The stock is $39 near expiration and you think it will stall. Sell another 40 call at 1.25 and buy a 45 call at 0.25. That brings in 1.00 and leaves a 35/40/45 butterfly with a total cost of 0.75."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Spread",
+            "Butterfly"
+          ],
+          "rows": [
+            [
+              "Cost",
+              "$175",
+              "$75"
+            ],
+            [
+              "Best result",
+              "$325, at 40 or higher",
+              "$425, at exactly 40"
+            ],
+            [
+              "Breakeven(s)",
+              "36.75",
+              "35.75 and 44.25"
+            ],
+            [
+              "At 45 or higher",
+              "+$325",
+              "−$75"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You are betting that the rally is over. If it is not, a certain-looking gain becomes a small loss."
+        },
+        {
+          "type": "h",
+          "text": "Stock with a gain → rolling the put"
+        },
+        {
+          "type": "p",
+          "text": "You bought at 100, the stock is 110, and you buy a 110 put at 4.60. Whatever happens you now make at least 110 − 100 − 4.60 = **5.40**. This is the Handbook's 'locked-in' profit."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "The stock drops to 101. The put has gained. You sell a 105 put at 5.25 against it, for a net credit of 0.65 on both puts.",
+            "Your breakeven is now 94.35, but the fixed minimum has gone: below 94.35 you lose.",
+            "Buying a 100 put at 3.75 restores a floor: the minimum result is now **+1.90**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Follow the floor through the steps: 5.40, none, 1.90. The adjustment improved the result only if the stock recovers. Had it stayed down, the first put alone was the better trade."
+        },
+        {
+          "type": "h",
+          "text": "Swap the stock for a call"
+        },
+        {
+          "type": "p",
+          "text": "**Call replacement**: sell the shares at 110 for a profit of 10 and buy a 110 call at 4.00. At least 6.00 is locked in, the upside stays open, and most of the cash is free. By put-call parity this is nearly the same as keeping the shares and buying the 110 put. Take whichever is cheaper after costs, dividends and tax."
+        },
+        {
+          "type": "h",
+          "text": "Fontanills's simple rules"
+        },
+        {
+          "type": "list",
+          "items": [
+            "If a position has doubled, sell half. The rest runs on the house's money, in his phrase a 'no-risk trade'.",
+            "For spreads, consider closing at about 80 percent of the maximum value. The last fifth takes the most time and carries the most gamma risk.",
+            "Plan the adjustment before you enter, together with the stop."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Before adjusting a winner, write down three numbers: what you get by closing now, the least you can get after adjusting, and the most. If the new range does not look better than the cash, take the cash."
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-butterfly",
+          "caption": "Enter the converted trade as 35, 40 and 45. Use premiums of 3.00, 1.25 and 0.25 so the net debit is 0.75, and look at what happens above 44.25."
+        }
+      ],
+      "takeaways": [
+        "Selling a higher call against a winner can recover its whole cost and caps the profit.",
+        "Converting a bull spread into a butterfly gives up the gains above the upper strike.",
+        "'Risk-free' adjustments still put open profit back at risk.",
+        "Always compare an adjustment with simply closing."
+      ],
+      "quiz": [
+        {
+          "q": "You paid 1.25 for a 45 call and later sell the 50 call at 2.00. What is your worst result per contract at expiration?",
+          "options": [
+            "−$125",
+            "$0",
+            "−$75",
+            "+$75"
+          ],
+          "answer": 3,
+          "explain": "You have collected 0.75 more than you paid, and the spread itself cannot be worth less than zero."
+        },
+        {
+          "q": "You convert a 35/40 bull call spread into a 35/40/45 butterfly. Which outcome do you no longer want?",
+          "options": [
+            "A close at 40",
+            "A close at 47",
+            "A close at 38",
+            "A close at 42"
+          ],
+          "answer": 1,
+          "explain": "Above 44.25 the butterfly loses, while the original spread would have kept its full profit."
+        },
+        {
+          "q": "You sell shares at a profit and buy an at-the-money call. This most resembles:",
+          "options": [
+            "Keeping the shares and buying a put",
+            "Keeping the shares and selling a call",
+            "Selling a naked put",
+            "Shorting the shares"
+          ],
+          "answer": 0,
+          "explain": "Stock plus put equals a call plus cash. The gain is locked in and the upside stays open."
+        },
+        {
+          "q": "What is the fair benchmark for any adjustment to a winner?",
+          "options": [
+            "The original maximum profit",
+            "The premium first paid",
+            "What you would get by closing now",
+            "The margin requirement"
+          ],
+          "answer": 2,
+          "explain": "The open profit is already yours to take, so the adjustment has to beat that amount."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Stock bought at 100 is now 110. You buy a 110 put at 4.60. What minimum profit per share have you locked in at expiration?",
+          "answer": 5.4,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "110 − 100 − 4.60 = 5.40."
+        },
+        {
+          "type": "calc",
+          "q": "A 35/40 call spread cost 1.75. You sell another 40 call at 1.25 and buy a 45 call at 0.25. What is the maximum profit in dollars for the resulting butterfly?",
+          "answer": 425,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "Total cost = 1.75 − 1.25 + 0.25 = 0.75. Max profit = (5 − 0.75) × 100 = $425, at 40."
+        }
+      ]
+    },
+    {
+      "id": "oa-margin-and-capital",
+      "title": "Margin and capital use for option positions",
+      "minutes": 9,
+      "source": "Fontanills, The Options Course, ch. 14 (Margin and Risk) and ch. 12; Options Course Workbook, ch. 14; Jabbour & Budwick, The Option Trader Handbook, ch. 2 (Synthetic Positions). Naked-option rule checked against standard US exchange margin rules",
+      "body": [
+        {
+          "type": "p",
+          "text": "For shares, margin is a loan. For options it is a **deposit**: money held back in case you cannot pay. How much is held depends on what could go wrong, so margin is also a rough risk report from your broker."
+        },
+        {
+          "type": "h",
+          "text": "What is held for each position"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Position",
+            "Typical US requirement",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Long call or put",
+              "Premium in full",
+              "No loan on ordinary options"
+            ],
+            [
+              "Stock",
+              "50% to open, at least 25% to keep",
+              "Brokers often ask 30% or more"
+            ],
+            [
+              "Covered call",
+              "The stock only",
+              "The shares are the cover"
+            ],
+            [
+              "Debit spread",
+              "The debit",
+              "Equals the maximum loss"
+            ],
+            [
+              "Credit spread",
+              "Strike width × 100 less credit",
+              "Equals the maximum loss"
+            ],
+            [
+              "Iron condor",
+              "The wider wing less credit",
+              "Only one side can lose at expiration"
+            ],
+            [
+              "Cash-secured put",
+              "Strike × 100 less premium",
+              "No borrowing"
+            ],
+            [
+              "Naked call or put",
+              "Formula below, recalculated daily",
+              "Needs the highest approval level"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Fontanills's spread example: sell a 40 call and buy a 50 call for a 2.00 credit. The requirement is (10 − 2) × 100 = $800, which is also the most you can lose. Defined risk means the bill is known in advance."
+        },
+        {
+          "type": "h",
+          "text": "Naked options: the deposit grows as you lose"
+        },
+        {
+          "type": "formula",
+          "text": "Naked margin per share ≈ option price + 20% of stock − amount out of the money",
+          "note": "There is a minimum: option price + 10% of the stock (calls) or 10% of the strike (puts). Broad index options use 15% in place of 20%."
+        },
+        {
+          "type": "p",
+          "text": "The Handbook applies the first part to an at-the-money put on an $80 stock at 5.00: 1,600 + 500 = $2,100. Now see what a decline does. You sell a 90 put at 1.50 with the stock at $100, and it falls to $88, where the put costs 5.50:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Stock $100",
+            "Stock $88"
+          ],
+          "rows": [
+            [
+              "Put price",
+              "1.50",
+              "5.50"
+            ],
+            [
+              "20% of stock",
+              "20.00",
+              "17.60"
+            ],
+            [
+              "Less out of the money",
+              "−10.00",
+              "0"
+            ],
+            [
+              "**Margin**",
+              "**$1,150**",
+              "**$2,310**"
+            ],
+            [
+              "Loss so far",
+              "$0",
+              "$400"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The deposit has doubled while the account has shrunk. If you had sold as many puts as the $1,150 allowed, the broker would now demand money or close your position at a bad moment. This is how short-option accounts fail: not at expiration, but in the middle."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Never size a short option by its margin. Size it by the loss you would suffer in a very bad week, such as a 20 percent gap."
+        },
+        {
+          "type": "h",
+          "text": "Leverage cuts twice"
+        },
+        {
+          "type": "p",
+          "text": "On 50 percent margin, a 25 percent fall in the stock costs half your money. With options the effect is stronger. The Handbook's synthetic long stock needs $2,100 of margin against $8,000 for the shares. That turns a 12.5 percent rise into about 48 percent, and a 12.5 percent fall into a 48 percent loss."
+        },
+        {
+          "type": "h",
+          "text": "Return on risk"
+        },
+        {
+          "type": "formula",
+          "text": "Return on risk = maximum profit ÷ capital held",
+          "note": "The bear call spread: 200 ÷ 800 = 25 percent. It says nothing about how likely that profit is."
+        },
+        {
+          "type": "p",
+          "text": "Two spreads with 25 percent return on risk can be a good and a terrible trade. Always read the figure together with the break-even win rate, here 800 ÷ 1,000 = 80 percent."
+        },
+        {
+          "type": "h",
+          "text": "How much of the account?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fontanills suggests 5 to 10 percent of capital in one trade. Many risk managers use 1 to 2 percent; see the module on risk.",
+            "Keep cash free. An account that is fully committed to margin cannot adjust, accept assignment, or wait.",
+            "Add up positions that lose together. Ten bull put spreads on ten technology stocks are one large bet.",
+            "Portfolio margin, for larger US accounts, sets the deposit from a stress test. It is lower for hedged books and rises quickly in a crisis."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-bull-put-spread",
+          "caption": "The maximum loss shown is the capital a broker holds for this spread. Bring the strikes closer together and see how both the requirement and the credit at stake change."
+        }
+      ],
+      "takeaways": [
+        "Option margin is a deposit against possible loss, not a loan.",
+        "For defined-risk spreads, margin equals the maximum loss.",
+        "Naked-option margin rises exactly when the position is losing.",
+        "Size by the worst realistic loss, not by the deposit.",
+        "Read return on risk together with the win rate it needs."
+      ],
+      "quiz": [
+        {
+          "q": "You sell a 5-point bull put spread for a 1.50 credit. What capital is normally held?",
+          "options": [
+            "$150",
+            "$350",
+            "$500",
+            "$650"
+          ],
+          "answer": 1,
+          "explain": "(5 − 1.50) × 100 = $350, the maximum loss."
+        },
+        {
+          "q": "Why is only one wing of an iron condor margined?",
+          "options": [
+            "The call side has no risk",
+            "The credit covers one side completely",
+            "Brokers overlook the second side",
+            "The stock cannot finish beyond both sides at once"
+          ],
+          "answer": 3,
+          "explain": "At expiration the stock can be below the puts or above the calls, not both."
+        },
+        {
+          "q": "A stock falls towards the strike of your naked put. What happens to the margin requirement?",
+          "options": [
+            "It rises",
+            "It falls with the stock price",
+            "It stays fixed until expiration",
+            "It becomes zero at the strike"
+          ],
+          "answer": 0,
+          "explain": "The put price goes up and the out-of-the-money deduction disappears, which outweighs the lower stock price."
+        },
+        {
+          "q": "A spread offers a 25% return on risk. What do you still need to know?",
+          "options": [
+            "The number of shares outstanding",
+            "Whether it is a call or put spread",
+            "How likely the profit is",
+            "The broker's minimum deposit"
+          ],
+          "answer": 2,
+          "explain": "With 25% return on risk you must win about 80% of the time to break even."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Stock $50. You sell a naked 50 put at 2.00. Using 20% of the stock price plus the premium, what is the margin in dollars?",
+          "answer": 1200,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "0.20 × 5,000 + 200 = $1,200. The put is at the money, so nothing is deducted."
+        },
+        {
+          "type": "calc",
+          "q": "You sell a 40/50 bear call spread for a 2.00 credit. What is the return on risk in percent if it expires worthless?",
+          "answer": 25,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "200 ÷ (1,000 − 200) = 25%."
+        }
+      ]
+    },
+    {
+      "id": "oa-criteria-and-market-neutrality",
+      "title": "Option selection criteria and market neutrality",
+      "minutes": 10,
+      "source": "Izraylevich & Tsudikman, Automated Option Trading, ch. 1.1 (Distinctive Features), 1.2 (Market-Neutral Strategy), 1.3 (Partially Directional Strategies) and 1.4. The worked criterion was computed by the course",
+      "body": [
+        {
+          "type": "p",
+          "text": "With hundreds of stocks and dozens of strikes each, no one can look at every option. A system needs one number that ranks them. Izraylevich and Tsudikman build that number from a simple comparison: how uncertain does the **market** think the future is, and how uncertain do **you** think it is?"
+        },
+        {
+          "type": "h",
+          "text": "A criterion: expected profit"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Choose a probability distribution for the stock at expiration. Their basic strategy uses the lognormal.",
+            "Set its centre at today's price. That states that you have no view on direction.",
+            "Set its width from historical volatility, 120 days in their example.",
+            "Average the combination's profit over all outcomes, weighted by probability."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Stock $100, 30 days left. The straddle sells for 6.86, which implies 30% volatility. If you believe volatility will be 24%, the straddle is worth about 5.49 to you. Selling it has an expected profit of 1.37. If the true figure turns out to be 36%, it is worth 8.23 and you lose 1.37 on average. The criterion is only as good as your volatility estimate."
+        },
+        {
+          "type": "p",
+          "text": "Under the same 24 percent assumption the short straddle finishes with a profit about 68 percent of the time. Expected profit and probability of profit are different criteria and can rank the same options differently."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Historical volatility says nothing about next week's court ruling. The authors treat an IV far away from historical volatility as a sign of a possible hidden event, and filter such options out. The 'most mispriced' option on the list is often the one where the market knows something your model does not."
+        },
+        {
+          "type": "h",
+          "text": "Neutral is a boundary, not a point"
+        },
+        {
+          "type": "p",
+          "text": "A portfolio is market-neutral when its overall delta to an index is zero. Three settings decide the portfolio:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Criterion threshold**: how attractive a combination must be to enter.",
+            "**Strikes range**: how far from the stock price strikes may lie.",
+            "**Time to expiration**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For some settings the total delta comes out at zero. Joined on a map, those settings form the *delta-neutrality boundary*. Any point on it is neutral, so other goals decide which to use. On 11 January 2010, with a 10 percent strikes range on S&P 500 stocks, one-week options gave a single neutral threshold and one-month options sixteen."
+        },
+        {
+          "type": "p",
+          "text": "Neutrality is not always available. They looked at 12 expirations in a calm period and 12 in a volatile one:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Neutrality could be reached",
+            "About one week left",
+            "About two months left"
+          ],
+          "rows": [
+            [
+              "Calm market (2009-10)",
+              "12 of 12",
+              "8 of 12"
+            ],
+            [
+              "Volatile market (2008)",
+              "7 of 12",
+              "5 of 12"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So the risk control you count on can be missing just when markets are wild. A system needs a rule for that case, such as staying out or hedging with an index future."
+        },
+        {
+          "type": "h",
+          "text": "Short is the natural side"
+        },
+        {
+          "type": "p",
+          "text": "In volatile periods nearly all combinations that passed the filter were **short** positions. The reason is simple. After a shock, IV stands above past volatility, so selling looks attractive everywhere at once. Diversifying over 100 stocks does not help if all 100 positions are short volatility."
+        },
+        {
+          "type": "h",
+          "text": "Choosing among neutral portfolios"
+        },
+        {
+          "type": "p",
+          "text": "The authors set six limits on candidates, among them 20 to 200 combinations, 20 to 100 underlyings, 20 to 80 percent short positions and a loss probability below one half. In their example no portfolio met all six; three met five. You will always have to decide which limit may give way. Decide it before you see the profits."
+        },
+        {
+          "type": "h",
+          "text": "Leaning a little"
+        },
+        {
+          "type": "p",
+          "text": "In a **partially directional** strategy a forecast is added. You can shift the centre of the distribution, or change the ratio of calls to puts, for example 3 to 1 instead of 1 to 1. The forecast tilts the portfolio but does not decide it."
+        },
+        {
+          "type": "chart",
+          "demo": "option-pricer",
+          "caption": "Price a 30-day at-the-money call and put at 30%, then at 24% and 36%. The change in the total is the expected gain or loss of a straddle seller whose volatility estimate was right or wrong."
+        }
+      ],
+      "takeaways": [
+        "Option criteria compare the market's uncertainty with your own estimate.",
+        "Expected profit depends mostly on the volatility you assume.",
+        "Several parameter settings can be delta neutral; in some markets none is.",
+        "In volatile markets the signals tend to be short volatility all at once.",
+        "A large gap between IV and historical volatility may signal an event, not a bargain."
+      ],
+      "quiz": [
+        {
+          "q": "The 'expected profit' criterion centres its distribution on today's price. What does that assume?",
+          "options": [
+            "The stock will not move",
+            "No view on direction",
+            "Volatility is zero",
+            "The stock follows its trend"
+          ],
+          "answer": 1,
+          "explain": "The width of the distribution still allows large moves, up or down."
+        },
+        {
+          "q": "An option's IV is three times its historical volatility. What do the authors suggest?",
+          "options": [
+            "Sell it at once, it is the best signal",
+            "Buy it, volatility is rising",
+            "Ignore IV, only price matters",
+            "Suspect an event and filter it out"
+          ],
+          "answer": 3,
+          "explain": "Historical volatility cannot know of a pending announcement, so the apparent mispricing may be fair."
+        },
+        {
+          "q": "In the authors' samples, when was delta-neutrality hardest to reach?",
+          "options": [
+            "Volatile market, two months left",
+            "Calm market, one week left",
+            "Volatile market, one week left",
+            "Calm market, two months left"
+          ],
+          "answer": 0,
+          "explain": "Only 5 of 12 cases reached it, against 12 of 12 in the calm one-week sample."
+        },
+        {
+          "q": "Why is a portfolio of 100 short straddles on 100 stocks less diversified than it looks?",
+          "options": [
+            "Straddles cannot be combined",
+            "Each has a different expiration",
+            "All of them lose when volatility jumps",
+            "The premiums are too small"
+          ],
+          "answer": 2,
+          "explain": "They share one risk factor. A market shock raises volatility almost everywhere at the same time."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A straddle can be sold for 6.86. Your own volatility estimate values it at 5.49. What is the expected profit per straddle in dollars, before costs?",
+          "answer": 137,
+          "tolerance": 1,
+          "unit": "$",
+          "explain": "(6.86 − 5.49) × 100 = $137, if your estimate is right."
+        },
+        {
+          "type": "calc",
+          "q": "Delta-neutrality was reached in 7 of 12 volatile one-week cases. What percentage is that?",
+          "answer": 58.3,
+          "tolerance": 0.2,
+          "unit": "%",
+          "explain": "7 ÷ 12 = 58.3%."
+        }
+      ]
+    },
+    {
+      "id": "oa-index-delta-asymmetry",
+      "title": "Portfolio risk: index delta, asymmetry and loss probability",
+      "minutes": 10,
+      "source": "Izraylevich & Tsudikman, Automated Option Trading, ch. 3.2 (Risk Indicators) and 3.3-3.4. One unit label corrected by the course",
+      "body": [
+        {
+          "type": "p",
+          "text": "You hold calls on an oil refiner and puts on a bank. Is the portfolio long or short the market? Adding the deltas gives no answer, because a dollar in one stock is not a dollar in the other. This lesson shows how Izraylevich and Tsudikman put everything on one scale."
+        },
+        {
+          "type": "h",
+          "text": "Index delta"
+        },
+        {
+          "type": "p",
+          "text": "Translate each option's delta into index points, using the stock's beta:"
+        },
+        {
+          "type": "formula",
+          "text": "Index delta = option delta × beta × stock price ÷ index level",
+          "note": "It answers: how much does the option gain if the index rises by one point? Multiply by the number of shares, then add over all positions."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "2 January 2009. Valero trades at 23.24, beta 1.58, the S&P 500 at 931.8. A call with a delta of 0.63 has an index delta of 0.63 × 1.58 × 23.24 ÷ 931.8 = 0.0248. A short position of four contracts (400 shares) contributes −9.93, so it loses about $9.93 for each point the S&P rises."
+        },
+        {
+          "type": "p",
+          "text": "Their whole sample portfolio adds up to −0.61 per index point. One percent of 931.8 is 9.318 points, so a 1 percent rise costs 0.61 × 9.318, about **$5.69**. (The book prints this as '5.69%'. It is a dollar amount.)"
+        },
+        {
+          "type": "h",
+          "text": "How far can you trust it?"
+        },
+        {
+          "type": "p",
+          "text": "The authors compared forecast changes with real ones over many portfolios:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "It is a short-range tool. With 50 days to expiration, R² was about 0.29 one day ahead, and only 0.04 twenty days ahead.",
+            "It worked best for index moves of about 3 to 5 percent.",
+            "It **underestimates** losses in large moves, because gamma is left out.",
+            "It becomes unreliable with fewer than about 20 days left, when deltas change quickly."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "An R² of 0.29 means that most of the daily change came from other sources: single-stock news, volatility and decay. So 'index delta zero' means that one risk is small. It does not mean the portfolio is safe."
+        },
+        {
+          "type": "h",
+          "text": "Asymmetry coefficient"
+        },
+        {
+          "type": "p",
+          "text": "For a short-volatility book, losses should be similar whether the market rises or falls. Take the portfolio's payoff after the index moves up and down by the same percentage:"
+        },
+        {
+          "type": "formula",
+          "text": "Asymmetry = |P(up) − P(down)| ÷ (2 × index level × move)",
+          "note": "P in dollars at index +move and −move. Zero means perfectly symmetrical."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "The payoff is 46.66 on one side and 31.46 on the other for a 10 percent move, with the index at 954.58. Asymmetry = 15.20 ÷ (2 × 954.58 × 0.1) = **0.08**. The authors aim for less than 0.1."
+        },
+        {
+          "type": "p",
+          "text": "To find P, move each stock by beta × index move. A stock at 37.92 with a beta of 0.23 goes to 37.92 × (1 + 0.23 × 0.10) = 38.79 if the index gains 10 percent."
+        },
+        {
+          "type": "h",
+          "text": "Loss probability"
+        },
+        {
+          "type": "p",
+          "text": "Simulate thousands of index paths, value the portfolio on each, and count the losses. In one example 7,420 of 20,000 paths lost money: 7,420 ÷ 20,000 = **37 percent**. This says how often, not how much. A book of short strangles may have a loss probability of 25 percent and still be ruinous in the other direction, so read it next to a measure of size."
+        },
+        {
+          "type": "h",
+          "text": "Use a small panel"
+        },
+        {
+          "type": "p",
+          "text": "In their tests VaR and loss probability largely repeated each other. The other pairs shared about 30 to 40 percent of their information. Three readings therefore do most of the work: index delta for direction, asymmetry for shape, and either VaR or loss probability for the tail."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Betas are estimates from the past, and in a crash the links between stocks tighten. Add one plain stress test: every stock down 20 percent and every IV up by half. If the result would end your trading, the indicators do not matter."
+        },
+        {
+          "type": "chart",
+          "demo": "diversification",
+          "caption": "Raise the correlation and watch the benefit of holding many positions fade. In a market shock, an option portfolio moves in that direction by itself."
+        }
+      ],
+      "takeaways": [
+        "Raw deltas of different stocks cannot be added; index deltas can.",
+        "Index delta = delta × beta × stock price ÷ index level.",
+        "It forecasts poorly for large moves, long horizons and the last 20 days.",
+        "Asymmetry shows whether losses are balanced on both sides.",
+        "Loss probability counts losses but not their size."
+      ],
+      "quiz": [
+        {
+          "q": "Why can you not simply add the deltas of options on two different stocks?",
+          "options": [
+            "One may be a call and one a put",
+            "They expire on different days",
+            "Each refers to a $1 move in its own stock",
+            "Deltas are always negative for puts"
+          ],
+          "answer": 2,
+          "explain": "A $1 move in a $20 stock and in a $400 stock are different events. A common index makes them comparable."
+        },
+        {
+          "q": "A portfolio has an index delta of zero. What does this tell you?",
+          "options": [
+            "Small index moves should have little effect",
+            "It cannot lose money before expiration",
+            "It is protected against a rise in volatility",
+            "Its asymmetry coefficient is also zero"
+          ],
+          "answer": 0,
+          "explain": "It covers only one risk factor, near today's level."
+        },
+        {
+          "q": "In large market moves, index delta tends to:",
+          "options": [
+            "Overstate the loss",
+            "Stay exact",
+            "Change its unit",
+            "Understate the loss"
+          ],
+          "answer": 3,
+          "explain": "Delta is a straight-line estimate. Gamma adds to the loss of a short-option book."
+        },
+        {
+          "q": "Which pair of indicators was nearly redundant in the authors' tests?",
+          "options": [
+            "Index delta and asymmetry",
+            "VaR and loss probability",
+            "Index delta and VaR",
+            "Asymmetry and loss probability"
+          ],
+          "answer": 1,
+          "explain": "Both describe the loss side of the same simulated distribution."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock trades at $50 with a beta of 1.2. The index is at 4,000. A call has a delta of 0.60. What is its index delta per share?",
+          "answer": 0.009,
+          "tolerance": 0.0001,
+          "unit": "",
+          "explain": "0.60 × 1.2 × 50 ÷ 4,000 = 0.009."
+        },
+        {
+          "type": "calc",
+          "q": "After a 10% index rise a portfolio pays 30; after a 10% fall it pays 18. The index is at 1,000. What is the asymmetry coefficient?",
+          "answer": 0.06,
+          "tolerance": 0.001,
+          "unit": "",
+          "explain": "(30 − 18) ÷ (2 × 1,000 × 0.10) = 12 ÷ 200 = 0.06."
+        }
+      ]
+    },
+    {
+      "id": "oa-capital-allocation",
+      "title": "Dividing capital among option positions",
+      "minutes": 9,
+      "source": "Izraylevich & Tsudikman, Automated Option Trading, ch. 4 (Capital Allocation and Portfolio Construction), especially 4.3-4.4",
+      "body": [
+        {
+          "type": "p",
+          "text": "You have found 20 straddles worth trading. How much goes into each? For shares, 'equal dollars' is a sensible start. For options it is not even clear what a dollar means, since the premium, the margin and the exposure are three different sums."
+        },
+        {
+          "type": "h",
+          "text": "Rules that ignore return and risk"
+        },
+        {
+          "type": "p",
+          "text": "**Stock equivalency.** Give each position the same amount of underlying stock. With $1,000,000, 20 positions and Dell at 11.75:"
+        },
+        {
+          "type": "formula",
+          "text": "Number of straddles (in shares) = capital ÷ (positions × stock price)",
+          "note": "1,000,000 ÷ (20 × 11.75) = 4,255 shares, about 42 contracts."
+        },
+        {
+          "type": "p",
+          "text": "**Inverse premium.** Give more to combinations whose premium is small relative to the stock price. The authors' reasoning: a high premium means that the market sees more risk. AAPL, with a 14.65 straddle, received 195 shares, about two contracts."
+        },
+        {
+          "type": "h",
+          "text": "Rules that use return or risk"
+        },
+        {
+          "type": "p",
+          "text": "Here the weight of each position is proportional to an indicator:"
+        },
+        {
+          "type": "formula",
+          "text": "Weight = indicator of this position ÷ sum of the indicator over all positions",
+          "note": "For a risk indicator use its inverse, so that riskier positions get less."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Return indicators: expected profit, probability of profit.",
+            "Risk indicators: VaR, delta, asymmetry coefficient."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Concentration: the hidden effect"
+        },
+        {
+          "type": "p",
+          "text": "The choice changes how diversified you are. The authors' concentration index asks: what share of the positions holds half of the capital? Lower means more concentrated. In their 20-straddle example expected profit gave **25 percent**, delta about **42 percent**. Under expected profit the top three positions held 34 percent of the money."
+        },
+        {
+          "type": "p",
+          "text": "Over 6,448 portfolios on S&P 500 stocks they found three groups:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Concentration",
+            "Allocated by"
+          ],
+          "rows": [
+            [
+              "High",
+              "Expected profit"
+            ],
+            [
+              "Medium",
+              "VaR, stock equivalency, inverse premium"
+            ],
+            [
+              "Low (most even)",
+              "Delta, probability of profit, asymmetry"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For expected profit the most common result, in about one portfolio in ten, was half of the capital in just 1 or 2 percent of the positions. The reason is instructive. This rule gives most to the option that looks most mispriced, and that is the one where your estimate is most likely to be wrong."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Whatever formula you choose, add a cap: no position above a fixed share of capital, and no group of related stocks above another."
+        },
+        {
+          "type": "h",
+          "text": "When does the choice matter?"
+        },
+        {
+          "type": "p",
+          "text": "Their study covered eight years of data within 2002-2010. The method of allocation made the greatest difference when market volatility was high, when options had longer to run, and when there were few underlyings. With many positions in a calm market, most methods end up close together. They also warn that these factors explained only about 20 percent of the variation in results. The rest is chance and circumstances."
+        },
+        {
+          "type": "p",
+          "text": "They found no steady link between average return and its standard deviation across the methods. A riskier rule was not reliably paid for its risk."
+        },
+        {
+          "type": "h",
+          "text": "For a small account"
+        },
+        {
+          "type": "p",
+          "text": "You do not need VaR to use the idea. Three steps cover most of it:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Define the size of each position by its **maximum loss**, or for undefined risk by its loss after a 20 percent gap.",
+            "Give each position the same loss, for example 1 percent of the account.",
+            "Count positions in the same sector, or on the same side of volatility, as one."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Account $40,000, limit 1 percent = $400. An iron condor risks $425, so it does not fit. Narrower wings with $180 of risk allow two. Equal *contracts* would have given each trade a different importance by accident."
+        },
+        {
+          "type": "chart",
+          "demo": "diversification",
+          "caption": "See how many positions it takes before adding another barely lowers the risk, and how high correlation spoils it. A cap per position protects the diversification you have."
+        }
+      ],
+      "takeaways": [
+        "For options, premium, margin and exposure are different measures of size.",
+        "Allocation can follow stock exposure, premium, expected return or risk.",
+        "Weighting by expected profit concentrates capital in the most doubtful estimates.",
+        "The method matters most with high volatility, long-dated options and few positions.",
+        "Small accounts can size by equal maximum loss and count related trades as one."
+      ],
+      "quiz": [
+        {
+          "q": "Which rule produced the most concentrated portfolios in the authors' study?",
+          "options": [
+            "Delta",
+            "Stock equivalency",
+            "Asymmetry coefficient",
+            "Expected profit"
+          ],
+          "answer": 3,
+          "explain": "Its most common result was half of the capital in only 1 to 2 percent of the combinations."
+        },
+        {
+          "q": "A portfolio has half its capital in 40% of its positions, another half in 15%. Which is more diversified by this index?",
+          "options": [
+            "The first",
+            "The second",
+            "They are equal",
+            "It depends on the premiums"
+          ],
+          "answer": 0,
+          "explain": "The more positions needed to reach half of the capital, the more evenly it is spread."
+        },
+        {
+          "q": "When did the allocation method matter most?",
+          "options": [
+            "In calm markets with many underlyings",
+            "With very short-dated options",
+            "In volatile markets with few underlyings",
+            "It never mattered"
+          ],
+          "answer": 2,
+          "explain": "High volatility, longer expirations and a small number of underlyings all increased the differences."
+        },
+        {
+          "q": "Why is weighting by expected profit risky even if the estimates are good on average?",
+          "options": [
+            "Expected profit is always negative",
+            "It favours the largest estimation errors",
+            "It ignores the stock price",
+            "It requires equal position sizes"
+          ],
+          "answer": 1,
+          "explain": "The most extreme estimates are the ones most likely to contain an error, and they get the most money."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Capital $100,000 is spread over 10 straddles by stock equivalency. One stock trades at $40. How many shares' worth of straddles does it get?",
+          "answer": 250,
+          "tolerance": 0.5,
+          "unit": "shares",
+          "explain": "100,000 ÷ (10 × 40) = 250, or 2 contracts after rounding down."
+        },
+        {
+          "type": "calc",
+          "q": "Three positions have expected profits of 2, 3 and 5. Capital is allocated in proportion. What percentage does the third receive?",
+          "answer": 50,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "5 ÷ (2 + 3 + 5) = 50%."
+        }
+      ]
+    },
+    {
+      "id": "oa-backtesting-option-strategies",
+      "title": "Optimising and backtesting an option strategy",
+      "minutes": 11,
+      "source": "Izraylevich & Tsudikman, Automated Option Trading, ch. 2 (Optimization) and ch. 5 (Backtesting of Option Strategies)",
+      "body": [
+        {
+          "type": "p",
+          "text": "General backtest traps are covered in the algorithmic and evidence modules. This lesson deals with those that belong to options: wide spreads, expirations that overlap, and too many knobs to turn."
+        },
+        {
+          "type": "h",
+          "text": "What price would you really have got?"
+        },
+        {
+          "type": "p",
+          "text": "Option spreads are often 5 or 10 percent of the price. The authors build this into the test with one number, μ, between 0 and 1:"
+        },
+        {
+          "type": "formula",
+          "text": "Sell price = μ × ask + (1 − μ) × bid     Buy price = μ × bid + (1 − μ) × ask",
+          "note": "μ = 0: you always get the worst side. μ = 0.5: the midpoint. μ = 1: always the best side, which is a fantasy."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A strangle is quoted 2.00 bid, 2.30 ask. With μ = 0 you sell at 2.00, with μ = 0.5 at 2.15. If your average edge is 0.10 per share, the assumption decides whether the strategy works. The authors write that even a slight change in μ can flip a strategy between profit and loss."
+        },
+        {
+          "type": "p",
+          "text": "Start with μ = 0. If the strategy survives, compare with your own fills later. Commissions deserve the same care: the authors mention cases where they took up to half of the profit."
+        },
+        {
+          "type": "h",
+          "text": "Count independent events"
+        },
+        {
+          "type": "p",
+          "text": "Forty straddles opened in the same week with the same expiration are close to **one** observation, because one market move decides them all. The authors ask for at least ten expiration cycles that do not overlap. If you hold for 15 days, that is 150 trading days at the very least."
+        },
+        {
+          "type": "p",
+          "text": "The same point changes the statistics. Their example has a profit factor of **1.55** when each trade is counted, but **5.3** when results are first added up by month, because losses vanish inside winning months. Always ask which unit was used. The usual benchmark of 2 means nothing without it."
+        },
+        {
+          "type": "h",
+          "text": "Search for plateaus"
+        },
+        {
+          "type": "p",
+          "text": "Their basic optimisation varies two parameters: days to expiration (2 to 120) and the length of the volatility window (5 to 300 days). That gives 60 × 60 = 3,600 combinations. The best single cell is probably luck. Replace each cell with the average of itself and its neighbours:"
+        },
+        {
+          "type": "formula",
+          "text": "Cells averaged = (2m + 1)²",
+          "note": "m = 1 averages 9 cells, m = 2 averages 25, m = 3 averages 49."
+        },
+        {
+          "type": "p",
+          "text": "A lonely peak disappears and a broad plateau stays. Then test whether the plateau survives when you change a fixed setting, or use a different period."
+        },
+        {
+          "type": "p",
+          "text": "When you judge by two measures, check that they are different. The authors use 1 − r² as the share of **new** information. For profit and the Sharpe ratio, r was 0.95, so the second added only about 10 percent."
+        },
+        {
+          "type": "h",
+          "text": "An example, read critically"
+        },
+        {
+          "type": "p",
+          "text": "The book ends with a test from January 2009 to July 2011: selling SPY strangles and buying VIX calls as insurance."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Measure",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Start → end",
+              "$1,000,000 → $1,953,594"
+            ],
+            [
+              "Winning trades",
+              "53.6%"
+            ],
+            [
+              "Maximum drawdown",
+              "$338,803, about 29% of the peak"
+            ],
+            [
+              "Length of the drawdown",
+              "78 days"
+            ],
+            [
+              "Profit factor, by trade",
+              "1.55"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Before admiring it, note four things:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The period begins near the end of a crash. Falling volatility helped every option seller.",
+            "The authors say they show the best variant they found. That is selection.",
+            "Less than three years is short for a strategy whose main risk is a rare event.",
+            "The drawdown of 29 percent came **with** insurance."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The authors are open about these limits. Treat such tables as a lesson in how to report results, not as a promise."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Before you trust an option backtest: worst-side fills, commissions included, at least ten separate cycles, a plateau instead of a peak, a crash inside the data, and an untouched period for the final test."
+        },
+        {
+          "type": "chart",
+          "demo": "data-mining",
+          "caption": "Test many worthless strategies and look at the best one. With 3,600 parameter pairs, a fine-looking winner is certain to appear, even with no edge at all."
+        }
+      ],
+      "takeaways": [
+        "Model fills between the worst and best side with μ, and start at the worst.",
+        "Trades that share an expiration are nearly one event; use ten or more separate cycles.",
+        "Profit factor depends on whether you count trades or months.",
+        "Average neighbouring cells and prefer plateaus.",
+        "A short-volatility backtest without a crash says little."
+      ],
+      "quiz": [
+        {
+          "q": "In the authors' fill model, what does μ = 0 mean when you sell?",
+          "options": [
+            "You get the ask",
+            "You get the midpoint",
+            "You get the bid",
+            "You are not filled"
+          ],
+          "answer": 2,
+          "explain": "Sell price = 0 × ask + 1 × bid. It is the cautious assumption."
+        },
+        {
+          "q": "A backtest contains 200 straddles, all opened on five dates. How much evidence is that?",
+          "options": [
+            "About five independent events",
+            "200 independent events",
+            "About 40 independent events",
+            "None, straddles cannot be tested"
+          ],
+          "answer": 0,
+          "explain": "Trades sharing the same dates share the same market move."
+        },
+        {
+          "q": "The same strategy has a profit factor of 1.55 by trade and 5.3 by month. Why?",
+          "options": [
+            "Commissions were left out of one",
+            "The months contain more trades at the end",
+            "One of the figures must be wrong",
+            "Losing trades are netted against winners within a month"
+          ],
+          "answer": 3,
+          "explain": "Adding results by month first hides losses inside winning months."
+        },
+        {
+          "q": "You average each cell with its neighbours. What does this reveal?",
+          "options": [
+            "Which cell has the highest single profit",
+            "Whether results depend on one exact setting",
+            "Which commission the backtest should use",
+            "How likely a market crash is in that period"
+          ],
+          "answer": 1,
+          "explain": "An isolated peak falls sharply when averaged, while a plateau barely changes."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An option is quoted 2.00 bid, 2.30 ask. With μ = 0.2, at what price does the backtest sell?",
+          "answer": 2.06,
+          "tolerance": 0.001,
+          "unit": "$",
+          "explain": "0.2 × 2.30 + 0.8 × 2.00 = 0.46 + 1.60 = 2.06."
+        },
+        {
+          "type": "calc",
+          "q": "An account peaks at $1,157,537 and then falls by $338,803. What is the drawdown in percent of the peak?",
+          "answer": 29.3,
+          "tolerance": 0.2,
+          "unit": "%",
+          "explain": "338,803 ÷ 1,157,537 = 29.3%."
+        }
+      ]
+    }
+  ]
+}

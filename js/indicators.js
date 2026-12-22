@@ -45,8 +45,8 @@
   function wma(vals, n) {
     const out = nul(vals.length), d = n * (n + 1) / 2;
     for (let i = n - 1; i < vals.length; i++) {
-      let s = 0; for (let j = 0; j < n; j++) s += vals[i - j] * (n - j);
-      out[i] = s / d;
+      let s = 0, ok = true; for (let j = 0; j < n; j++) { if (vals[i - j] == null) { ok = false; break; } s += vals[i - j] * (n - j); }
+      if (ok) out[i] = s / d;
     }
     return out;
   }
@@ -75,9 +75,9 @@
     const mid = ema(closes(bars), n), a = atr(bars, atrN);
     return { mid, upper: mid.map((m, i) => m == null || a[i] == null ? null : m + mult * a[i]), lower: mid.map((m, i) => m == null || a[i] == null ? null : m - mult * a[i]) };
   }
-  function donchian(bars, n = 20) {
+  function donchian(bars, n = 20, prior = 0) { // prior = 1 leaves the current bar out, so a breakout shows as price beyond the line
     const up = nul(bars.length), lo = nul(bars.length);
-    for (let i = n - 1; i < bars.length; i++) { let h = -Infinity, l = Infinity; for (let j = 0; j < n; j++) { h = Math.max(h, bars[i - j].h); l = Math.min(l, bars[i - j].l); } up[i] = h; lo[i] = l; }
+    for (let i = n - 1 + prior; i < bars.length; i++) { let h = -Infinity, l = Infinity; for (let j = prior; j < n + prior; j++) { h = Math.max(h, bars[i - j].h); l = Math.min(l, bars[i - j].l); } up[i] = h; lo[i] = l; }
     return { upper: up, lower: lo, mid: up.map((u, i) => u == null ? null : (u + lo[i]) / 2) };
   }
   function rsi(bars, n = 14) {
@@ -85,7 +85,7 @@
     const g = c.map((x, i) => i === 0 ? null : Math.max(x - c[i - 1], 0));
     const l = c.map((x, i) => i === 0 ? null : Math.max(c[i - 1] - x, 0));
     const ag = rma(g, n), al = rma(l, n);
-    return ag.map((a, i) => a == null ? null : al[i] === 0 ? 100 : 100 - 100 / (1 + a / al[i]));
+    return ag.map((a, i) => a == null ? null : al[i] === 0 ? (a === 0 ? 50 : 100) : 100 - 100 / (1 + a / al[i]));
   }
   function macd(bars, f = 12, s = 26, sig = 9) {
     const c = closes(bars), ef = ema(c, f), es = ema(c, s);
@@ -116,7 +116,7 @@
     for (let i = n; i < bars.length; i++) {
       let pos = 0, neg = 0;
       for (let j = i - n + 1; j <= i; j++) { const f = tp[j] * bars[j].v; if (tp[j] > tp[j - 1]) pos += f; else if (tp[j] < tp[j - 1]) neg += f; }
-      out[i] = neg === 0 ? 100 : 100 - 100 / (1 + pos / neg);
+      out[i] = neg === 0 ? (pos === 0 ? 50 : 100) : 100 - 100 / (1 + pos / neg);
     }
     return out;
   }
@@ -137,12 +137,13 @@
     });
   }
   /* Levine's MIDAS curve = VWAP anchored at a launch bar */
-  function anchoredVwap(bars, from, sdMult = 0) {
+  function anchoredVwap(bars, from, sdMult = 0, src) {
+    const px = src || (b => (b.h + b.l + b.c) / 3);
     const out = nul(bars.length), up = nul(bars.length), lo = nul(bars.length);
-    let pv = 0, vv = 0, pv2 = 0;
+    let pv = 0, vv = 0, pv2 = 0; const flat = !bars.some(b => b.v > 0); // no volume data at all: every bar counts the same
     for (let i = Math.max(0, from); i < bars.length; i++) {
-      const b = bars[i], tp = (b.h + b.l + b.c) / 3, v = b.v || 1;
-      pv += tp * v; vv += v; pv2 += tp * tp * v;
+      const b = bars[i], tp = px(b), v = flat ? 1 : b.v || 0;
+      pv += tp * v; vv += v; pv2 += tp * tp * v; if (!vv) continue;
       const m = pv / vv; out[i] = m;
       if (sdMult) { const sd = Math.sqrt(Math.max(pv2 / vv - m * m, 0)); up[i] = m + sdMult * sd; lo[i] = m - sdMult * sd; }
     }
@@ -169,11 +170,11 @@
       sar = sar + af * (ep - sar);
       if (up) {
         sar = Math.min(sar, bars[i - 1].l, i > 1 ? bars[i - 2].l : bars[i - 1].l);
-        if (b.l < sar) { up = false; sar = ep; ep = b.l; af = step; }
+        if (b.l < sar) { up = false; sar = Math.max(ep, b.h); ep = b.l; af = step; }
         else if (b.h > ep) { ep = b.h; af = Math.min(af + step, max); }
       } else {
         sar = Math.max(sar, bars[i - 1].h, i > 1 ? bars[i - 2].h : bars[i - 1].h);
-        if (b.h > sar) { up = true; sar = ep; ep = b.h; af = step; }
+        if (b.h > sar) { up = true; sar = Math.min(ep, b.l); ep = b.h; af = step; }
         else if (b.l < ep) { ep = b.l; af = Math.min(af + step, max); }
       }
       out[i] = { v: sar, up };
@@ -183,9 +184,10 @@
   function ichimoku(bars, t = 9, k = 26, s = 52) {
     const mid = n => { const o = nul(bars.length); for (let i = n - 1; i < bars.length; i++) { let h = -Infinity, l = Infinity; for (let j = 0; j < n; j++) { h = Math.max(h, bars[i - j].h); l = Math.min(l, bars[i - j].l); } o[i] = (h + l) / 2; } return o; };
     const tenkan = mid(t), kijun = mid(k), sb = mid(s), len = bars.length;
-    // spans are plotted k bars ahead: we return them shifted onto the existing index (future part dropped)
+    // spans are plotted k bars ahead, so these arrays are k longer than the bars
     const spanA = nul(len), spanB = nul(len), chikou = nul(len);
-    for (let i = 0; i < len; i++) {
+    for (let i = 0; i < len + k; i++) { // spans run k bars past the last bar: the cloud ahead of price
+      spanA[i] = spanB[i] = null;
       if (i - k >= 0 && tenkan[i - k] != null && kijun[i - k] != null) spanA[i] = (tenkan[i - k] + kijun[i - k]) / 2;
       if (i - k >= 0) spanB[i] = sb[i - k];
       if (i + k < len) chikou[i] = bars[i + k].c;
@@ -196,16 +198,117 @@
     return bars.map((b, i) => { if (!i) return null; const p = bars[i - 1], P = (p.h + p.l + p.c) / 3; return { P, R1: 2 * P - p.l, S1: 2 * P - p.h, R2: P + (p.h - p.l), S2: P - (p.h - p.l) }; });
   }
   /* Value Charts (Helweg & Stendahl): price relative to a floating axis, in units of 1/5 of the average range */
+  /* Helweg & Stendahl: bars measured from the n-bar average of (H+L)/2 in units of 0.2 x the average range.
+     Up to 7 bars the unit uses single-bar ranges, as in the book's 5-bar version. Longer lengths use five
+     successive blocks of round(n/5) bars, so the +/-4 and +/-8 zones keep their meaning. */
   function valueChart(bars, n = 5) {
-    const out = [];
+    const out = [], k = n > 7 ? Math.round(n / 5) : 1, blocks = n > 7 ? 5 : n;
     for (let i = 0; i < bars.length; i++) {
-      if (i < n - 1) { out.push(null); continue; }
-      let mh = 0, ml = 0, r = 0;
-      for (let j = 0; j < n; j++) { const b = bars[i - j]; mh += b.h; ml += b.l; r += b.h - b.l; }
-      const axis = (mh + ml) / (2 * n), unit = (r / n) * 0.2 || 1, b = bars[i];
-      out.push({ o: (b.o - axis) / unit, h: (b.h - axis) / unit, l: (b.l - axis) / unit, c: (b.c - axis) / unit });
+      if (i < Math.max(n, k * blocks) - 1) { out.push(null); continue; }
+      let mid = 0, r = 0;
+      for (let j = 0; j < n; j++) mid += (bars[i - j].h + bars[i - j].l) / 2;
+      for (let q = 0; q < blocks; q++) { let hi = -Infinity, lo = Infinity; for (let j = 0; j < k; j++) { const b = bars[i - q * k - j]; hi = Math.max(hi, b.h); lo = Math.min(lo, b.l); } r += hi - lo; }
+      const axis = mid / n, unit = r / blocks * 0.2, b = bars[i];
+      out.push(unit > 0 ? { o: (b.o - axis) / unit, h: (b.h - axis) / unit, l: (b.l - axis) / unit, c: (b.c - axis) / unit } : null);
     }
     return out;
+  }
+  /* Price Action Profile: share of time each Value Chart level (step 1) was covered by a bar */
+  function priceActionProfile(vc, from = -14, to = 14) {
+    const levels = []; let total = 0;
+    for (let v = from; v <= to; v++) { let c = 0; vc.forEach(b => { if (b && b.l < v + 0.5 && b.h >= v - 0.5) c++; }); levels.push({ v, c }); total += c; }
+    levels.forEach(x => { x.p = total ? x.c / total : 0; });
+    return { levels, within: k => levels.reduce((a, x) => a + (Math.abs(x.v) <= k ? x.p : 0), 0), above: k => levels.reduce((a, x) => a + (x.v > k ? x.p : 0), 0) };
+  }
+  /* ---------- more studies from the books ---------- */
+  function cmf(bars, n = 20) { // Chaikin money flow: n-bar sum of money-flow volume ÷ n-bar sum of volume
+    const mv = bars.map(b => b.h === b.l ? 0 : ((b.c - b.l) - (b.h - b.c)) / (b.h - b.l) * b.v), out = nul(bars.length);
+    for (let i = n - 1; i < bars.length; i++) { let s = 0, v = 0; for (let j = 0; j < n; j++) { s += mv[i - j]; v += bars[i - j].v; } out[i] = v ? s / v : 0; }
+    return out;
+  }
+  function trix(bars, n = 15, sig = 9) { // one-bar % change of a triple-smoothed EMA
+    const e3 = ema(ema(ema(closes(bars), n), n), n);
+    const line = e3.map((v, i) => i && v != null && e3[i - 1] ? 100 * (v / e3[i - 1] - 1) : null);
+    return { line, signal: ema(line, sig) };
+  }
+  function dpo(bars, n = 20) { // centred: close minus the SMA whose window is centred on that bar, so the last n/2 + 1 bars stay blank
+    const c = closes(bars), m = sma(c, n), back = Math.floor(n / 2) + 1;
+    return c.map((x, i) => i + back < c.length && m[i + back] != null ? x - m[i + back] : null);
+  }
+  function linreg(bars, n = 100, k = 2) { // least-squares line through the last n closes with ±k standard-deviation parallels
+    const c = closes(bars), N = Math.min(n, c.length), s = c.length - N; let sx = 0, sy = 0, sxy = 0, sxx = 0;
+    for (let i = 0; i < N; i++) { const y = c[s + i]; sx += i; sy += y; sxy += i * y; sxx += i * i; }
+    const b = (N * sxy - sx * sy) / (N * sxx - sx * sx || 1), a = (sy - b * sx) / N; let e = 0, t = 0;
+    for (let i = 0; i < N; i++) { e += (c[s + i] - a - b * i) ** 2; t += (c[s + i] - sy / N) ** 2; }
+    const sd = Math.sqrt(e / N);
+    return { i1: s, i2: c.length - 1, p1: a, p2: a + b * (N - 1), slope: b, off: k * sd, r2: t ? 1 - e / t : 0 };
+  }
+  function vwma(bars, n = 20) {
+    const out = nul(bars.length); let pv = 0, v = 0;
+    for (let i = 0; i < bars.length; i++) { pv += bars[i].c * bars[i].v; v += bars[i].v; if (i >= n) { pv -= bars[i - n].c * bars[i - n].v; v -= bars[i - n].v; } if (i >= n - 1) out[i] = v ? pv / v : bars[i].c; }
+    return out;
+  }
+  function kama(bars, n = 10, fast = 2, slow = 30) { // Kaufman's adaptive average
+    const c = closes(bars), out = nul(c.length), f = 2 / (fast + 1), s = 2 / (slow + 1); let prev = null;
+    for (let i = n; i < c.length; i++) {
+      let path = 0; for (let j = 0; j < n; j++) path += Math.abs(c[i - j] - c[i - j - 1]);
+      const er = path ? Math.abs(c[i] - c[i - n]) / path : 0, sc = (er * (f - s) + s) ** 2;
+      prev = prev == null ? c[i - 1] + sc * (c[i] - c[i - 1]) : prev + sc * (c[i] - prev); out[i] = prev;
+    }
+    return out;
+  }
+  function ultimate(bars, a = 7, b = 14, c = 28) { // Larry Williams's ultimate oscillator
+    const bp = nul(bars.length), tr = nul(bars.length), out = nul(bars.length);
+    for (let i = 1; i < bars.length; i++) { const lo = Math.min(bars[i].l, bars[i - 1].c), hi = Math.max(bars[i].h, bars[i - 1].c); bp[i] = bars[i].c - lo; tr[i] = hi - lo; }
+    const r = (i, n) => { let x = 0, y = 0; for (let j = 0; j < n; j++) { x += bp[i - j]; y += tr[i - j]; } return y ? x / y : 0.5; };
+    for (let i = c; i < bars.length; i++) out[i] = 100 * (4 * r(i, a) + 2 * r(i, b) + r(i, c)) / 7;
+    return out;
+  }
+  function heikinAshi(bars) {
+    let po = null, pc = null;
+    return bars.map(b => { const c = (b.o + b.h + b.l + b.c) / 4, o = po == null ? (b.o + b.c) / 2 : (po + pc) / 2; po = o; pc = c; return Object.assign({}, b, { o, c, h: Math.max(b.h, o, c), l: Math.min(b.l, o, c) }); });
+  }
+  /* MIDAS topfinder/bottomfinder (Levine). Distances are cumulative volume since the launch bar, launch included:
+     e = d(1 − d/D) and the curve is the volume-weighted average price of only the last e units of volume. */
+  function topfinder(bars, launch, D, top = true) {
+    if (!bars.some(b => b.v > 0)) bars = bars.map(b => ({ ...b, v: 1 }));
+    const out = nul(bars.length), p = b => top ? b.l : b.h; let d = 0;
+    for (let i = launch; i < bars.length; i++) {
+      d += bars[i].v; const e = d * (1 - d / D); if (e <= 0) break;
+      let left = e, pv = 0; for (let j = i; j >= launch && left > 0; j--) { const w = Math.min(left, bars[j].v); pv += p(bars[j]) * w; left -= w; }
+      out[i] = pv / e;
+    }
+    return out;
+  }
+  function topfinderFit(bars, launch, fit, top = true) { // the D that makes the curve touch bar `fit`; null when the pullback reached the plain curve
+    if (!bars.some(b => b.v > 0)) bars = bars.map(b => ({ ...b, v: 1 }));
+    const p = b => top ? b.l : b.h, s = top ? 1 : -1, t = p(bars[fit]); let d = 0, S = 0;
+    for (let i = launch; i <= fit; i++) { d += bars[i].v; S += p(bars[i]) * bars[i].v; }
+    let e = d; if (s * (t - S / e) <= 0) return null;
+    for (let j = launch; j < fit; j++) {
+      const S2 = S - p(bars[j]) * bars[j].v, e2 = e - bars[j].v;
+      if (s * (S2 / e2 - t) >= 0) { const x = (S - t * e) / (p(bars[j]) - t); return d * d / (d - e + x); }
+      S = S2; e = e2;
+    }
+    return null;
+  }
+  /* Point-and-figure columns. Uses highs and lows; box = box size, rev = boxes needed to reverse. */
+  function pointFigure(bars, box, rev = 3) {
+    const cols = [], dn = v => Math.floor(v / box + 1e-9), up = v => Math.ceil(v / box - 1e-9); let c = null;
+    for (let i = 0; i < bars.length; i++) {
+      const H = dn(bars[i].h), L = up(bars[i].l);
+      if (!c) { const m = Math.round(bars[0].c / box); if (H >= m + 1) c = { x: true, lo: m, hi: H, i }; else if (L <= m - 1) c = { x: false, lo: L, hi: m, i }; if (c) cols.push(c); continue; }
+      if (c.x) { if (H > c.hi) c.hi = H; else if (L <= c.hi - rev) { c = { x: false, hi: c.hi - 1, lo: L, i }; cols.push(c); } }
+      else if (L < c.lo) c.lo = L; else if (H >= c.lo + rev) { c = { x: true, lo: c.lo + 1, hi: H, i }; cols.push(c); }
+    }
+    return cols;
+  }
+  /* Black-Scholes value and greeks of a European option. T in years, r and v as decimals. */
+  function ncdf(x) { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI), p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x >= 0 ? 1 - p : p; }
+  function blackScholes(S, K, T, r, v, call = true) {
+    if (!(T > 0) || !(v > 0) || !(S > 0) || !(K > 0)) { const px = Math.max(0, call ? S - K : K - S); return { price: px, delta: px > 0 ? (call ? 1 : -1) : 0, gamma: 0, theta: 0, vega: 0, rho: 0 }; }
+    const q = Math.sqrt(T), d1 = (Math.log(S / K) + (r + v * v / 2) * T) / (v * q), d2 = d1 - v * q, pdf = Math.exp(-d1 * d1 / 2) / Math.sqrt(2 * Math.PI), disc = K * Math.exp(-r * T), s = call ? 1 : -1;
+    return { price: s * (S * ncdf(s * d1) - disc * ncdf(s * d2)), delta: call ? ncdf(d1) : ncdf(d1) - 1, gamma: pdf / (S * v * q), theta: (-S * pdf * v / (2 * q) - s * r * disc * ncdf(s * d2)) / 365, vega: S * pdf * q / 100, rho: s * T * disc * ncdf(s * d2) / 100, d1, d2 };
   }
   /* Swing points with a minimum percentage reversal (ZigZag). Returns [{i, price, type:'H'|'L'}] */
   function zigzag(bars, pct = 5) {
@@ -289,5 +392,5 @@
     return cl.filter(c => c.n >= 2).sort((a, b) => b.n - a.n || b.last - a.last).slice(0, 6);
   }
 
-  G.TA = { sma, ema, rma, wma, stdev, bollinger, atr, trueRange, keltner, donchian, rsi, macd, stochastic, williamsR, roc, momentum, cci, obv, mfi, intradayIntensity, adLine, vwap, anchoredVwap, adx, psar, ichimoku, pivots, valueChart, zigzag, impulseRules, elliottCount, fibLevels, fibExtensions, highest, lowest, levels, closes };
+  G.TA = { sma, ema, rma, wma, stdev, bollinger, atr, trueRange, keltner, donchian, rsi, macd, stochastic, williamsR, roc, momentum, cci, obv, mfi, intradayIntensity, adLine, vwap, anchoredVwap, adx, psar, ichimoku, pivots, valueChart, priceActionProfile, zigzag, impulseRules, elliottCount, fibLevels, fibExtensions, highest, lowest, levels, closes, cmf, trix, dpo, linreg, vwma, kama, ultimate, heikinAshi, topfinder, topfinderFit, pointFigure, blackScholes, ncdf };
 })(typeof window !== 'undefined' ? window : globalThis);

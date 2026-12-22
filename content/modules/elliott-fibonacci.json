@@ -4,7 +4,7 @@
   "title": "Elliott Waves and Fibonacci",
   "level": "Advanced",
   "icon": "wave",
-  "summary": "The Elliott Wave Principle as Constance Brown teaches it: impulse and corrective patterns, the hard rules and the guidelines, diagonals, Fibonacci retracements and extensions, and how to count, confirm with oscillators and invalidate a count.",
+  "summary": "The Elliott Wave Principle as Constance Brown teaches it: impulse and corrective patterns, the hard rules and the guidelines, wave personality, extensions and complex corrections, diagonals, Fibonacci ratios and clusters, and how to count, confirm, invalidate and trade a count.",
   "sources": [
     {
       "book": "Mastering Elliott Wave Principle: Elementary Concepts, Wave Patterns, and Practice Exercises",
@@ -22,7 +22,7 @@
       "id": "ew-wave-principle",
       "title": "The wave principle: five up, three down",
       "minutes": 9,
-      "source": "Mastering Elliott Wave Principle (Constance Brown, 2012), Introduction and ch. 1-2",
+      "source": "Mastering Elliott Wave Principle (Constance Brown, 2012), Introduction, ch. 1-2 and ch. 5 (degrees)",
       "body": [
         {
           "type": "p",
@@ -46,7 +46,7 @@
         },
         {
           "type": "p",
-          "text": "Because waves nest, each size, or *degree*, gets its own labels. Brown uses (1)(2)(3)(4)(5) for the larger degree, 1-2-3-4-5 for the next smaller, and i-ii-iii-iv-v below that, much like street, city and country in a postal address. So 'wave iii of 3' is precise. Corrective waves use letters: A-B-C at one degree, a-b-c below. The conventional degree names, from largest to smallest, come from Frost and Prechter:"
+          "text": "Because waves nest, each size, or *degree*, gets its own labels. Brown uses (1)(2)(3)(4)(5) for the larger degree, 1-2-3-4-5 for the next smaller, and i-ii-iii-iv-v below that, much like street, city and country in a postal address. So 'wave iii of 3' is precise. Corrective waves use letters: A-B-C at one degree, a-b-c below. The conventional degree names, from largest to smallest, which Brown lists in chapter 5:"
         },
         {
           "type": "table",
@@ -133,10 +133,10 @@
         {
           "q": "What is Brown's most emphasised warning for beginners?",
           "options": [
-            "Never use oscillators",
-            "Always count from the left of the chart",
-            "Corrections are always three swings",
-            "Price swings and Elliott waves are not the same thing"
+            "Never use an oscillator together with a wave count",
+            "Always begin the count at the far left of the chart",
+            "Remember that every correction has three swings",
+            "Price swings are not the same as Elliott waves"
           ],
           "answer": 3,
           "explain": "Counting swings ignores internal structure and leads to rule violations."
@@ -144,10 +144,10 @@
         {
           "q": "Why is wave 3 typically the strongest?",
           "options": [
-            "Volume is always lowest then",
-            "Central banks intervene",
-            "It is the point of recognition: shorts cover, early buyers add and latecomers jump in",
-            "It is always exactly 1.618 times wave 1"
+            "Volume is always at its lowest point during that wave",
+            "Central banks usually step in at the end of wave 2",
+            "Everyone sees the trend at once and acts on it",
+            "It is always exactly 1.618 times as long as wave 1"
           ],
           "answer": 2,
           "explain": "Everyone ends up on the same side of the market in the middle of the move. Wave 3 doesn't have to be the longest, though."
@@ -155,13 +155,238 @@
         {
           "q": "A pivot is labelled 'iii of 3'. What does that mean?",
           "options": [
-            "The third wave of a smaller degree inside the larger wave 3",
-            "Wave 3 repeated three times",
-            "A corrective wave",
-            "Wave 3 of a triangle"
+            "The third small wave inside wave 3",
+            "A third wave that has been repeated three times",
+            "The third leg of a corrective A-B-C pattern",
+            "The third leg of a contracting triangle"
           ],
           "answer": 0,
           "explain": "Lowercase Roman numerals are one degree smaller than plain numbers; the label locates the pivot within the larger wave."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "elliott-wave3",
+          "q": "Price made a five-wave rise, gave back part of it, and has now turned up again. Under the wave principle, which move would follow if this is the start of wave 3?",
+          "options": [
+            "A slow drift sideways in three waves",
+            "A strong advance that itself has five smaller waves",
+            "A decline below the start of the first rise",
+            "A move shorter than both wave 1 and wave 5"
+          ],
+          "answer": 1,
+          "explain": "Wave 3 moves with the trend, so it must subdivide into five. It is never the shortest of 1, 3 and 5. A fall below the start of wave 1 would cancel the count."
+        },
+        {
+          "type": "calc",
+          "q": "A full cycle has five waves up and three down. Waves 1, 3 and 5 each contain five smaller waves; waves 2 and 4 contain three each. Waves A and C contain five each and B three. How many smaller waves are in the full cycle?",
+          "answer": 34,
+          "tolerance": 0.1,
+          "unit": "waves",
+          "explain": "Up: 3 × 5 + 2 × 3 = 21. Down: 5 + 3 + 5 = 13. Total 34. All three are Fibonacci numbers, which is where the link between waves and the sequence comes from. (This assumes a zigzag correction.)"
+        }
+      ]
+    },
+    {
+      "id": "ew-wave-personality",
+      "title": "Wave personality: what each wave feels like",
+      "minutes": 7,
+      "source": "Mastering Elliott Wave Principle (Constance Brown, 2012), ch. 1-3 (crowd psychology, waves 2-5) and the wider Elliott tradition of Frost and Prechter, Elliott Wave Principle (1978)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Two pieces of chart can have the same shape and very different moods. Elliott writers call this **personality**. It helps when the shape alone leaves two counts open: if you think you are in a wave 3 but the market is quiet and news is mixed, look again."
+        },
+        {
+          "type": "p",
+          "text": "Brown describes the strong middle wave, the second low of a bottom and the exhausted end of a trend. The rest of the table below comes from the older tradition set down by A. J. Frost and Robert Prechter. It describes tendencies in stock indexes, not laws."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Wave (uptrend)",
+            "Mood and news",
+            "Volume and breadth",
+            "Common mistake"
+          ],
+          "rows": [
+            [
+              "1",
+              "Looks like one more bounce in a bear market; news still bad",
+              "A little better than before",
+              "Selling it short"
+            ],
+            [
+              "2",
+              "'The low is about to break'; gives back much of wave 1",
+              "Falls on the decline",
+              "Giving up just before wave 3"
+            ],
+            [
+              "3",
+              "Recognition: the trend is obvious, news improves",
+              "Highest; most stocks join",
+              "Taking profits too early"
+            ],
+            [
+              "4",
+              "Boredom, sideways, disappointing",
+              "Shrinks",
+              "Overtrading a messy range"
+            ],
+            [
+              "5",
+              "Optimism is highest, though fewer stocks rise",
+              "Often lower than in wave 3",
+              "Buying because it finally feels safe"
+            ],
+            [
+              "A",
+              "'A healthy pullback'",
+              "Rises on declines",
+              "Buying the dip as if nothing changed"
+            ],
+            [
+              "B",
+              "Relief; may even make a new high",
+              "Weak and narrow",
+              "Taking it for a new wave 5 or wave 1"
+            ],
+            [
+              "C",
+              "Fear; reasons for the fall become clear",
+              "High and broad",
+              "Holding on until the last day"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Why the third wave stands out"
+        },
+        {
+          "type": "p",
+          "text": "Brown's explanation is about who is on which side. At the start of wave 3, short sellers are wrong and must buy back, early buyers add, and those who waited jump in. For a time nearly everyone does the same thing. A price **gap** in the middle of a five-wave move often marks this point. The gap forms roughly halfway, so it also gives a rough idea of how far the move may go."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A stock rises from $40, gaps from $52 to $53 on heavy volume, and runs on. If the gap is near the middle, the move covered about 12.5 points before the centre of the gap, so a similar distance above $52.50 points to about $65. This is a guide, not a target to bet on. The gap may turn out to be an early or a late one."
+        },
+        {
+          "type": "h",
+          "text": "Personality at the lows"
+        },
+        {
+          "type": "p",
+          "text": "Brown pays close attention to a double low. The first comes with heavy, forced selling. The second, on lighter volume and with momentum no longer making a new low, is the last of the discouraged sellers leaving. In wave terms the first can be the end of a five-wave decline, and the second the end of wave 2 or of a B-C sequence. Which one it is needs the internal structure, not the mood."
+        },
+        {
+          "type": "h",
+          "text": "Using it without fooling yourself"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Write down the count from the rules first.",
+            "Then list two or three signs of personality you would expect, such as rising volume in wave 3.",
+            "Check them. If none is present, move the count to second place.",
+            "Never use mood to **rescue** a count that breaks a hard rule."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Mood is the easiest evidence to bend. After the fact, any news can be described as 'still bad' or 'too good'. Use things you can count: volume against its 50-day average, the share of stocks above their own averages, an oscillator's reading."
+        },
+        {
+          "type": "chart",
+          "demo": "elliott",
+          "caption": "Go through the labels one at a time and say what the news might have been at each. Which wave would have been the hardest to buy?"
+        },
+        {
+          "type": "chart",
+          "demo": "volume",
+          "caption": "Look for the leg with the strongest volume in the direction of the trend. In a healthy count it is usually wave 3."
+        }
+      ],
+      "takeaways": [
+        "Each wave tends to have its own mood, volume and breadth.",
+        "Wave 2 feels hopeless, wave 3 obvious, wave 5 safe; the feelings mislead.",
+        "A gap in the strongest part of a move often lies near its middle.",
+        "Volume and breadth usually peak in wave 3 and fade in wave 5.",
+        "Personality can choose between valid counts; it can never excuse a broken rule."
+      ],
+      "quiz": [
+        {
+          "q": "A new high arrives with great optimism, but fewer stocks take part and volume is below that of the earlier surge. Which wave does this resemble?",
+          "options": [
+            "Wave 1",
+            "Wave 2",
+            "Wave 3",
+            "Wave 5"
+          ],
+          "answer": 3,
+          "explain": "Optimism with narrowing participation and lighter volume is typical of a fifth wave."
+        },
+        {
+          "q": "Why does wave 2 so often shake out good positions?",
+          "options": [
+            "It is always too short for anyone to react to",
+            "It takes back much of wave 1 on bad news",
+            "It has the highest volume of the whole cycle",
+            "It usually goes well below the start of wave 1"
+          ],
+          "answer": 1,
+          "explain": "It looks as if the old downtrend is resuming. By rule it may not go beyond the start of wave 1."
+        },
+        {
+          "q": "What does a gap in the strongest part of a five-wave move often mark?",
+          "options": [
+            "The end of the trend",
+            "A mistake in the count",
+            "Roughly the middle of the move",
+            "The start of wave B"
+          ],
+          "answer": 2,
+          "explain": "Brown links it with the centre of the third wave, where nearly everyone is acting in the same direction."
+        },
+        {
+          "q": "Your count has wave 4 overlapping wave 1, but volume and mood fit perfectly. What should you do?",
+          "options": [
+            "Reject or relabel it: the rule comes first",
+            "Keep it, because psychology is what drives markets",
+            "Keep it for as long as the news agrees with it",
+            "Wait for a second opinion before checking"
+          ],
+          "answer": 0,
+          "explain": "Personality only helps to choose between counts that already obey the rules. If a diagonal is possible, it must qualify by its own structure."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A rally starts at $24 and has a gap from $30.00 to $31.00 in its strongest section. If the centre of the gap is the middle of the move, where might it end?",
+          "answer": 37,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Centre of the gap = $30.50. Distance so far = 30.50 − 24 = $6.50. 30.50 + 6.50 = $37.00."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "elliott-wave3",
+          "q": "After a first rise and a deep pullback, volume picks up as price turns higher. Which sign would best support calling this wave 3?",
+          "options": [
+            "Rising volume and a growing number of stocks advancing",
+            "Falling volume with narrow leadership",
+            "Price dropping below the start of the first rise",
+            "Overlapping, choppy swings of equal size"
+          ],
+          "answer": 0,
+          "explain": "Recognition brings volume and broad participation. Choppy overlap suggests a correction, and a fall below the start would break the rule for wave 2."
         }
       ]
     },
@@ -184,7 +409,7 @@
           "items": [
             "**Wave 2 never retraces beyond the start of wave 1.** It may retrace a lot, but not 100% or more.",
             "**Wave 3 is never the shortest of waves 1, 3 and 5.** It does not have to be the longest. If waves 1 and 3 are equal, wave 5 must be shorter than both.",
-            "**Wave 4 does not overlap the price territory of wave 1** in an impulse. The only exception is the rare leading diagonal (type 2), seen mostly in Treasury markets.",
+            "**Wave 4 does not overlap the price territory of wave 1** in an impulse. This rule is for standard impulses. Both kinds of diagonal break it: the ending (termination) diagonal, whose legs overlap by nature, and the rare leading diagonal (type 2), seen mostly in Treasury markets.",
             "**Every impulse wave subdivides into a complete five-wave pattern.**",
             "**Every corrective pattern that ends with a wave C has a five-wave C.** Triangles, which end with wave e, are the exception."
           ]
@@ -215,7 +440,7 @@
         },
         {
           "type": "p",
-          "text": "Classic Elliott practice draws a channel by connecting the ends of waves 2 and 4 and running a parallel line through the end of wave 3 to estimate where wave 5 may end. Brown adds that parabolic rallies are better drawn with arcs. A parallel arc set as resistance early in the move can frame the advance, which eventually goes nearly vertical (as Nasdaq did in 2000)."
+          "text": "Classic Elliott practice, from Frost and Prechter's textbook rather than Brown's, draws a channel by connecting the ends of waves 2 and 4 and running a parallel line through the end of wave 3 to estimate where wave 5 may end. Brown adds that parabolic rallies are better drawn with arcs. A parallel arc set as resistance early in the move can frame the advance, which eventually goes nearly vertical (as Nasdaq did in 2000)."
         },
         {
           "type": "h",
@@ -234,7 +459,7 @@
       "takeaways": [
         "Wave 2 never moves beyond the start of wave 1.",
         "Wave 3 is never the shortest impulse wave, though it need not be the longest.",
-        "Wave 4 does not overlap wave 1 in an impulse (rare leading-diagonal exception).",
+        "Wave 4 does not overlap wave 1 in a standard impulse; only diagonals allow it.",
         "Corrections often end near the previous fourth wave of one lesser degree; waves 2 and 4 tend to alternate.",
         "A break of a rule means the count is wrong, not that the rule failed."
       ],
@@ -242,10 +467,10 @@
         {
           "q": "In a proposed uptrend count: wave 1 = 10 points, wave 3 = 8 points, wave 5 = 12 points. What is wrong?",
           "options": [
-            "Nothing",
-            "Wave 3 is the shortest, which breaks a rule",
-            "Wave 5 is too long",
-            "Wave 1 should be the longest"
+            "Nothing: the three waves only need to be similar",
+            "Wave 3 is the shortest, which is not allowed",
+            "Wave 5 is too long compared with wave 1",
+            "Wave 1 should be the longest of the three waves"
           ],
           "answer": 1,
           "explain": "Wave 3 can never be the shortest of 1, 3 and 5. The count must be relabelled."
@@ -253,31 +478,31 @@
         {
           "q": "Wave 1 ran from $20 to $30. Wave 2 falls to $19.50. What does this mean?",
           "options": [
-            "A deep but valid wave 2",
-            "An expanded flat",
-            "The count is invalid: wave 2 went beyond the start of wave 1",
-            "Wave 3 has started"
+            "It is a deep wave 2, but the count remains valid",
+            "It is an expanded flat, so wave 3 can still follow",
+            "Wave 2 passed the start of wave 1: invalid",
+            "Wave 3 has already started, in the down direction"
           ],
           "answer": 2,
           "explain": "Wave 2 may not retrace beyond the origin of wave 1."
         },
         {
-          "q": "In an impulse, wave 1 topped at $50. Wave 4 later dips to $49. Unless it is a rare leading diagonal, what is true?",
+          "q": "In a proposed impulse, wave 1 topped at $50. Wave 4 later dips to $49. Unless the pattern is a diagonal, what is true?",
           "options": [
-            "The pattern is not a standard impulse; wave 4 overlapped wave 1",
-            "It is a valid alternation",
-            "Wave 4 is a triangle",
-            "Wave 5 will be extended"
+            "It is not a standard impulse: waves 1 and 4 overlap",
+            "It is a normal case of alternation between waves 2 and 4",
+            "Wave 4 is a triangle and will end in a thrust",
+            "Wave 5 will be extended to make up for the overlap"
           ],
           "answer": 0,
-          "explain": "Overlap into wave 1 territory breaks the impulse rule (the leading diagonal type 2 is the one exception)."
+          "explain": "Overlap into wave 1 territory breaks the rule for a standard impulse. Only diagonal triangles, ending or leading, are allowed to overlap."
         },
         {
           "q": "Wave 2 was a quick, sharp zigzag. What does the guideline of alternation suggest about wave 4?",
           "options": [
-            "It will also be a sharp zigzag",
-            "It will not happen",
-            "It will retrace beyond wave 1",
+            "It will be another sharp zigzag of the same size",
+            "It will probably be left out altogether",
+            "It will go back below the start of wave 1",
             "It may be more complex and take longer"
           ],
           "answer": 3,
@@ -286,10 +511,10 @@
         {
           "q": "A completed five-wave rally starts to correct. Where does the guideline suggest the correction will often end?",
           "options": [
-            "At the start of wave 1",
-            "Near the previous fourth wave of one lesser degree",
-            "At the wave 3 high",
-            "At the 200-day average"
+            "At the start of wave 1, where the trend began",
+            "Near the previous fourth wave",
+            "At the end of wave 3, now acting as support",
+            "At the 200-day average, whatever the count"
           ],
           "answer": 1,
           "explain": "Corrections are attracted to the range of the prior fourth wave of one lesser degree."
@@ -309,6 +534,162 @@
           ],
           "answer": 0,
           "explain": "If price fell below $40, wave 2 would have retraced beyond the start of wave 1, which is not allowed. (A later wave 4 would also have to stay above $46, the top of wave 1.)"
+        }
+      ]
+    },
+    {
+      "id": "ew-extensions-truncation",
+      "title": "Extensions, truncated fifths and the true end of a move",
+      "minutes": 8,
+      "source": "Mastering Elliott Wave Principle (Constance Brown, 2012), Introduction (trend damage), ch. 2 (trending patterns, orthodox lows) and ch. 5 (Fig. 5.1); extension guidelines from Frost and Prechter",
+      "body": [
+        {
+          "type": "p",
+          "text": "A perfect five-wave move with three similar impulse waves is rare. Usually one of them stretches. Now and then the last one falls short. And quite often price goes on a little after the pattern is complete. All three cases cause wrong counts, and each has a simple check."
+        },
+        {
+          "type": "h",
+          "text": "Extensions"
+        },
+        {
+          "type": "p",
+          "text": "An **extension** is an impulse wave so long that its own five waves are as large as the main waves. In stock indexes it is most often the third; in commodities, by tradition, often the fifth. Only one of the three impulse waves normally extends. That gives a useful guideline: when one is extended, the other two tend to be similar in size and duration."
+        },
+        {
+          "type": "p",
+          "text": "The trouble comes when you count swings on a chart and find nine, not five. Brown's test needs no labels at all: count the swings of similar size."
+        },
+        {
+          "type": "formula",
+          "text": "A completed impulse has 5, 9, 13, 17 or 21 swings",
+          "note": "Each extension replaces one wave with five, which adds four. Seven or eleven swings never complete an impulse."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "You count 11 swings in a rally. Two readings are possible. Either the move is unfinished and two more swings, one down and one up, will make 13, or it was never an impulse and is part of a correction. Both say the same thing for now: do not act as if a five-wave rise has just ended."
+        },
+        {
+          "type": "p",
+          "text": "In a strong trend she starts in the middle. Label the steepest stretch first, as the third of the third, then find the pairs of corrections on either side and work outwards. The labels at the edges come last, because they are the least certain."
+        },
+        {
+          "type": "h",
+          "text": "The truncated fifth"
+        },
+        {
+          "type": "p",
+          "text": "Sometimes wave 5 has its five smaller waves but fails to pass the end of wave 3. This is a **failure** or **truncation**. It says that the trend ran out of buyers early, and a sharp reversal often follows, especially after a very strong third wave."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Two conditions for the label. The last wave must contain five clear smaller waves, and wave 4 must not have broken any rule. A bounce of three waves that stops short of the high is no truncated fifth. It is wave B of a correction that has already begun."
+        },
+        {
+          "type": "p",
+          "text": "Truncation is easily abused, because it lets you call a top anywhere below the high. Prefer another count whenever one exists."
+        },
+        {
+          "type": "h",
+          "text": "Orthodox ends"
+        },
+        {
+          "type": "p",
+          "text": "The end of the pattern is not always the price extreme. If wave 5 is complete and price then falls in three waves and pushes to a slightly higher high, that new high is wave B of an expanded flat. The **orthodox top** is the earlier, lower high."
+        },
+        {
+          "type": "p",
+          "text": "It matters for three measurements. Retracements, time counts and channels should start from the orthodox end, not from the extreme. The extra push usually gives itself away: it overlaps, it comes in threes, volume is lower, and oscillators diverge."
+        },
+        {
+          "type": "h",
+          "text": "Has the trend been damaged?"
+        },
+        {
+          "type": "p",
+          "text": "Brown adds a check that works even without a count. In a downtrend, a bounce does no damage as long as it does not overlap the bounce before it. When a move against the trend does reach into the range of a previous one of similar size, the longer trend may be in trouble. A second warning, borrowed from W. D. Gann, is a single bar against the trend that is longer than any bar the trend itself produced."
+        },
+        {
+          "type": "chart",
+          "demo": "elliott",
+          "caption": "Count the swings in the advance. Then imagine wave 5 stopping just short of the wave 3 high: which inner structure would you need to see to call it truncated?"
+        },
+        {
+          "type": "chart",
+          "demo": "divergence",
+          "caption": "A marginal new high with a weaker oscillator. In wave terms, is it wave 5 or a B wave after an orthodox top?"
+        }
+      ],
+      "takeaways": [
+        "Usually one impulse wave extends, most often the third in stock indexes.",
+        "Completed impulses have 5, 9, 13, 17 or 21 swings, never 7 or 11.",
+        "A truncated fifth has five inner waves but does not pass wave 3; use the label sparingly.",
+        "The orthodox end is where the pattern finishes, which may not be the price extreme.",
+        "A counter-move that overlaps the previous counter-move shows that the trend has been damaged."
+      ],
+      "quiz": [
+        {
+          "q": "You count seven clear swings of similar size in a rally. What does Brown's series say?",
+          "options": [
+            "The impulse is complete and a correction is due",
+            "The fifth wave has been truncated",
+            "The move is unfinished or is corrective",
+            "Wave 3 must have been the shortest wave"
+          ],
+          "answer": 2,
+          "explain": "The series is 5, 9, 13, 17, 21. Seven and eleven are not in it."
+        },
+        {
+          "q": "The last rise stops below the wave 3 high and has only three inner waves. What is the best label?",
+          "options": [
+            "Wave B or another corrective bounce",
+            "A truncated wave 5",
+            "An extended wave 5",
+            "Wave 1 of a new uptrend"
+          ],
+          "answer": 0,
+          "explain": "A truncated fifth must still have five inner waves. Three waves belong to a correction."
+        },
+        {
+          "q": "After five complete waves, price falls in three waves and then makes a marginal new high in three waves. Where is the orthodox top?",
+          "options": [
+            "At the new high, because it is the price extreme",
+            "Exactly halfway between the two highs",
+            "Nowhere, because the pattern was broken",
+            "At the end of wave 5, the earlier high"
+          ],
+          "answer": 3,
+          "explain": "The later high is a B wave. The pattern ended earlier, and measurements start from there."
+        },
+        {
+          "q": "Wave 3 is clearly extended. What does the guideline suggest about waves 1 and 5?",
+          "options": [
+            "Wave 5 will also extend",
+            "They tend to be similar in length and time",
+            "Wave 1 must be the shortest",
+            "They will overlap"
+          ],
+          "answer": 1,
+          "explain": "When one impulse wave extends, the other two tend towards equality. This is a guideline and not a rule."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Wave 1 ran from $30 to $36. Wave 3 was extended, and wave 4 ended at $52. If wave 5 equals wave 1 in dollars, where does it end?",
+          "answer": 58,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "Wave 1 = 36 − 30 = $6. 52 + 6 = $58. Equality of waves 1 and 5 is the usual first estimate when wave 3 extends."
+        },
+        {
+          "type": "calc",
+          "q": "An impulse has two extensions nested inside each other. Starting from five swings, how many swings of similar size should it show when complete?",
+          "answer": 13,
+          "tolerance": 0.1,
+          "unit": "swings",
+          "explain": "Each extension adds four: 5 + 4 + 4 = 13."
         }
       ]
     },
@@ -341,7 +722,7 @@
         },
         {
           "type": "p",
-          "text": "Brown's shortcut: when you see an 'N' shape (inverted in rallies), box it. Wave A is choppy (three waves, often recognised by elimination because of overlapping bars). Wave B returns to about the start of A. Wave C, in five waves, then targets the end of A. If C has all its subdivisions but stops short of A's end, it is a **running correction**, which signals a strong trend ahead."
+          "text": "Brown's shortcut: when you see an 'N' shape (inverted in rallies), box it. Wave A is choppy (three waves, often recognised by elimination because of overlapping bars). Wave B returns to about the start of A. Wave C, in five waves, then targets the end of A. If C has all its subdivisions but stops short of A's end, it is a **running correction**, which signals a strong trend ahead. (Frost and Prechter's better-known 'running flat' is narrower: there B must also go beyond the start of A.)"
         },
         {
           "type": "h",
@@ -395,10 +776,10 @@
         {
           "q": "A decline against a larger uptrend unfolds in a clear five-wave pattern. What correction is forming?",
           "options": [
-            "A flat",
-            "A triangle",
-            "A zigzag, with this being only wave A",
-            "An expanded flat"
+            "A flat, because the decline is so even",
+            "A triangle, because five legs are visible",
+            "A zigzag, and this is only wave A",
+            "An expanded flat, and this is wave B"
           ],
           "answer": 2,
           "explain": "Only zigzags begin with a five-wave leg, so this leg cannot be the whole correction."
@@ -417,10 +798,10 @@
         {
           "q": "Which statement about triangles is correct?",
           "options": [
-            "Each of the five legs is a three-wave structure",
-            "They commonly form alone in wave 2",
-            "Wave a can be a five-wave impulse",
-            "They end with a five-wave C"
+            "Each of the five legs is a three-wave move",
+            "They commonly appear alone in the wave 2 position",
+            "Their first leg can be a five-wave impulse",
+            "They end with a five-wave leg labelled C"
           ],
           "answer": 0,
           "explain": "All triangle legs are threes. They do not appear alone in wave 2, and they end with wave e."
@@ -428,10 +809,10 @@
         {
           "q": "Can it be said that all C waves contain five waves?",
           "options": [
-            "Yes, always",
-            "Only in bull markets",
-            "Only in flats",
-            "No, the c leg inside a triangle is a three-wave structure"
+            "Yes, every C wave has five waves without exception",
+            "Only in bull markets; in bear markets they have three",
+            "Only in flats; in zigzags they have three waves",
+            "No: leg c inside a triangle has three waves"
           ],
           "answer": 3,
           "explain": "Brown's quiz: patterns ending in C have five-wave Cs, but triangle legs (including c) are all threes."
@@ -445,6 +826,198 @@
           "tolerance": 0.05,
           "unit": "$",
           "explain": "A = 200 − 180 = $20. C = 1.618 × 20 = $32.36. Projected from the end of B: 190 − 32.36 = $157.64. (Equality, C = A, would give $170.)"
+        }
+      ]
+    },
+    {
+      "id": "ew-complex-corrections",
+      "title": "Alternation, triangles and W-X-Y: when corrections take time",
+      "minutes": 9,
+      "source": "Mastering Elliott Wave Principle (Constance Brown, 2012), ch. 3 (corrective patterns, triangles, combinations) and ch. 5 (guidelines); W-X-Y labels as in later Elliott practice",
+      "body": [
+        {
+          "type": "p",
+          "text": "A simple zigzag can be over in days. Many corrections instead go on for months, crossing the same prices again and again. These are the periods in which wave counters lose most money. The aim of this lesson is to recognise that situation early, and to know when to leave it alone."
+        },
+        {
+          "type": "h",
+          "text": "Alternation tells you what to expect"
+        },
+        {
+          "type": "p",
+          "text": "The guideline of **alternation** says that waves 2 and 4 of the same impulse tend to differ. If wave 2 was sharp and deep, wave 4 is likely to be sideways and slow; if wave 2 dragged on, wave 4 may be quick. Compare three things: shape, depth and time."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Wave 2 was a zigzag that took back 60% of wave 1 in 8 days. For wave 4, plan for something flatter: perhaps 25-40% of wave 3, over 13 to 20 days, as a flat or a triangle. If on day 9 price is already back at the high, do not be too quick to label wave 5; the correction may just have finished its first leg."
+        },
+        {
+          "type": "p",
+          "text": "There is a limit to the difference. Brown treats a correction that lasts more than about **2.618 times** as long as its partner as a sign that it belongs to a larger degree. With an 8-day wave 2, a 'wave 4' beyond day 21 deserves another look."
+        },
+        {
+          "type": "h",
+          "text": "Triangles in practice"
+        },
+        {
+          "type": "p",
+          "text": "A triangle has five legs, a-b-c-d-e, each made of three waves. It appears in wave 4, wave B or as the last part of a combination, never alone in wave 2. That gives it a message: after a triangle in wave 4 there is **one more** move in the direction of the trend, and then the larger pattern ends. The breakout is a signal to join, but not a signal to stay for years."
+        },
+        {
+          "type": "formula",
+          "text": "Thrust estimate = end of wave e ± the height of the triangle",
+          "note": "Height is traditionally the widest part. Brown prefers the vertical distance from a to b, which is often smaller, for a more careful target."
+        },
+        {
+          "type": "p",
+          "text": "In a rising trend, with wave a down to $50, wave b up to $58 and wave e ending at $53, the estimate is 53 + 8 = $61. The count is dead if price falls below the end of wave c before breaking out. (That limit applies to a contracting triangle and is standard practice, not Brown's wording.)"
+        },
+        {
+          "type": "h",
+          "text": "Double and triple threes"
+        },
+        {
+          "type": "p",
+          "text": "When one simple correction does not do the job, the market adds another. The pieces are joined by a connecting wave in the opposite direction, which can be any corrective pattern. Later practice labels them **W-X-Y**, or **W-X-Y-X-Z** if there are three. Brown mentions x as the connector and leaves the full treatment to a more advanced book."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Label",
+            "What it is",
+            "Typical content"
+          ],
+          "rows": [
+            [
+              "W",
+              "First correction",
+              "A zigzag or a flat"
+            ],
+            [
+              "X",
+              "Connector, against W",
+              "Any corrective pattern, often a zigzag"
+            ],
+            [
+              "Y",
+              "Second correction",
+              "A flat, a zigzag or a triangle"
+            ],
+            [
+              "Z",
+              "Rare third correction",
+              "Often a triangle; nothing follows it"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Two zigzags in a row go mostly down (or up): the first was not deep enough. A flat plus something else goes mostly sideways: the first took too little time. A triangle can only come last, so a triangle at the end of a long sideways period suggests that the wait is nearly over."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "With W, X, Y and Z available, **any** untidy stretch of prices can be labelled. That is a weakness of the method and no strength. A useful discipline: if you need a combination to keep a count alive, stop trading that count until price leaves the range."
+        },
+        {
+          "type": "h",
+          "text": "What to do during one"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mark the highest and lowest points of the correction so far. Inside them, assume nothing.",
+            "Plan for the breakout in the direction of the larger trend, with the stop on the other side of the last small swing.",
+            "Cut position size or trade something else. Most false starts happen here."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-triangle",
+          "caption": "Label the legs a to e. Does each one look like a three-wave move? Measure the first leg and project it from the end of e."
+        },
+        {
+          "type": "chart",
+          "demo": "elliott",
+          "caption": "Compare waves 2 and 4 in depth and in number of bars. Do they alternate?"
+        }
+      ],
+      "takeaways": [
+        "Waves 2 and 4 tend to differ in shape, depth and time.",
+        "A correction more than about 2.618 times as long as its partner is probably of a larger degree.",
+        "A triangle in wave 4 means one more thrust, then the end of the larger move.",
+        "W-X-Y joins two simple corrections; a triangle can only be the last part.",
+        "If only a complex label keeps a count alive, stand aside."
+      ],
+      "quiz": [
+        {
+          "q": "Wave 2 was a long, sideways flat. What does alternation suggest for wave 4?",
+          "options": [
+            "Another long flat",
+            "A triangle that lasts even longer",
+            "No correction at all",
+            "A sharper, quicker correction"
+          ],
+          "answer": 3,
+          "explain": "If wave 2 is slow and complex, wave 4 tends to be simple and fast."
+        },
+        {
+          "q": "A contracting triangle completes in the fourth-wave position of an uptrend. What is usually expected?",
+          "options": [
+            "One more advance, and then the end of the move",
+            "A full return to the start of wave 1 of the pattern",
+            "A new wave 3 of the same degree",
+            "An immediate bear market that skips wave 5"
+          ],
+          "answer": 0,
+          "explain": "The thrust is wave 5, the last wave of the pattern."
+        },
+        {
+          "q": "In a W-X-Y correction, what does X do?",
+          "options": [
+            "It ends the whole correction and starts the new trend",
+            "It is a five-wave move in the main direction",
+            "It links two corrections, moving against them",
+            "It marks the price at which the count is invalid"
+          ],
+          "answer": 2,
+          "explain": "X is a connecting wave in the opposite direction, itself a corrective pattern."
+        },
+        {
+          "q": "Wave ii took 10 days. A correction labelled wave iv has now lasted 34 days. What would Brown suspect?",
+          "options": [
+            "Wave v has already ended without being noticed",
+            "The correction may be of a larger degree",
+            "Wave ii was mislabelled and was really an impulse",
+            "Nothing, because time plays no part in the method"
+          ],
+          "answer": 1,
+          "explain": "34 / 10 = 3.4, more than 2.618. The market may be further along than the count says."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Wave 2 lasted 13 trading days. Using Brown's proportion, after about how many days would you doubt that a correction is wave 4 of the same degree?",
+          "answer": 34,
+          "tolerance": 0.6,
+          "unit": "days",
+          "explain": "13 × 2.618 = 34.0 days. It is a guideline for doubt, not a deadline."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "triangle",
+          "q": "After a strong rise, price swings between a falling upper line and a rising lower line, and each swing is smaller than the last. In Elliott terms, which position is most likely?",
+          "options": [
+            "Wave 2, on its own",
+            "Wave 3",
+            "Wave 4 (or wave B)",
+            "Wave 1"
+          ],
+          "answer": 2,
+          "explain": "Triangles do not occur alone in wave 2. After a strong rise, the natural place is wave 4, with a final thrust to follow."
         }
       ]
     },
@@ -465,7 +1038,7 @@
         {
           "type": "list",
           "items": [
-            "Found most often in the **fifth-wave position**; it can also end a C wave. It is counted as an impulse pattern even though its parts are corrective.",
+            "Found most often in the **fifth-wave position**, of any degree, so it can also end wave v of 3; it can also end a C wave. It is counted as an impulse pattern even though its parts are corrective.",
             "Each of its five legs is a **three-wave** corrective pattern, and no leg may be a stand-alone five-wave move. The legs often alternate in pattern type.",
             "Legs overlap: in a bull market the highs and lows both rise while the outer trend lines converge. In a bear market both fall.",
             "**The slope of waves i, iii and v flattens** with each successive wave. Brown checks this with boxes: the diagonal from the bottom-left to the top-right corner falls forward in each box.",
@@ -487,7 +1060,7 @@
         },
         {
           "type": "p",
-          "text": "Elliott and Prechter describe a second diagonal that appears as the *first* wave of a new trend (or as wave A of a zigzag). It is the one exception to the rule that wave 4 cannot overlap wave 1. Brown finds it mostly in Treasury bonds and global fixed income, sometimes in forex: markets that chop at turning points until a report arrives and the new trend takes off. Because it is rare, treat it as a label of last resort, used when no standard count fits."
+          "text": "Elliott and Prechter describe a second diagonal that appears as the *first* wave of a new trend (or as wave A of a zigzag). Like the ending diagonal, its wave 4 overlaps wave 1. The difference is inside: here waves 1, 3 and 5 are five-wave moves, not threes, because a new trend is starting. Brown finds it mostly in Treasury bonds and global fixed income, sometimes in forex: markets that chop at turning points until a report arrives and the new trend takes off. Because it is rare and mostly recognised in hindsight, treat it as a label of last resort, used when no standard count fits."
         },
         {
           "type": "h",
@@ -495,7 +1068,7 @@
         },
         {
           "type": "p",
-          "text": "Brown wonders whether Elliott omitted a fourteenth pattern, an expanding diagonal, which she meets occasionally but has always managed to label in another way. Her favoured view of the Dow's post-1999 action at the time of writing was a large expanding triangle."
+          "text": "Brown wonders whether Elliott omitted a fourteenth pattern, an expanding diagonal, which she meets occasionally but has always managed to label in another way. Her favoured view of the Dow's post-1999 action at the time of writing was a large expanding triangle with one more deep decline to come, to somewhere near 5,000. It did not happen: the Dow passed its 2007 high in March 2013 and kept rising. Even an expert's preferred count needs a price at which it is abandoned."
         },
         {
           "type": "chart",
@@ -513,16 +1086,16 @@
         "Their legs are overlapping three-wave patterns with flattening slopes inside converging trend lines.",
         "The typical resolution is a fast move back to the wedge's origin.",
         "Enter after price stalls beyond the wedge's trend line with oscillator confirmation, not inside the wedge.",
-        "The leading diagonal (type 2) is a rare first-wave pattern and the only exception to the wave 4 overlap rule."
+        "The leading diagonal (type 2) is a rare first-wave pattern; it overlaps too, but its waves 1, 3 and 5 are fives."
       ],
       "quiz": [
         {
           "q": "Where does a termination diagonal most often appear?",
           "options": [
-            "In wave 2",
-            "In wave 3",
-            "In wave 5 (or ending a C wave)",
-            "Only in triangles"
+            "In wave 2, right after a new trend has begun",
+            "In the middle of wave 3, where momentum peaks",
+            "In wave 5, or at the end of a C wave",
+            "Only as one of the legs of a larger triangle"
           ],
           "answer": 2,
           "explain": "It ends trends, so it shows up in the fifth-wave position, and sometimes ends C waves."
@@ -530,10 +1103,10 @@
         {
           "q": "What happens to the slope of waves i, iii and v in a termination diagonal?",
           "options": [
-            "It flattens with each successive wave",
-            "It steepens",
-            "It stays constant",
-            "It alternates"
+            "It flattens from wave to wave",
+            "It becomes steeper with each wave",
+            "It stays the same in all three",
+            "It alternates between steep and flat"
           ],
           "answer": 0,
           "explain": "The flattening slope is a key identification tool and stops traders from calling the end too early."
@@ -550,7 +1123,7 @@
           "explain": "The resolution is usually a sharp retracement back to where the wedge began."
         },
         {
-          "q": "Which pattern is the exception to the rule that wave 4 cannot overlap wave 1?",
+          "q": "Which pattern may appear as the first wave of a new trend with wave 4 overlapping wave 1?",
           "options": [
             "Expanded flat",
             "Contracting triangle",
@@ -558,7 +1131,31 @@
             "Leading diagonal type 2"
           ],
           "answer": 3,
-          "explain": "The rare leading diagonal type 2, seen mostly in bond markets, allows the overlap."
+          "explain": "The rare leading diagonal type 2, seen mostly in bond markets, overlaps in the first-wave position. The ending diagonal overlaps as well, but it finishes a trend."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An ending diagonal in wave 5 began at $80 and topped at $92. How far in percent must price fall from the top to reach the usual target?",
+          "answer": 13.04,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "The usual target is the origin of the wedge, $80. (92 − 80) / 92 = 12 / 92 = 13.0%."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "wedge",
+          "q": "The rise is slowing: each new high adds less than the one before, the swings overlap, and the two boundary lines converge while both slope up. At the end of a long advance, what would an Elliott analyst suspect?",
+          "options": [
+            "An extended third wave",
+            "A contracting triangle in wave 2",
+            "An expanded flat",
+            "An ending diagonal in wave 5"
+          ],
+          "answer": 3,
+          "explain": "Overlapping legs, flattening slope and converging lines that both rise are the marks of an ending diagonal, which classical charting calls a rising wedge."
         }
       ]
     },
@@ -672,10 +1269,10 @@
         {
           "q": "Why does Brown stack an identical box on top of the first one to project a move?",
           "options": [
-            "Because wave 3 is the middle of the move, so the first box is about half the move",
-            "Because wave 5 always equals wave 1",
-            "Because of the 2.618 rule",
-            "Because volume doubles"
+            "The strong middle wave marks about half the move",
+            "Wave 5 always has exactly the same length as wave 1",
+            "Corrections may last up to 2.618 times as long as each other",
+            "Volume usually doubles in the second half of a move"
           ],
           "answer": 0,
           "explain": "The strong third wave marks the middle, so the move from the start to the middle is roughly half the total."
@@ -694,10 +1291,10 @@
         {
           "q": "Which is the most robust way to use Fibonacci levels, according to the book?",
           "options": [
-            "Trade every 61.8% touch",
-            "Use only the 50% level",
-            "Use levels as automatic support after price breaks them",
-            "Look for zones where several ratios from different swings cluster, especially near a prior fourth wave"
+            "Trade every touch of the 61.8% level, since it is the strongest",
+            "Use the 50% level only, because everyone watches it",
+            "Use a level as support once price has fallen through it",
+            "Look for zones where ratios from several swings meet"
           ],
           "answer": 3,
           "explain": "Confluence plus the previous-fourth-wave guideline gives higher-probability zones."
@@ -723,6 +1320,218 @@
       ]
     },
     {
+      "id": "ew-fibonacci-clusters",
+      "title": "Price clusters and time counts",
+      "minutes": 8,
+      "source": "Mastering Elliott Wave Principle (Constance Brown, 2012), ch. 1 (Geometric Proportion in Market Data), ch. 3 and ch. 5 (guidelines). Time counts: general Fibonacci practice, not from Brown",
+      "body": [
+        {
+          "type": "p",
+          "text": "One swing gives you half a dozen Fibonacci levels. Three swings give you nearly twenty, and price will always be close to one of them. A single level therefore tells you very little. What Brown looks for is **confluence**: levels from different swings, worked out for different reasons, landing in the same narrow zone."
+        },
+        {
+          "type": "h",
+          "text": "Building a price cluster"
+        },
+        {
+          "type": "p",
+          "text": "Suppose a stock is in wave 4 of an advance:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Wave",
+            "From",
+            "To",
+            "Length"
+          ],
+          "rows": [
+            [
+              "1",
+              "$40.00",
+              "$50.00",
+              "$10.00"
+            ],
+            [
+              "2",
+              "$50.00",
+              "$43.80",
+              "$6.20"
+            ],
+            [
+              "3",
+              "$43.80",
+              "$70.00",
+              "$26.20"
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Retracement of wave 3: 38.2% of 26.20 is 10.01, giving **$59.99**. 50% gives $56.90.",
+            "Retracement of the whole rise from $40: 38.2% of 30.00 is 11.46, giving **$58.54**.",
+            "Equality with wave 2: 70.00 − 6.20 = **$63.80**. 1.618 times wave 2: 70.00 − 10.03 = **$59.97**.",
+            "Previous fourth wave of one lesser degree: suppose the small wave iv inside wave 3 ranged from **$58.50 to $61.00**.",
+            "Look for the crowd: $59.99, $59.97 and $58.54 all lie in the range of that small fourth wave. The zone is about **$58.50 to $60.00**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The $63.80 and $56.90 levels stand alone and get less attention. The hard limit does not move: wave 4 may not go below $50, the top of wave 1."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Count only **independent** reasons. A 38.2% retracement of wave 3 and a 61.8% extension measured on the same wave 3 are one fact stated twice."
+        },
+        {
+          "type": "h",
+          "text": "How wide is a zone?"
+        },
+        {
+          "type": "p",
+          "text": "Decide before you look for matches. A practical limit is half of the average daily range, or about 1% of price for a liquid stock. If you allow 3%, twenty levels will overlap everywhere and every price is 'support'. Try this test: drop three random prices on your chart and check whether your method would call them clusters too."
+        },
+        {
+          "type": "h",
+          "text": "Wave relationships to try first"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Wave",
+            "Common estimate"
+          ],
+          "rows": [
+            [
+              "2",
+              "50-61.8% of wave 1"
+            ],
+            [
+              "3",
+              "1.618 × wave 1, from the end of wave 2"
+            ],
+            [
+              "4",
+              "23.6-38.2% of wave 3"
+            ],
+            [
+              "5",
+              "Equal to wave 1, or 61.8% of the distance from the start of 1 to the end of 3"
+            ],
+            [
+              "C",
+              "Equal to A, or 1.618 × A"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These come from general Elliott practice. Roy Batchelor and Richard Ramyar tested retracements in the Dow in 2006 and found no sign that turns prefer Fibonacci ratios to other values. Treat them as tidy estimates that help you plan, not as forces."
+        },
+        {
+          "type": "h",
+          "text": "Time"
+        },
+        {
+          "type": "p",
+          "text": "Brown uses time mainly as **proportion**: corrections of one degree should be roughly comparable, with 2.618 as the outer limit. Others go further. They count 13, 21, 34 or 55 bars forward from a turn and look for reversals there, or compare the length of one swing with that of the next. If you try it, use the same logic as with price: several counts from different turns that agree on a few bars are more interesting than one, and time alone never justifies a trade."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A low on day 0, a high on day 21, a low on day 34. A count of 34 from the first low gives day 34; 13 from the high gives day 34 as well. Those are **not** two reasons, because 21 + 13 = 34. Check for hidden arithmetic of this kind before you are impressed."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Clusters show where to watch. They are not orders waiting in the market. Wait for price to react there, as the next lessons describe, and know the price at which the idea is wrong."
+        },
+        {
+          "type": "chart",
+          "demo": "fibonacci",
+          "caption": "Draw retracements from two different lows to the same high. Where do lines from both sets nearly meet? Did price care?"
+        },
+        {
+          "type": "chart",
+          "demo": "elliott",
+          "caption": "Measure wave 4 against wave 3 and against wave 2. Do any two measurements agree?"
+        }
+      ],
+      "takeaways": [
+        "A single Fibonacci level means little, because price is always near one.",
+        "A cluster needs independent measurements from different swings in one narrow zone.",
+        "Fix the width of the zone before you search.",
+        "Inside a larger unfinished trend, the range of the previous small fourth wave is the preferred location.",
+        "Use time as proportion between corrections; bar counts alone are weak evidence."
+      ],
+      "quiz": [
+        {
+          "q": "Which pair of levels counts as independent evidence for one zone?",
+          "options": [
+            "38.2% of wave 3 and 61.8% measured up from the low of wave 3",
+            "The same retracement drawn on a line chart and on a bar chart",
+            "50% of wave 3 calculated from the high and from the low",
+            "38.2% of wave 3 and 1.618 × wave 2, both from the top"
+          ],
+          "answer": 3,
+          "explain": "The levels from wave 3 and from wave 2 come from two different waves. The 38.2% and 61.8% lines of one wave are the same price by definition."
+        },
+        {
+          "q": "Why must you set the width of the zone in advance?",
+          "options": [
+            "Charting platforms need the figure to draw the lines",
+            "A wide tolerance finds a cluster at any price",
+            "The hard rules of Elliott forbid zones above 1%",
+            "It makes each of the levels more accurate"
+          ],
+          "answer": 1,
+          "explain": "Flexible limits let you find confluence wherever you want it."
+        },
+        {
+          "q": "How does Brown mainly use time?",
+          "options": [
+            "To judge whether corrections are of one degree",
+            "To predict the exact day on which a top will occur",
+            "To replace price targets in long corrections",
+            "To choose the size of the bars on her charts"
+          ],
+          "answer": 0,
+          "explain": "Her guideline compares durations, with about 2.618 as the point of doubt."
+        },
+        {
+          "q": "What did Batchelor and Ramyar find when they tested retracements in the Dow?",
+          "options": [
+            "A clear concentration of turns at 61.8%",
+            "An effect in currencies, but none in stocks",
+            "No sign that turns prefer Fibonacci ratios",
+            "No retracement that was deeper than 50%"
+          ],
+          "answer": 2,
+          "explain": "That is why the levels should be used for planning and combined with other evidence and a stop."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Wave 3 ran from $43.80 to $70.00. Where is its 38.2% retracement?",
+          "answer": 59.99,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "26.20 × 0.382 = 10.01. 70.00 − 10.01 = $59.99."
+        },
+        {
+          "type": "calc",
+          "q": "Wave 1 rose from $20 to $26 and wave 3 ended at $38. Wave 4 ended at $33. Using 61.8% of the distance from the start of wave 1 to the end of wave 3, where would wave 5 end?",
+          "answer": 44.12,
+          "tolerance": 0.03,
+          "unit": "$",
+          "explain": "Distance = 38 − 20 = $18. 0.618 × 18 = $11.12. 33 + 11.12 = $44.12."
+        }
+      ]
+    },
+    {
       "id": "ew-counting-invalidation",
       "title": "Counting in practice: oscillators, time frames, invalidation",
       "minutes": 9,
@@ -737,7 +1546,7 @@
           "items": [
             "**Start in the middle of the strongest segment.** Find the strongest wave (often iii of 3), label its end, then find its companion corrections (ii and iv) and compare their size and time. Count outward from there.",
             "**Box every impulse wave** and confirm five waves inside. If a box does not contain five, fix the count.",
-            "**Check every rule.** Wave 2 beyond the start of 1, wave 3 the shortest, or wave 4 overlapping wave 1 each kill the count.",
+            "**Check every rule.** Wave 2 beyond the start of 1, wave 3 the shortest, or wave 4 overlapping wave 1 (outside a diagonal) each kill the count.",
             "**Mark the invalidation level** before you trade: for a presumed wave 3, the start of wave 1; for a presumed wave 5, the top (or bottom) of wave 1 for the wave 4 pullback.",
             "**Keep an alternate count.** Ask what else the market could be doing, and decide in advance which price action would switch you to it."
           ]
@@ -755,7 +1564,7 @@
           "items": [
             "**RSI ranges.** In bull trends, she finds RSI tends to bottom in the 40-45 zone. In her Apple example, RSI near 40 on a monthly chart, plus divergence in her Composite Index, confirmed that a zigzag was a correction rather than the start of a new downtrend.",
             "**Composite Index divergence.** Her Composite Index adds momentum to a short-period RSI so it can swing freely; it warns when RSI fails to detect a reversal. Moves rarely end where the oscillator makes a new extreme; they end where it diverges.",
-            "**Volume and capitulation.** A second low on lower volume, with oscillators diverging, is the weak hands giving up, the signature of a bottom."
+            "**Volume at two lows.** The first low comes on heavy, capitulation-type volume. A second low on **lower** volume, with oscillators diverging, is the last weak hands giving up, and helps to identify a bottom."
           ]
         },
         {
@@ -773,7 +1582,7 @@
         {
           "type": "list",
           "items": [
-            "Eli Tullis's test: if a bounce cannot even close back into the range of the prior swing low, the market has failed. That is an immediate sell, and you know you're wrong if price closes back above that bar.",
+            "Eli Tullis's test: if a bounce cannot even close back into the range of the prior swing low, the market has failed. That is an immediate sell, and you know you are wrong once price trades above the *close* of the bar that made the prior swing low.",
             "An old floor saying Brown cites: markets often retrace to the start of a third wave, a frequent natural resistance (or support) level.",
             "Government intervention often arrives right at the end of an Elliott pattern: a strong reaction, then the battle is lost."
           ]
@@ -805,10 +1614,10 @@
         {
           "q": "Where does Brown recommend starting a wave count in a strong, extended trend?",
           "options": [
-            "At the far left of the chart",
-            "At the most recent bar",
+            "At the far left edge, with the oldest bar on the chart",
+            "At the most recent bar, working backwards",
             "In the middle of the strongest segment",
-            "At the all-time high"
+            "At the all-time high or low of the market"
           ],
           "answer": 2,
           "explain": "Labelling the strongest segment first anchors the count; then you look for its companion corrections."
@@ -845,6 +1654,253 @@
           ],
           "answer": 2,
           "explain": "Her RSI range rule: in bull trends RSI typically bottoms around 40-45, which helped her identify corrections."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You count a rise as wave 3. Wave 1 went from $80 to $90 and wave 2 ended at $84. You buy at $86 and put the stop at the price that proves the count wrong. What is the risk per share?",
+          "answer": 6,
+          "tolerance": 0.005,
+          "unit": "$",
+          "explain": "Wave 2 may not go below the start of wave 1, so the count dies under $80. Risk = 86 − 80 = $6. (Many traders exit sooner, below $84, for $2 of risk, and accept that the count may survive without them.)"
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "rsi-divergence",
+          "q": "Price is making a new high in what you have labelled wave 5, but RSI is lower than at the wave 3 high. What fits Brown's approach?",
+          "options": [
+            "Relabel it wave 3, because price made a new high",
+            "Nothing, because oscillators are not part of the method",
+            "Prepare for the end of the move, and wait for price to confirm",
+            "Go short at once, because divergence cannot fail"
+          ],
+          "answer": 2,
+          "explain": "She expects moves to end where the oscillator diverges, not where it makes its extreme. Divergence is a warning; the turn in price is the signal."
+        }
+      ]
+    },
+    {
+      "id": "ew-trade-plan",
+      "title": "From count to trade: entry, invalidation and size",
+      "minutes": 8,
+      "source": "Mastering Elliott Wave Principle (Constance Brown, 2012), ch. 1-5 (patterns, rules, waiting under a wedge). The entry, stop and size arithmetic is standard risk management and not from the book",
+      "body": [
+        {
+          "type": "p",
+          "text": "Brown's book teaches how to read charts and says little about orders. Yet the wave principle has one real gift for a trader: every count comes with a price at which it is **wrong**. This lesson turns that into a plan."
+        },
+        {
+          "type": "h",
+          "text": "Two kinds of wrong"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Situation",
+            "The rule breaks at",
+            "The idea is weak at"
+          ],
+          "rows": [
+            [
+              "Buying the start of wave 3",
+              "The start of wave 1",
+              "The end of wave 2"
+            ],
+            [
+              "Buying the end of wave 4",
+              "The top of wave 1",
+              "The low of wave 4"
+            ],
+            [
+              "Shorting after wave 5",
+              "The top of wave 5",
+              "The top of wave B, once it exists"
+            ],
+            [
+              "Breakout from a wave 4 triangle",
+              "The end of wave c",
+              "The end of wave e"
+            ],
+            [
+              "Selling an ending diagonal",
+              "The top of the wedge",
+              "Back inside the wedge"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The first column kills the count. The second only says your timing was poor. A stop at the second level is closer and is hit more often; at the first it is further away and allows fewer shares. Both are reasonable, but choose before you enter."
+        },
+        {
+          "type": "h",
+          "text": "Wait for the market to agree"
+        },
+        {
+          "type": "p",
+          "text": "Do not buy because price has reached a Fibonacci zone. Buy after it has **turned** there. Three triggers in rising order of safety and falling order of reward:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "A reversal bar in the zone: enter as price breaks its high.",
+            "A small five-wave rise away from the low, then a three-wave dip: enter as price passes the top of the small rise. Five waves up suggest that the larger trend has resumed.",
+            "A break of the end of the previous impulse, for example above the top of wave 1 when you expect wave 3."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For an ending diagonal, Brown waits until price has fallen below the lower line of the wedge and **stalls under it** for several bars. Traders who step in early again and again, she warns, are too wounded to act when the real move comes."
+        },
+        {
+          "type": "h",
+          "text": "A full example"
+        },
+        {
+          "type": "p",
+          "text": "Wave 1 went from $40 to $50. Wave 2 fell to $44, a 60% retracement, in three waves. Price then rose to $46.50 in five small waves and dipped to $45."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Step",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "Entry",
+              "$46.60, just above the small rise"
+            ],
+            [
+              "Stop",
+              "$43.80, just under wave 2: the idea is weak below $44, and dead below $40"
+            ],
+            [
+              "Risk per share",
+              "46.60 − 43.80 = $2.80"
+            ],
+            [
+              "First target",
+              "Wave 3 equal to wave 1: 44 + 10 = $54, a gain of $7.40, 2.6 times the risk"
+            ],
+            [
+              "Second target",
+              "1.618 × wave 1: 44 + 16.18 = $60.18, 4.9 times the risk"
+            ],
+            [
+              "Size",
+              "Risk $400 of a $40,000 account (1%): 400 / 2.80 = 142 shares"
+            ],
+            [
+              "Alternate",
+              "The rise is wave B of a larger correction. Sign: three waves up that stall under $50"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Work in this order: count, invalidation, entry, targets, size. If the first target is less than about twice the risk, there is no trade, however attractive the count looks."
+        },
+        {
+          "type": "h",
+          "text": "After the entry"
+        },
+        {
+          "type": "list",
+          "items": [
+            "When price passes the top of wave 1, a later wave 4 may not return below it. The stop can move up to just under $50 once wave 3 looks complete.",
+            "If the inner structure of the rise is three waves and not five, you are probably in a correction. Reduce or leave; do not wait for the stop.",
+            "After five waves up, take the last part off on divergence or on a break of the line through waves 2 and 4."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "No reliable public statistics show that wave counts forecast prices, and two experts often label one chart differently. What protects you is the stop and the size. Record each count **before** the outcome, with its invalidation price, and after thirty trades check whether your counts did better than simply buying pullbacks above a rising average."
+        },
+        {
+          "type": "chart",
+          "demo": "elliott",
+          "caption": "For the count shown, write the invalidation price for a purchase at the end of wave 2, and another for a purchase at the end of wave 4."
+        },
+        {
+          "type": "chart",
+          "demo": "position-size",
+          "caption": "Enter the account, the risk and the stop from the example. What happens to the number of shares if the stop goes to $40?"
+        }
+      ],
+      "takeaways": [
+        "Every count has a price that kills it; know it before you enter.",
+        "Separate 'the rule is broken' from 'my timing was poor' and choose one for the stop.",
+        "Enter after a turn in the zone, not at the zone itself.",
+        "Order of work: count, invalidation, entry, targets, size.",
+        "Keep a written record; the count's value is unproven until your own results show it."
+      ],
+      "quiz": [
+        {
+          "q": "You buy near the end of what you think is wave 4. Which level breaks the count?",
+          "options": [
+            "The high of wave 3",
+            "The end of wave 2",
+            "The top of wave 1",
+            "The 50% retracement of wave 3"
+          ],
+          "answer": 2,
+          "explain": "In a standard impulse wave 4 may not enter the territory of wave 1."
+        },
+        {
+          "q": "What is the drawback of placing the stop at the closer, 'weak idea' level?",
+          "options": [
+            "It is hit more often while the count is still valid",
+            "It breaks one of the hard rules of the wave principle",
+            "It forces you to trade a smaller number of shares",
+            "It cannot be calculated before wave 3 has ended"
+          ],
+          "answer": 0,
+          "explain": "A close stop allows more shares but is easily touched by normal movement."
+        },
+        {
+          "q": "Which behaviour near the low most supports a new wave 3?",
+          "options": [
+            "Three overlapping waves up, then five waves down",
+            "A single large up day on unusually low volume",
+            "A slow drift sideways just above the low",
+            "A small five-wave rise, then a dip that holds"
+          ],
+          "answer": 3,
+          "explain": "Five waves up and three down suggest that the larger trend has turned back up."
+        },
+        {
+          "q": "After your entry the rise unfolds in three waves and stalls below the top of wave 1. What fits the plan?",
+          "options": [
+            "Add to the position while the price is still cheap",
+            "Turn to the alternate count and reduce or exit",
+            "Move the stop to a point below the start of wave 1",
+            "Relabel the three waves as five and hold on"
+          ],
+          "answer": 1,
+          "explain": "Three waves suggest a correction. The alternate count was written down for just this case."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Account $25,000, risk 1%. You enter a presumed wave 3 at $62.40 with a stop at $60.40. How many shares can you buy?",
+          "answer": 125,
+          "tolerance": 0.5,
+          "unit": "shares",
+          "explain": "Risk allowed = $250. Risk per share = 62.40 − 60.40 = $2.00. 250 / 2 = 125 shares."
+        },
+        {
+          "type": "calc",
+          "q": "In the lesson's example you put the stop at $39.90, below the start of wave 1, and still enter at $46.60. With a first target of $54, what is the reward-to-risk ratio?",
+          "answer": 1.1,
+          "tolerance": 0.02,
+          "unit": ":1",
+          "explain": "Risk = 46.60 − 39.90 = $6.70. Reward = 54 − 46.60 = $7.40. 7.40 / 6.70 = 1.1 to 1. By the lesson's rule this version is no trade."
         }
       ]
     }

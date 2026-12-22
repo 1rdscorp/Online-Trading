@@ -4,7 +4,7 @@
   "title": "Trading ETFs with Technical Analysis",
   "level": "Intermediate",
   "icon": "etf",
-  "summary": "Deron Wagner's top-down method for trading ETFs: read the broad market trend, find the sectors and ETF families with the most relative strength, time entries on breakouts and pullbacks, and manage stops, position size and short trades.",
+  "summary": "Deron Wagner's top-down method for trading ETFs: read the broad market trend, find the sectors and ETF families with the most relative strength, time entries on breakouts and pullbacks, and manage stops, position size and short trades. Also: the arithmetic of leveraged and inverse funds, real trades taken apart step by step, and the practical details of orders and dividends.",
   "sources": [
     {
       "book": "Trading ETFs: Gaining an Edge with Technical Analysis, 2nd ed.",
@@ -21,7 +21,7 @@
       "body": [
         {
           "type": "p",
-          "text": "An exchange-traded fund (ETF) is a basket of securities that trades on an exchange like a single stock. With one order you can buy or sell short a whole stock index, a sector, a bond portfolio, a commodity or a currency. The first US ETF, the S&P 500 SPDR (ticker SPY), was launched on the American Stock Exchange in 1993. By 2010 the book counts more than 900 US ETFs, with assets growing roughly 50% a year since 2000."
+          "text": "An exchange-traded fund (ETF) is a basket of securities that trades on an exchange like a single stock. With one order you can buy or sell short a whole stock index, a sector, a bond portfolio, a commodity or a currency. The first US ETF, the S&P 500 SPDR (ticker SPY), was launched on the American Stock Exchange in 1993. The book counts nearly 1,000 US ETFs at the end of 2010, with assets growing by nearly 50% in most years since 2000. Today there are more than 4,000."
         },
         {
           "type": "p",
@@ -36,7 +36,7 @@
           "items": [
             "**Diversification.** A bad surprise at one company barely moves a diversified ETF. In the semiconductor ETF PSI (mid-2011), the largest holding was only about 5% of the fund, so overnight-gap risk is much lower than in a single stock.",
             "**Access.** Treasuries, foreign markets, commodities and currencies trade with the same ease and commission as a stock.",
-            "**Liquidity is not the ETF's own volume.** Market makers create and redeem shares at net asset value (NAV), so the bid and ask keep tracking the underlying basket even when few shares trade. Low-volume ETFs can have wider spreads; use limit orders there.",
+            "**Liquidity is not the ETF's own volume.** Market makers create and redeem shares at net asset value (NAV), so the bid and ask keep tracking the underlying basket even when few shares trade. Low-volume ETFs can have wider spreads; use limit orders there. In a market panic the link to NAV can loosen for minutes or hours.",
             "**One commission for a whole sector**, and **better follow-through**: if you are right about the sector, you are less likely to be stuck in the one stock that does not move."
           ]
         },
@@ -96,7 +96,7 @@
         },
         {
           "type": "p",
-          "text": "Know what is inside. Older HOLDRs held a fixed list of about 20 stocks, so a few names could grow to dominate the fund; PowerShares used \"dynamic indexing\" that rotated holdings quarterly. Composition explains why two ETFs on the same sector can perform very differently."
+          "text": "Know what is inside. Older HOLDRs held a fixed list of about 20 stocks, so a few names could grow to dominate the fund; PowerShares used \"dynamic indexing\" that rotated holdings quarterly. Composition explains why two ETFs on the same sector can perform very differently. (The HOLDRs were closed or turned into ordinary ETFs in late 2011; SMH and OIH still trade in that form.)"
         },
         {
           "type": "h",
@@ -117,7 +117,7 @@
         {
           "type": "callout",
           "tone": "warn",
-          "text": "Wagner's rule: leveraged and inverse ETFs are short-term trading tools (typically a day, perhaps a few), not buy-and-hold investments."
+          "text": "Wagner's rule: leveraged and inverse ETFs are short-term trading tools (typically one day, or possibly two), not buy-and-hold investments."
         }
       ],
       "takeaways": [
@@ -132,8 +132,8 @@
           "q": "Why does Wagner say an ETF with low average daily volume is still not illiquid?",
           "options": [
             "Because exchanges guarantee a minimum volume",
-            "Because market makers create and redeem shares at NAV, so quotes keep tracking the underlying basket",
-            "Because low-volume ETFs never have spreads",
+            "Because market makers create and redeem shares at NAV, which keeps quotes near fair value",
+            "Because the exchange obliges other funds in the same sector to trade with it when volume is low",
             "Because ETFs only trade at the close"
           ],
           "answer": 1,
@@ -153,7 +153,7 @@
         {
           "q": "In the first half of 2009 the S&P 500 rose about 3%. What happened to a 2x leveraged S&P 500 ETF?",
           "options": [
-            "It rose about 6%",
+            "It rose about 6%, twice the index",
             "It rose about 3%",
             "It lost slightly (about −0.7%)",
             "It lost about 22%"
@@ -164,9 +164,9 @@
         {
           "q": "What is the main reason Wagner prefers sector ETFs over individual stocks for expressing a sector view?",
           "options": [
-            "Sector ETFs pay higher dividends",
+            "Sector ETFs pay higher dividends than the stocks they hold, which covers the cost of trading",
             "Sector ETFs cannot be sold short",
-            "Diversification lowers single-stock risk and you participate in the whole group's move with one commission",
+            "Less single-stock risk, with exposure to the whole group's move",
             "Sector ETFs are exempt from technical analysis"
           ],
           "answer": 2,
@@ -193,6 +193,226 @@
       ]
     },
     {
+      "id": "etf-leveraged-inverse-math",
+      "title": "Leveraged and inverse ETFs: what the daily reset does to your return",
+      "minutes": 11,
+      "source": "Trading ETFs (2nd ed.), ch. 2 (Major Types and Families of ETFs) and ch. 9 (Ten ETFs Bought Long); worked examples and drag formula added",
+      "body": [
+        {
+          "type": "p",
+          "text": "The first lesson showed a puzzle. In the first half of 2009 the S&P 500 rose 3.2%, yet a fund built to double it *lost* 0.7%, and the fund built to do the opposite also lost, 8.9%. Nobody made a mistake. This lesson shows where the money went, so you can predict when it will happen."
+        },
+        {
+          "type": "h",
+          "text": "Two days are enough to see it"
+        },
+        {
+          "type": "p",
+          "text": "The fund promises a multiple of **one day's** return. After each close it changes its exposure so that the next day starts at the right multiple again. Suppose an index gains 10% on Monday and loses 10% on Tuesday."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Investment",
+            "Start",
+            "After +10% day",
+            "After −10% day",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Index",
+              "100",
+              "110",
+              "99",
+              "−1%"
+            ],
+            [
+              "2x fund",
+              "100",
+              "120",
+              "96",
+              "−4%"
+            ],
+            [
+              "3x fund",
+              "100",
+              "130",
+              "91",
+              "−9%"
+            ],
+            [
+              "−1x fund",
+              "100",
+              "90",
+              "99",
+              "−1%"
+            ],
+            [
+              "−2x fund",
+              "100",
+              "80",
+              "96",
+              "−4%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The index lost 1%. The 2x fund lost four times as much, not twice. The −1x fund did not gain 1%; it lost 1% as well. After a gain the fund *adds* exposure, and after a loss it *cuts* exposure. In a market that goes back and forth it keeps buying high and selling low."
+        },
+        {
+          "type": "h",
+          "text": "In a straight trend the reset helps"
+        },
+        {
+          "type": "p",
+          "text": "Now let the index gain 5% on two days running. It ends at 110.25. The 2x fund ends at 110 × 1.10 = 121, a gain of 21%, slightly *more* than double 10.25%. A steady trend compounds in your favour. So these funds do not always decay. The result depends on the **path**: trend helps and chop hurts."
+        },
+        {
+          "type": "formula",
+          "text": "Approximate drag per year = (L² − L) ÷ 2 × σ²",
+          "note": "L is the multiple (2, 3, −1, −2) and σ the index's yearly volatility as a decimal. A standard approximation that is not in Wagner's book. It ignores fees and borrowing costs."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Multiple",
+            "(L² − L) ÷ 2",
+            "Drag at 20% volatility",
+            "Drag at 40% volatility"
+          ],
+          "rows": [
+            [
+              "2x",
+              "1",
+              "4%",
+              "16%"
+            ],
+            [
+              "3x",
+              "3",
+              "12%",
+              "48%"
+            ],
+            [
+              "−1x",
+              "1",
+              "4%",
+              "16%"
+            ],
+            [
+              "−2x",
+              "3",
+              "12%",
+              "48%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Two facts stand out. A −1x fund suffers the same drag as a 2x fund, and doubling the volatility makes the drag *four* times as large. The formula also explains the 2009 figures: volatility was then around 37% a year, and it gives results within about two points of each of Wagner's three funds."
+        },
+        {
+          "type": "h",
+          "text": "What they are useful for"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Very short holding periods.** Wagner's limit is typically one day, or possibly two.",
+            "**Shorting in accounts that cannot sell short.** You buy an inverse fund. The most you can lose is what you paid, whereas a short position has no fixed limit.",
+            "**Smaller stake, same exposure.** With a 2x fund you need half the money. Then size the position by the *fund's* volatility, not the index's."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "In August 2007 Wagner expected the Russell 2000 to fall. He bought the −1x fund RWM at $69.57 as the index bounced into its 200-day average, and sold eight days later at $74.31. The setup was read on the *index* chart, since the fund's own chart was too young to show a 200-day average."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Products linked to volatility are the extreme case. On 5 February 2018 the inverse volatility note XIV lost more than 90% of its value in one evening and was then closed. Since 2022 there have also been leveraged ETFs on *single* stocks. The arithmetic is the same and the volatility is far higher."
+        },
+        {
+          "type": "p",
+          "text": "Before you hold one of these funds longer than planned, ask one question: am I betting on a direction, or on a direction *without interruptions*? The fund pays for the second."
+        }
+      ],
+      "takeaways": [
+        "Leveraged and inverse ETFs multiply the return of one day. Over longer periods the result depends on the path.",
+        "Back-and-forth markets cost money, because the fund adds exposure after gains and cuts it after losses.",
+        "In a steady trend the daily reset can give more than the stated multiple.",
+        "Drag grows with the square of volatility and is as large for −1x as for 2x.",
+        "Use them for very short periods, and base the chart work on the index."
+      ],
+      "quiz": [
+        {
+          "q": "An index falls 10% one day and rises 10% the next. What happens to a −1x fund that began at 100?",
+          "options": [
+            "It ends at 101",
+            "It ends at 100",
+            "It ends at 99",
+            "It ends at 110"
+          ],
+          "answer": 2,
+          "explain": "Day one: +10% gives 110. Day two: −10% gives 99. The order of the two days makes no difference, and the inverse fund loses just as the index does."
+        },
+        {
+          "q": "In which market would a 2x fund be most likely to beat twice the index return over a month?",
+          "options": [
+            "A smooth rise with small daily changes",
+            "A sharp fall followed by a sharp recovery",
+            "A sideways month with large daily swings",
+            "None, because decay is guaranteed"
+          ],
+          "answer": 0,
+          "explain": "Compounding favours the fund when daily moves are in the same direction. Wide swings that cancel out are its worst environment."
+        },
+        {
+          "q": "Index volatility doubles from 20% to 40% a year. What happens to the approximate drag on a leveraged fund?",
+          "options": [
+            "It stays the same",
+            "It doubles as well, in line with volatility",
+            "It is cut in half",
+            "It becomes four times as large"
+          ],
+          "answer": 3,
+          "explain": "The drag depends on volatility squared, and 2² = 4. That is why these funds do worst in the nervous markets where people like to trade them."
+        },
+        {
+          "q": "Why did Wagner buy RWM and not simply sell short a Russell 2000 fund?",
+          "options": [
+            "RWM pays a higher dividend",
+            "It can be bought in an account that does not allow short sales",
+            "It has no daily reset, so it can be held for months without any drag",
+            "Inverse funds never lose money"
+          ],
+          "answer": 1,
+          "explain": "Retirement accounts and other cash accounts cannot hold short positions. Buying an inverse fund solves that and limits the loss to the amount paid."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An index rises 6% on day one and falls 6% on day two. A 2x fund starts at $100. What is it worth after day two (before costs)?",
+          "answer": 98.56,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Day one: 100 × 1.12 = 112. Day two: 112 × 0.88 = 98.56. The index itself is at 100 × 1.06 × 0.94 = 99.64, so it lost 0.36% and the fund lost 1.44%, four times as much."
+        },
+        {
+          "type": "calc",
+          "q": "Using the approximation (L² − L) ÷ 2 × σ², what is the yearly drag of a −2x fund on an index with 30% volatility, in percent?",
+          "answer": 27,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "L² − L = 4 + 2 = 6, and 6 ÷ 2 = 3. σ² = 0.30² = 0.09. 3 × 0.09 = 0.27, or 27% a year. The index would have to fall steadily for the fund to overcome that."
+        }
+      ]
+    },
+    {
       "id": "etf-top-down-market",
       "title": "Top-down step 1: reading the broad market trend",
       "minutes": 10,
@@ -214,7 +434,7 @@
         },
         {
           "type": "p",
-          "text": "Step 1 is the most important. Wagner estimates that 85-90% of stocks and ETFs move in the same general direction as the S&P 500 and the Nasdaq Composite, so trading against the broad trend fights the odds. First choose your time frame: day traders watch intraday charts, position traders weekly charts, and swing traders (holding days to weeks) decide mainly on daily charts, confirm on weekly charts and fine-tune entries on intraday charts. The examples below use daily charts (intermediate-term trends)."
+          "text": "Step 1 is the most important. Wagner estimates that 85-90% of stocks and ETFs follow the broad direction of the S&P 500 and the Nasdaq Composite, so trading against the broad trend fights the odds. First choose your time frame: day traders watch intraday charts, position traders weekly charts, and swing traders (holding days to weeks) decide mainly on daily charts, confirm on weekly charts and fine-tune entries on intraday charts. The examples below use daily charts (intermediate-term trends)."
         },
         {
           "type": "h",
@@ -227,7 +447,7 @@
             "A **confirmed uptrend** needs at least **two higher highs and two higher lows**, giving three anchor points on the trendline.",
             "A downtrend is the mirror image: at least two lower highs and two lower lows, starting from the last major high.",
             "With only one higher low, the young trend is more likely to fail. The uptrend ends when a lower low is set.",
-            "Check the S&P 500, the Nasdaq Composite and the Dow. The more of them pass, the more aggressive you can be."
+            "Check the S&P 500, the Nasdaq Composite and the Dow. The more of them pass, the more aggressive you can be. Trade broad-based ETFs only when at least two of the three are in confirmed trends."
           ]
         },
         {
@@ -296,7 +516,7 @@
           "options": [
             "One higher high",
             "Two higher highs and two higher lows, giving three anchor points",
-            "Price above the 200-day MA",
+            "A price above the 200-day MA for at least two full months, with rising volume",
             "An RSI reading above 70"
           ],
           "answer": 1,
@@ -305,7 +525,7 @@
         {
           "q": "The S&P 500 is above its trendline, but over the last five weeks the 20- and 50-day MAs crossed three times and the 50-day is now closer to price. What does this suggest?",
           "options": [
-            "A strong, steady uptrend",
+            "A strong, steady uptrend, because price is still above the trendline",
             "A confirmed downtrend",
             "An imminent breakout to new highs",
             "A choppy, range-bound market: avoid broad-based ETFs"
@@ -328,9 +548,9 @@
           "q": "Why is the broad-market step the most important in Wagner's process?",
           "options": [
             "Because sector ETFs do not trade when the market is closed",
-            "Because about 85-90% of stocks and ETFs move in the same general direction as the major indexes",
+            "Because about 85-90% of stocks and ETFs move with the major indexes",
             "Because broad-based ETFs have the lowest fees",
-            "Because the Dow sets the price of all ETFs"
+            "Because the Dow sets the opening price of every sector ETF each morning"
           ],
           "answer": 1,
           "explain": "Fighting the broad trend lowers your odds on almost every trade, whichever sector you pick."
@@ -340,16 +560,24 @@
         {
           "type": "chart",
           "task": "predict",
-          "scenario": "ma-crossover-choppy",
+          "scenario": "choppy",
           "q": "The major indexes have moved sideways for two months; the 20- and 50-day MAs have crossed back and forth several times. Following the top-down strategy, what should you do?",
           "options": [
             "Buy SPY on each crossover",
             "Avoid broad-based ETFs and look for sector or specialty ETFs trending on their own",
             "Short every index ETF",
-            "Stop trading until the 200-day MA is crossed"
+            "Stop trading completely until the major indexes have crossed their 200-day MAs again"
           ],
           "answer": 1,
           "explain": "In a range-bound market, broad-based ETFs chop traders up. Wagner looks for sectors or specialty indexes (international, commodity, currency) with relative strength or weakness instead."
+        },
+        {
+          "type": "calc",
+          "q": "A swing trader draws an uptrend line from the last major low at 1,200, reached on day 0. The second anchor is a higher low of 1,260 on day 30. At what price should the line stand on day 50, where a third higher low would confirm the trend?",
+          "answer": 1300,
+          "tolerance": 0.5,
+          "unit": "",
+          "explain": "The line rises 60 points in 30 days, or 2 points a day. 1,200 + 50 × 2 = 1,300. A higher low close to that level gives Wagner's third anchor point. A close well below it says the young trend has failed the test."
         }
       ]
     },
@@ -397,6 +625,11 @@
           "text": "An index cannot be traded, so overlay every ETF that tracks the sector on the index itself and buy the one outperforming it. In the book's biotech example, the index gained about 16% in a month; First Trust's FBT matched it (+16.5%) and PowerShares PBE followed (+14.3%), while the oldest and best-known fund, the Biotech HOLDR (BBH), gained only 7.8% because it was concentrated in a few lagging large companies. Buying the famous name would have meant buying relative weakness."
         },
         {
+          "type": "chart",
+          "demo": "relative-strength",
+          "caption": "Read the stock as the ETF and the index as its sector. A rising ratio means the ETF is beating the index; a falling one means it is the laggard, however famous its name."
+        },
+        {
           "type": "callout",
           "tone": "rule",
           "text": "**Buy the leaders, not the laggards.** Wagner learned this the hard way: he skipped drug stocks already up 3% for a second-tier stock up 0.4%, expecting it to \"catch up.\" The leaders finished up 5-6%; his stock closed up 0.2%. Laggards usually stay laggards."
@@ -430,8 +663,8 @@
         {
           "q": "In Wagner's book, what does \"relative strength\" mean?",
           "options": [
-            "How an index or ETF performs compared with another, such as a sector versus the S&P 500",
-            "A reading above 70 on the RSI",
+            "How an index or ETF performs compared with another one",
+            "A reading above 70 on the 14-day Relative Strength Index",
             "The ratio of buyers to sellers in a stock",
             "The strength of a support level"
           ],
@@ -463,7 +696,7 @@
         {
           "q": "An ETF rallies for three weeks on steadily declining volume. How does Wagner interpret this?",
           "options": [
-            "Very bullish: sellers have disappeared",
+            "Very bullish: the sellers have disappeared, so little volume is needed to lift the price",
             "Irrelevant: volume does not matter for ETFs",
             "Suspect: the rally lacks institutional support and can be erased quickly",
             "A guaranteed reversal the next day"
@@ -578,8 +811,8 @@
           "options": [
             "Because they become oversold",
             "Because their moving averages turn down",
-            "Because market makers must buy them",
-            "Because there is no overhead supply from trapped buyers waiting to sell at breakeven"
+            "Because market makers must buy them to complete the orders they sold short",
+            "Because no trapped buyers are waiting above to sell at breakeven"
           ],
           "answer": 3,
           "explain": "Resistance comes from investors who bought higher and want out at breakeven. At a new high there are none, so modest demand can push price much higher."
@@ -587,8 +820,8 @@
         {
           "q": "An ETF breaks above its downtrend line. What entry does Wagner prefer?",
           "options": [
-            "Wait for the first minor pullback; if it holds above the old line, buy when price trades above the prior day's high",
-            "Buy immediately on the first tick above the line",
+            "After the first pullback that holds the line, buy above the prior day's high",
+            "Buy immediately on the first tick above the line, before other traders notice the break",
             "Wait until the ETF reaches a new 52-week high",
             "Sell short, because breakouts usually fail"
           ],
@@ -599,7 +832,7 @@
           "q": "You planned to buy above $24.55. The ETF gaps open at $24.67 and makes a high of $24.79 in the first 20 minutes. According to the opening-gap rules, when do you buy?",
           "options": [
             "At the open, $24.67",
-            "When it falls back to $24.55",
+            "When it falls back to $24.55, because the gap has to be filled first",
             "Only if it trades above $24.79 after the first 20 minutes",
             "At the close"
           ],
@@ -609,8 +842,8 @@
         {
           "q": "How does Wagner describe the 200-day moving average?",
           "options": [
-            "A brick wall that price rarely penetrates on the first test, and which flips from resistance to support once broken",
-            "An unreliable indicator for ETFs",
+            "A brick wall that price rarely penetrates on the first test",
+            "An unreliable indicator for ETFs, because their prices follow the underlying basket",
             "A signal to buy whenever touched from above in a downtrend",
             "Relevant only on intraday charts"
           ],
@@ -622,7 +855,7 @@
           "options": [
             "A wide, volatile range near the lows",
             "A gap down below support",
-            "A sharp pullback to the 50-day MA",
+            "A sharp, quick pullback to the 50-day MA after a long advance (a correction by price)",
             "A tight, lengthy consolidation near the top of the range (a correction by time)"
           ],
           "answer": 3,
@@ -729,7 +962,7 @@
         },
         {
           "type": "p",
-          "text": "Short setups mirror long ones: sell short rallies into resistance of downtrend lines and moving averages (in steep declines, the hourly 20- or 40-period MA), breakdowns below consolidations, failed breakouts, head-and-shoulders tops, and breaks below the 200-day MA, ideally where resistance converges on several time frames. Down moves tend to be faster and more violent, so Wagner holds shorts for shorter periods and does not get greedy: the market's long-term tendency is up. Shorting ETFs is not hampered by an uptick rule, and **inverse ETFs** such as the UltraShort S&P 500 (SDS) or Short Russell 2000 (RWM) let you profit from declines by buying, which works in accounts that cannot short. Because they reset daily, keep holding periods short."
+          "text": "Short setups mirror long ones: sell short rallies into resistance of downtrend lines and moving averages (in steep declines, the hourly 20- or 40-period MA), breakdowns below consolidations, failed breakouts, head-and-shoulders tops, and breaks below the 200-day MA, ideally where resistance converges on several time frames. Down moves tend to be faster and more violent, so Wagner holds shorts for shorter periods and does not get greedy: the market's long-term tendency is up. In Wagner's account no uptick rule hampers ETF shorts. (Since 2011 a US rule does restrict short sales, ETFs included, for the rest of the day and the next day once a price has fallen 10% in a day.) **Inverse ETFs** such as the UltraShort S&P 500 (SDS) or Short Russell 2000 (RWM) let you profit from declines by buying, which works in accounts that cannot short. Because they reset daily, keep holding periods short."
         },
         {
           "type": "callout",
@@ -748,7 +981,7 @@
         {
           "q": "An ETF you bought is breaking out to fresh 52-week highs. How does Wagner manage the exit?",
           "options": [
-            "Sell at the nearest prior high",
+            "Sell at the nearest prior high, where resistance is waiting",
             "Use a trailing stop raised below each new swing low",
             "Hold until the next earnings report",
             "Sell immediately to lock in profit"
@@ -760,7 +993,7 @@
           "q": "On the day you buy a breakout, the ETF pushes above resistance but late in the afternoon looks set to close below it. What does Wagner advise?",
           "options": [
             "Exit the same day before the close",
-            "Hold and check again tomorrow",
+            "Hold overnight and check again tomorrow morning",
             "Buy more at the lower price",
             "Move the stop further away"
           ],
@@ -770,7 +1003,7 @@
         {
           "q": "An ETF has a Size Ratio of 40. With a baseline exposure of 5% of capital, what does Wagner's guideline suggest?",
           "options": [
-            "Increase exposure to 6.25% and tighten the stop",
+            "Increase exposure to 6.25% and tighten the stop by 25%",
             "Keep 5% exposure",
             "Reduce exposure to 3.75% and widen the stop by 25%",
             "Avoid the ETF entirely"
@@ -784,7 +1017,7 @@
             "Short positions cannot be held overnight",
             "Declines tend to be faster and more violent, and the market's long-term bias is upward",
             "Inverse ETFs expire weekly",
-            "Brokers charge more for shorts after a week"
+            "Brokers must charge a higher borrowing fee once a short position is older than one week"
           ],
           "answer": 1,
           "explain": "Down moves deliver similar profit potential in less time, and staying short too long fights the market's natural upward drift."
@@ -793,7 +1026,7 @@
           "q": "After a trade, what question does Wagner ask to judge whether it was a good trade?",
           "options": [
             "\"Did I make money?\"",
-            "\"Did I buy at the low of the day?\"",
+            "\"Did I buy close to the low of the day and sell close to the high?\"",
             "\"Did the market go up?\"",
             "\"Would I do the same thing again, knowing what I now know?\""
           ],
@@ -817,6 +1050,372 @@
           "tolerance": 0.5,
           "unit": "shares",
           "explain": "Dollar risk = 2% × $50,000 = $1,000. Risk per share = $40.00 − $38.00 = $2.00. Shares = $1,000 / $2.00 = 500."
+        }
+      ]
+    },
+    {
+      "id": "etf-trade-case-studies",
+      "title": "Case studies: winning and losing ETF trades, step by step",
+      "minutes": 11,
+      "source": "Trading ETFs (2nd ed.), ch. 9 (Ten ETFs Bought Long), ch. 10 (Ten ETFs Sold Short) and ch. 12 (Additional Pointers)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Rules sound easy until you apply them. Wagner publishes ten long and ten short trades of his own, made in 2005 to 2007, losers included. Three of them and one losing trade from his last chapter are retold here in the same order each time: setup, trigger, exit, lesson. The funds are old and some no longer exist, but the reasoning still applies."
+        },
+        {
+          "type": "h",
+          "text": "1. A breakout to a new high: FXI, July 2005"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Setup:** the China fund had formed a base just under its 52-week high. A week before the breakout it opened with a gap *below* the base, held its 20-day average and recovered. Wagner calls this a **shakeout**: nervous holders sell, so fewer sellers are left.",
+            "**Trigger:** bought at $57.95 on 14 July as price passed the top of the base. Volume was well above normal a week later, which confirmed the move.",
+            "**Exit:** his planned target was about 10%. He sold half into strength at $61.65, then raised a stop to just under each previous day's low and sold the rest on a gap down. Average exit $62.48, a gain of 7.8%.",
+            "**Lesson:** plan the target before you enter, and let part of the position run."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "2. A failed breakout: SLV, July 2006"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Setup:** the silver fund had broken a six-week downtrend line and pulled back to its 20-day average.",
+            "**Trigger:** it gapped over the trigger price at the open. He waited for the first 20-minute high to break, about an hour later, and bought at $117.65.",
+            "**Exit:** by midday it reversed hard. He sold the *same day* at $114.34, a loss of 2.8%.",
+            "**Lesson:** every rule was followed and the trade still lost. A stop turns \"wrong\" into \"small\"."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "3. A head-and-shoulders short: OIH, February 2006"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Setup:** the oil service index formed a right shoulder on its hourly chart, and crude oil made a lower high. Two related markets told the same story. Of the funds in the sector he chose the one whose chart looked most like the index.",
+            "**Trigger:** sold short at $150.10 on 3 February.",
+            "**Exit:** the pattern's measured target was about $133. But the 50-day average stood near $139, where buyers might appear. He bought back at $139.65 one week later, a gain of 7.0%.",
+            "**Lesson:** a pattern target is an estimate. Support on the way there is a fact on the chart."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-head-shoulders",
+          "caption": "Measure from the head to the neckline and project it down from the break. Then look for support between the neckline and that target, as in the OIH trade."
+        },
+        {
+          "type": "h",
+          "text": "4. A stopped-out reversal: RTH, January 2003"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Setup:** the retail fund rose above its downtrend line and its 20-day average, then moved sideways.",
+            "**Stop:** below both the average and a new hourly uptrend line.",
+            "**Exit:** it closed below both and he sold at a loss. The fund fell almost five points more in the following weeks.",
+            "**Lesson:** he asked, \"Would I do the same thing again?\" The answer was yes, so it was a *good* trade that lost."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Three of them side by side"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Trade",
+            "Entry",
+            "Exit",
+            "Days held",
+            "Result"
+          ],
+          "rows": [
+            [
+              "FXI long",
+              "57.95",
+              "62.48 (average)",
+              "15 and 20",
+              "+7.8%"
+            ],
+            [
+              "SLV long",
+              "117.65",
+              "114.34",
+              "same day",
+              "−2.8%"
+            ],
+            [
+              "OIH short",
+              "150.10",
+              "139.65",
+              "7",
+              "+7.0%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Note the pattern in the results: the winners are two to three times the size of the loser. That matters more than how many trades win."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Twenty trades chosen by their author are *illustrations*, not evidence. We do not know how the trades that were left out turned out. The period also ended just before the crash of 2008. To judge a method you need every trade, in order, after costs."
+        }
+      ],
+      "takeaways": [
+        "Study trades in a fixed order: setup, trigger, exit, lesson.",
+        "A shakeout below a base that quickly recovers can come before a stronger breakout.",
+        "After a gap over your trigger, wait for the first 20 minutes to finish. Even so, some breakouts fail the same day.",
+        "Treat support in front of a pattern target as a place to take profits.",
+        "Published examples teach a method. They do not prove that it makes money."
+      ],
+      "quiz": [
+        {
+          "q": "Why did Wagner see the gap below the FXI base as helpful?",
+          "options": [
+            "It widened the bid-ask spread and drew in market makers",
+            "It drove out nervous holders, leaving fewer sellers for the breakout",
+            "It proved that China's economy was strong",
+            "It let him buy at the lowest price of the week, before the breakout"
+          ],
+          "answer": 1,
+          "explain": "He read it as a shakeout. Price recovered above the 20-day average and then broke out. Had it not recovered, there would have been no trade."
+        },
+        {
+          "q": "The head-and-shoulders target for OIH was $133. Why did he cover at $139.65?",
+          "options": [
+            "His broker closed the position",
+            "Price had closed back above the neckline, which ended the pattern",
+            "An uptick rule forced him to",
+            "The 50-day average nearby was likely support"
+          ],
+          "answer": 3,
+          "explain": "Institutions watch the 50-day average. He preferred a certain ten-point gain at likely support to a further six points that might not come."
+        },
+        {
+          "q": "The SLV trade followed all the rules and lost 2.8%. How should it be judged?",
+          "options": [
+            "As a good trade, because the decision and the exit followed the plan",
+            "As a bad trade, because a good setup would not have failed on the first day",
+            "As proof that breakouts do not work",
+            "As a reason to use wider stops"
+          ],
+          "answer": 0,
+          "explain": "One result says almost nothing about a decision. The process question is whether you would do the same again with the same information."
+        },
+        {
+          "q": "What is the biggest problem with using Wagner's twenty trades as proof of his method?",
+          "options": [
+            "The funds he traded no longer exist, so the charts are of no use",
+            "He gives the entry prices but not the exits",
+            "They were selected, so we cannot know the full record",
+            "They include short sales"
+          ],
+          "answer": 2,
+          "explain": "Selected examples can make any method look good. Only a complete and time-ordered record, with costs, can test it."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Wagner sold OIH short at $150.10 and covered at $139.65. What was the percentage gain on the entry price?",
+          "answer": 6.96,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "(150.10 − 139.65) ÷ 150.10 = 10.45 ÷ 150.10 = 6.96%, before costs and any dividend owed on the borrowed shares."
+        },
+        {
+          "type": "calc",
+          "q": "He sold half of the FXI position at $61.65 and the average exit was $62.48. At what price was the second half sold?",
+          "answer": 63.31,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Average = (first + second) ÷ 2, so second = 2 × 62.48 − 61.65 = 124.96 − 61.65 = $63.31."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "head-shoulders",
+          "q": "You see this chart after a long advance. Which pattern did Wagner trade when he sold OIH short in February 2006?",
+          "options": [
+            "A bull flag",
+            "A double bottom",
+            "A head and shoulders top",
+            "A cup with handle breakout"
+          ],
+          "answer": 2,
+          "explain": "Three peaks, with the middle one highest, and a neckline under the two lows between them. He entered as the right shoulder formed and did not wait for the neckline to break, which gives a better price but more false signals."
+        }
+      ]
+    },
+    {
+      "id": "etf-execution-details",
+      "title": "Orders, dividends and stop hunts: the practical details",
+      "minutes": 10,
+      "source": "Trading ETFs (2nd ed.), ch. 8 (Strategies for Exit), ch. 11 (Tailoring Your Approach) and ch. 12 (Additional Pointers)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A good plan can lose money through small practical mistakes: the wrong order in a thin fund, a stop that was hit by a dividend, or a purchase at the worst minute of the day. None of this is exciting. All of it is under your control."
+        },
+        {
+          "type": "h",
+          "text": "Market or limit order?"
+        },
+        {
+          "type": "p",
+          "text": "A **market order** is filled at once at the best price on offer. A **limit order** is filled only at your price or better, and may not be filled at all. Wagner's rule of thumb depends on the **bid-ask spread**:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Busy funds** with a spread of one to five cents: he uses market orders. Missing a five-point move to save five cents is a bad bargain.",
+            "**Thin funds** with a wide spread: he uses a limit order near the middle of the spread."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A thin biotech fund is quoted at $183.20 bid and $183.40 offered. A market order to buy pays $183.40. A limit order at $183.30 asks the other side to meet you halfway. If the market is running away, raise the limit or let the trade go."
+        },
+        {
+          "type": "p",
+          "text": "He wrote that in 2012. There is one more reason for care today. In the first minutes on 24 August 2015 many stocks opened late, market makers could not value the baskets, and some large ETFs traded 20-40% below the value of their holdings for a short time. Market orders, and stop orders that had turned *into* market orders, were filled at those prices. So avoid market orders in the first and last few minutes, and in any fund whose spread suddenly widens."
+        },
+        {
+          "type": "h",
+          "text": "Why stops get hit just before the turn"
+        },
+        {
+          "type": "p",
+          "text": "Many traders place their stop at the same obvious point: a cent under yesterday's low, or on a round number. Price often dips just far enough to trigger them and then recovers. Wagner calls this a **stop hunt**. You need no conspiracy to explain it, because a cluster of sell orders is enough to push price down for a moment. His defences:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Leave a cushion beyond the level. The more the fund usually moves (its ATR), the larger the cushion.",
+            "Do not put stops or triggers exactly on **round numbers**. If support is 64.00, place the stop clearly below it. To sell a rising fund into strength, ask 48.98 and not 49.00.",
+            "Buy *through* resistance, not in front of it. A price that nearly breaks out has not broken out."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Dividends can trigger your stop"
+        },
+        {
+          "type": "p",
+          "text": "On the **ex-dividend date** the price of a fund drops by the amount of the payment, because new buyers no longer receive it. Nothing has gone wrong, but your stop does not know that. Bond funds pay every month. If a stop is close, lower it by the amount of the dividend that day. Short sellers must *pay* the dividend."
+        },
+        {
+          "type": "h",
+          "text": "High price or low price?"
+        },
+        {
+          "type": "p",
+          "text": "A fund at $150 is not more expensive to trade than one at $15. With $30,000 you can buy 200 shares of the first or 2,000 of the second. If each rises 4%, both gain $1,200. Compare funds by percentage, trend and spread, never by share price."
+        },
+        {
+          "type": "h",
+          "text": "When to do nothing"
+        },
+        {
+          "type": "p",
+          "text": "Wagner's abbreviation for this is **SOH**, \"sitting on hands\". He stays out when:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "the major indexes disagree, one breaking down while another breaks out;",
+            "most breakouts fail within a day or two;",
+            "volume in the whole market is well below its 50-day average;",
+            "a central bank decision or similar news is due."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "candles",
+          "caption": "Zoom in on the days that dip under a prior low and close back above it. Ask where the crowd's stops were and how much cushion would have kept you in the trade."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "ETFs trade until 4:00 p.m. New York time, but some broad index funds continue until 4:15 p.m., when index futures pause. Check whether your broker keeps stop orders active in those 15 minutes and in extended hours, where trading is thin."
+        }
+      ],
+      "takeaways": [
+        "Use market orders only where spreads are narrow; use limit orders near the middle of the spread in thin funds.",
+        "Avoid market orders at the open and in stressed markets, when ETF prices can part from their value for a while.",
+        "Leave a cushion beyond obvious levels and round numbers.",
+        "Lower a stop by the amount of the dividend on the ex-dividend date.",
+        "Share price is irrelevant to profit potential. Doing nothing is a valid position."
+      ],
+      "quiz": [
+        {
+          "q": "A thinly traded ETF is quoted 42.10 bid, 42.50 offered. You want to buy and the market is calm. What fits Wagner's advice?",
+          "options": [
+            "A market order",
+            "A limit order at 42.50, the offer",
+            "A limit order near 42.30",
+            "A stop order at 41.00"
+          ],
+          "answer": 2,
+          "explain": "The spread is 40 cents, almost 1% of the price. A limit near the middle may save half of that. If it is not filled, you can raise it a little."
+        },
+        {
+          "q": "A bond ETF closes at $110.00. Next morning it opens at $109.52 without any news. It has just gone ex-dividend by $0.48. What happened?",
+          "options": [
+            "The price fell by the amount of the payment",
+            "Interest rates rose sharply",
+            "A stop hunt took place",
+            "The fund lost 0.44% of its value"
+          ],
+          "answer": 0,
+          "explain": "Holders receive the $0.48 in cash. Their wealth has not changed. A stop at $109.60 would have sold them out for no reason."
+        },
+        {
+          "q": "Why is a stop placed exactly at a round number a weak choice?",
+          "options": [
+            "Brokers reject round numbers",
+            "It costs more",
+            "Prices tend to jump over round numbers without trading there",
+            "Many others place orders there, so small dips often reach it"
+          ],
+          "answer": 3,
+          "explain": "Orders cluster at obvious prices. A small extra distance keeps you out of the crowd at little cost."
+        },
+        {
+          "q": "You have $30,000. Fund A costs $15 a share and fund B $150. Both rise 4%. Which makes more money?",
+          "options": [
+            "Fund A, because you own more shares",
+            "Neither, because both gain $1,200",
+            "Fund B, because it moves more points",
+            "Fund A, because cheap shares rise faster"
+          ],
+          "answer": 1,
+          "explain": "2,000 × $0.60 = $1,200, and 200 × $6.00 = $1,200. Percentage moves matter, not share price."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An ETF is quoted $183.20 bid and $183.40 offered. You buy 300 shares with a limit at the midpoint and are filled. How much did you save compared with a market order?",
+          "answer": 30,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Midpoint = $183.30, which is $0.10 below the offer. 300 × $0.10 = $30."
+        },
+        {
+          "type": "calc",
+          "q": "You hold a bond ETF with a stop at $108.90. Tomorrow it goes ex-dividend by $0.48. To what price should the stop be moved so that the dividend alone cannot trigger it?",
+          "answer": 108.42,
+          "tolerance": 0.001,
+          "unit": "$",
+          "explain": "108.90 − 0.48 = $108.42. The distance between the adjusted price and the stop stays as you planned it."
         }
       ]
     }

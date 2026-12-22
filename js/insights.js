@@ -27,6 +27,8 @@
   const retryBtn = () => h('button', { class: 'linkbtn', onclick: () => { S.memo.delete('coin'); render(); } }, 'Try again');
   const loading = t => h('p', { class: 'muted' }, t || 'Loading…');
   const DAY = 864e5;
+  // bar dates: UTC for daily and longer bars, local date and time for intraday ones
+  const barDate = (t, tf) => D.TF[tf].ms < DAY ? new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : fmt.day(t);
   const add = (el, ...kids) => el.append(...kids.flat(Infinity).filter(x => x != null && x !== false));
 
   function memo(k, fn) { if (!S.memo.has(k)) S.memo.set(k, fn().catch(e => { S.memo.delete(k); throw e; })); return S.memo.get(k); }
@@ -275,7 +277,7 @@
       add(cards, grahamCard(Y, s, price), piotroskiCard(Y), finTable(Y));
       add(body, sec('Deeper checks', cards));
     }
-    add(body, h('p', { class: 'disc' }, 'An educational checklist built from reported figures, not a rating or advice. Thresholds are rules of thumb from the course books; good companies can fail some of them (young growth firms, banks, cyclical firms). ',
+    add(body, h('p', { class: 'disc' }, 'An educational checklist built from reported figures, not a rating or advice. The Graham test uses limits from The Intelligent Investor; the other thresholds are common rules of thumb. Good companies can fail some of them (young growth firms, banks, cyclical firms). ',
       lessonLink('value-investing', 'Learn the Graham approach'), Y.length || f ? ' · Data: ' + [f && f.source, fin && fin.source].filter(Boolean).filter((v, i, x) => x.indexOf(v) === i).join(', ') + '.' : ''));
   }
   const pickN = (...v) => { for (const x of v) if (isNum(x)) return x; return null; };
@@ -384,12 +386,7 @@
     return { ma, o, tm, to, all, price: p, info, t: bars[n].t };
   }
   function fmtSmall(v, ref) { const d = ref >= 1000 ? 2 : ref >= 1 ? 3 : 6; return (v >= 0 ? '' : '−') + Math.abs(v).toFixed(d); }
-  function ultimate(bars) {
-    const n = bars.length - 1; if (n < 29) return null;
-    const bp = [], tr = []; for (let i = 1; i <= n; i++) { const pc = bars[i - 1].c, lo = Math.min(bars[i].l, pc), hi = Math.max(bars[i].h, pc); bp[i] = bars[i].c - lo; tr[i] = hi - lo; }
-    const avg = k => { let a = 0, b = 0; for (let i = n - k + 1; i <= n; i++) { a += bp[i]; b += tr[i]; } return b ? a / b : 0; };
-    return 100 * (4 * avg(7) + 2 * avg(14) + avg(28)) / 7;
-  }
+  const ultimate = bars => last(TA.ultimate(bars));
   function verdict(t) { const tot = t.buy + t.sell + t.neutral, s = tot ? (t.buy - t.sell) / tot : 0; return { s, label: s >= 0.5 ? 'Strong buy' : s >= 0.1 ? 'Buy' : s <= -0.5 ? 'Strong sell' : s <= -0.1 ? 'Sell' : 'Neutral', cls: s >= 0.1 ? 'buy' : s <= -0.1 ? 'sell' : 'neutral' }; }
   function gauge(s, title, t) {
     const a = Math.PI * (1 - (s + 1) / 2), x = 60 + 44 * Math.cos(a), y = 62 - 44 * Math.sin(a), v = verdict(t);
@@ -421,14 +418,14 @@
     const sg = signals(d.bars);
     add(main, demoNote(d));
     add(main, h('div', { class: 'tsum' }, gauge(verdict(sg.all).s, 'Summary', sg.all), gauge(verdict(sg.tm).s, 'Moving averages', sg.tm), gauge(verdict(sg.to).s, 'Oscillators', sg.to)));
-    add(main, h('p', { class: 'muted', style: { fontSize: '13.5px', marginTop: 0 } }, `${TF[S.techTf].name} bars · last price ${px(sg.price)} · ${fmt.date(sg.t)}. ATR (14) ${px(sg.info.atr)} (${pct(sg.info.atrPct, 2)} of price)${sg.info.atrHigh == null ? '' : sg.info.atrHigh ? ', above its 50-bar average: volatility is expanding' : ', volatility is normal or contracting'}.`));
+    add(main, h('p', { class: 'muted', style: { fontSize: '13.5px', marginTop: 0 } }, `${TF[S.techTf].name} bars · last price ${px(sg.price)} · ${barDate(sg.t, S.techTf)}. ATR (14) ${px(sg.info.atr)} (${pct(sg.info.atrPct, 2)} of price)${sg.info.atrHigh == null ? '' : sg.info.atrHigh ? ', above its 50-bar average: volatility is expanding' : ', volatility is normal or contracting'}.`));
     const maT = h('div', { class: 'tbl' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Period'), h('th', { class: 'r' }, 'Simple'), h('th', { class: 'r' }, 'Signal'), h('th', { class: 'r' }, 'Exponential'), h('th', { class: 'r' }, 'Signal'))),
       h('tbody', null, sg.ma.map(m => h('tr', null, h('td', null, 'MA ' + m.k), h('td', { class: 'r' }, px(m.s)), sigCell(m.as), h('td', { class: 'r' }, px(m.e)), sigCell(m.ae))))));
     const oT = h('div', { class: 'tbl' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Indicator'), h('th', { class: 'r' }, 'Value'), h('th', { class: 'r' }, 'Signal'))),
       h('tbody', null, sg.o.map(x => h('tr', null, h('td', null, x.name, x.note ? h('span', { class: 'sub' }, x.note) : null), h('td', { class: 'r' }, x.v), sigCell(x.a))))));
     add(main, h('div', { class: 'ins-grid even' }, sec('Moving averages', maT, h('p', { class: 'muted small' }, 'Buy when price is above the average, Sell when below. ', lessonLink('moving-averages', 'Moving averages lesson'))), sec('Oscillators', oT, h('p', { class: 'muted small' }, 'Readings past the overbought or oversold lines count against the move. ', lessonLink('oscillators', 'Oscillators lesson')))));
     const pb = d.bars[d.bars.length - 2];
-    add(main, sec('Pivot points', h('p', { class: 'muted small', style: { marginTop: '-4px' } }, `From the previous ${TF[S.techTf].name} bar (${fmt.date(pb.t)}): high ${px(pb.h)}, low ${px(pb.l)}, close ${px(pb.c)}. S = support, R = resistance.`), pivotTable(pb)));
+    add(main, sec('Pivot points', h('p', { class: 'muted small', style: { marginTop: '-4px' } }, `From the previous ${TF[S.techTf].name} bar (${barDate(pb.t, S.techTf)}): high ${px(pb.h)}, low ${px(pb.l)}, close ${px(pb.c)}. S = support, R = resistance.`), pivotTable(pb)));
     add(main, h('p', { class: 'disc' }, 'Mechanical signals from fixed rules, for learning. They often disagree across intervals and lag turning points; none of this is advice. See ', lessonLink('evidence-backtesting', 'Evidence-based TA'), ' for how such rules perform when tested.'));
     // summary across intervals (stocks: weekly and monthly come from daily bars to save API calls)
     const list = S.sym.type === 'stock' ? ['1d', '1w', '1mo'] : tfs;
@@ -468,8 +465,8 @@
     const base = startIdx > 0 ? all[startIdx - 1].c : first.o, chg = lastB.c / base - 1, up = rows.filter(x => x.chg > 0).length;
     const avgV = sel.reduce((a, b) => a + b.v, 0) / sel.length, avgC = sel.reduce((a, b) => a + b.c, 0) / sel.length;
     const covered = H.range === 'Max' || from >= all[0].t - 7 * DAY;
-    add(out, h('div', { class: 'kvs hist-sum' }, kv('Change', spct(chg)), kv('Highest', px(hiB.h) + ' · ' + fmt.date(hiB.t)), kv('Lowest', px(loB.l) + ' · ' + fmt.date(loB.t)), kv('Average close', px(avgC)), kv('Average volume', big(avgV)), kv('Up ' + { '1d': 'days', '1w': 'weeks', '1mo': 'months' }[H.freq], up + ' of ' + rows.filter(x => x.chg != null).length)));
-    if (!covered) add(out, h('p', { class: 'muted small' }, `This source returns history from ${fmt.date(all[0].t)}; choose Weekly or Monthly for longer ranges.`));
+    add(out, h('div', { class: 'kvs hist-sum' }, kv('Change', spct(chg)), kv('Highest', px(hiB.h) + ' · ' + fmt.day(hiB.t)), kv('Lowest', px(loB.l) + ' · ' + fmt.day(loB.t)), kv('Average close', px(avgC)), kv('Average volume', big(avgV)), kv('Up ' + { '1d': 'days', '1w': 'weeks', '1mo': 'months' }[H.freq], up + ' of ' + rows.filter(x => x.chg != null).length)));
+    if (!covered) add(out, h('p', { class: 'muted small' }, `This source returns history from ${fmt.day(all[0].t)}; choose Weekly or Monthly for longer ranges.`));
     const intraday = d.intraday, dfmt = t => intraday ? new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : H.freq === '1mo' ? new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
     const tb = h('tbody');
     const fill = () => { tb.replaceChildren(...rows.slice(0, H.rows).map(b => h('tr', null, h('td', null, dfmt(b.t)), h('td', { class: 'r' }, px(b.c)), h('td', { class: 'r' }, px(b.o)), h('td', { class: 'r' }, px(b.h)), h('td', { class: 'r' }, px(b.l)), h('td', { class: 'r' }, b.v ? big(b.v) : '–'), h('td', { class: 'r ' + (b.chg == null ? '' : G.U.tone(b.chg)) }, b.chg == null ? '–' : spct(b.chg, 2))))); more.hidden = H.rows >= rows.length; cnt.textContent = `Showing ${Math.min(H.rows, rows.length)} of ${rows.length} rows`; };

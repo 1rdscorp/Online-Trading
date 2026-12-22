@@ -4,7 +4,7 @@
   "title": "Investing Foundations",
   "level": "Beginner",
   "icon": "book",
-  "summary": "What separates investing from speculation, how stocks, bonds and cash behave, why compounding and inflation matter, and how orders and costs work when you actually buy and sell.",
+  "summary": "What separates investing from speculation, how stocks, bonds and cash behave, why bond prices fall when yields rise, what a century of markets looks like, why compounding, inflation and costs matter, and how to judge new issues, funds and advisers.",
   "sources": [
     {
       "book": "The Intelligent Investor (Revised Edition, with commentary by Jason Zweig)",
@@ -22,7 +22,7 @@
       "id": "foundations-invest-vs-speculate",
       "title": "Investment versus speculation",
       "minutes": 9,
-      "source": "The Intelligent Investor, ch. 1 and Zweig's commentary on ch. 1",
+      "source": "The Intelligent Investor, Introduction, ch. 1 and Zweig's commentary on ch. 1 and 6",
       "body": [
         {
           "type": "p",
@@ -39,7 +39,7 @@
         },
         {
           "type": "p",
-          "text": "Graham complained that the financial press calls anyone who buys or sells a share an investor, whatever they buy, at whatever price, and whether with cash or borrowed money. He pointed to a 1962 newspaper headline about \"small investors\" selling odd lots short, which appeared right before a major rally, as a sign of how confused the language had become. He also noted the irony that in 1948, when stocks were cheap, most of the public considered them a gamble, while after a long boom pushed them to dangerous levels the same public happily called them investments."
+          "text": "Graham complained that the financial press calls anyone who buys or sells a share an investor, whatever they buy, at whatever price, and whether with cash or borrowed money. He pointed to a 1962 newspaper headline about \"small investors\" selling odd lots short, which appeared right before a major rally, as a sign of how confused the language had become. He also noted an irony. In a 1948 survey, when stocks were cheap, more than 90% of those asked were against buying them; about half of these gave the reason that stocks were a gamble, and about half that they did not know enough. After a long boom had pushed prices to dangerous levels, the same public happily called stock buying investment."
         },
         {
           "type": "p",
@@ -63,12 +63,12 @@
         },
         {
           "type": "p",
-          "text": "He also said that any non-professional who buys on margin (with borrowed money) is speculating by definition, and that buying a hot new issue is speculating or gambling. If you want to speculate, his advice was to set aside a separate fund, *the smaller the better*, never top it up because it has been winning, and never mix it with your investment account, or even in your thinking."
+          "text": "He also said that any non-professional who buys on margin (with borrowed money) is speculating by definition, and that buying a hot new issue is speculating or gambling. If you want to speculate, his advice was to set aside a separate fund, *the smaller the better*, never top it up because it has been winning, and never mix it with your investment account, or even in your thinking. Zweig suggests a ceiling of 10% of your money."
         },
         {
           "type": "callout",
           "tone": "warn",
-          "text": "Zweig's numbers on trading: buying or selling a small, hot stock can cost 2% to 4% each way once you add commissions, the spread and market impact. With short-term taxes on top, he estimates a trader needs roughly a 10% gain just to break even on a round trip."
+          "text": "Zweig's numbers on trading: buying or selling a small, hot stock can cost 2% to 4% each way once you add commissions, the spread and market impact. With short-term taxes on top, he estimates a trader needs roughly a 10% gain just to break even on a round trip. Those were 2003 figures. Today most US online brokers charge no commission on shares, but the spread, the price impact and the tax are still there."
         },
         {
           "type": "h",
@@ -94,10 +94,10 @@
         {
           "q": "According to Graham's definition, which element is NOT required for an operation to count as an investment?",
           "options": [
-            "Thorough analysis",
-            "Safety of principal",
+            "Thorough analysis beforehand",
+            "Reasonable safety of principal",
             "A return that beats the market",
-            "An adequate return"
+            "The prospect of an adequate return"
           ],
           "answer": 2,
           "explain": "Graham asked only for an adequate return. Aiming to beat the market is not part of the definition, and Zweig stresses that aiming for adequate results is one of the three essentials."
@@ -225,8 +225,8 @@
         },
         {
           "type": "chart",
-          "demo": "diversification",
-          "caption": "Mix stocks and bonds in different proportions and watch how the range of outcomes narrows as bonds are added."
+          "demo": "rebalancing",
+          "caption": "Set the stock share to 50%, 25% and 75% and compare the worst drawdowns. Then look at the lower chart: without rebalancing, the stock share drifts far from the split you chose."
         }
       ],
       "takeaways": [
@@ -272,10 +272,10 @@
         {
           "q": "Why does Ferri suggest holding about 12 months of expenses in cash?",
           "options": [
-            "Cash has the highest long-term return",
-            "Because index funds cannot be sold quickly",
-            "To avoid selling long-term investments during emergencies",
-            "To time the market better"
+            "Cash has the highest return over long periods",
+            "Index funds take several months to sell",
+            "To avoid selling long-term holdings in an emergency",
+            "It lets you buy when you expect the market to rise"
           ],
           "answer": 2,
           "explain": "The cash layer covers job loss or health costs so long-term investments are not liquidated at depressed prices."
@@ -355,7 +355,7 @@
         {
           "type": "chart",
           "demo": "compounding",
-          "caption": "Change the rate, years and monthly contribution. Notice how much of the final value comes from growth on growth in the later years."
+          "caption": "Change the rate, years and monthly contribution. Notice how much of the final value comes from growth on growth in the later years. A calculator that compounds monthly shows a slightly higher total than the once-a-year formula above."
         }
       ],
       "takeaways": [
@@ -368,10 +368,10 @@
         {
           "q": "According to Graham, what should determine the return an investor aims for?",
           "options": [
-            "The size of the portfolio",
-            "The amount of risk accepted",
+            "The amount of money he or she has to invest",
+            "The amount of risk he or she will accept",
             "The intelligent effort the investor can bring",
-            "The current interest rate only"
+            "The level of interest rates at the time"
           ],
           "answer": 2,
           "explain": "Graham explicitly rejected the risk-return proportion idea; he linked return to the effort and skill the investor applies."
@@ -425,7 +425,7 @@
       "id": "foundations-inflation",
       "title": "Inflation and real returns",
       "minutes": 8,
-      "source": "The Intelligent Investor, ch. 2 and Zweig's commentary on ch. 2",
+      "source": "The Intelligent Investor, ch. 2 and Zweig's commentary on ch. 2; The Power of Passive Investing, ch. 11",
       "body": [
         {
           "type": "p",
@@ -462,12 +462,17 @@
         },
         {
           "type": "p",
-          "text": "Graham's answer was: only partly. He found no close link, over five-year periods, between inflation and stock earnings or prices. From 1966 to 1970 the cost of living rose 22%, yet stock earnings and prices fell. Corporate returns on capital had not risen with inflation either. Zweig's data for 1926 to 2002 show stocks did poorly both in deflation years and when inflation ran above about 6%. He calls stocks *half a hedge*."
+          "text": "Graham's answer was: only partly. He found no close link, over five-year periods, between inflation and stock earnings or prices. From 1966 to 1970 the cost of living rose 22%, yet stock earnings and prices fell. Corporate returns on capital had not risen with inflation either. Zweig's data for 1926 to 2002 show stocks did poorly both in deflation years and when inflation ran above about 6%: they lost money in 8 of the 14 high-inflation years. Over rolling five-year periods they beat inflation in 50 out of 64 cases, about four times in five. He calls stocks *half a hedge*."
         },
         {
           "type": "callout",
           "tone": "book",
           "text": "Graham's conclusion: since stocks are no guarantee against inflation and bonds offer no protection at all, the defensive investor should hold both rather than betting everything on either. Zweig adds that Treasury Inflation-Protected Securities (TIPS), introduced in 1997, now give a direct inflation hedge on the bond side."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "A recent reminder: after decades of quiet, US consumer prices rose 9.1% in the year to June 2022, the fastest pace since 1981."
         },
         {
           "type": "h",
@@ -504,10 +509,10 @@
         {
           "q": "What did Graham find about inflation and stock prices over five-year periods?",
           "options": [
-            "Inflation had no effect on bonds",
-            "Stocks always rose faster than inflation",
-            "Stocks fell whenever inflation rose",
-            "There was no close link; 1966-1970 saw high inflation and falling stock prices"
+            "Rising prices always pushed stocks up at least as fast",
+            "Every period of inflation above 3% brought falling stocks",
+            "Inflation helped stocks but only after a delay of five years",
+            "There was no close link: in 1966-1970 prices rose while stocks fell"
           ],
           "answer": 3,
           "explain": "Graham found no close time connection. His key example was 1966-1970, when living costs rose 22% while stock earnings and prices declined."
@@ -516,9 +521,9 @@
           "q": "Zweig calls stocks 'half a hedge' against inflation because:",
           "options": [
             "They did badly in deflation and in years of high inflation",
-            "Half of all stocks are inflation-protected",
-            "They pay dividends only half the time",
-            "They only rise half as fast as prices"
+            "Only about half of all companies can raise their prices",
+            "Dividends rise only half as fast as consumer prices",
+            "They must be combined with an equal amount of gold"
           ],
           "answer": 0,
           "explain": "His 1926-2002 data showed poor stock returns both when prices fell and when inflation exceeded about 6%."
@@ -547,10 +552,570 @@
       ]
     },
     {
+      "id": "foundations-bond-prices",
+      "title": "Bonds: why prices fall when yields rise",
+      "minutes": 10,
+      "source": "The Intelligent Investor, ch. 4 and 6 and Zweig's commentary on ch. 4",
+      "body": [
+        {
+          "type": "p",
+          "text": "A bond is a loan. You receive a fixed **coupon** each year and the **face value**, usually $1,000, at **maturity**. If you hold a sound bond to maturity, that is all that happens. In between, though, its price moves, and in 1970 many savers discovered that the moves can be brutal."
+        },
+        {
+          "type": "h",
+          "text": "The seesaw"
+        },
+        {
+          "type": "p",
+          "text": "Suppose you own a bond paying $50 a year on $1,000, a 5% yield. New bonds now pay 7%. Nobody will give you $1,000 for $50 a year when the same money buys $70, so the price of yours must drop until its return is competitive. When yields go **up**, prices of existing bonds go **down**, and the reverse. The coupon never changes; the price does the adjusting."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Yields rise from 5% to 7%",
+            "Price of a $1,000 bond with a 5% coupon"
+          ],
+          "rows": [
+            [
+              "1 year to maturity",
+              "about $981"
+            ],
+            [
+              "10 years",
+              "about $858"
+            ],
+            [
+              "30 years",
+              "about $751"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(Coupons paid twice a year, as in most US bonds.)"
+        },
+        {
+          "type": "p",
+          "text": "Time is the lever. A one-year bond is about to repay you in full, so it hardly moves. A thirty-year bond locks in the poor coupon for a generation. Graham's working rule was that bonds with no more than about seven years to run are not much affected by swings in the market."
+        },
+        {
+          "type": "formula",
+          "text": "Current yield = Annual coupon / Price",
+          "note": "A $50 coupon on a bond bought at $858 gives 5.8%. The **yield to maturity** is higher (7% here), because you also gain when the bond repays $1,000."
+        },
+        {
+          "type": "h",
+          "text": "What history shows"
+        },
+        {
+          "type": "p",
+          "text": "Graham followed one railroad bond, the Atchison 4% due in 1995. It traded at 105 in the calm of 1905 and 1930, at 69 in 1920, at 75 in 1932, at 141 in 1946 and at 51 in 1970. (Bond prices are quoted as a percentage of face value.) The coupon was $40 a year throughout. What changed was mainly the level of interest rates and the mood of buyers. The yield on top-rated corporate bonds had risen from 2.44% in 1946 to 8.44% in 1970."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "A safe borrower is not the same as a safe price. Even US Treasury bonds with long maturities can lose a large part of their market value when rates rise."
+        },
+        {
+          "type": "h",
+          "text": "The call: heads I win, tails you lose"
+        },
+        {
+          "type": "p",
+          "text": "Many bonds let the issuer repay early, or **call** them. A utility, American Gas & Electric, sold 5% bonds at 101 in 1928. They fell to 62½ in the bad years. By 1946 lower rates would have made them worth about 160, but the company called them at 106. The buyer took the whole fall and was denied the rise. Before you buy, look up the first date and the price at which a bond can be called."
+        },
+        {
+          "type": "h",
+          "text": "Practical choices"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Match the maturity to your need.** Money you must have in three years does not belong in a 30-year bond.",
+            "**Intermediate maturities**, about five to ten years, are Zweig's simple compromise for people who cannot predict rates, which he says is everyone.",
+            "**Laddering** means buying bonds that mature in a series of years, so that some money comes back regularly to be reinvested at the new rate.",
+            "**Use a fund if the sum is modest.** Zweig suggests that with under $100,000 in bonds you will find it hard to spread the risk of default yourself.",
+            "**Compare after tax.** In the United States, interest on municipal bonds is generally free of federal income tax: a 4% municipal bond equals about 5.3% taxable for someone in the 24% bracket."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Recent example: in 2022, as the Federal Reserve raised rates quickly, the broad US bond market lost about 13%, its worst calendar year in modern records. Long-term Treasury bonds lost around 30%."
+        },
+        {
+          "type": "chart",
+          "demo": "bond-price",
+          "caption": "Set the coupon and the yield to 5%, then raise the yield to 7%. Try it with 1, 10 and 30 years to maturity and compare the fall with the modified duration figure."
+        }
+      ],
+      "takeaways": [
+        "When market yields rise, prices of existing bonds fall.",
+        "The longer the maturity, the larger the move; short-term bonds barely react.",
+        "A reliable issuer does not protect you from a falling market price.",
+        "A call feature lets the borrower take away your gain.",
+        "Match maturities to when you need the money, or ladder them."
+      ],
+      "quiz": [
+        {
+          "q": "You hold a 5% bond and new bonds of the same quality now yield 7%. What happens to yours?",
+          "options": [
+            "Its market price falls",
+            "Its coupon rises to 7%",
+            "Its price rises",
+            "Nothing, until it matures"
+          ],
+          "answer": 0,
+          "explain": "The coupon is fixed, so the price must fall until a buyer earns a competitive return."
+        },
+        {
+          "q": "Which bond would fall most if all yields rose by two points?",
+          "options": [
+            "A 6-month bill",
+            "A 2-year bond",
+            "A 7-year bond",
+            "A 30-year bond"
+          ],
+          "answer": 3,
+          "explain": "The longer you are locked into an old coupon, the more the price must adjust."
+        },
+        {
+          "q": "Why did Graham dislike callable bonds at that time?",
+          "options": [
+            "Their coupons are cut automatically whenever market rates fall",
+            "The issuer can repay early, so buyers keep the losses but not the gains",
+            "They rank below the common stock if the company fails",
+            "They cannot be sold to anyone except the original issuer"
+          ],
+          "answer": 1,
+          "explain": "The American Gas & Electric 5s fell to 62½ but could never go far above the call price of 106."
+        },
+        {
+          "q": "What does a bond ladder achieve?",
+          "options": [
+            "It locks in the highest yield available on the market",
+            "It makes sure that no issuer can miss a payment",
+            "It spreads maturities so that money comes due regularly",
+            "It lets you swap each bond for shares at maturity"
+          ],
+          "answer": 2,
+          "explain": "Part of the portfolio matures each year or so and can be reinvested at whatever rate then applies."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A $1,000 bond pays a 4% coupon and trades at $800. What is its current yield, in percent?",
+          "answer": 5,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "Annual interest is $40. 40 / 800 = 5%. The yield to maturity is higher still, because you also collect $1,000 for something that cost $800."
+        },
+        {
+          "type": "calc",
+          "q": "What is a $1,000 bond worth if it pays $50 once a year for 3 more years, then repays $1,000, and the market yield is 7%?",
+          "answer": 947.51,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "50/1.07 + 50/1.07² + 1,050/1.07³ = 46.73 + 43.67 + 857.11 = $947.51. Discount each payment at the market yield and add them up."
+        }
+      ]
+    },
+    {
+      "id": "foundations-credit-preferreds",
+      "title": "Credit quality, junk bonds and preferred stock",
+      "minutes": 10,
+      "source": "The Intelligent Investor, ch. 4, 6, 7 and 11 and Zweig's commentary on ch. 6",
+      "body": [
+        {
+          "type": "p",
+          "text": "The last lesson dealt with interest rates. The other risk in a bond is simpler: the borrower may not pay. Here Graham's thinking runs against the usual approach. Safety, he argued, comes from the company's **ability to pay**, not from the name of the security or the property pledged behind it."
+        },
+        {
+          "type": "h",
+          "text": "Test the coverage"
+        },
+        {
+          "type": "formula",
+          "text": "Interest coverage = Earnings before interest and tax / Total interest charges",
+          "note": "If a company earns $70 million before interest and tax and owes $10 million of interest, coverage is 7 times. Profits could fall by about 85% before the interest was in doubt."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Graham's minimum coverage before tax",
+            "Average of past 7 years",
+            "Poorest single year"
+          ],
+          "rows": [
+            [
+              "Public utility",
+              "4 times",
+              "3 times"
+            ],
+            [
+              "Railroad",
+              "5 times",
+              "4 times"
+            ],
+            [
+              "Industrial company",
+              "7 times",
+              "5 times"
+            ],
+            [
+              "Retailer",
+              "5 times",
+              "4 times"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The average is his basic test. He accepted the poorest-year test as an alternative, so meeting **either** column was enough for him. It still pays to look at both, since an average can hide the year in which the company nearly failed. The pattern across industries is common sense: the steadier the business, the thinner the cushion it needs. Graham also looked for size, and for shares worth plenty compared with the debt, since the owners' stake absorbs losses first."
+        },
+        {
+          "type": "p",
+          "text": "**Credit ratings** from agencies such as Moody's and Standard & Poor's try to summarise all this. The top four grades (AAA, AA, A, BBB) count as investment grade. Below that a bond is called high-yield, or **junk**. Graham told defensive investors to stay in the top three grades."
+        },
+        {
+          "type": "h",
+          "text": "The arithmetic of reaching for yield"
+        },
+        {
+          "type": "p",
+          "text": "A second-grade bond at full price may offer 1% or 2% a year more. Graham thought this a bad exchange, because experience showed that such bonds slump in bad markets and many recover only after a long wait. He was not against them at the **right price**: bought at about 70% of face value or less, they give you room for a substantial gain and a margin of safety."
+        },
+        {
+          "type": "p",
+          "text": "Zweig adds the later record. High-yield bonds defaulted at an average rate of 4.4% a year between 1978 and the early 2000s, and even so returned 10.5% a year against 8.6% for ten-year Treasuries, partly because recoveries softened the losses. So a **diversified** fund of them can make sense for a small part of a portfolio, in his view with fund fees no higher than about 1% a year. A single junk bond is a gamble."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Size is not safety. In May 2001 WorldCom sold $11.9 billion of bonds to eager professionals. In two of the previous five years its pre-tax income had failed to cover its fixed charges, as its own prospectus showed. The company was bankrupt by July 2002 and holders had lost more than 80 cents on the dollar."
+        },
+        {
+          "type": "h",
+          "text": "Preferred stock: the worst of both?"
+        },
+        {
+          "type": "p",
+          "text": "**Preferred stock** pays a fixed dividend and ranks between bonds and common shares. Graham considered the form bad in principle:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Unlike a bondholder, you cannot sue if the payment is missed. It depends on whether the directors choose to pay the common dividend.",
+            "Unlike a common shareholder, you do not take part when profits grow.",
+            "A **cumulative** preferred must make up missed dividends before the common stock is paid. A non-cumulative one need not, so look for the word."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "He also pointed to tax. In the United States a company that owns preferred stock pays tax on only part of the dividends it receives, so corporate buyers can accept a lower yield than makes sense for individuals. His conclusion was that individuals should buy preferreds only when hard times have pushed prices to bargain levels, not in ordinary markets."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Today: most new preferreds come from banks and are non-cumulative. When Credit Suisse was rescued in March 2023, about $17 billion of its AT1 bonds, a similar kind of bank capital, was written down to zero while shareholders received something. The small print decides."
+        },
+        {
+          "type": "chart",
+          "demo": "bond-price",
+          "caption": "Credit fear works like a rate rise. Take a 10-year bond with a 6% coupon and let the yield go from 6% to 12% as buyers begin to doubt the company."
+        }
+      ],
+      "takeaways": [
+        "Judge a bond by the issuer's earning power, not by its label or the assets pledged.",
+        "Look at interest coverage over seven years and in the worst year, not just the latest one.",
+        "A little extra yield is poor pay for the risk of losing principal.",
+        "High-yield bonds need wide diversification, low fees or a deep discount.",
+        "Preferred stock lacks both a bond's legal claim and a share's growth."
+      ],
+      "quiz": [
+        {
+          "q": "What did Graham consider the main source of a bond's safety?",
+          "options": [
+            "The land and buildings pledged as security for the loan",
+            "The issuer's ability to earn far more than its interest",
+            "A coupon well above that of government bonds",
+            "The number of large institutions that also hold it"
+          ],
+          "answer": 1,
+          "explain": "In a failure, pledged assets often turn out to be worth little. Earning power is what pays the interest."
+        },
+        {
+          "q": "An industrial company covered its interest 6.5 times on average over seven years and 5.2 times in its poorest year. By Graham's standard it:",
+          "options": [
+            "Fails, because the seven-year average is below 7 times",
+            "Fails, because coverage must reach 7 times in every single year",
+            "Passes, because any coverage above 2 times is enough",
+            "Passes, because it meets the poorest-year alternative of 5 times"
+          ],
+          "answer": 3,
+          "explain": "He treated the two columns as alternatives. A company this steady in its worst year is acceptable even though its average is a little short of 7."
+        },
+        {
+          "q": "When did Graham think second-grade bonds could be sound purchases?",
+          "options": [
+            "When bought at a deep discount, around 70 or less",
+            "Whenever they yield at least 1% more than top grades",
+            "On the day of issue, before the price can rise",
+            "Under no conditions, whatever the price or yield"
+          ],
+          "answer": 0,
+          "explain": "At full price the extra income does not pay for the risk. At a deep discount there is a chance of principal gain and a margin of safety."
+        },
+        {
+          "q": "What right does a bondholder have that a preferred shareholder lacks?",
+          "options": [
+            "A share in rising profits as the company grows",
+            "A vote in the election of the company directors",
+            "A legal claim to be paid its interest on time",
+            "A guaranteed price if it is sold before maturity"
+          ],
+          "answer": 2,
+          "explain": "Preferred dividends can be skipped if the directors also pay nothing on the common stock."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A retailer earns $42 million before interest and tax and pays $12 million of interest. What is its interest coverage?",
+          "answer": 3.5,
+          "tolerance": 0.01,
+          "unit": "times",
+          "explain": "42 / 12 = 3.5 times. That is below both of Graham's levels for a retailer: 5 on average and 4 in the poorest year."
+        },
+        {
+          "type": "calc",
+          "q": "You put $10,000 in a fund of high-yield bonds yielding 9%. In a year 5% of the bonds by value default and you recover 40% of their value. Ignoring other price moves and assuming the defaulted bonds pay no interest, what is your return for the year, in percent?",
+          "answer": 5.55,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Interest: 95% × 9% = 8.55%. Default loss: 5% × (1 − 0.40) = 3.0%. Return = 8.55 − 3.0 = 5.55%, far below the 9% headline."
+        }
+      ]
+    },
+    {
+      "id": "foundations-market-history",
+      "title": "A century of booms and slumps",
+      "minutes": 10,
+      "source": "The Intelligent Investor, ch. 3 and 8 and Zweig's commentary on ch. 3",
+      "body": [
+        {
+          "type": "p",
+          "text": "Graham thought an investor should carry a rough history of the market in his head: how far prices have swung, and how those prices compared with earnings and dividends. You do not learn it to predict the next turn. You learn it so that the next turn does not shock you."
+        },
+        {
+          "type": "h",
+          "text": "Three eras"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Period",
+            "Character",
+            "Rough yearly growth in prices"
+          ],
+          "rows": [
+            [
+              "1900–1924",
+              "Regular cycles of three to five years",
+              "3%"
+            ],
+            [
+              "1924–1949",
+              "The great boom, the 1929 crash and a long recovery",
+              "1½%"
+            ],
+            [
+              "1949–1968",
+              "The greatest bull market to that date; the Dow went from 162 in 1949 to 995 in early 1966",
+              "11% (to 1966)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "With dividends added, those seventeen years returned over 14% a year. That record convinced people that stocks were both safe and generous. Graham saw it as a reason for less confidence, since prices had risen much faster than profits. From late 1968 to May 1970 the Dow lost about 37%."
+        },
+        {
+          "type": "h",
+          "text": "Declines to remember"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bear market",
+            "Fall in the Dow"
+          ],
+          "rows": [
+            [
+              "1929–1932",
+              "−89%"
+            ],
+            [
+              "1937–1938",
+              "−50%"
+            ],
+            [
+              "1939–1942",
+              "−41%"
+            ],
+            [
+              "1946–1949",
+              "−24%"
+            ],
+            [
+              "1961–1962",
+              "−27%"
+            ],
+            [
+              "1968–1970",
+              "−37%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Zweig continues the list: between March 2000 and October 2002 the US market as a whole lost 50.2% of its value, about $7.4 trillion. After the book came the S&P 500's drop of 57% in 2007–09, a 34% plunge in five weeks in early 2020 and a 25% decline in 2022. A fall of a fifth or more is an ordinary event that arrives at irregular intervals."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Graham told investors to expect, as probable and not merely possible, that most of their holdings would rise 50% or more from a low point and fall by a third or more from a high point at some stage in the next five years."
+        },
+        {
+          "type": "h",
+          "text": "Price is half of the story"
+        },
+        {
+          "type": "p",
+          "text": "In June 1949 the S&P composite sold at **6.3 times** the past year's earnings and yielded over 7% in dividends. By March 1961 it was at **22.9 times** and yielded 3%. Investors were paying more than three times as much for a dollar of profit, and interest rates had risen as well. Much of the great bull market was not growth. It was a one-time increase in the price of growth, and it cannot repeat for ever."
+        },
+        {
+          "type": "formula",
+          "text": "Expected return ≈ Dividend yield + Real earnings growth + Inflation ± Change in valuation",
+          "note": "This is how Zweig builds his estimate. The first three can be judged roughly. The last, which he calls speculative growth, is mood."
+        },
+        {
+          "type": "p",
+          "text": "Zweig's estimate in early 2003 was 1.9% + 1.5% to 2% + 2.4%, or about 6% a year. From then until the end of 2024 US stocks in fact returned about 11% a year, helped by strong profit growth and a rise in valuations. Estimates of this kind describe reasonable expectations, not results."
+        },
+        {
+          "type": "h",
+          "text": "Signs of an overheated market"
+        },
+        {
+          "type": "p",
+          "text": "Graham listed what most past bull-market peaks had in common:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A historically high price level and high price-to-earnings ratios.",
+            "Low dividend yields compared with bond yields.",
+            "Heavy buying with borrowed money.",
+            "Many new share issues of poor quality."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "They describe danger, but they do not date it. Graham admitted that his own cautious judgement in 1953 came far too early and that old rules for spotting the top had stopped working after 1949. His practical answer was the 25% to 75% range: lean, but never jump."
+        },
+        {
+          "type": "h",
+          "text": "Beware the charts that start in 1802"
+        },
+        {
+          "type": "p",
+          "text": "You will see claims that stocks have always beaten bonds over long periods. Zweig warns that the early data left out most of the canal, bank and turnpike companies that vanished. This is **survivorship bias**, and by his account it could inflate the returns before 1871 by two points a year or more. Few countries have a record as fortunate as America's."
+        },
+        {
+          "type": "chart",
+          "demo": "rebalancing",
+          "caption": "Set stocks to 100% for an all-stock portfolio over 40 years, then press New market history several times. Same average return, very different journeys: compare the worst drawdowns."
+        }
+      ],
+      "takeaways": [
+        "Falls of 20% or more are a normal part of owning stocks, and some exceed 50%.",
+        "From 1949 to 1961 the P/E rose from 6.3 to 22.9: much of the gain was re-rating, not growth.",
+        "Returns come from dividends, growth and changes in valuation; only the first two are dependable.",
+        "High valuation is a warning, not a timing signal.",
+        "Very long records are flattered by the companies missing from them."
+      ],
+      "quiz": [
+        {
+          "q": "What did the rise in the P/E from 6.3 in 1949 to 22.9 in 1961 mean?",
+          "options": [
+            "Company earnings had more than tripled in twelve years",
+            "Bond yields had fallen, so stocks deserved a higher price",
+            "Investors were paying far more for each dollar of earnings",
+            "Companies were paying out far more of their profits"
+          ],
+          "answer": 2,
+          "explain": "The multiple measures price per dollar of profit. Its rise added to returns on top of actual growth, and it could not continue for ever."
+        },
+        {
+          "q": "According to Graham, how should an investor treat the possibility of a one-third fall within five years?",
+          "options": [
+            "As probable, and to be planned for",
+            "As impossible for good companies",
+            "As a reason never to own stocks",
+            "As something experts can date in advance"
+          ],
+          "answer": 0,
+          "explain": "He wanted investors prepared, financially and psychologically, for ordinary swings of that size."
+        },
+        {
+          "q": "Why do records of US stocks from the early 1800s look better than what investors earned?",
+          "options": [
+            "Prices were quoted in pounds",
+            "Dividends were taxed at higher rates",
+            "They include too many bonds",
+            "They leave out many companies that failed"
+          ],
+          "answer": 3,
+          "explain": "Survivorship bias: the missing canal, bank and turnpike stocks would have pulled the average down."
+        },
+        {
+          "q": "Several of Graham's warning signs appear at once. What is the sensible reading?",
+          "options": [
+            "Sell everything today",
+            "Risk is high, but the date of a fall is unknown",
+            "A crash will come within a month",
+            "Borrow to buy, as the trend is strong"
+          ],
+          "answer": 1,
+          "explain": "His own caution in 1953 was years early. He used such signs to shift modestly within fixed limits."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "The Dow fell from 381 in September 1929 to 41.2 in July 1932. What percentage gain was needed to get back to 381?",
+          "answer": 824.8,
+          "tolerance": 1,
+          "unit": "%",
+          "explain": "381 / 41.2 = 9.248, so a rise of 824.8%. It took until November 1954."
+        },
+        {
+          "type": "calc",
+          "q": "A market's dividend yield is 1.5%, you expect real earnings growth of 2% and inflation of 2.5%, and no change in valuation. What yearly return does this method suggest, in percent?",
+          "answer": 6,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "1.5 + 2.0 + 2.5 = 6.0% before costs and tax. If the P/E also shrank, you would earn less."
+        }
+      ]
+    },
+    {
       "id": "foundations-defensive-enterprising",
       "title": "The defensive and the enterprising investor",
       "minutes": 9,
-      "source": "The Intelligent Investor, ch. 1, 4-7 and Zweig's commentary on ch. 14",
+      "source": "The Intelligent Investor, ch. 1, 4-7 and Zweig's commentary on ch. 14; The Power of Passive Investing, ch. 9",
       "body": [
         {
           "type": "p",
@@ -655,9 +1220,9 @@
           "q": "Which approach did Graham rule out of investment altogether?",
           "options": [
             "Trading the market by following its moves",
-            "Dollar-cost averaging",
-            "Buying bargain issues",
-            "Holding high-grade bonds"
+            "Dollar-cost averaging into leading stocks",
+            "Buying bargain issues after careful study",
+            "Holding high-grade bonds to maturity"
           ],
           "answer": 0,
           "explain": "He said stock trading does not offer safety of principal and a satisfactory return on thorough analysis, so it is not investment."
@@ -676,10 +1241,10 @@
         {
           "q": "Zweig's suggestion for a defensive investor who enjoys picking stocks is to:",
           "options": [
-            "Pick stocks with the whole portfolio",
-            "Keep about 90% in a total market index fund and use at most 10% for picks",
-            "Alternate between index funds and stocks each year",
-            "Avoid index funds entirely"
+            "Pick stocks with the whole portfolio but review the list twice a year",
+            "Keep about 90% in a total market index fund and pick with at most 10%",
+            "Alternate each year between an index fund and a list of chosen stocks",
+            "Put half in an index fund and half in the picks, then rebalance"
           ],
           "answer": 1,
           "explain": "He recommends the index fund as the foundation and only a small slice for experiments."
@@ -700,7 +1265,7 @@
       "id": "foundations-markets-orders-costs",
       "title": "How markets work: quotes, orders and costs",
       "minutes": 9,
-      "source": "The Intelligent Investor, Zweig's commentary on ch. 1, 6 and 9; The Power of Passive Investing, Preface and ch. 1",
+      "source": "The Intelligent Investor, Zweig's commentary on ch. 1 and 6; The Power of Passive Investing, ch. 1, 3 and 5",
       "body": [
         {
           "type": "p",
@@ -776,7 +1341,12 @@
         {
           "type": "callout",
           "tone": "warn",
-          "text": "Lower commissions made trading cheaper per trade but encouraged far more of it. Zweig notes NYSE turnover was about 20% a year in 1973 and soared in the late 1990s. The more you trade, the less you keep."
+          "text": "Lower commissions made trading cheaper per trade but encouraged far more of it. Zweig notes that NYSE turnover rose from about 20% a year in 1973 to 105% in 2002. The more you trade, the less you keep."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Today: most large US online brokers have charged no commission on shares and ETFs since late 2019, so the spread is often your main visible cost. US trades have settled one business day after the trade (T+1) since 28 May 2024."
         },
         {
           "type": "chart",
@@ -816,10 +1386,10 @@
         {
           "q": "What structural difference between ETFs and traditional mutual funds does Ferri highlight?",
           "options": [
-            "ETFs trade continuously on an exchange; mutual funds trade at end of day with the fund company",
-            "ETFs cannot hold stocks",
-            "Mutual funds have no fees",
-            "ETFs are always actively managed"
+            "ETFs trade all day on an exchange; mutual funds trade once a day with the fund company",
+            "ETFs may hold only bonds; mutual funds may hold only stocks",
+            "ETFs are always actively managed; mutual funds follow an index",
+            "ETFs are priced once a day; mutual funds trade from minute to minute"
           ],
           "answer": 0,
           "explain": "Ferri describes the ETF's intraday exchange trading as the main difference from open-end funds."
@@ -827,10 +1397,10 @@
         {
           "q": "Zweig's example of 'market impact' refers to:",
           "options": [
-            "Taxes on short-term gains",
-            "The broker's commission",
+            "Paying short-term tax because you sold too soon",
+            "Paying the broker a higher commission for a large order",
             "Moving the price against yourself by being eager to trade",
-            "Dividends lost when selling"
+            "Missing a dividend because you sold a day too early"
           ],
           "answer": 2,
           "explain": "An eager buyer bids the price up (or a panicked seller drives it down), an invisible cost that never appears on the statement."
@@ -844,6 +1414,341 @@
           "tolerance": 0.01,
           "unit": "$",
           "explain": "You buy at the ask, $50.05, and sell at the bid, $49.95, losing the $0.10 spread on each share: 0.10 × 200 = $20. That is 0.2% of the position, paid for doing nothing."
+        }
+      ]
+    },
+    {
+      "id": "foundations-new-issues",
+      "title": "New issues, hot tips and overtrading",
+      "minutes": 9,
+      "source": "The Intelligent Investor, ch. 6 and Zweig's commentary on ch. 1 and 6",
+      "body": [
+        {
+          "type": "p",
+          "text": "Graham's chapter for active investors begins with a list of things **not** to do, and new share issues are near the top. A company selling its shares to the public for the first time makes an **initial public offering**, or IPO. Why should a careful buyer be so wary of a fresh, exciting company?"
+        },
+        {
+          "type": "h",
+          "text": "Two reasons for extra caution"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Salesmanship.** New issues have a sales force behind them, paid to place them. Graham wanted buyers to show a special degree of resistance.",
+            "**Timing.** The seller chooses the date. Most new issues appear under conditions that favour the seller, which means they are less favourable to you."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How a hot market unfolds"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Good companies go public at fair prices. Early buyers do well, and word spreads.",
+            "More companies arrive. Quality falls while prices rise.",
+            "Near the end, shares of small, unproven businesses are sold for more than those of solid firms with long records.",
+            "The market turns. Many of the new issues lose three quarters of their price or more."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Graham's 'horrible example' is Aetna Maintenance. Its shares were sold to the public at $9 in November 1961, although the assets behind each share had been worth about $1.20 before the sale. They quickly climbed to $15, fell to about $2.40 the next year and stood at **87½ cents** in 1964."
+        },
+        {
+          "type": "h",
+          "text": "The VA Linux lesson"
+        },
+        {
+          "type": "p",
+          "text": "On 9 December 1999 VA Linux came to market at $30. It opened at $299, touched $320 and closed at $239.25, a gain of 698% in one day. Three years later the shares cost $1.19. The first-day gain appears in every story, but almost nobody earned it. Shares at the offering price went to big institutions and favoured clients; the public bought at the opening, or later."
+        },
+        {
+          "type": "p",
+          "text": "Zweig passes on a study of US offerings from 1980 to 2001: buyers at the first day's closing price trailed the market by more than 23 percentage points a year for three years. The exact size depends on the comparison used, but the direction has been found many times since: new issues, bought after they begin trading, have been poor long-term holdings on average."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Zweig jokes that for most buyers IPO stands not for initial public offering but for 'It's Probably Overpriced'."
+        },
+        {
+          "type": "h",
+          "text": "The cost of being busy"
+        },
+        {
+          "type": "p",
+          "text": "The second trap is frequency. Barber and Odean studied more than 66,000 customers of a US discount broker from 1991 to 1996. Before costs, these customers as a group slightly beat the market. After costs the most active of them trailed it by **6.4 percentage points a year**, while the most patient still came out a whisker ahead."
+        },
+        {
+          "type": "formula",
+          "text": "Yearly cost of trading ≈ Turnover × Round-trip cost",
+          "note": "Example: if you replace your whole portfolio four times a year and each round trip costs 1%, you start each year 4 points behind."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Today: most US online brokers charge no commission on shares, so the bill looks like zero. The spread, market impact and short-term tax remain, and brokers may be paid by the firms that fill your orders. Free trades make it easier to trade too much."
+        },
+        {
+          "type": "h",
+          "text": "If you are tempted anyway"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Wait. Unusual companies are nearly always available later at a lower price, after the lock-up period ends and insiders may sell.",
+            "Read the prospectus: past profits, debts, risk factors and who is selling.",
+            "Use only money from the small speculative account you set up in the first lesson.",
+            "Count your trades for a year and work out what they cost before you make more."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "equity-sim",
+          "caption": "Set the win rate to 50% and the average win equal to the average loss: no edge. Now lower the win/loss ratio to 0.9 to stand for costs, and increase the number of trades. Time works against you."
+        }
+      ],
+      "takeaways": [
+        "New issues come with a sales force and at a time that suits the seller.",
+        "The famous first-day gains go to those allotted shares, not to the public.",
+        "On average, buyers after the first day have lagged the market badly.",
+        "The most active traders in Barber and Odean's study lagged by 6.4 points a year, mainly through costs.",
+        "Zero commission does not mean zero cost."
+      ],
+      "quiz": [
+        {
+          "q": "Why are most new issues offered at a time that is poor for buyers?",
+          "options": [
+            "Exchanges accept new listings only when prices are high",
+            "The seller picks the date and sells when prices are high",
+            "The law fixes the offering price a year in advance",
+            "Buyers are not allowed to sell for the first ten years"
+          ],
+          "answer": 1,
+          "explain": "Companies and early owners want the best price, so they come to market when enthusiasm is greatest."
+        },
+        {
+          "q": "VA Linux rose 698% on its first day. Who earned that gain?",
+          "options": [
+            "Mainly those who were allotted shares at $30",
+            "Anyone who bought at the opening that morning",
+            "People who bought a week later and held on",
+            "All long-term holders who kept their shares"
+          ],
+          "answer": 0,
+          "explain": "Trading opened at $299. A buyer at the open lost money the same day."
+        },
+        {
+          "q": "What explains why the most active households in the Barber and Odean study lagged?",
+          "options": [
+            "They kept most of their money in bonds",
+            "They sold their winners far too late",
+            "They bought mainly bankrupt companies",
+            "Trading costs swallowed a small advantage"
+          ],
+          "answer": 3,
+          "explain": "Before costs the customers as a group were slightly ahead; after costs the busiest traders were 6.4 points a year behind."
+        },
+        {
+          "q": "A broker charges no commission. What do you still pay when you trade?",
+          "options": [
+            "Nothing at all",
+            "Only an exit fee",
+            "The spread, market impact and possibly tax",
+            "Only the annual fee of the company"
+          ],
+          "answer": 2,
+          "explain": "You buy at the ask and sell at the bid, large orders move the price, and gains may be taxed."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Aetna Maintenance peaked at $15 and later sold at 87½ cents. What percentage did a buyer at the peak lose?",
+          "answer": 94.17,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "(15 − 0.875) / 15 = 94.2%. Even a buyer at the $9 offering price lost about 90%."
+        },
+        {
+          "type": "calc",
+          "q": "You turn over your whole portfolio 5 times a year and each round trip costs 0.6% in spread and impact. By how many percentage points a year do costs reduce your return?",
+          "answer": 3,
+          "tolerance": 0.01,
+          "unit": "points",
+          "explain": "5 × 0.6% = 3 points a year, with no commission charged at all."
+        }
+      ]
+    },
+    {
+      "id": "foundations-funds-advisers",
+      "title": "Choosing funds and advisers",
+      "minutes": 10,
+      "source": "The Intelligent Investor, ch. 9 and 10 and Zweig's commentary on ch. 9 and 10",
+      "body": [
+        {
+          "type": "p",
+          "text": "Most people do not need to pick shares. They can buy a fund, or hire someone to help. Graham devoted two chapters to these choices because the industry's promises were, and are, larger than its results."
+        },
+        {
+          "type": "h",
+          "text": "What a fund does well"
+        },
+        {
+          "type": "p",
+          "text": "A **mutual fund** pools many people's money and buys a broad list of securities. Graham gave the industry credit: funds had encouraged saving, spread risk and saved many people from worse mistakes of their own. He thought the average fund buyer had probably done better than the average direct buyer of shares. But as stock-pickers, funds were ordinary. Ten of the largest gained an average of 105.8% in the ten years 1961–1970, against 104.7% for the S&P 500."
+        },
+        {
+          "type": "h",
+          "text": "The hot-fund trap"
+        },
+        {
+          "type": "p",
+          "text": "In 1966 the manager Gerald Tsai raised $247 million for his Manhattan Fund, a record. It gained 38.6% in 1967, then lost 7.3%, 13.3% and 36.9% in the following three years. Zweig lists the reasons why success often destroys itself:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The best managers leave for more money.",
+            "New cash floods in and the fund becomes too large to buy what made it successful.",
+            "The firm raises its fees, or stops cutting them, as it grows.",
+            "Managers of popular funds hug the index so as not to lose clients."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What to look at, in order"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Costs.** They are certain. Zweig would skip a US stock fund that charges more than about 1% a year, or a bond fund above 0.75%.",
+            "**Risk.** How much did it lose in its worst quarter? Could you have sat through that?",
+            "**Reputation and ownership.** Do the managers own the fund? Do they write honestly about mistakes? Have they closed it before it became too large?",
+            "**Past performance, last.** It is what most buyers look at first, and it is the weakest guide."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Zweig's table for the end of 2002: over one year 48.9% of US stock funds beat Vanguard's S&P 500 index fund. Over 20 years only 14.9% did. The longer the test, the fewer the winners."
+        },
+        {
+          "type": "p",
+          "text": "The passive-investing module goes deeper into that evidence. If you see today's fees, his ceilings will look high: broad index funds now often cost less than 0.1% a year."
+        },
+        {
+          "type": "h",
+          "text": "Closed-end funds"
+        },
+        {
+          "type": "p",
+          "text": "A **closed-end fund** issues a fixed number of shares that trade on an exchange, so the price can differ from the value of what the fund owns. Graham's rule: if you want such funds, buy a group of them at a **discount** of 10% to 15% from asset value instead of paying a sales charge for an ordinary fund. A discount is an advantage only if you also buy cheaply; it can widen after you own it."
+        },
+        {
+          "type": "formula",
+          "text": "Discount = (Net asset value − Price) / Net asset value",
+          "note": "A fund owning $20 of assets per share and trading at $17.50 has a discount of 12.5%."
+        },
+        {
+          "type": "h",
+          "text": "Do you need an adviser?"
+        },
+        {
+          "type": "p",
+          "text": "Graham made a blunt distinction. If you ask someone to help you earn **normal** results safely, that is a reasonable service. If you expect advice to give you better than average profits, you are asking for something few can supply. Zweig finds that a good adviser's real value is often in planning, tax and stopping you from panicking. Questions to ask:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "How exactly are you paid, and by whom? By fee, by commission or both?",
+            "Are you legally a fiduciary for me at all times, in writing?",
+            "What will I pay in total each year, including the funds?",
+            "How do you choose investments, and may I see an example of a written plan?",
+            "Have you ever been disciplined? Check the answer yourself."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "In the United States you can check for free: **Form ADV** for investment advisers through the SEC, and **FINRA BrokerCheck** for brokers. SIPC protection, created in 1970, covers missing cash and securities if a broker fails. It does not cover falling prices."
+        },
+        {
+          "type": "chart",
+          "demo": "expense-drag",
+          "caption": "Enter 0.05% for an index fund and 1.75% for an active fund plus adviser. Look at the share of your final wealth that goes to fees."
+        }
+      ],
+      "takeaways": [
+        "Funds spread risk well but, as a group, have not beaten the market.",
+        "Look at costs first, then risk, then the manager, and past returns last.",
+        "Hot funds tend to cool because success attracts money and raises costs.",
+        "A closed-end fund can trade below the value of its assets.",
+        "Hire an adviser for planning and discipline, and find out exactly how they are paid."
+      ],
+      "quiz": [
+        {
+          "q": "Which factor should come first when you compare funds, according to Zweig?",
+          "options": [
+            "Last year's return",
+            "The star rating",
+            "The fund's advertising",
+            "Expenses"
+          ],
+          "answer": 3,
+          "explain": "Fees are certain and known in advance, while past returns say little about future ones."
+        },
+        {
+          "q": "What usually happens to a small fund that has a spectacular year?",
+          "options": [
+            "Money pours in and makes the strategy harder to repeat",
+            "It is closed by the regulator",
+            "It must lower its risk by law",
+            "It returns the gains to earlier investors"
+          ],
+          "answer": 0,
+          "explain": "The growth in size, often with staff changes and higher costs, works against further success."
+        },
+        {
+          "q": "A closed-end fund holds assets worth $20 a share and trades at $17. What does this mean?",
+          "options": [
+            "The fund has lost 15% since it was launched and may close soon",
+            "You buy $1 of assets for 85 cents, although the gap could widen",
+            "You will receive $20 a share when the fund reports next year",
+            "The fund charges a sales fee of 15% on each purchase"
+          ],
+          "answer": 1,
+          "explain": "The discount is 15%. It improves your starting point but nothing forces it to close."
+        },
+        {
+          "q": "What did Graham say about paying for advice in order to beat the market?",
+          "options": [
+            "It is the best use an investor can make of an adviser",
+            "It works as long as the adviser is paid by commission",
+            "It asks for something few advisers can provide",
+            "It is reasonable once you have over $1 million to invest"
+          ],
+          "answer": 2,
+          "explain": "He accepted advice aimed at safe, normal results but doubted claims to do much better than average."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A closed-end fund has a net asset value of $24 and a price of $21. What is the discount, in percent?",
+          "answer": 12.5,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "(24 − 21) / 24 = 12.5%, within the 10% to 15% range Graham mentioned."
+        },
+        {
+          "type": "calc",
+          "q": "You pay an adviser 1% a year and hold funds that cost 0.75% a year. If your investments earn 7% before all costs, what share of that return goes to fees, in percent?",
+          "answer": 25,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "1.00 + 0.75 = 1.75 points. 1.75 / 7 = 25%. A quarter of the yearly return is gone, before tax."
         }
       ]
     }

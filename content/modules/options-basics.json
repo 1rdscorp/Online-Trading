@@ -4,7 +4,7 @@
   "title": "Options Basics",
   "level": "Intermediate",
   "icon": "option",
-  "summary": "Calls, puts, strikes, premiums and expiration: how option contracts work, what drives their prices, and how the Greeks and volatility measure their risk.",
+  "summary": "Calls, puts, strikes, premiums and expiration: how option contracts work, how to read a chain and place an order, what drives prices, and how the Greeks, volatility, skew and put-call parity fit together.",
   "sources": [
     {
       "book": "The Options Course: High Profit & Low Stress Trading Methods, 2nd Ed.",
@@ -64,7 +64,7 @@
         },
         {
           "type": "p",
-          "text": "One stock option controls **100 shares**, so the quoted premium is multiplied by 100. In the book's IBM table a January 75 call quoted at 6.40 costs $640 per contract, and a January 80 call at 2.00 costs $200, plus commissions. Strikes are listed around the current price at regular intervals: the book gives $2.50 steps for stocks under $25, $5 steps between $25 and $200 and $10 steps above $200 (with $1 strikes appearing on some active low-priced stocks from 2003)."
+          "text": "One stock option controls **100 shares**, so the quoted premium is multiplied by 100. In the book's IBM table a January 75 call quoted at 6.40 costs $640 per contract, and a January 80 call at 2.00 costs $200, plus commissions. Strikes are listed around the current price at regular intervals: the book gives $2.50 steps for stocks under $25, $5 steps between $25 and $200 and $10 steps above $200 (with $1 strikes appearing on some active low-priced stocks from 2003). Today $1 steps are common on active stocks and ETFs, so check the chain."
         },
         {
           "type": "formula",
@@ -95,7 +95,7 @@
         {
           "type": "chart",
           "demo": "payoff-call",
-          "caption": "Move the strike and premium sliders. At expiration a long call loses only the premium below the strike and gains dollar-for-dollar above strike + premium."
+          "caption": "Change the strike and the premium. At expiration a long call loses only the premium below the strike and gains dollar-for-dollar above strike + premium."
         },
         {
           "type": "callout",
@@ -308,8 +308,8 @@
         },
         {
           "type": "chart",
-          "demo": "payoff-call",
-          "caption": "Set the stock price above, at, and below the strike. The gap between the curved 'today' value and the expiration line is time value; it is widest when the option is at the money."
+          "demo": "option-pricer",
+          "caption": "Set the stock price above, at, and below the strike. The gap between the solid curve and the dashed expiration line is time value; it is widest when the option is at the money."
         },
         {
           "type": "callout",
@@ -477,12 +477,12 @@
         {
           "type": "chart",
           "demo": "payoff-put",
-          "caption": "Switch between long and short put. The long put's loss is capped at the premium; the short put's maximum gain is the premium while losses grow as the stock falls toward zero."
+          "caption": "The long put: the loss stops at the premium and the profit grows as the stock falls toward zero."
         },
         {
           "type": "chart",
-          "demo": "payoff-call",
-          "caption": "Compare long and short call profiles: they are mirror images around the zero line."
+          "demo": "payoff-short-put",
+          "caption": "The other side of the trade: the short put earns at most the premium, and its losses grow as the stock falls. Enter the same strike and premium in both charts and the two lines are mirror images around zero."
         },
         {
           "type": "h",
@@ -574,6 +574,188 @@
       ]
     },
     {
+      "id": "ob-option-chain-orders",
+      "title": "Reading an option chain and placing an order",
+      "minutes": 10,
+      "source": "Fontanills, The Options Course, ch. 3 (Option Basics), ch. 12 (Choosing the Right Broker) and ch. 13 (Processing Your Trade); Options Course Workbook, ch. 12-13",
+      "body": [
+        {
+          "type": "p",
+          "text": "Knowing what a call is worth in theory is half the job. The other half is getting a fair price for it. Option quotes are wider, thinner and more numerous than stock quotes, so careless orders cost far more than they do in shares."
+        },
+        {
+          "type": "h",
+          "text": "The option chain"
+        },
+        {
+          "type": "p",
+          "text": "A chain lists every strike and expiration for one underlying, calls on one side and puts on the other. Fontanills reads one for Amazon in February 2003, with the stock at $21.36. The 20 call was quoted 1.30 bid, 1.45 ask, with open interest of 6,181 contracts. The far 25 call was quoted 0 bid, 0.05 ask."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Column",
+            "What it tells you"
+          ],
+          "rows": [
+            [
+              "Bid",
+              "The price you get if you sell at once"
+            ],
+            [
+              "Ask",
+              "The price you pay if you buy at once"
+            ],
+            [
+              "Volume",
+              "Contracts traded today"
+            ],
+            [
+              "Open interest",
+              "Contracts still open. It is updated once a day, rises when new positions are opened and falls when they are closed"
+            ],
+            [
+              "Implied volatility",
+              "The volatility that explains the price (see the volatility lesson)"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Spread cost of a round trip = (ask − bid) × 100 × contracts",
+          "note": "Buy at the ask, sell at the bid, and this is what you lose if nothing else changes."
+        },
+        {
+          "type": "p",
+          "text": "On the Amazon 20 call the spread is 0.15 on a 1.45 option, about 10 percent of the price. The 25 call shows the extreme case: you can buy it for 0.05, but nobody is bidding, so you may not be able to sell it at all. Liquidity is best at the money and in the nearer months, and thins out in both directions."
+        },
+        {
+          "type": "h",
+          "text": "Orders"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Limit order**: fill at my price or better. Fontanills prefers it for options and compares a market order to a blank check.",
+            "**Market order**: fill now at whatever is offered. Defensible only where the spread is a cent or two wide.",
+            "**Day** orders lapse at the close; **good-till-cancelled** orders stay until filled or withdrawn; **fill-or-kill** must be filled completely at once.",
+            "**Open or close**: say whether each leg opens a new position or closes an old one. 'Sell to open' by mistake leaves you with two positions."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A common approach is to start a limit order near the midpoint between bid and ask and move it a few cents at a time. If the midpoint of a 1.30 by 1.45 market is 1.375, paying 1.40 saves $5 a contract against the ask."
+        },
+        {
+          "type": "h",
+          "text": "Spreads go on one ticket"
+        },
+        {
+          "type": "p",
+          "text": "Enter a multi-leg trade as one order at a net price. In a Fontanills example the 35 call is bought at 13.95 and the 40 call sold at 11.05, so the order reads 'buy the 35/40 call spread for a net debit of 2.90'. Both legs fill together or not at all. Filling them one at a time is **legging in**, and it exposes you to a move between the two fills."
+        },
+        {
+          "type": "h",
+          "text": "Choosing a broker"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Quality of fills. On 500 shares' worth of options a 0.25 worse price costs $125, more than most commissions.",
+            "Support for spread orders, and margin rules that recognise the long leg as cover.",
+            "Commission per contract, plus exercise and assignment fees.",
+            "Approval level: brokers ask about experience and capital, then allow certain strategies only."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Today: many US brokers charge nothing per stock trade and somewhere around 50 to 65 cents per option contract. Many also receive payment for routing orders, so compare the prices you are filled at, not just the fee table. The letter codes in the 2005 book were replaced in 2010 by symbols that spell out underlying, date, type and strike."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Before sending, check five things: underlying, expiration, strike and type, buy or sell (to open or close), and limit price. Most costly errors are typing errors."
+        },
+        {
+          "type": "chart",
+          "demo": "option-pricer",
+          "caption": "Enter the stock price, strike, days left and volatility for a quoted option. If the model value sits well outside the bid-ask range, one of your inputs or the quote is wrong."
+        }
+      ],
+      "takeaways": [
+        "A chain shows bid, ask, volume and open interest for each strike and expiration.",
+        "The bid-ask spread is a cost you pay on every round trip, and it is wide in thin contracts.",
+        "Use limit orders; start near the midpoint.",
+        "Enter spreads as one order at a net debit or credit.",
+        "Judge a broker by fills and spread support as well as commissions."
+      ],
+      "quiz": [
+        {
+          "q": "An option is quoted 2.10 bid, 2.30 ask. You buy one at the ask and sell it at once at the bid. What have you lost, before fees?",
+          "options": [
+            "$2",
+            "$10",
+            "$20",
+            "$230"
+          ],
+          "answer": 2,
+          "explain": "The spread is 0.20, times 100 shares: $20."
+        },
+        {
+          "q": "What does open interest measure?",
+          "options": [
+            "Contracts that remain open",
+            "Contracts traded today",
+            "Orders waiting to be filled",
+            "The value of all premiums paid"
+          ],
+          "answer": 0,
+          "explain": "Volume counts today's trades. Open interest counts contracts not yet closed, and is updated once a day."
+        },
+        {
+          "q": "Why enter a bull call spread as a single order?",
+          "options": [
+            "It lowers the margin on the long call",
+            "It guarantees a fill at the midpoint",
+            "It avoids the bid-ask spread altogether",
+            "Both legs fill together at a net price you set"
+          ],
+          "answer": 3,
+          "explain": "A single net order removes the danger of a price move between the two fills. It guarantees neither a fill nor the midpoint."
+        },
+        {
+          "q": "The 25 call is quoted 0 bid, 0.05 ask. What is the main problem with buying it?",
+          "options": [
+            "It has intrinsic value you cannot see",
+            "You may find no buyer if you want to sell",
+            "It cannot be exercised",
+            "Its open interest must be zero"
+          ],
+          "answer": 1,
+          "explain": "A zero bid means nobody is currently willing to pay anything for it."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A call is quoted 1.30 bid, 1.45 ask. You buy 10 contracts at the ask and later sell all 10 at an unchanged bid. What is your loss in dollars, before fees?",
+          "answer": 150,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "(1.45 − 1.30) × 100 × 10 = $150."
+        },
+        {
+          "type": "calc",
+          "q": "You buy the 35 call at 13.95 and sell the 40 call at 11.05 on one ticket. What is the net debit for one spread, in dollars?",
+          "answer": 290,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "13.95 − 11.05 = 2.90, times 100 = $290."
+        }
+      ]
+    },
+    {
       "id": "ob-expiration-exercise-assignment",
       "title": "Expiration, exercise and assignment",
       "minutes": 9,
@@ -590,8 +772,8 @@
         {
           "type": "list",
           "items": [
-            "In the book's era, U.S. stock options expired on the Saturday after the **third Friday** of the expiration month, so the third Friday was the last trading day.",
-            "Some index options stop trading earlier: S&P 500 (SPX) options, which settle on Friday's opening prices, had their last full trading day on the Thursday before.",
+            "In the book's era, U.S. stock options expired on the Saturday after the **third Friday** of the expiration month, so the third Friday was the last trading day. Since February 2015 standard monthly options expire on the Friday itself.",
+            "Some index options stop trading earlier: S&P 500 (SPX) options, which settle on Friday's opening prices, had their last full trading day on the Thursday before. This is still true of the traditional monthly SPX contract; the weekly and daily SPX series settle on closing prices.",
             "Every optionable stock is assigned to the January, February or March **cycle** and normally lists the current month, the next month and the next two cycle months.",
             "**LEAPS** are long-term options (the book cites terms of more than two and a half years, always expiring in January). Apart from time to expiration they work like ordinary options, and their time decay is much slower."
           ]
@@ -610,7 +792,7 @@
           "items": [
             "**Offset**: the holder sells to close or the writer buys to close. This is the most common ending.",
             "**Expire**: an OTM option at expiration becomes worthless; the buyer loses the premium and the writer keeps it.",
-            "**Exercise and assignment**: the holder exercises; the Options Clearing Corporation sends an exercise notice through a brokerage firm to a writer, who is **assigned** and must deliver (call) or buy (put) 100 shares per contract at the strike. The book notes options ITM by a quarter point or more were exercised automatically."
+            "**Exercise and assignment**: the holder exercises; the Options Clearing Corporation sends an exercise notice through a brokerage firm to a writer, who is **assigned** and must deliver (call) or buy (put) 100 shares per contract at the strike. The book notes options ITM by a quarter point or more were exercised automatically. Today the threshold is one cent, so an option barely in the money is exercised unless the holder says no."
           ]
         },
         {
@@ -623,7 +805,7 @@
         },
         {
           "type": "p",
-          "text": "Jabbour and Budwick explain that a short option can theoretically be assigned at any moment, but it rarely happens while the option still has meaningful time value. With AMZN at $57, a 55 call trading at 4.25 holds 2.00 of intrinsic and 2.25 of time value. A holder who exercised would effectively pay 55 + 4.25 = 59.25 for a stock worth 57, throwing away $225 compared with just selling the call. Once time value shrinks to a few cents (their example: the 55 call at 2.05 with AMZN at 57), exercising costs the holder almost nothing, and assignment becomes likely."
+          "text": "Jabbour and Budwick explain that a short option can theoretically be assigned at any moment, but it rarely happens while the option still has meaningful time value. With AMZN at $57, a 55 call trading at 4.25 holds 2.00 of intrinsic and 2.25 of time value. A holder who exercised would effectively pay 55 + 4.25 = 59.25 for a stock worth 57, throwing away $225 compared with just selling the call. Once time value shrinks to a few cents (their example: the 55 call at 2.05 with AMZN at 57), exercising costs the holder almost nothing, and assignment becomes likely. The one common exception to 'late and little time value' is the day before an ex-dividend date; the next lesson covers it."
         },
         {
           "type": "callout",
@@ -640,8 +822,8 @@
         },
         {
           "type": "chart",
-          "demo": "payoff-put",
-          "caption": "Watch the 'today' curve converge on the expiration line as days to expiry fall: at expiration an option is worth only its intrinsic value."
+          "demo": "option-pricer",
+          "caption": "Lower the days to expiration step by step and watch the curve sink onto the dashed line: at expiration an option is worth only its intrinsic value."
         }
       ],
       "takeaways": [
@@ -655,10 +837,10 @@
         {
           "q": "Which body delivers an exercise notice that leads to a writer being assigned?",
           "options": [
-            "The company that issued the stock",
-            "The SEC",
-            "The Options Clearing Corporation, via a brokerage firm",
-            "The option buyer, directly"
+            "The company that issued the underlying stock",
+            "The SEC, through its options division",
+            "The Options Clearing Corporation, via a broker",
+            "The option buyer, who contacts the writer directly"
           ],
           "answer": 2,
           "explain": "The workbook explains the OCC sends the exercise notice to a brokerage firm, which passes it to an option writer."
@@ -713,6 +895,182 @@
           "tolerance": 0.01,
           "unit": "$",
           "explain": "Divide the strike by the split ratio: 85 ÷ 3 = 28.33. The holder now has three options at that strike."
+        }
+      ]
+    },
+    {
+      "id": "ob-early-exercise-dividends",
+      "title": "Early exercise, dividends and pin risk",
+      "minutes": 9,
+      "source": "Jabbour & Budwick, The Option Trader Handbook, ch. 2 (Dividends; Early Assignment); Fontanills, The Options Course, ch. 3 (Option Basics). The dividend and interest rules are standard option theory added by the course",
+      "body": [
+        {
+          "type": "p",
+          "text": "The Handbook's rule from the last lesson is simple: a short option is safe from assignment while it still has time value, and at risk once that value is gone. This lesson explains *why* time value disappears, and the two occasions when a sensible holder exercises before expiration."
+        },
+        {
+          "type": "h",
+          "text": "Exercising throws time value away"
+        },
+        {
+          "type": "p",
+          "text": "Selling an option gives you intrinsic value plus time value. Exercising gives you the intrinsic value only. So for an American call on a stock that pays **no dividend**, early exercise is never the best choice: you can always do at least as well by selling the call. You would also be paying the strike sooner than you need to, and losing the protection below it."
+        },
+        {
+          "type": "h",
+          "text": "Reason 1: a dividend (calls)"
+        },
+        {
+          "type": "p",
+          "text": "The owner of a call does not receive dividends, but the stock price drops by roughly the dividend on the ex-dividend date. A deep in-the-money call therefore loses value overnight. The holder can avoid that loss by exercising the day before and owning the shares when the dividend is earned."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Stock $60, the 50 call has 30 days left and trades at 10.10, so it has 0.10 of time value. A dividend of 0.80 goes ex tomorrow. If the stock opens at 59.20, a Black-Scholes value for the call (25% volatility, 4% rate) is about 9.37. Holding costs roughly 0.63 against exercising today. Expect assignment tonight."
+        },
+        {
+          "type": "formula",
+          "text": "Early call exercise makes sense only if: dividend > time value left in the call",
+          "note": "The put with the same strike and expiration is a quick guide. If it costs less than the dividend (less interest on the strike), exercise is likely."
+        },
+        {
+          "type": "p",
+          "text": "The Handbook says the effect of ordinary dividends on *premiums* is small because they are announced and priced in. That is true, but it is about price, not about assignment. The night before the ex-date is when short calls are most often assigned."
+        },
+        {
+          "type": "h",
+          "text": "Reason 2: interest (puts)"
+        },
+        {
+          "type": "p",
+          "text": "Exercising a put brings in the strike price in cash. If a put is so deep in the money that its time value is nearly zero, the holder may prefer the cash now, because it earns interest. This matters more when rates are high. It is also why a European put can trade slightly below its intrinsic value while an American put cannot."
+        },
+        {
+          "type": "h",
+          "text": "What assignment does to you"
+        },
+        {
+          "type": "table",
+          "head": [
+            "You are short",
+            "After assignment",
+            "What to watch"
+          ],
+          "rows": [
+            [
+              "Covered call",
+              "Shares sold at the strike",
+              "You miss the dividend if assigned before the ex-date"
+            ],
+            [
+              "Cash-secured put",
+              "100 shares bought at the strike",
+              "You need the cash the next business day"
+            ],
+            [
+              "Call inside a spread",
+              "Short 100 shares, long call still alive",
+              "You owe the dividend if short on the ex-date"
+            ],
+            [
+              "Index option (European)",
+              "Cannot happen early",
+              "Cash settled at expiration only"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Assignment on one leg of a spread is a nuisance, not a disaster, because the long leg still caps the loss. But the account may suddenly hold shares worth many times its cash. Close or exercise promptly."
+        },
+        {
+          "type": "h",
+          "text": "Pin risk"
+        },
+        {
+          "type": "p",
+          "text": "When a stock finishes expiration day within a few cents of a short strike, you cannot know whether you will be assigned. Holders may decide after the close, and news can come out that evening. You could wake up on Monday with 100 shares per contract, or none. The cure costs a few cents: buy back short options that are near the money before the final bell."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Short an in-the-money call? Look up the ex-dividend date. If the time value left is smaller than the dividend, close or roll the call before that date."
+        },
+        {
+          "type": "chart",
+          "demo": "option-pricer",
+          "caption": "Set the strike well below the stock and shorten the days to expiration. Compare the call's value with its intrinsic value: when the gap falls below a coming dividend, early exercise pays."
+        }
+      ],
+      "takeaways": [
+        "Exercise forfeits time value, so early exercise is rarely right.",
+        "A call may be exercised early just before an ex-dividend date, when the dividend exceeds its time value.",
+        "A very deep put may be exercised early to collect interest on the strike.",
+        "Close short options that sit at the strike near the final bell."
+      ],
+      "quiz": [
+        {
+          "q": "A stock pays no dividends. When is it best to exercise an American call early rather than sell it?",
+          "options": [
+            "When it is deep in the money",
+            "When it is at the money",
+            "Never",
+            "When volatility is low"
+          ],
+          "answer": 2,
+          "explain": "The market price includes any time value, and exercise discards it. Without a dividend, selling is at least as good."
+        },
+        {
+          "q": "You are short a 50 call with 0.05 of time value. The stock goes ex-dividend tomorrow for 0.60. What is most likely?",
+          "options": [
+            "Assignment tonight",
+            "Expiration tonight",
+            "The dividend is paid to you",
+            "The strike is cut to 49.40"
+          ],
+          "answer": 0,
+          "explain": "The holder gives up 0.05 of time value to collect 0.60. Ordinary cash dividends do not change the strike."
+        },
+        {
+          "q": "Why might a deep in-the-money put be exercised early?",
+          "options": [
+            "To collect the next dividend",
+            "To increase its delta",
+            "To avoid the bid-ask spread on the stock",
+            "To receive the strike price in cash sooner"
+          ],
+          "answer": 3,
+          "explain": "With almost no time value left, interest on the strike is the only thing waiting would cost. A dividend is a reason to keep a put, not to exercise it."
+        },
+        {
+          "q": "What is pin risk?",
+          "options": [
+            "A broker raising margin on expiration day",
+            "Not knowing whether you will be assigned at the strike",
+            "The danger of a stock split near expiration",
+            "Being filled on only one leg of a spread"
+          ],
+          "answer": 1,
+          "explain": "Close to the strike, exercise is the holder's choice and you learn the result only afterwards."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock is at $72. The 65 call trades at 7.15. How much time value per share would a holder give up by exercising now?",
+          "answer": 0.15,
+          "tolerance": 0.005,
+          "unit": "$",
+          "explain": "Intrinsic = 72 − 65 = 7.00. Time value = 7.15 − 7.00 = 0.15. A dividend larger than that would make early exercise tempting."
+        },
+        {
+          "type": "calc",
+          "q": "You are short 4 calls inside a spread and are assigned before the ex-date, leaving you short 400 shares. The dividend is $0.55 a share. How many dollars do you owe if you are still short on the ex-date?",
+          "answer": 220,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "A short seller pays the dividend: 400 × 0.55 = $220."
         }
       ]
     },
@@ -776,7 +1134,7 @@
         },
         {
           "type": "p",
-          "text": "Delta is the change in option price for a $1 change in the stock. It runs from 0 to +1 for calls and 0 to −1 for puts; Fontanills multiplies by 100 so that 100 shares = 100 deltas. ATM options are about ±50, deep ITM options approach ±100 and far OTM options may be 20 or less. He also reads delta as a rough probability of finishing in the money: a 10-delta option has about a 10 percent chance. And delta is a hedge ratio: 500 shares (+500 deltas) are neutralised by 10 ATM puts at −50 each."
+          "text": "Delta is the change in option price for a $1 change in the stock. It runs from 0 to +1 for calls and 0 to −1 for puts; Fontanills multiplies by 100 so that 100 shares = 100 deltas. ATM options are about ±50, deep ITM options approach ±100 and far OTM options may be 20 or less. He also reads delta as a rough probability of finishing in the money: a 10-delta option has about a 10 percent chance. Treat this as a rule of thumb: the model's own probability is a little lower than a call's delta, and the gap widens with more time and volatility. And delta is a hedge ratio: 500 shares (+500 deltas) are neutralised by 10 ATM puts at −50 each."
         },
         {
           "type": "formula",
@@ -789,7 +1147,7 @@
         },
         {
           "type": "p",
-          "text": "Gamma is the change in delta for a $1 move in the stock, the 'delta of the delta'. Fontanills expresses it as a positive number for both calls and puts and notes it is largest for ATM options, and that theta and gamma both grow as expiration nears."
+          "text": "Gamma is the change in delta for a $1 move in the stock, the 'delta of the delta'. Fontanills expresses it as a positive number for both calls and puts and notes it is largest for ATM options, and that theta and gamma both grow as expiration nears. That is true for options near the money; far from the strike both fade away at the end."
         },
         {
           "type": "h",
@@ -822,8 +1180,8 @@
         },
         {
           "type": "chart",
-          "demo": "payoff-call",
-          "caption": "The slope of the 'today' curve is delta: shallow when the call is far OTM, about 0.5 at the money, near 1 deep in the money. How fast that slope changes is gamma."
+          "demo": "option-pricer",
+          "caption": "The slope of the curve is delta: shallow when the call is far OTM, about 0.5 at the money, near 1 deep in the money. How fast that slope changes is gamma. Compare the two curves to see gamma rise as time runs out."
         },
         {
           "type": "callout",
@@ -947,34 +1305,34 @@
           "type": "table",
           "head": [
             "Volatility",
-            "1-month XYZ 50 call (stock $50)"
+            "1-month XYZ 50 call (stock $50, 1.5% rate)"
           ],
           "rows": [
             [
               "20%",
-              "1.80"
+              "1.18"
             ],
             [
               "30%",
-              "2.70"
+              "1.76"
             ],
             [
               "40%",
-              "3.50"
+              "2.33"
             ],
             [
               "50%",
-              "4.40"
+              "2.91"
             ],
             [
               "60%",
-              "5.30"
+              "3.48"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "This Black-Scholes table from the Handbook shows that the same at-the-money call almost triples in price from 20% to 60% volatility. Buying when IV is inflated means a higher breakeven and more risk; Fontanills's IBM example shows an option bought at $6.50 dropping to $4.75 when IV falls, even though the stock did not move."
+          "text": "The same at-the-money call almost triples in price from 20% to 60% volatility. The example is the Handbook's, but the prices here are recomputed with Black-Scholes. The book prints 1.80 to 5.30 for 'one month', which fits an option with a little over two months left. Buying when IV is inflated means a higher breakeven and more risk; Fontanills's IBM example shows an option bought at $6.50 dropping to $4.75 when IV falls, even though the stock did not move."
         },
         {
           "type": "h",
@@ -1007,9 +1365,19 @@
               ""
             ],
             [
+              "5 months",
+              "7.15",
+              "8.3%"
+            ],
+            [
               "4 months",
               "6.40",
               "10.5%"
+            ],
+            [
+              "3 months",
+              "5.50",
+              "14.1%"
             ],
             [
               "2 months",
@@ -1053,7 +1421,7 @@
         {
           "type": "callout",
           "tone": "book",
-          "text": "Two more effects from Fontanills: higher volatility pulls all deltas toward 50, and OTM puts often carry higher IV than ATM puts (volatility skew) because investors buy cheap puts as disaster protection."
+          "text": "Two more effects from Fontanills: higher volatility pulls all deltas toward 50, and OTM puts often carry higher IV than ATM puts (volatility skew) because investors buy cheap puts as disaster protection. A later lesson looks at skew in detail."
         }
       ],
       "takeaways": [
@@ -1067,10 +1435,10 @@
         {
           "q": "How is implied volatility obtained?",
           "options": [
-            "Standard deviation of the last 20 closes",
-            "By solving a pricing model for the volatility that matches the option's market price",
-            "From the VIX only",
-            "By averaging the bid and ask"
+            "By taking the standard deviation of the last 20 closes",
+            "By solving a pricing model for the option's market price",
+            "By reading the current level of the VIX for that stock",
+            "By averaging the bid and the ask of the nearest option"
           ],
           "answer": 1,
           "explain": "IV is backed out of the market price using a model such as Black-Scholes. A standard deviation of past closes is historical volatility."
@@ -1120,11 +1488,826 @@
         },
         {
           "type": "calc",
-          "q": "Using the Handbook table, the 1-month XYZ 50 call costs 1.80 at 20% volatility and 4.40 at 50% volatility. How many extra dollars does one contract cost at 50% volatility?",
-          "answer": 260,
+          "q": "A 1-month 50 call on a $50 stock is worth 1.18 at 20% volatility and 2.91 at 50% volatility. How many extra dollars does one contract cost at 50% volatility?",
+          "answer": 173,
           "tolerance": 0.5,
           "unit": "$",
-          "explain": "(4.40 − 1.80) × 100 = $260 more for the same strike, stock price and expiration."
+          "explain": "(2.91 − 1.18) × 100 = $173 more for the same strike, stock price and expiration."
+        }
+      ]
+    },
+    {
+      "id": "ob-black-scholes-in-practice",
+      "title": "Black-Scholes in practice",
+      "minutes": 11,
+      "source": "Jabbour & Budwick, The Option Trader Handbook, ch. 2 (Option Pricing; Time Decay; Implied Volatility, Tables 2.2-2.3); Fontanills, The Options Course, ch. 6-7; Izraylevich & Tsudikman, Automated Option Trading, ch. 1.1.1. Figures recomputed by the course",
+      "body": [
+        {
+          "type": "p",
+          "text": "Neither Fontanills nor the Handbook derives the Black-Scholes formula. You do not need the derivation either, but you should know what goes in, what comes out, and two shortcuts that let you check a price in your head."
+        },
+        {
+          "type": "h",
+          "text": "The formula"
+        },
+        {
+          "type": "formula",
+          "text": "Call = S × N(d1) − K × e^(−rT) × N(d2)",
+          "note": "d1 = [ln(S ÷ K) + (r + σ² ÷ 2) × T] ÷ (σ × √T) and d2 = d1 − σ × √T. S = stock, K = strike, T = years, r = interest rate, σ = annual volatility, N = the area under the normal curve to the left. This version ignores dividends."
+        },
+        {
+          "type": "p",
+          "text": "Read it in words. The call is worth what you expect to receive (the stock, weighted) minus what you expect to pay (the strike, discounted and weighted). N(d1) is the call's **delta**. N(d2) is the model's chance of finishing in the money. They are close but not equal, which is why delta is only a rough guide to the odds."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "S = 100, K = 100, T = 0.25, r = 4%, σ = 30%. Then d1 = 0.142, d2 = −0.008, N(d1) = 0.556 and N(d2) = 0.497. The call is worth 6.46 and, by put-call parity, the put 5.46."
+        },
+        {
+          "type": "h",
+          "text": "Shortcut 1: the expected move"
+        },
+        {
+          "type": "formula",
+          "text": "One-standard-deviation move ≈ S × σ × √(days ÷ 365)",
+          "note": "Under the model the stock ends inside this range about two times in three."
+        },
+        {
+          "type": "p",
+          "text": "A $100 stock at 30% volatility has a 30-day expected move of about 8.60. If a trade needs a 20-point move within a month, the option market considers that very unlikely, and prices it accordingly."
+        },
+        {
+          "type": "h",
+          "text": "Shortcut 2: the at-the-money price"
+        },
+        {
+          "type": "formula",
+          "text": "At-the-money option ≈ 0.4 × S × σ × √T",
+          "note": "It ignores interest. For the example above: 0.4 × 100 × 0.30 × 0.5 = 6.00."
+        },
+        {
+          "type": "p",
+          "text": "The shortcut contains a useful lesson. At-the-money value grows with the **square root** of time. Four times the time costs only twice as much. Read backwards, that is why decay speeds up:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Months left",
+            "Value (S = K = 100, 30% vol, no interest)",
+            "Lost in the last month of that stretch"
+          ],
+          "rows": [
+            [
+              "4",
+              "6.90",
+              ""
+            ],
+            [
+              "3",
+              "5.98",
+              "0.92"
+            ],
+            [
+              "2",
+              "4.88",
+              "1.10"
+            ],
+            [
+              "1",
+              "3.45",
+              "1.43"
+            ],
+            [
+              "0",
+              "0",
+              "3.45"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Fast final decay is an at-the-money effect. A far out-of-the-money option loses most of its value earlier, and a deep in-the-money one has little time value to lose."
+        },
+        {
+          "type": "h",
+          "text": "Trusting a printed table"
+        },
+        {
+          "type": "p",
+          "text": "Models are also a good way to check a book. The Handbook lists a '1-month' at-the-money call on a $50 stock at 1.80 for 20% volatility and 5.30 for 60%. The formula gives 1.18 and 3.48 for one month. The printed numbers fit an option with a little over two months left. The pattern the table is meant to show, price rising almost in a straight line with volatility, is correct."
+        },
+        {
+          "type": "h",
+          "text": "What the model assumes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Volatility is constant and known. In practice you put in a guess, or solve for it from the market price.",
+            "Prices move smoothly. Real stocks gap on earnings and news, so far-away strikes are worth more than the model says.",
+            "Exercise is only at expiration. American options need an adjustment, usually a binomial model.",
+            "Trading is free and continuous. It is neither."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Izraylevich and Tsudikman draw the practical conclusion. Every option price contains the market's estimate of uncertainty. If you have a better estimate, the model turns the difference into dollars. If you have none, the model only tells you what everyone already knows."
+        },
+        {
+          "type": "chart",
+          "demo": "option-pricer",
+          "caption": "Enter the example above, then halve the days left and see how much value remains. Next double the volatility and compare the change in price with the vega shown."
+        }
+      ],
+      "takeaways": [
+        "Six inputs give a price; only volatility has to be estimated.",
+        "N(d1) is delta; N(d2) is the model's chance of finishing in the money.",
+        "Expected move ≈ price × volatility × √(days ÷ 365).",
+        "At-the-money value grows with the square root of time.",
+        "Constant volatility and no gaps are the assumptions that fail most often."
+      ],
+      "quiz": [
+        {
+          "q": "A 1-month at-the-money call costs about 3. Roughly what would a 4-month call cost, all else equal?",
+          "options": [
+            "4",
+            "6",
+            "9",
+            "12"
+          ],
+          "answer": 1,
+          "explain": "Value grows with √time, and √4 = 2, so about twice as much."
+        },
+        {
+          "q": "In Black-Scholes, what is N(d2) for a call?",
+          "options": [
+            "The option's delta, or hedge ratio",
+            "The share of value lost each day",
+            "The stock price expected at expiration",
+            "The chance of finishing in the money"
+          ],
+          "answer": 3,
+          "explain": "Delta is N(d1), which is slightly larger."
+        },
+        {
+          "q": "A $200 stock has 25% implied volatility. About how far is one standard deviation over a full year?",
+          "options": [
+            "$50",
+            "$25",
+            "$13",
+            "$100"
+          ],
+          "answer": 0,
+          "explain": "200 × 0.25 × √1 = $50. Over a single month it would be about $14."
+        },
+        {
+          "q": "Which real-world fact makes far out-of-the-money options worth more than the simple model says?",
+          "options": [
+            "Stocks pay dividends",
+            "Interest rates change slowly",
+            "Prices can jump",
+            "Options have a 100-share multiplier"
+          ],
+          "answer": 2,
+          "explain": "The model assumes smooth movement. Gaps make extreme outcomes more common than a normal curve implies."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A $50 stock has an implied volatility of 40%. What is the one-standard-deviation move over 30 days, in dollars? (Use √(30 ÷ 365).)",
+          "answer": 5.73,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "50 × 0.40 × √(30/365) = 20 × 0.2867 = 5.73."
+        },
+        {
+          "type": "calc",
+          "q": "Use the shortcut 0.4 × S × σ × √T to estimate a 3-month at-the-money option on an $80 stock with 25% volatility.",
+          "answer": 4,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "0.4 × 80 × 0.25 × √0.25 = 0.4 × 80 × 0.25 × 0.5 = 4.00."
+        }
+      ]
+    },
+    {
+      "id": "ob-skew-iv-rank",
+      "title": "Volatility skew, IV rank and the earnings crush",
+      "minutes": 10,
+      "source": "Fontanills, The Options Course, ch. 6-7 (volatility) and ch. 9 (Advanced Delta Neutral Strategies); Options Course Workbook, ch. 9; Jabbour & Budwick, The Option Trader Handbook, ch. 2 (Implied Volatility)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A stock has many implied volatilities, not one. Every strike and every expiration has its own. The pattern across them is called **skew**, and it tells you where the market sees danger."
+        },
+        {
+          "type": "h",
+          "text": "Price skew: across strikes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Reverse skew**: lower strikes have higher IV. This is normal for stock indexes and most large stocks, because investors pay up for crash protection.",
+            "**Forward skew**: higher strikes have higher IV. It is common in some commodities, where the fear is a price spike, and in stocks caught in a short squeeze.",
+            "**Smile**: both ends are higher than the middle."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Fontanills links the pattern to strategy. In a reverse skew, a **call** backspread sells the dearer lower strike and buys the cheaper higher ones. In a forward skew, a **put** backspread sells the dearer higher strike and buys cheaper lower ones. The skew helps your entry price. It does not make the forecast right."
+        },
+        {
+          "type": "h",
+          "text": "Time skew: across expirations"
+        },
+        {
+          "type": "p",
+          "text": "IV also differs by month. One Fontanills example has April 60 calls at 80% and December 60 calls at 40%. Such a gap usually has a cause: earnings, a court ruling or a drug decision falls inside the near month. A calendar spread that sells April and buys December looks cheap, but you are being paid for a real risk of a jump."
+        },
+        {
+          "type": "h",
+          "text": "IV rank: is today's IV high for this stock?"
+        },
+        {
+          "type": "p",
+          "text": "The Handbook tells you to compare IV with the stock's own one-year range. Two modern measures, not named in these books, put a number on that:"
+        },
+        {
+          "type": "formula",
+          "text": "IV rank = (IV today − 1-year low) ÷ (1-year high − 1-year low) × 100",
+          "note": "IV percentile is different: the share of days in the past year on which IV was below today's level."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Over the past year IV ranged from 20% to 60%, and today it is 30%. IV rank = 10 ÷ 40 = 25. But suppose the 60% was a two-day panic and IV was under 28% on most days. The percentile could then be 85. One spike distorts the rank, so look at both."
+        },
+        {
+          "type": "h",
+          "text": "The earnings crush"
+        },
+        {
+          "type": "p",
+          "text": "IV climbs into a scheduled announcement and falls as soon as the news is out. Fontanills calls this volatility crush. A model example shows how it can beat a correct forecast. A $50 stock has a 30-day at-the-money call priced at 60% IV:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Stock",
+            "IV",
+            "Call value"
+          ],
+          "rows": [
+            [
+              "Day before earnings",
+              "50",
+              "60%",
+              "3.43"
+            ],
+            [
+              "Day after, IV unchanged",
+              "52",
+              "60%",
+              "4.53"
+            ],
+            [
+              "Day after, IV falls to 35%",
+              "52",
+              "35%",
+              "3.16"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The stock rose 4 percent and the call buyer lost 8 percent. The option had priced in a larger move than the one that came. (Black-Scholes, no interest or dividend.)"
+        },
+        {
+          "type": "h",
+          "text": "Using it"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Look at IV rank and percentile for the stock.",
+            "Compare IV with recent historical volatility. The market usually charges a little more than what has been delivered.",
+            "Check the calendar for earnings and events before the expiration you plan to trade.",
+            "Look across strikes and months, and ask what explains the dear ones.",
+            "Then choose: high readings favour defined-risk premium selling, low readings favour buying."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "High IV is not a gift. It is often high for a good reason, and IV that is 'due' to fall can double first. Sell it only in positions with a known maximum loss."
+        },
+        {
+          "type": "chart",
+          "demo": "option-pricer",
+          "caption": "Rebuild the earnings table: stock 50, strike 50, 30 days, 60% volatility. Then set the stock to 52, 29 days and 35%."
+        }
+      ],
+      "takeaways": [
+        "IV differs by strike (price skew) and by month (time skew).",
+        "Index options normally show higher IV at lower strikes.",
+        "IV rank places today's IV within its one-year range; percentile counts days.",
+        "After earnings IV drops, so a call can lose money even when the stock rises."
+      ],
+      "quiz": [
+        {
+          "q": "In a reverse skew, which options have the higher implied volatility?",
+          "options": [
+            "Higher strikes",
+            "At-the-money strikes only",
+            "Lower strikes",
+            "Longer expirations"
+          ],
+          "answer": 2,
+          "explain": "Demand for downside protection lifts the lower strikes. Differences between expirations are time skew."
+        },
+        {
+          "q": "A stock's 1-year IV low is 25% and high 45%. IV is now 40%. What is the IV rank?",
+          "options": [
+            "75",
+            "40",
+            "88",
+            "15"
+          ],
+          "answer": 0,
+          "explain": "(40 − 25) ÷ (45 − 25) = 15 ÷ 20 = 75."
+        },
+        {
+          "q": "You buy a call the day before earnings. The stock rises 3% and the call falls. What is the likely cause?",
+          "options": [
+            "Early assignment",
+            "A wider bid-ask spread only",
+            "Negative delta",
+            "A drop in implied volatility"
+          ],
+          "answer": 3,
+          "explain": "Once the news is out the uncertainty premium goes. A long call has positive delta, so the stock move itself helped."
+        },
+        {
+          "q": "Why can IV rank and IV percentile disagree?",
+          "options": [
+            "Rank is based on historical volatility instead",
+            "One short spike stretches the range for rank",
+            "Percentile is calculated from calls only",
+            "Percentile looks back over a single month"
+          ],
+          "answer": 1,
+          "explain": "Rank depends only on the high and low. Percentile depends on every day in the year."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Over the past year IV ranged between 18% and 58%. Today it is 48%. What is the IV rank?",
+          "answer": 75,
+          "tolerance": 0.5,
+          "unit": "",
+          "explain": "(48 − 18) ÷ (58 − 18) × 100 = 30 ÷ 40 × 100 = 75."
+        },
+        {
+          "type": "calc",
+          "q": "A call bought at 3.43 before earnings is worth 3.16 the next day although the stock rose. How many dollars did one contract lose?",
+          "answer": 27,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "(3.43 − 3.16) × 100 = $27."
+        }
+      ]
+    },
+    {
+      "id": "ob-put-call-parity-synthetics",
+      "title": "Put-call parity and synthetic positions",
+      "minutes": 11,
+      "source": "Jabbour & Budwick, The Option Trader Handbook, ch. 2 (Synthetic Positions, Tables 2.4-2.5); Fontanills, The Options Course, ch. 8 and ch. 11. The parity formula is standard option theory",
+      "body": [
+        {
+          "type": "p",
+          "text": "Stock, calls and puts are not three separate things. Any one of them can be built from the other two. Once you see this, many strategies turn out to be the same trade in different clothes, and claims that one version is 'safer' fall apart."
+        },
+        {
+          "type": "h",
+          "text": "Synthetic stock"
+        },
+        {
+          "type": "p",
+          "text": "Take the Handbook's example. XYZ is $80 and the 3-month 80 call and 80 put both cost $5. Buy the call and sell the put, for no net cost, and compare with 100 shares bought at 80:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "XYZ at expiration",
+            "Long 80 call",
+            "Short 80 put",
+            "Together",
+            "Long stock"
+          ],
+          "rows": [
+            [
+              "65",
+              "−5",
+              "−10",
+              "−15",
+              "−15"
+            ],
+            [
+              "75",
+              "−5",
+              "0",
+              "−5",
+              "−5"
+            ],
+            [
+              "80",
+              "−5",
+              "+5",
+              "0",
+              "0"
+            ],
+            [
+              "90",
+              "+5",
+              "+5",
+              "+10",
+              "+10"
+            ],
+            [
+              "95",
+              "+10",
+              "+5",
+              "+15",
+              "+15"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The last two columns match at every price. That gives the whole family (same strike and expiration throughout):"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Position",
+            "Built from"
+          ],
+          "rows": [
+            [
+              "Long stock",
+              "Long call + short put"
+            ],
+            [
+              "Short stock",
+              "Short call + long put"
+            ],
+            [
+              "Long call",
+              "Long stock + long put"
+            ],
+            [
+              "Short call",
+              "Short stock + short put"
+            ],
+            [
+              "Long put",
+              "Short stock + long call"
+            ],
+            [
+              "Short put",
+              "Long stock + short call"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Put-call parity"
+        },
+        {
+          "type": "p",
+          "text": "If two packages always pay the same, they must cost the same, or traders would buy the cheap one and sell the dear one. For European options on a stock that pays no dividend:"
+        },
+        {
+          "type": "formula",
+          "text": "Call − put = stock − strike ÷ (1 + r)^T",
+          "note": "r = annual interest rate, T = years to expiration. The right side is the stock less the present value of the strike. An expected dividend is subtracted from the stock price."
+        },
+        {
+          "type": "p",
+          "text": "With the stock at 100, a 100 strike, three months left and a 4% rate, the call should cost about 0.99 more than the put. The difference is the interest you save by not paying for the shares yet. In the Handbook's example call and put cost the same, which strictly is right only if rates are zero or a dividend offsets them."
+        },
+        {
+          "type": "h",
+          "text": "What parity teaches"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**A covered call is a short put.** The Handbook is blunt that investors who fear naked puts but love covered calls hold the same risk. The difference is the cash you tie up, and the account rules, not the payoff.",
+            "**Stock plus a protective put is a call.** In the Handbook's example the call costs $500, while shares plus put cost $8,500 for the same profit graph. The shares do bring dividends and votes.",
+            "**A 'cheap' put or call at the same strike is not a bargain.** Fontanills suggests buying whichever at-the-money option costs less when building a synthetic straddle. The gap is usually explained by where the stock sits against the strike, plus interest and dividends. The two versions end up with nearly the same payoff.",
+            "**Calls and puts at one strike share one implied volatility.** If your screen shows very different figures, suspect a stale quote, a hidden dividend or a stock that is hard to borrow."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Synthetic does not mean free"
+        },
+        {
+          "type": "p",
+          "text": "The synthetic stock position costs nothing to open but carries a naked put. The Handbook works out a margin of 20 percent of the stock price plus the put premium: $1,600 + $500 = $2,100. A rise to $90 makes $1,000, or about 48 percent on that margin against 25 percent for shares bought on 50 percent margin. A fall to $70 loses the same $1,000, and the same 48 percent."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Do not hunt for parity arbitrage. Gaps on a screen nearly always vanish once you count the bid-ask spread, dividends, stock-borrowing fees and early exercise. American options obey parity only approximately."
+        },
+        {
+          "type": "chart",
+          "demo": "payoff-protective-put",
+          "caption": "Look at the shape: a flat loss on the left, rising without limit on the right. That is the graph of a long call at the put's strike."
+        }
+      ],
+      "takeaways": [
+        "Any one of stock, call and put can be copied with the other two.",
+        "Parity: call − put = stock − present value of the strike (no dividends).",
+        "A covered call has the payoff of a short put; a protective put has the payoff of a long call.",
+        "Equal payoffs can still differ in cash, margin, dividends and trading costs."
+      ],
+      "quiz": [
+        {
+          "q": "Which pair makes synthetic long stock?",
+          "options": [
+            "Long call and long put",
+            "Long call and short put",
+            "Short call and long put",
+            "Short call and short put"
+          ],
+          "answer": 1,
+          "explain": "The call supplies the gains above the strike and the short put the losses below it."
+        },
+        {
+          "q": "An investor calls naked puts reckless but sells covered calls every month. What does parity say?",
+          "options": [
+            "Covered calls carry only half the risk",
+            "Puts are always priced higher than calls",
+            "The covered call has no downside risk",
+            "At the same strike the payoffs are equal"
+          ],
+          "answer": 3,
+          "explain": "Long stock plus short call equals a short put. Capital and margin differ; the profit graph does not."
+        },
+        {
+          "q": "Rates are above zero and there is no dividend. Stock and strike are both 100. How do the prices compare?",
+          "options": [
+            "The call costs a little more",
+            "The put costs a little more",
+            "They are exactly equal",
+            "It depends on the trend"
+          ],
+          "answer": 0,
+          "explain": "Call − put = 100 − PV(100), which is positive. The market's trend plays no part."
+        },
+        {
+          "q": "What is the synthetic equivalent of being short stock and long one call?",
+          "options": [
+            "A short put",
+            "A long straddle",
+            "A long put",
+            "A covered call"
+          ],
+          "answer": 2,
+          "explain": "Losses above the strike are capped by the call, and gains build as the stock falls: a long put."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A European 50 put costs 2.40. The stock is $51, there is no dividend, and the present value of the 50 strike is 49.50. What should the 50 call cost?",
+          "answer": 3.9,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Call = put + stock − PV(strike) = 2.40 + 51 − 49.50 = 3.90."
+        },
+        {
+          "type": "calc",
+          "q": "XYZ is $80. You buy the 80 call at 5 and sell the 80 put at 5. XYZ ends at $73. What is your profit or loss in dollars?",
+          "answer": -700,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "Call: −5. Put: 5 − 7 = −2. Total −7 × 100 = −$700, the same as 100 shares bought at 80."
+        }
+      ]
+    },
+    {
+      "id": "ob-leaps-index-options",
+      "title": "LEAPS and index options",
+      "minutes": 10,
+      "source": "Fontanills, The Options Course, ch. 2 (index and ETF options) and ch. 3 (LEAPS; Understanding Option Expiration); Jabbour & Budwick, The Option Trader Handbook, ch. 1 and ch. 3 (Collars)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Two products look like ordinary options but behave differently enough to surprise newcomers: options with years to run, and options on an index you cannot own."
+        },
+        {
+          "type": "h",
+          "text": "LEAPS"
+        },
+        {
+          "type": "p",
+          "text": "Long-term Equity AnticiPation Securities were listed in 1990. Fontanills describes terms of more than two and a half years with January expirations. They work exactly like other options, only slower."
+        },
+        {
+          "type": "p",
+          "text": "A model comparison shows the character. The stock is $100, volatility 30%, the interest rate 4%, no dividend:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Call",
+            "Price",
+            "Delta",
+            "Decay per day"
+          ],
+          "rows": [
+            [
+              "30 days, 100 strike",
+              "3.59",
+              "0.53",
+              "0.062"
+            ],
+            [
+              "2 years, 100 strike",
+              "20.28",
+              "0.66",
+              "0.016"
+            ],
+            [
+              "2 years, 80 strike",
+              "31.17",
+              "0.82",
+              "0.013"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Decay is slow** at first. The two-year call loses about a quarter as much per day as the 30-day call.",
+            "**Vega is large.** The two-year at-the-money call changes by about 0.52 for each point of implied volatility, the 30-day call by 0.11. Buying LEAPS is partly a bet on volatility.",
+            "**Interest and dividends count.** Over two years they move the price noticeably; over a month they do not."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What they suit, and what they do not"
+        },
+        {
+          "type": "p",
+          "text": "Fontanills likes LEAPS as the long leg of calendar and debit spreads and as long-term protective puts. He thinks them poor for covered calls: a sold two-year call decays slowly and caps the stock for two years."
+        },
+        {
+          "type": "p",
+          "text": "The best-known use is **stock replacement**: a deep in-the-money LEAPS call in place of the shares. The 80 call above costs $3,117 instead of $10,000 and follows the stock with a delta of 0.82. But count everything. It contains 11.17 of time value, so the stock must reach 111.17 at expiration before you gain. You get no dividends. And if the stock ends below 80 you lose the whole $3,117, while a shareholder could wait."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Cheaper than shares does not mean safer. Buying three calls because you have the money for 100 shares triples your exposure. Match the number of shares, not the dollars."
+        },
+        {
+          "type": "h",
+          "text": "Index options"
+        },
+        {
+          "type": "p",
+          "text": "An index is a number. Nobody can deliver it, so index options are **settled in cash**. ETF options look similar but are settled in shares."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Index option (e.g. SPX)",
+            "ETF option (e.g. SPY)"
+          ],
+          "rows": [
+            [
+              "Settlement",
+              "Cash difference",
+              "100 ETF shares"
+            ],
+            [
+              "Exercise style",
+              "Usually European",
+              "American"
+            ],
+            [
+              "Early assignment",
+              "Not possible",
+              "Possible, mostly before a dividend"
+            ],
+            [
+              "Contract size",
+              "100 × index level: large",
+              "100 × ETF price: about a tenth of SPX"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Cash paid to a call holder = max(0, settlement value − strike) × 100",
+          "note": "For a put: max(0, strike − settlement value) × 100."
+        },
+        {
+          "type": "h",
+          "text": "The settlement trap"
+        },
+        {
+          "type": "p",
+          "text": "Traditional monthly SPX options stop trading on Thursday, but their settlement value comes from Friday's **opening** prices of the 500 stocks. The index can gap overnight, when you can no longer trade. A short option that looked safe at Thursday's close can finish in the money. The weekly and daily SPX series settle on the closing price instead. Read the contract specification for the series you trade."
+        },
+        {
+          "type": "p",
+          "text": "Fontanills adds a caution that still holds: many index and sector products have little liquidity. The volume sits in a handful."
+        },
+        {
+          "type": "chart",
+          "demo": "option-pricer",
+          "caption": "Compare 30 days with 730 days at the same strike. Watch theta shrink and vega grow, then lower the strike and follow delta."
+        }
+      ],
+      "takeaways": [
+        "LEAPS decay slowly but react strongly to implied volatility.",
+        "A deep LEAPS call can stand in for shares, without dividends and with a total loss possible.",
+        "Index options settle in cash and are usually European; ETF options deliver shares and are American.",
+        "Some SPX options stop trading on Thursday and settle on Friday's opening prices."
+      ],
+      "quiz": [
+        {
+          "q": "Compared with a 30-day at-the-money call, a two-year at-the-money call has:",
+          "options": [
+            "Faster decay and lower vega",
+            "Slower decay and higher vega",
+            "Slower decay and lower vega",
+            "The same decay and higher delta"
+          ],
+          "answer": 1,
+          "explain": "Decay per day is small when expiration is distant, while sensitivity to volatility grows with time."
+        },
+        {
+          "q": "Why does Fontanills dislike selling LEAPS as covered calls?",
+          "options": [
+            "They decay slowly and cap the stock for years",
+            "They cannot be assigned before the last month",
+            "They bring in a smaller premium than short calls",
+            "They cannot be bought back before expiration"
+          ],
+          "answer": 0,
+          "explain": "The writer waits a long time for the premium to melt and gives up the upside for years."
+        },
+        {
+          "q": "You hold an index call to expiration and it is in the money. What do you receive?",
+          "options": [
+            "Shares of every stock in the index",
+            "100 ETF shares",
+            "A futures contract",
+            "The cash difference times the multiplier"
+          ],
+          "answer": 3,
+          "explain": "An index cannot be delivered, so the contract settles in cash."
+        },
+        {
+          "q": "A monthly SPX option last traded on Thursday. What decides its settlement value?",
+          "options": [
+            "The closing index level on Thursday",
+            "The average index level over the week",
+            "The opening prices of the stocks on Friday",
+            "The closing index level on Friday"
+          ],
+          "answer": 2,
+          "explain": "The traditional monthly contract settles on Friday's opening prices, so an overnight gap counts. Weekly series use the close."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You hold one index 4,200 call. The settlement value is 4,236.50. How much cash do you receive, in dollars?",
+          "answer": 3650,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "(4,236.50 − 4,200) × 100 = 36.50 × 100 = $3,650."
+        },
+        {
+          "type": "calc",
+          "q": "A stock trades at $100 and a 2-year 80 call costs 31.17. At what stock price at expiration does the call buyer break even?",
+          "answer": 111.17,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "80 + 31.17 = 111.17. The 11.17 above today's price is the time value paid."
         }
       ]
     }

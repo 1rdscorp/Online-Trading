@@ -4,7 +4,7 @@
   "title": "Moving Averages & Trend-Strength Tools",
   "level": "Beginner",
   "icon": "average",
-  "summary": "How simple, weighted and exponential averages are built, why they lag, how crossovers and MA support work, and how ADX/DMI, Parabolic SAR and Ichimoku measure the strength of a trend. Starts at beginner level and finishes at intermediate.",
+  "summary": "How simple, weighted, exponential and adaptive averages are built, why they lag, how crossovers, filters, bands and Donchian breakouts work and how they fail, and how regression lines, ADX/DMI, Parabolic SAR and Ichimoku describe a trend. Starts at beginner level and finishes at intermediate.",
   "sources": [
     {
       "book": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.)",
@@ -15,6 +15,11 @@
       "book": "The Handbook of Technical Analysis: The Practitioner's Comprehensive Guide to Technical Analysis",
       "author": "Mark Andrew Lim",
       "year": 2015
+    },
+    {
+      "book": "Technical Analysis of the Financial Markets",
+      "author": "John J. Murphy",
+      "year": 1999
     }
   ],
   "lessons": [
@@ -22,7 +27,7 @@
       "id": "ma-what-and-why",
       "title": "What a moving average really does",
       "minutes": 9,
-      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 14 (What Is a Moving Average?, How Is a Simple Moving Average Calculated?, Strategies); Lim, Handbook of Technical Analysis, ch. 8.3 (drop-off effect) and ch. 11.1",
+      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 14 (What Is a Moving Average?, How Is a Simple Moving Average Calculated?, Strategies); Lim, Handbook of Technical Analysis, ch. 8.4 (drop-off effect) and ch. 11.1",
       "body": [
         {
           "type": "p",
@@ -78,7 +83,7 @@
         {
           "type": "callout",
           "tone": "book",
-          "text": "Kirkpatrick & Dahlquist call **trend determination** the most sensible of the four uses, because MA signals only pay off in trending markets. They also note that Brock, Lakonishok and LeBaron (1992) found MA crossover signals on the Dow had statistically significant value, and that later studies found similar results in other countries."
+          "text": "Kirkpatrick & Dahlquist call **trend determination** the most sensible of the four uses, because MA signals only pay off in trending markets. They also note that Brock, Lakonishok and LeBaron (1992) found MA crossover signals on the Dow had statistically significant value, and that later studies found similar results in other countries. The finding is disputed: elsewhere in the same book (ch. 22) they report that academic tests usually find crossover systems unprofitable, though those tests leave out risk control."
         },
         {
           "type": "callout",
@@ -88,7 +93,7 @@
         {
           "type": "chart",
           "demo": "sma",
-          "caption": "Drag the period slider from 10 to 200. Watch how the line gets smoother but turns later after each top and bottom. That is lag."
+          "caption": "Move the Slow SMA slider from 20 up to 100. The line gets smoother, but it turns later after each top and bottom. That is lag."
         }
       ],
       "takeaways": [
@@ -112,10 +117,10 @@
         {
           "q": "Why is a moving average called a lagging indicator?",
           "options": [
-            "It ignores closing prices",
-            "It is calculated from future prices",
-            "It only uses past prices, so it turns after price has already turned",
-            "It is always plotted below price"
+            "It leaves out the most recent closes",
+            "It is calculated from projected prices",
+            "It uses only past prices, so it turns after price",
+            "It is always plotted below the price bars"
           ],
           "answer": 2,
           "explain": "An MA summarizes past data, so it confirms a turn only after the turn has started. In the CLB example the 26-day SMA turned up weeks after price did."
@@ -175,7 +180,7 @@
         },
         {
           "type": "p",
-          "text": "Weighting recent days more heavily makes the line more responsive and reduces the drop-off effect, because the bar leaving the window carries the smallest weight. In the CLB table, the first 10-day LWMA is 138.56 while the 10-day SMA is 140.16. The LWMA has already moved closer to the falling prices."
+          "text": "Weighting recent days more heavily makes the line more responsive and reduces the drop-off effect, because the bar leaving the window carries the smallest weight. In the CLB table, the first 10-day LWMA is 138.56 while the 10-day SMA is 140.16. The LWMA has already moved closer to the falling prices. For the same *n* a WMA even has a little less lag than an EMA: its average data age is (n − 1)/3 bars, against (n − 1)/2 for the SMA and the standard EMA. The EMA still reacts to a new price at once, because the newest bar gets nearly double the SMA's weight."
         },
         {
           "type": "h",
@@ -193,7 +198,7 @@
         },
         {
           "type": "p",
-          "text": "The EMA never throws a price away. Old prices simply fade, which is why Kirkpatrick & Dahlquist present it as the answer to the drop-off problem. Charting software usually *seeds* the first EMA value with an SMA of the same length. Lim works a 9-day EMA (α = 0.10) from a starting value of $30 with closes of $28, $26 and $24, and gets $29.80, $29.42 and $28.87. Lim also converts Gerald Appel's original '7.5% and 15%' MACD averages into periods with n = 2/α − 1, which gives about 26 and 12. Those are today's MACD defaults."
+          "text": "The EMA never throws a price away. Old prices simply fade, which is why Kirkpatrick & Dahlquist present it as the answer to the drop-off problem. Charting software usually *seeds* the first EMA value with an SMA of the same length. Lim works an EMA with α = 0.10 from a starting value of $30: closes of $28, $26 and $24 give $29.80, $29.42 and $28.87. (The book labels it a 9-day EMA, but α = 0.10 belongs to 19 days. A true 9-day EMA uses 0.20 and would give $29.60, $28.88 and $27.90.) Lim also converts Gerald Appel's original '7.5% and 15%' MACD averages into periods with n = 2/α − 1, which gives about 26 and 12. Those are today's MACD defaults."
         },
         {
           "type": "h",
@@ -216,9 +221,9 @@
         {
           "type": "list",
           "items": [
-            "**Triangular MA:** an SMA of an SMA. Lim shows the weights work out to 1-2-3-4-3-2-1, so the middle of the window counts most. It is very smooth but slow.",
-            "**Adaptive MAs** (KAMA, MAMA/FAMA, VIDYA, FRAMA) change their speed with volatility so they whipsaw less in choppy markets. Kirkpatrick & Dahlquist cite a 2004 Active Trader test on 18 stocks where MAMA-FAMA did only slightly better than a plain SMA.",
-            "**Volume-weighted MA (VWMA/VWAP):** prices that traded on heavy volume pull the average toward them. Covered in the volume module."
+            "**Triangular MA:** an SMA of an SMA. Lim's 4-bar average of a 4-bar average gives weights of 1-2-3-4-3-2-1, so the middle of the window counts most. It is very smooth but slow.",
+            "**Adaptive MAs** (KAMA, MAMA/FAMA, VIDYA, FRAMA) change their speed with market conditions so they whipsaw less in choppy markets. Kirkpatrick & Dahlquist cite a 2004 Active Trader test on 18 stocks where MAMA-FAMA did only slightly better than a plain SMA.",
+            "**Volume-weighted MA (VWMA/VWAP):** prices that traded on heavy volume pull the average toward them. Covered in the volume module. The next lesson looks at these variants more closely."
           ]
         },
         {
@@ -239,13 +244,13 @@
             [
               "WMA",
               "Linear, newest heaviest",
-              "Faster",
+              "Fastest for the same n",
               "Short-term trading lines"
             ],
             [
               "EMA",
               "Exponential, never fully drops data",
-              "Fastest for a given n",
+              "Faster than the SMA",
               "MACD, signal lines, trend filters"
             ],
             [
@@ -259,7 +264,7 @@
         {
           "type": "chart",
           "demo": "ema",
-          "caption": "Overlay a 20-period SMA and a 20-period EMA. At each turn the EMA hooks first, while the two lines move together most of the time."
+          "caption": "Set both sliders to 20 for a 20-period SMA and a 20-period EMA. At each turn the EMA (blue) bends first, while the two lines move together most of the time."
         }
       ],
       "takeaways": [
@@ -305,10 +310,10 @@
         {
           "q": "Why does the EMA suffer less from the drop-off effect than the SMA?",
           "options": [
-            "It never drops old data abruptly; old prices fade gradually",
-            "It only uses the last price",
-            "It is calculated on highs",
-            "It uses volume"
+            "Old prices fade gradually and are never dropped",
+            "Only the very last price is used",
+            "It is calculated on highs instead of closes",
+            "It weights each price by its volume"
           ],
           "answer": 0,
           "explain": "The EMA is a continuous average. Each past price's influence shrinks steadily instead of vanishing all at once."
@@ -330,6 +335,170 @@
           "tolerance": 0.01,
           "unit": "$",
           "explain": "Weights 1, 2, 3; divisor 3×4/2 = 6. WMA = (1×10 + 2×11 + 3×12)/6 = (10 + 22 + 36)/6 = 68/6 = 11.33. The SMA would be 11.00; the WMA sits closer to the latest price."
+        }
+      ]
+    },
+    {
+      "id": "ma-other-averages",
+      "title": "Triangular, volume-weighted and adaptive averages",
+      "minutes": 10,
+      "source": "Lim, Handbook of Technical Analysis, ch. 11.1 (Triangular, Volume-Weighted, Adaptive); Kirkpatrick & Dahlquist, Technical Analysis, ch. 14 (What Other Types of Moving Averages Are Used?); Murphy, Technical Analysis of the Financial Markets, ch. 9 (The Adaptive Moving Average)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Simple, weighted and exponential averages all treat time the same way: fixed length, fixed weights. Three other families change one of those assumptions. You will meet them in every charting package, so it helps to know what each one is trying to fix, and what it costs."
+        },
+        {
+          "type": "h",
+          "text": "Smoothing twice: the triangular average"
+        },
+        {
+          "type": "p",
+          "text": "Take a simple average, then take a simple average of *that*. The result is the **triangular moving average**. Bars in the middle of the window are counted most often, so the weights rise to a peak and fall again."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Closes of 10, 12, 11, 13 and 15. The three 3-bar averages are 11, 12 and 13, and their average is **12**. You get the same answer by weighting the five closes 1-2-3-2-1: (10 + 24 + 33 + 26 + 15) ÷ 9 = 12."
+        },
+        {
+          "type": "p",
+          "text": "Double smoothing irons out small wiggles very well, but nothing is free. The newest price gets one of the *smallest* weights, so the line is late at turns. Recipes differ, too. Lim averages with the same length twice. Kirkpatrick & Dahlquist use a second pass of half the length. Check which one your software uses before you compare two charts."
+        },
+        {
+          "type": "h",
+          "text": "Letting volume decide: the VWMA"
+        },
+        {
+          "type": "formula",
+          "text": "VWMA(n) = Σ(price × volume) ÷ Σ(volume), over the last n bars",
+          "note": "A bar with three times the volume counts three times as much. With equal volume on every bar it is just an SMA."
+        },
+        {
+          "type": "p",
+          "text": "The idea is that a price at which many shares changed hands says more than one set in a quiet hour. In a worked example from Lim, one heavy day at $5 made up just over half the total and lifted the average from $3.00 to $3.42. The weakness is the same as the strength: one abnormal day, such as an index rebalancing, can bend the line for as long as it stays in the window."
+        },
+        {
+          "type": "h",
+          "text": "Changing speed: adaptive averages"
+        },
+        {
+          "type": "p",
+          "text": "A fast average is best in a trend and a slow one is best in a range. Perry Kaufman's **adaptive moving average** (KAMA) tries to be both. It measures how *efficiently* price has been travelling:"
+        },
+        {
+          "type": "formula",
+          "text": "Efficiency ratio = |net change over n bars| ÷ sum of |bar-to-bar changes|",
+          "note": "1 means price moved in a straight line. Near 0 means it moved a lot and went nowhere."
+        },
+        {
+          "type": "p",
+          "text": "The ratio then sets the smoothing constant. With Kaufman's usual settings the constant lies between those of a 2-bar and a 30-bar EMA and is then squared, so in a directionless market the line almost stops moving. A flat KAMA in a choppy market is the design working, not a fault."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Average",
+            "What adapts it"
+          ],
+          "rows": [
+            [
+              "KAMA (Kaufman)",
+              "Efficiency ratio: net move against total path"
+            ],
+            [
+              "VIDYA / variable EMA (Chande)",
+              "Recent volatility compared with its norm"
+            ],
+            [
+              "MAMA and FAMA (Ehlers)",
+              "Measured cycle phase of price"
+            ],
+            [
+              "Volume-adjusted (Arms)",
+              "Volume instead of clock time"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "**Does the extra machinery pay?** An *Active Trader* test in April 2004 compared a MAMA-FAMA crossover with a plain SMA on 18 stocks. Kirkpatrick & Dahlquist report that it did only slightly better. Murphy makes the same point about exponential averages: he sees no real evidence that they beat simple ones. The choice of market and the control of losses matter far more than the formula."
+        },
+        {
+          "type": "chart",
+          "demo": "ema",
+          "caption": "An adaptive average moves between a fast and a slow EMA. See the two extremes: set the EMA to 2 and then to 30, and imagine a line that switches between them as the trend strengthens or fades. On the Markets page you can add KAMA and VWMA to a chart."
+        }
+      ],
+      "takeaways": [
+        "A triangular average is an SMA of an SMA: very smooth, with most weight in the middle and late turns.",
+        "A VWMA weights each price by its volume, so one abnormal day can bend it.",
+        "KAMA speeds up when price moves efficiently in one direction and nearly stops in a range.",
+        "The one published test cited here found only a small gain over a plain SMA."
+      ],
+      "quiz": [
+        {
+          "q": "A market rises 6 points over ten bars, and the ten bar-to-bar changes add up to 24 points in absolute terms. What is the efficiency ratio?",
+          "options": [
+            "0.25",
+            "0.60",
+            "4.00",
+            "0.75"
+          ],
+          "answer": 0,
+          "explain": "6 ÷ 24 = 0.25. Three quarters of the movement cancelled itself out, so an adaptive average would run slowly."
+        },
+        {
+          "q": "Which bar has the most influence on a triangular moving average?",
+          "options": [
+            "The newest bar",
+            "The oldest bar",
+            "The bar with the most volume",
+            "The bar in the middle of the window"
+          ],
+          "answer": 3,
+          "explain": "Averaging an average counts the middle bars most often, which gives weights such as 1-2-3-2-1."
+        },
+        {
+          "q": "When does a VWMA equal an SMA of the same length?",
+          "options": [
+            "When price does not change",
+            "When every bar has the same volume",
+            "When volume rises steadily",
+            "Never; the formulas are unrelated"
+          ],
+          "answer": 1,
+          "explain": "With equal volumes the volume terms cancel and only the plain average is left. (If price never changes, the two are equal as well, but so is every average.)"
+        },
+        {
+          "q": "KAMA has gone almost flat while price swings up and down. What does that tell you?",
+          "options": [
+            "The indicator has stopped working",
+            "A breakout is due within a few bars",
+            "Price is moving a lot but making little net progress",
+            "Volume has dried up"
+          ],
+          "answer": 2,
+          "explain": "A low efficiency ratio slows the average down on purpose, so that it is not whipsawed."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Three bars: price $20 on volume 200, price $21 on volume 200, price $24 on volume 600. What is the 3-bar VWMA?",
+          "answer": 22.6,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Price × volume: 4,000 + 4,200 + 14,400 = 22,600. Total volume = 1,000. VWMA = 22,600 ÷ 1,000 = $22.60. The SMA is only (20 + 21 + 24) ÷ 3 = $21.67; the heavy bar at $24 pulls the VWMA up."
+        },
+        {
+          "type": "calc",
+          "q": "Six closes in a row: 40, 42, 41, 43, 42, 44. What is the efficiency ratio over these five changes?",
+          "answer": 0.5,
+          "tolerance": 0.005,
+          "unit": "",
+          "explain": "Net change = 44 − 40 = 4. Path = 2 + 1 + 2 + 1 + 2 = 8. Ratio = 4 ÷ 8 = 0.50."
         }
       ]
     },
@@ -397,11 +566,11 @@
         },
         {
           "type": "p",
-          "text": "Strictly speaking, the average of the last *n* bars belongs to the *middle* of those bars. Lim calls that a **centered MA**: shift the line back by (n−1)/2 bars, which is 10 bars for a 21-period average, and the lag disappears. That makes centered averages good for spotting cycles. The catch is that a centered line stops before the latest bars, so it can't give a signal today. Traders therefore plot the usual end-of-window version and accept the lag, so the line can interact with current price as support or resistance."
+          "text": "Strictly speaking, the average of the last *n* bars belongs to the *middle* of those bars. Lim calls that a **centered MA**: shift the line back by (n−1)/2 bars, which is 10 bars for a 21-period average, and the visible lag disappears. That makes centered averages good for spotting cycles. The catch is that a centered line stops before the latest bars, so it can't give a signal today. Traders therefore plot the usual end-of-window version and accept the lag, so the line can interact with current price as support or resistance."
         },
         {
           "type": "p",
-          "text": "You can also **displace an MA forward**. In Lim's USDJPY example, a forward-shifted average was crossed by price only about 6 times, versus 18 crossings for the same average plotted normally. That means fewer whipsaws, without the extra lag you would get from simply using a much longer average."
+          "text": "You can also **displace an MA forward**. In Lim's USDJPY example, a forward-shifted average was crossed by price only about 6 times, versus 18 crossings for the same average plotted normally. That means fewer whipsaws, because everyday pullbacks no longer reach the line. The price is a later exit when the trend really ends: shifting a line forward adds delay, it does not remove it."
         },
         {
           "type": "h",
@@ -412,7 +581,7 @@
           "items": [
             "Divide the higher timeframe by your chart's bar length to get the multiplier.",
             "On a 5-minute chart, a 1-hour MA uses 60/5 = 12 periods and a 4-hour MA uses 48 periods.",
-            "A daily (1,440-minute) MA becomes 288 periods. Multiply by the MA length too: an hourly 20-period MA equals a 240-period MA on 5-minute bars."
+            "A day of a 24-hour market such as forex has 1,440 minutes, so one day is 288 five-minute bars. A US stock session lasts 6.5 hours, so there one day is only 78. Multiply by the MA length too: an hourly 20-period MA equals a 240-period MA on 5-minute bars."
           ]
         },
         {
@@ -423,12 +592,12 @@
         {
           "type": "chart",
           "demo": "sma",
-          "caption": "Add a 13-period and a 26-period SMA. Find a minor dip where the fast line flattens but the slow line keeps rising: that is the false-signal trade-off."
+          "caption": "Set the sliders to 13 and 26. Find a minor dip where the fast line flattens but the slow line keeps rising: that is the false-signal trade-off."
         },
         {
           "type": "chart",
           "demo": "ema",
-          "caption": "Compare a 50-period EMA and a 50-period SMA on the same chart, then switch the EMA to 20. Shorter length and front-weighting both cut lag."
+          "caption": "Set the SMA and the EMA both to 50 and compare them. Then move the EMA to 20. A shorter length and front-weighting both cut lag."
         }
       ],
       "takeaways": [
@@ -452,13 +621,13 @@
         {
           "q": "Why do traders plot the MA at the last bar instead of centering it?",
           "options": [
-            "Centered MAs are harder to calculate",
-            "A centered MA stops (n−1)/2 bars before the latest bar, so it can't interact with current price",
-            "Centered MAs lag more",
-            "Exchanges require it"
+            "Centered averages take much longer to calculate",
+            "A centered line stops before the latest bar",
+            "Centered averages lag more than ordinary ones",
+            "Exchanges require end-of-window plotting"
           ],
           "answer": 1,
-          "explain": "Centering removes lag, but the line ends before today. You can't use it as a live support level or crossover trigger."
+          "explain": "Centering removes the visible lag, but the line ends (n−1)/2 bars before today. You can't use it as a live support level or crossover trigger."
         },
         {
           "q": "On a 15-minute chart, how many periods equal a 20-period hourly moving average?",
@@ -472,12 +641,12 @@
           "explain": "Multiplier = 60/15 = 4; 20 × 4 = 80 periods."
         },
         {
-          "q": "What does Lim say about popular SMA lengths such as 50 and 200?",
+          "q": "What does Lim say about popular SMA lengths such as 50 and 200 as support and resistance?",
           "options": [
-            "They only work on weekly charts",
-            "They are obsolete",
-            "They are mathematically optimal",
-            "They tend to work better as support/resistance because so many traders watch them"
+            "They only work well on weekly charts",
+            "They stopped working once computers arrived",
+            "They are mathematically the best lengths",
+            "They work better because many traders watch them"
           ],
           "answer": 3,
           "explain": "Lim treats this as a self-fulfilling effect: widely watched levels attract orders."
@@ -498,11 +667,11 @@
       "id": "ma-crossovers",
       "title": "Crossover systems: price, two-MA and three-MA",
       "minutes": 10,
-      "source": "Lim, Handbook of Technical Analysis, ch. 11.2 (As a Price Trigger or Signal); Kirkpatrick & Dahlquist, Technical Analysis, ch. 14 (Using Multiple Moving Averages, Giving Specific Signals) and ch. 3 (Donchian 10/20-day crossovers)",
+      "source": "Lim, Handbook of Technical Analysis, ch. 11.2 (As a Price Trigger or Signal); Kirkpatrick & Dahlquist, Technical Analysis, ch. 14 (Using Multiple Moving Averages, Giving Specific Signals) and ch. 3 (Donchian 10/20-day crossovers); Murphy, Technical Analysis of the Financial Markets, ch. 9 (4-9-18-day method)",
       "body": [
         {
           "type": "p",
-          "text": "Moving averages produce buy and sell signals in three ways (Lim): **price crossing an MA**, **one MA crossing another**, and **an MA crossing a smoothed copy of itself**. Lim gives the first one special status. Only a price crossover is actual *price confirmation* of a breakout, so it can serve as a trade **trigger**. MA-on-MA crossovers are *signals* that add to the evidence."
+          "text": "Moving averages produce buy and sell signals in three ways (Lim): **price crossing an MA**, **one MA crossing another**, and **an MA crossing a smoothed copy of itself**. Lim gives the first one special status. Only a price crossover is actual *price confirmation* of a breakout, so it can serve as a trade **trigger**. MA-on-MA crossovers are *signals* that add to the evidence. He does allow one exception: a two-MA crossover sometimes makes the better entry, because it whipsaws less."
         },
         {
           "type": "h",
@@ -526,7 +695,7 @@
         },
         {
           "type": "p",
-          "text": "A third, faster average can serve as an early warning, or let you **scale in**: add a unit as each faster MA crosses a slower one (Lim). The textbook futures combination is **4-9-18 days**, popularized by R.C. Allen in the 1970s. A buy alert comes when the 4-day crosses above both the 9 and the 18, and the alert is confirmed when the 9 also crosses above the 18. Sells are the mirror image. Lim's GBPUSD chart shows the three lines fanning apart in strong trends and tangling together in ranges."
+          "text": "A third, faster average can serve as an early warning, or let you **scale in**: add a unit as each faster MA crosses a slower one (Lim). The textbook futures combination is **4-9-18 days**, first described by R.C. Allen in 1972 (Murphy). A buy alert comes when the 4-day crosses above both the 9 and the 18, and the alert is confirmed when the 9 also crosses above the 18. Sells are the mirror image. Lim's GBPUSD chart shows the three lines fanning apart in strong trends and tangling together in ranges. More lines are not automatically better: Kirkpatrick & Dahlquist (ch. 22) report studies in which adding a third average *weakened* results, because every extra rule is another chance to fit noise."
         },
         {
           "type": "callout",
@@ -557,12 +726,12 @@
         {
           "type": "chart",
           "demo": "ma-crossover",
-          "caption": "Set 50/200 SMAs and mark the golden and death crosses. Then switch to a choppy period and count how many crosses reversed within a few weeks."
+          "caption": "The chart starts with 20/50 averages. Drag Fast from 5 up to 40 and watch the golden cross arrive later, with price already higher. For a true 50/200 pair, load the real BTC data: the simulated series is too short for it."
         },
         {
           "type": "chart",
           "demo": "backtest-ma",
-          "caption": "Backtest a two-MA crossover. Note the win rate, the average win versus average loss, and the maximum drawdown. A low win rate can still produce a positive result."
+          "caption": "Backtest a two-MA crossover, then press New random market several times. Note the share of winning trades, the maximum drawdown and how often buy and hold wins."
         }
       ],
       "takeaways": [
@@ -608,10 +777,10 @@
         {
           "q": "In the 4-9-18 system, what confirms a buy alert?",
           "options": [
-            "The 18-day turning down",
-            "The 9-day crossing above the 18-day after the 4-day has crossed both",
-            "Price touching the 4-day",
-            "Volume falling"
+            "The 18-day average turning down after the 4-day",
+            "The 9-day crossing above the 18-day average",
+            "Price falling back to touch the 4-day average",
+            "Volume falling while the 4-day keeps rising"
           ],
           "answer": 1,
           "explain": "The fast 4-day gives the early warning; the 9 crossing the 18 confirms it."
@@ -619,10 +788,10 @@
         {
           "q": "How can a crossover system be profitable while losing on most trades?",
           "options": [
-            "It trades only once a year",
-            "It can't",
-            "Its few winning trades in big trends are much larger than its many small losses",
-            "Losses are not counted"
+            "It trades only once or twice a year",
+            "It can't; most trades must win",
+            "A few big winners outweigh many small losses",
+            "Losing trades are left out of the total"
           ],
           "answer": 2,
           "explain": "Kirkpatrick & Dahlquist stress this point: small losses while waiting, then large gains when a trend develops."
@@ -641,12 +810,12 @@
           "type": "chart",
           "task": "predict",
           "scenario": "golden-cross",
-          "q": "The 50-day SMA has just crossed above the 200-day SMA after a long decline, and price is above both. How should a trend follower read this?",
+          "q": "After a long decline the faster average crosses above the slower one. Judge from the bar of the cross only, not from what the chart shows afterwards. How should a trend follower read it?",
           "options": [
-            "As a strong sell signal",
-            "As evidence the long-term trend may be turning up, best confirmed by price action and a trend filter",
-            "As a guarantee of a new bull market",
-            "As meaningless in every case"
+            "As a strong signal to sell",
+            "As evidence of an upturn that still needs confirming",
+            "As a guarantee that a new bull market has begun",
+            "As meaningless noise in every case"
           ],
           "answer": 1,
           "explain": "A golden cross is a bullish signal that adds weight to the evidence, but it lags and can whipsaw. Lim treats MA-on-MA crosses as signals and wants price confirmation; Kirkpatrick & Dahlquist recommend checking that a trend actually exists."
@@ -654,10 +823,190 @@
       ]
     },
     {
+      "id": "ma-filters-whipsaws",
+      "title": "Filters: cutting whipsaws, and what they cost",
+      "minutes": 10,
+      "source": "Lim, Handbook of Technical Analysis, ch. 11.2 (filters on crossovers); Kirkpatrick & Dahlquist, Technical Analysis, ch. 14 (Strategies) and ch. 22 (Moving-average and breakout systems); Murphy, Technical Analysis of the Financial Markets, ch. 9 (Some Pros and Cons of the Moving Average, The Weekly Rule)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A **whipsaw** is a signal that reverses almost at once and leaves you with a small loss. Every trend-following method suffers from them. Murphy estimates that markets move sideways for between a third and a half of the time, and that is when crossovers fail. A *filter* is an extra condition that a signal must pass before you act on it."
+        },
+        {
+          "type": "h",
+          "text": "Six common filters"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Filter",
+            "Rule",
+            "What it costs"
+          ],
+          "rows": [
+            [
+              "Percentage",
+              "Close at least 1-3% beyond the average",
+              "Ignores volatility: too tight for wild markets, too wide for quiet ones"
+            ],
+            [
+              "ATR",
+              "Close 1 × ATR or more beyond the average",
+              "Later entries just when volatility jumps"
+            ],
+            [
+              "Time",
+              "Stay beyond the average for 2-3 closes",
+              "A fast move leaves without you"
+            ],
+            [
+              "Second average",
+              "Act only when two averages cross",
+              "Slower than a price crossover"
+            ],
+            [
+              "Slope or regime",
+              "Average must be rising, or ADX must be rising",
+              "ADX and slope lag as well"
+            ],
+            [
+              "Breakout",
+              "Also require a 1- or 2-week high (Murphy)",
+              "Entry nearer to a short-term extreme"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A stock's 50-day average is $80 and its ATR is $1.60. A 1.5 × ATR filter needs a close above 80 + 2.40 = **$82.40**. A close at $81.20 is above the average but is ignored. If ATR falls to $0.80, the same rule needs only $81.20."
+        },
+        {
+          "type": "h",
+          "text": "A filter is a trade-off, not an upgrade"
+        },
+        {
+          "type": "p",
+          "text": "Each filter removes some bad signals and makes every *good* signal worse, because you enter later. In a trend system the few large winners pay for everything, so damage to those winners matters. Compare the two effects in money:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Count the losing trades the filter would have skipped, and add up those losses. That is the benefit.",
+            "For each winning trade that remains, work out how much later you entered. That is the cost.",
+            "Add any winner that the filter removed completely.",
+            "Keep the filter only if the benefit is clearly larger, across several markets and years, including data you did not use to choose it."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What the research says"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Mixed results for crossovers.** Brock, Lakonishok and LeBaron (1992) found value in simple rules on the Dow. Kirkpatrick & Dahlquist also report that academic studies usually find crossover systems unprofitable even with simple filters. They add that those studies leave out risk control such as stops.",
+            "**Few systems survive.** Murphy cites work by Louis Lukac on futures from 1975 to 1984. Of 12 systems tested, four made significant profits: two were channel breakouts and one was a dual moving-average crossover.",
+            "**Less can be more.** Kirkpatrick & Dahlquist say adding a third average weakened performance in studies. Every extra rule is one more thing that can fit the past by luck."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Searching for the filter that would have rescued last year's losses is **curve-fitting**. With enough combinations of lengths and percentages, one will always look excellent. The evidence and backtesting module shows how to test for that."
+        },
+        {
+          "type": "p",
+          "text": "A sound routine is to choose one filter for a reason you can state, set it once, and use it on every market you follow. For an investor the reason may simply be cost: fewer trades mean less paid in spreads, commissions and taxes. Commissions on US shares have mostly fallen to zero since these books were written, but spreads, slippage and taxes have not gone away."
+        },
+        {
+          "type": "chart",
+          "demo": "backtest-ma",
+          "caption": "Start at 20/50 and note the round trips and the return. Shorten both averages to 5/20: trades multiply and costs with them. Press New random market a few times. No setting stays best: these are random prices whose drift keeps changing."
+        }
+      ],
+      "takeaways": [
+        "A whipsaw is a signal that reverses quickly; ranges produce them in clusters.",
+        "Filters use percentage, ATR, time, a second average, trend strength or a breakout.",
+        "Every filter delays good entries too, so weigh losses avoided against profit given up.",
+        "Test a filter on markets and years you did not use to choose it."
+      ],
+      "quiz": [
+        {
+          "q": "What do all whipsaw filters have in common?",
+          "options": [
+            "They raise the average winning trade",
+            "They delay the entry on good signals as well",
+            "They work only on daily charts",
+            "They remove the need for a stop"
+          ],
+          "answer": 1,
+          "explain": "A filter cannot tell good signals from bad ones in advance, so it makes the good ones later too."
+        },
+        {
+          "q": "Why might an ATR filter suit a list of 30 different stocks better than a 2% filter?",
+          "options": [
+            "It never needs to be calculated",
+            "It gives earlier entries on every stock",
+            "It adjusts to how much each stock normally moves",
+            "It guarantees a higher win rate"
+          ],
+          "answer": 2,
+          "explain": "2% is a big move for a utility and noise for a volatile technology stock. ATR scales with each one."
+        },
+        {
+          "q": "In Lukac's test of 12 futures systems from 1975 to 1984, how many made significant profits?",
+          "options": [
+            "Four",
+            "None",
+            "All twelve",
+            "Nine"
+          ],
+          "answer": 0,
+          "explain": "Only four did. Two of them were channel breakouts and one was a dual moving-average crossover."
+        },
+        {
+          "q": "You try 200 filter settings on one stock and the best doubles the profit. What is the most likely explanation?",
+          "options": [
+            "The stock is easy to trade",
+            "The filter found a permanent law",
+            "The other 199 were set up wrongly",
+            "The best of many tries looks good partly by luck"
+          ],
+          "answer": 3,
+          "explain": "This is data-mining bias. The honest check is how that setting does on data it has never seen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A filter would have skipped 12 losing trades that lost $150 each. It also made you enter later on 5 winning trades, giving up $250 on each. What is the filter's net benefit?",
+          "answer": 550,
+          "tolerance": 0.5,
+          "unit": "$",
+          "explain": "Benefit = 12 × 150 = $1,800. Cost = 5 × 250 = $1,250. Net = $550. The gain is much smaller than the $1,800 of losses avoided suggests."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "choppy",
+          "q": "Price keeps crossing its 20-day average in both directions, and the average itself is nearly flat. What is the sensible reading for a trend follower?",
+          "options": [
+            "Take every crossover, because one will become the big trend",
+            "Double the position after each loss to recover it",
+            "Stand aside or demand a filter until price leaves the range",
+            "Reverse each signal, because ranges never end"
+          ],
+          "answer": 2,
+          "explain": "Swings between about 93 and 102 with flat averages are the classic whipsaw market. Trend tools have no edge until price breaks out of the range."
+        }
+      ]
+    },
+    {
       "id": "ma-support-envelopes-ribbons",
       "title": "MAs as dynamic support, envelopes and ribbons",
       "minutes": 9,
-      "source": "Lim, Handbook of Technical Analysis, ch. 11.1-11.2 (As a Price Barrier, Gauging Strength of Trend) and ch. 12.1; Kirkpatrick & Dahlquist, Technical Analysis, ch. 14 (Determining Support and Resistance, Determining Price Extremes, Percentage Envelopes)",
+      "source": "Lim, Handbook of Technical Analysis, ch. 11.1-11.2 (As a Price Barrier, Gauging Strength of Trend) and ch. 12.1; Kirkpatrick & Dahlquist, Technical Analysis, ch. 14 (Determining Support and Resistance, Determining Price Extremes, Percentage Envelopes); Murphy, Technical Analysis of the Financial Markets, ch. 9 (Moving Average Envelopes)",
       "body": [
         {
           "type": "p",
@@ -699,7 +1048,7 @@
         },
         {
           "type": "p",
-          "text": "Envelopes were invented to cut down the many losing signals from price crossing a bare MA. A signal requires price to cross the *envelope*, not just the average. Kirkpatrick & Dahlquist note this filter is used in most academic tests of MA systems, and that small changes in k can change performance considerably. The weakness is that a fixed percentage ignores volatility. Quiet ranges fit inside narrow bands, but once a trend begins volatility usually expands and the fixed band gives false signals. Volatility-adjusted bands such as Bollinger (standard deviation) and Keltner (ATR) solve this. They are covered in the next module."
+          "text": "Envelopes were invented to cut down the many losing signals from price crossing a bare MA. A signal requires price to cross the *envelope*, not just the average. Kirkpatrick & Dahlquist note this filter is used in most academic tests of MA systems, and that small changes in k can change performance considerably. Murphy lists common starting points: 3% around a 21-day average for short-term work, 5% around a 10-week and 10% around a 40-week average. The weakness is that a fixed percentage ignores volatility. Quiet ranges fit inside narrow bands, but once a trend begins volatility usually expands and the fixed band gives false signals. Volatility-adjusted bands such as Bollinger (standard deviation) and Keltner (ATR) solve this. A later lesson covers Keltner and STARC bands, and the next module covers Bollinger's."
         },
         {
           "type": "callout",
@@ -717,7 +1066,7 @@
         {
           "type": "chart",
           "demo": "ma-ribbon",
-          "caption": "Turn on a 10-to-60 ribbon. Find a stretch where it fans out (strong trend), then the point where it compresses and twists. Compare that with where a single 20-day line was first crossed."
+          "caption": "The ribbon is a set of EMAs that starts at 5 bars; the slider sets the spacing between them. Find a stretch where it fans out (strong trend) and a point where it compresses or twists."
         }
       ],
       "takeaways": [
@@ -741,10 +1090,10 @@
         {
           "q": "In a strong uptrend, the close/26-day SMA ratio reaches an oversold extreme. What did Kirkpatrick & Dahlquist's example suggest?",
           "options": [
-            "Ignore all MA signals",
-            "Close every position",
-            "Short the stock",
-            "Treat it as a lower-risk buy in the direction of the longer trend"
+            "Ignore every moving-average signal",
+            "Close every open position at once",
+            "Sell short, because momentum has turned",
+            "Look for a buy with the longer trend"
           ],
           "answer": 3,
           "explain": "Extremes that agree with the longer trend gave the best opportunities. Trading against the trend at overbought readings was dangerous."
@@ -764,9 +1113,9 @@
           "q": "A moving-average ribbon that is twisting and tangled most likely signals...",
           "options": [
             "a range or a possible reversal",
-            "a gap",
-            "a dividend",
-            "a powerful trend"
+            "a price gap at the next open",
+            "a coming dividend payment",
+            "a strong and orderly trend"
           ],
           "answer": 0,
           "explain": "Averages converge and cross when there is no persistent direction. Strong trends make the ribbon fan out."
@@ -788,6 +1137,509 @@
           "tolerance": 0.001,
           "unit": "",
           "explain": "86.40 ÷ 80.00 = 1.08, or 8% above the mean. In Kirkpatrick & Dahlquist's CLB chart, readings above about 1.07 marked overbought, but the right level differs for every security and must be read from its own history."
+        }
+      ]
+    },
+    {
+      "id": "ma-atr-bands",
+      "title": "Keltner and STARC: bands built from the range",
+      "minutes": 9,
+      "source": "Lim, Handbook of Technical Analysis, ch. 12.1-12.2 (Keltner Bands, STARC Bands, band-based entries); Kirkpatrick & Dahlquist, Technical Analysis, ch. 14 (Keltner Band, STARC Band, Trading Strategies Using Bands and Envelopes)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A percentage envelope stays the same width whether the market sleeps or panics. **ATR bands** fix that by using the size of recent bars. The centre line is a moving average, and the distance to each band is a multiple of the average range. When bars get bigger, the bands move apart."
+        },
+        {
+          "type": "h",
+          "text": "The two classic recipes"
+        },
+        {
+          "type": "formula",
+          "text": "Keltner (original): centre = SMA10 of (H + L + C) ÷ 3      bands = centre ± SMA10 of (H − L)",
+          "note": "Chester Keltner's ten-day version. It uses the plain high-low range, so overnight gaps are not counted."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Version",
+            "Centre line",
+            "Band distance"
+          ],
+          "rows": [
+            [
+              "Keltner, original",
+              "10-day SMA of typical price",
+              "10-day average of high − low"
+            ],
+            [
+              "Keltner, modern",
+              "20-period EMA of closes (or similar)",
+              "1.5 or 2 × ATR"
+            ],
+            [
+              "STARC (Lim)",
+              "6-period SMA",
+              "2 or 3 × 15-period ATR"
+            ],
+            [
+              "STARC (Kirkpatrick & Dahlquist)",
+              "5-period SMA",
+              "5-period ATR"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "STARC stands for *Stoller Average Range Channel*, after Manning Stoller. As the table shows, two respected textbooks print different settings for it. That is common with indicators, so read the settings panel instead of trusting the name."
+        },
+        {
+          "type": "h",
+          "text": "Two opposite ways to use a band"
+        },
+        {
+          "type": "p",
+          "text": "When price reaches the upper band you can read it as **strength** (buy the breakout) or as **stretch** (expect a fall back to the centre). Both cannot be right in the same market."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Breakout reading.** Kirkpatrick & Dahlquist favor this one. A band that has held roughly 90% of past prices has been broken, so the behaviour of the market has changed. They suggest entering in the direction of the break and using the centre average as the trailing stop.",
+            "**Reversal reading.** Lim considers STARC's wider bands better suited to it, provided another tool agrees. In a silver example he sells at the upper band only when a stochastic tuned to the market's cycle is overbought, and buys at the lower band only when it is oversold.",
+            "**Which band breaks more often?** Narrow bands are touched more. Lim notes that Keltner's usual settings give more breakouts than STARC's."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Trading back and forth *inside* bands looks easy on a chart. Kirkpatrick & Dahlquist list three problems: the bands contract in dull markets, so there is little profit left after costs; when a trend starts, price hugs one band and gives repeated false exits; and when the bands widen, anyone betting on calm is stopped out."
+        },
+        {
+          "type": "h",
+          "text": "In a trend, use the middle"
+        },
+        {
+          "type": "p",
+          "text": "The centre line often matters more than the edges. In a strong uptrend price tends to live between the upper band and the average. A pullback to the average, with a stop slightly below it, is a trend trader's second chance. Lim adds an asymmetry: in an uptrend the upper band works better as resistance than as support, and in a downtrend the lower band works better as support."
+        },
+        {
+          "type": "h",
+          "text": "Tuning the settings"
+        },
+        {
+          "type": "p",
+          "text": "Two approaches are common. One is to look at past data and pick the multiple that contained most of the ordinary noise. The other, used by Lim, sets the length from the market's dominant cycle: half the cycle plus one, so a 40-bar cycle gives about 21 bars. Either way the setting describes the past, and it can stop working when volatility or the cycle changes."
+        },
+        {
+          "type": "chart",
+          "demo": "keltner",
+          "caption": "The chart shows Bollinger Bands (20, 2) and a modern Keltner Channel (20-period EMA, 1.5 × ATR). Move the ATR multiple from 1 to 2.5 and see how fewer bars close outside the channel. In the first rise price keeps closing above the upper band, which is why fading a band in a trend fails."
+        }
+      ],
+      "takeaways": [
+        "ATR bands widen and narrow with the size of recent bars; percentage envelopes do not.",
+        "Keltner's original bands use a 10-day average range; modern versions use an EMA and a multiple of ATR.",
+        "A band break can be read as strength or as stretch, so decide which before you trade it.",
+        "In a trend, the centre line is often the more useful level for pullback entries and trailing stops."
+      ],
+      "quiz": [
+        {
+          "q": "What sets the width of a Keltner Channel?",
+          "options": [
+            "A fixed percentage of price",
+            "The number of shares traded",
+            "The average size of recent bars",
+            "The gap between two moving averages"
+          ],
+          "answer": 2,
+          "explain": "The original uses the average high-low range; modern versions use ATR. Both measure bar size."
+        },
+        {
+          "q": "Price closes above a band that has contained about 90% of past prices. What do Kirkpatrick & Dahlquist suggest?",
+          "options": [
+            "Enter in the direction of the breakout",
+            "Sell short, because price is too high",
+            "Wait for the band to be redrawn",
+            "Switch to a wider band"
+          ],
+          "answer": 0,
+          "explain": "They see the break as evidence that the trend has changed, much like a break of a trendline, and use the average as the trailing stop."
+        },
+        {
+          "q": "Why is trading from band to band in a dull market harder than it looks?",
+          "options": [
+            "Bands cannot be drawn in dull markets",
+            "Price never reaches the bands",
+            "Brokers forbid it",
+            "The bands contract, so little is left after costs"
+          ],
+          "answer": 3,
+          "explain": "Low volatility narrows the bands. The distance between them may not cover the spread and slippage."
+        },
+        {
+          "q": "Two platforms show different STARC bands on the same stock. What is the most likely reason?",
+          "options": [
+            "One of them has bad price data for the stock",
+            "They use different lengths and ATR multiples",
+            "STARC bands are drawn by hand, not calculated",
+            "One platform weights the bands by volume"
+          ],
+          "answer": 1,
+          "explain": "Published versions differ: 5 or 6 bars for the average, 5 or 15 for the ATR, and one to three multiples."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock's 10-day SMA of typical price is $50.00 and its 10-day average high-low range is $1.80. Where is the upper line of the original Keltner bands?",
+          "answer": 51.8,
+          "tolerance": 0.005,
+          "unit": "$",
+          "explain": "Upper = 50.00 + 1.80 = $51.80. The lower line is 50.00 − 1.80 = $48.20."
+        },
+        {
+          "type": "calc",
+          "q": "The 6-period SMA is $42.00 and the 15-period ATR is $1.10. Using a multiple of 2, where is the lower STARC band?",
+          "answer": 39.8,
+          "tolerance": 0.005,
+          "unit": "$",
+          "explain": "Lower = 42.00 − 2 × 1.10 = 42.00 − 2.20 = $39.80."
+        }
+      ]
+    },
+    {
+      "id": "ma-donchian-breakout",
+      "title": "Donchian channels and the four-week rule",
+      "minutes": 11,
+      "source": "Murphy, Technical Analysis of the Financial Markets, ch. 9 (The Weekly Rule); Lim, Handbook of Technical Analysis, ch. 12.3 (Price Channels); Kirkpatrick & Dahlquist, Technical Analysis, ch. 12 (Donchian breakouts) and ch. 22 (Box 22.1, Nerves of Steel)",
+      "body": [
+        {
+          "type": "p",
+          "text": "The simplest trend system uses no average at all. Buy when price breaks above the highest high of the last four weeks. Sell when it breaks below the lowest low of the last four weeks. This is **Richard Donchian's four-week rule**. A *Donchian channel* draws those two lines on the chart."
+        },
+        {
+          "type": "formula",
+          "text": "Upper = highest high of the previous n bars      Lower = lowest low of the previous n bars",
+          "note": "Four weeks is about 20 trading days. Compare today's price with the *previous* n bars. If today's bar is included, price can touch the line but never break it."
+        },
+        {
+          "type": "h",
+          "text": "Why anyone would trust something so plain"
+        },
+        {
+          "type": "p",
+          "text": "Murphy recounts that a 1970 booklet by Dunn & Hargitt compared the best-known commodity systems of the day and ranked the four-week rule first. Louis Lukac's later studies of 1976-86 data again put channel breakouts and moving averages at the top of 23 systems. Kirkpatrick & Dahlquist add a 2003 *Active Trader* test in which the rule still made money, mainly in commodity futures. The Turtle traders used a version of it."
+        },
+        {
+          "type": "h",
+          "text": "Two ways to run it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Stop and reverse:** always in the market. Each opposite break closes the trade and opens one the other way. You catch every big move, and every false break in a range.",
+            "**Asymmetric exit:** enter on the four-week break, but leave on a shorter one, such as the low of the last one or two weeks. You keep more of the profit and spend time out of the market. Lim describes exits of 2 to 10 bars, or a moving average or ATR stop."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "**Nerves of steel.** Kirkpatrick & Dahlquist run the stop-and-reverse version on weekly closes of US Steel, January 2000 to July 2010, 100 shares, with no stops. The table gives their results."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Measure",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Net profit",
+              "$15,529 over 74 trades"
+            ],
+            [
+              "Winning trades",
+              "39.2%"
+            ],
+            [
+              "Gross profit ÷ gross loss",
+              "1.77"
+            ],
+            [
+              "Average weeks held",
+              "12.6 in winners, 4.6 in losers"
+            ],
+            [
+              "Maximum drawdown",
+              "$6,832"
+            ],
+            [
+              "Biggest winner",
+              "35.75% of all gross profit"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Read it slowly. Six trades in ten lost. One trade supplied more than a third of all the gains, and most of the profit came from 2007-2008, after years of going nowhere. Someone who gave up in 2005, or skipped that one signal, had a completely different result. That is the usual profile of trend following, and the name of the case study is well earned. It is also one stock, picked by the authors, in a period with one enormous move."
+        },
+        {
+          "type": "h",
+          "text": "Limits worth knowing"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**A new high is not resistance.** Lim points out that channel lines mark new extremes, not levels where buyers and sellers met. A break can run straight into an old price ceiling just above.",
+            "**It repeats other indicators.** When price is at a 20-bar high, a 20-bar stochastic is near 100 as well. They are one piece of evidence, not two.",
+            "**Ranges hurt.** On Google in 2013, Lim's 20-day version made four trades in a range: three losses and one small gain. On Tesla, a buy near $40 in November 2012 was still open when the stock was near $167 the next September.",
+            "**Everyone can see it.** Popular levels attract many orders at one price, so real fills are often worse than the test assumes."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "donchian",
+          "caption": "The lines show the previous 20 bars, so a breakout is price beyond the line. Find the break out of the range. Shorten the length to 10 and then stretch it to 55, and count how many breaks you would have had to act on."
+        }
+      ],
+      "takeaways": [
+        "The four-week rule buys a break of the prior 20-day high and sells a break of the prior 20-day low.",
+        "Leave the current bar out of the channel, or a breakout is impossible to see.",
+        "Expect far more losing trades than winners; a few large trends make the profit.",
+        "A shorter exit channel keeps more profit and allows time out of the market."
+      ],
+      "quiz": [
+        {
+          "q": "Why must the current bar be left out of a breakout channel?",
+          "options": [
+            "It has no volume yet",
+            "Price could then never exceed the channel",
+            "The average would lag too much",
+            "Its close is always wrong"
+          ],
+          "answer": 1,
+          "explain": "If today's high is part of the highest high, today's price can equal the upper line but never go above it."
+        },
+        {
+          "q": "In the US Steel case study, what did the winning share of 39.2% go together with?",
+          "options": [
+            "A net loss, because most trades lost",
+            "Equal average wins and losses",
+            "A profit, because winners were much larger",
+            "No drawdown at any time"
+          ],
+          "answer": 2,
+          "explain": "Gross profit was 1.77 times gross loss, although about six trades in ten lost money."
+        },
+        {
+          "q": "What is the purpose of exiting on a 10-day low after entering on a 20-day high?",
+          "options": [
+            "To give back less profit when the trend ends",
+            "To raise the number of short sales",
+            "To avoid paying the spread",
+            "To make the entry earlier"
+          ],
+          "answer": 0,
+          "explain": "The shorter exit channel follows price more closely. The price of it is that you sometimes leave before a trend resumes."
+        },
+        {
+          "q": "Price makes a 20-bar high, and the 20-bar stochastic reads 98. How should you count this?",
+          "options": [
+            "Two independent buy signals",
+            "A sell signal that cancels the breakout",
+            "Proof that volume is rising",
+            "One piece of evidence seen twice"
+          ],
+          "answer": 3,
+          "explain": "Both are computed from the same 20-bar high-low range. Agreement is automatic."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A trader buys when price passes the prior 20-day high of $64.20 and will exit at the prior 10-day low of $59.70. She risks $900 on the trade. How many shares is that?",
+          "answer": 200,
+          "tolerance": 0,
+          "unit": "shares",
+          "explain": "Risk per share = 64.20 − 59.70 = $4.50. 900 ÷ 4.50 = 200 shares. A gap through the exit level would lose more than planned."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "breakout",
+          "q": "Price has traded in a range and has just moved above the highest high of the last 20 bars. What does a four-week-rule trader do?",
+          "options": [
+            "Sells short, because price is at the top of the range",
+            "Waits for price to return to the bottom of the range",
+            "Ignores it until a stochastic is oversold",
+            "Buys, with the exit set on an opposite channel break"
+          ],
+          "answer": 3,
+          "explain": "The rule acts on the new high itself. The trader accepts that many such breaks fail and lets the opposite channel line define the exit."
+        }
+      ]
+    },
+    {
+      "id": "ma-linear-regression",
+      "title": "Linear regression lines and channels",
+      "minutes": 10,
+      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 12 (Trend lines and the regression line) and Appendix A (Basic Statistics); Lim, Handbook of Technical Analysis, ch. 12.3 (Linear Regression Bands)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Two people drawing a trendline on the same chart will rarely draw the same one. A **linear regression line** removes the argument. A formula finds the one straight line that fits the last *n* closes best, by making the sum of the squared vertical distances as small as possible."
+        },
+        {
+          "type": "formula",
+          "text": "Line = a + b × x      b = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)²      a = ȳ − b·x̄",
+          "note": "x is the bar number, y the close. b is the slope: the average change per bar."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Five closes: 10, 11, 13, 12, 14. The average close is 12 and the average bar number is 3. The slope works out as 9 ÷ 10 = **0.90 per bar**, and the line runs from 10.20 at bar 1 to 13.80 at bar 5."
+        },
+        {
+          "type": "h",
+          "text": "Turning the line into a channel"
+        },
+        {
+          "type": "p",
+          "text": "Measure how far closes typically stray from the line, using the standard deviation of the distances. Draw parallel lines one or two standard deviations above and below. In the example the standard deviation is about 0.62, so a two-deviation channel is about 1.23 points either side."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Slope** gives direction and pace in one number: points per bar.",
+            "**Width** shows how orderly the trend is. A narrow channel means price has kept close to its path.",
+            "**R²** runs from 0 to 1 and says how much of the movement the straight line explains. In the example it is 0.81. A steep slope with an R² of 0.2 is mostly noise."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "How the books use it"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick & Dahlquist watch for prices that move *outside* the deviation lines after a long orderly stretch, because it warns that the trend may be changing. Their Johnson & Johnson chart from 2009 uses one standard deviation. They also note that the steeper a trend is, the less likely it is to last at that pace. Lim makes the slope the deciding factor: if the channel is not too steep, a break of the band may suit a breakout entry; if it is very steep, he would take reversal entries only."
+        },
+        {
+          "type": "h",
+          "text": "The trap: the line redraws itself"
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "A regression channel is fitted to data that *ends today*. Add tomorrow's bar and the whole line moves, including the part drawn over last month. Old charts therefore look better than they felt at the time: the line you see passing neatly through a turn was not there when the turn happened. Lim adds that these bands describe the bars inside them and can't simply be projected forward."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Hand-drawn trendline",
+            "Regression line"
+          ],
+          "rows": [
+            [
+              "Based on",
+              "Two or more chosen lows or highs",
+              "Every close in the window"
+            ],
+            [
+              "Position",
+              "Along the edge of price",
+              "Through the middle of price"
+            ],
+            [
+              "A break means",
+              "Support or resistance gave way",
+              "Price is unusually far from its path"
+            ],
+            [
+              "Main weakness",
+              "Depends on who draws it",
+              "Depends on the window; redraws each bar"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The choice of *n* matters as much as the choice of anchor points does for a trendline. Start the window in the middle of a decline and you can turn an uptrend into a flat line. A fair habit is to start at an obvious swing low or high, or to use the same fixed length on every chart. Statistics can't rescue a window chosen because it gave the answer you wanted."
+        },
+        {
+          "type": "chart",
+          "demo": "linreg",
+          "caption": "The channel is fitted to the last 80 closes. Stretch Bars to 140, then shorten it to 25: each window gives the same market a different slope and width. Then set Std devs to 1 and count how many closes fall outside."
+        }
+      ],
+      "takeaways": [
+        "A regression line is the least-squares best fit through the last n closes; its slope is points per bar.",
+        "Parallel lines at one or two standard deviations show how far price normally strays.",
+        "A close outside the channel after an orderly trend warns that the trend may be changing.",
+        "The channel redraws with each new bar, so old charts flatter it."
+      ],
+      "quiz": [
+        {
+          "q": "What does the slope of a regression line tell you?",
+          "options": [
+            "The average change per bar over the window",
+            "The highest price reached in the window",
+            "The probability that the trend continues",
+            "The share of closes above the line"
+          ],
+          "answer": 0,
+          "explain": "Slope is measured in points per bar. It describes the window and is not a forecast."
+        },
+        {
+          "q": "Why can a regression channel look better on an old chart than it did in real time?",
+          "options": [
+            "Old charts leave out the losing bars",
+            "Volume was lower in the past",
+            "It was drawn with a wider pen",
+            "It is refitted with each bar, including later ones"
+          ],
+          "answer": 3,
+          "explain": "The line over past bars uses data that came afterwards. A trader on that day saw a different line."
+        },
+        {
+          "q": "A trend has a steep slope but an R² of 0.15. What is the best description?",
+          "options": [
+            "A very orderly trend with small deviations",
+            "A line that explains little of the movement",
+            "A trend that is about to reverse direction",
+            "A calculation error, since the two must agree"
+          ],
+          "answer": 1,
+          "explain": "Only 15% of the variation in closes is explained by the straight line. Most of it is noise around the line."
+        },
+        {
+          "q": "Where does a regression line run compared with an ordinary uptrend line?",
+          "options": [
+            "Above every high",
+            "Along the lows",
+            "Through the middle of prices",
+            "Only through the first and last close"
+          ],
+          "answer": 2,
+          "explain": "It is fitted to all closes, so it passes through the middle. A trendline is drawn along the edge."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A 20-bar regression line starts at $62.00 on bar 1 and has a slope of $0.45 per bar. What is its value on bar 20?",
+          "answer": 70.55,
+          "tolerance": 0.005,
+          "unit": "$",
+          "explain": "From bar 1 to bar 20 there are 19 steps: 62.00 + 19 × 0.45 = 62.00 + 8.55 = $70.55."
+        },
+        {
+          "type": "calc",
+          "q": "At bar 20 the line is at $70.55 and the standard deviation of closes around it is $1.20. The stock closes at $73.55. How many standard deviations above the line is that?",
+          "answer": 2.5,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "(73.55 − 70.55) ÷ 1.20 = 3.00 ÷ 1.20 = 2.5. It is outside a two-deviation channel, which calls for a closer look, not an automatic trade."
         }
       ]
     },
@@ -866,6 +1718,11 @@
               "Price and indicator patterns"
             ],
             [
+              "Falling, 30–45",
+              "Correction from an extreme is likely",
+              "Patterns, trend tools"
+            ],
+            [
               "Falling, below 20",
               "No trend, low volatility",
               "Oscillators"
@@ -896,7 +1753,7 @@
         {
           "type": "chart",
           "demo": "adx",
-          "caption": "Toggle +DI, −DI and ADX. Mark where ADX rises through 25 and check whether an MA crossover from the previous lesson worked better there than when ADX was under 20."
+          "caption": "The white line is ADX, green is +DI and red is −DI. Find where +DI crosses above −DI after the low. ADX sinks around that turn and then climbs again: strength faded before direction changed. Shorten the period to 7 and see how much jumpier the lines become."
         }
       ],
       "takeaways": [
@@ -920,10 +1777,10 @@
         {
           "q": "What does a rising ADX tell you?",
           "options": [
-            "Prices are rising",
-            "The market is trending more strongly, up or down",
-            "Volatility is falling",
-            "A reversal is certain"
+            "Prices are rising faster than before",
+            "The trend is getting stronger, up or down",
+            "Volatility is falling and a range is near",
+            "A reversal of the trend is almost certain"
           ],
           "answer": 1,
           "explain": "ADX comes from the absolute DI difference, so it measures trend strength, not direction."
@@ -942,10 +1799,10 @@
         {
           "q": "On an outside day with both a higher high and a lower low, how is directional movement recorded?",
           "options": [
-            "Always as −DM",
-            "Both +DM and −DM",
-            "Only the larger of the two excesses",
-            "Zero for both"
+            "Always as −DM, because the low is lower",
+            "As both +DM and −DM on the same day",
+            "Only the larger of the two is counted",
+            "As zero for both, because they cancel"
           ],
           "answer": 2,
           "explain": "Wilder records only one value per bar, whichever excess is larger."
@@ -966,7 +1823,7 @@
       "id": "ma-sar-ichimoku",
       "title": "Parabolic SAR and Ichimoku basics",
       "minutes": 10,
-      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 13 (Trailing Stops Using Parabolic SAR); Lim, Handbook of Technical Analysis, ch. 16.1-16.2 (Ichimoku Charting and Analysis)",
+      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 13 (Trailing Stops Using Parabolic SAR); Lim, Handbook of Technical Analysis, ch. 16.1-16.2 (Ichimoku Charting and Analysis); Bollinger, Bollinger on Bollinger Bands, ch. 19 notes (Parabolic settings)",
       "body": [
         {
           "type": "p",
@@ -993,7 +1850,7 @@
         {
           "type": "chart",
           "demo": "parabolic-sar",
-          "caption": "Change the AF step from 0.02 to 0.04. The dots hug price more tightly and flip more often. Find a range where the SAR reversed back and forth at a loss."
+          "caption": "Raise the acceleration step from 0.02 to 0.04 and the dots hug price more tightly. Find a pullback where the SAR flipped to the short side just before the uptrend resumed: that is its typical loss."
         },
         {
           "type": "h",
@@ -1040,7 +1897,7 @@
         },
         {
           "type": "p",
-          "text": "The area between Span A and Span B is the **cloud (kumo)**, which Lim calls the single most important element. Price above the cloud is bullish, below it bearish, and inside it neutral. Bullish confirmation also comes from the Tenkan crossing above the Kijun, both lines rising above the cloud, Span A crossing above Span B, and the Chikou rising above past price. Lim stresses that **cloud thickness**, not its color, measures its strength as a barrier. A thick cloud is strong support or resistance, and a thin cloud is easily broken. Because the cloud is plotted 26 bars ahead, it shows where support and resistance *will* be."
+          "text": "The area between Span A and Span B is the **cloud (kumo)**, which Lim calls the single most important element. Price above the cloud is bullish, below it bearish, and inside it is usually read as neutral. Bullish confirmation also comes from the Tenkan crossing above the Kijun, both lines rising above the cloud, Span A crossing above Span B, and the Chikou rising above past price. Lim stresses that **cloud thickness**, not its color, measures its strength as a barrier. A thick cloud is strong support or resistance, and a thin cloud is easily broken. Because the cloud is plotted 26 bars ahead, it shows where support and resistance *will* be."
         },
         {
           "type": "callout",
@@ -1050,7 +1907,7 @@
         {
           "type": "chart",
           "demo": "ichimoku",
-          "caption": "Find a Tenkan/Kijun bullish cross that happens above a thick cloud, and compare it with one that happens below a thin cloud. Then scroll right to see the cloud projected 26 bars ahead."
+          "caption": "Find the Tenkan/Kijun bullish cross (blue over orange) and note whether it happens below, inside or above the cloud. The cloud continues 26 bars past the last candle; judge whether it is thick or thin there."
         }
       ],
       "takeaways": [
@@ -1063,13 +1920,13 @@
         {
           "q": "What happens to the Parabolic SAR's acceleration factor as a long trade makes new highs?",
           "options": [
-            "It stays fixed",
-            "It resets every bar",
-            "It falls toward zero",
-            "It increases by a step (usually 0.02) up to a cap (usually 0.20)"
+            "It stays fixed for the whole trade",
+            "It resets to its start value every bar",
+            "It falls step by step toward zero",
+            "It rises by a step until it hits a cap"
           ],
           "answer": 3,
-          "explain": "The AF rises with each new extreme, so the stop accelerates toward price and forms a parabolic curve."
+          "explain": "The AF rises with each new extreme, usually in steps of 0.02 up to a cap of 0.20, so the stop accelerates toward price and forms a parabolic curve."
         },
         {
           "q": "Which Ichimoku line is plotted 26 periods BACK in time?",
@@ -1096,10 +1953,10 @@
         {
           "q": "Why do Kijun-sen and Tenkan-sen look stepped instead of smooth?",
           "options": [
-            "They use volume",
+            "They are built from volume, not price",
             "They are rounded to whole numbers",
-            "They use the mid-range of the highest high and lowest low, which only changes when a new extreme enters or leaves the window",
-            "They are plotted weekly"
+            "They use only the window's highest high and lowest low",
+            "They are weekly values shown on a daily chart"
           ],
           "answer": 2,
           "explain": "Mid-range values stay flat until the window's extreme high or low changes, unlike an average of every bar's price."

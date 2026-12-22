@@ -32,7 +32,7 @@ Each course module is one JSON file in `content/modules/<module-id>.json`.
       "quiz": [
         { "q": "Question?", "options": ["A","B","C","D"], "answer": 1, "explain": "Why B is right (and why the common wrong pick is wrong)." }
       ],
-      "exercises": [   // optional, 0-2 per lesson
+      "exercises": [   // 1-2 per lesson
         { "type": "calc", "q": "A stock trades at $50 ... what is ...?", "answer": 12.5, "tolerance": 0.1, "unit": "$", "explain": "Worked solution." },
         { "type": "chart", "task": "spot-pattern", "pattern": "double-top", "q": "Which pattern is forming?", "options": ["Double top","Head and shoulders","Flag","Triangle"], "answer": 0, "explain": "..." },
         { "type": "chart", "task": "predict", "scenario": "bollinger-squeeze", "q": "The bands just squeezed to a 6-month low and price closed above the upper band. What does the book suggest?", "options": ["...","...","..."], "answer": 0, "explain": "..." }
@@ -55,20 +55,23 @@ Each course module is one JSON file in `content/modules/<module-id>.json`.
 
 ## Chart demo ids (interactive widgets the site provides)
 
-Price & trend: `candles`, `line-vs-candle`, `trendline`, `support-resistance`, `channels`, `dow-trend` (higher highs / higher lows), `volume`
+Price & trend: `candles`, `line-vs-candle`, `heikin-ashi`, `point-figure`, `price-action-profile`, `trendline`, `support-resistance`, `channels` (regression channel), `donchian`, `linreg`, `dow-trend` (higher highs / higher lows), `volume`, `relative-strength` (stock ÷ index), `breadth` (advance-decline line, McClellan oscillator, % above average)
 Moving averages: `sma`, `ema`, `ma-crossover` (golden/death cross), `ma-ribbon`
 Bands & volatility: `bollinger`, `bollinger-squeeze`, `percent-b`, `bandwidth`, `keltner`, `atr`
-Oscillators: `rsi`, `macd`, `stochastic`, `roc`, `cci`, `williams-r`, `divergence`
-Volume: `obv`, `vwap`, `midas` (anchored VWAP), `mfi`
+Oscillators: `rsi`, `macd`, `stochastic`, `roc`, `cci`, `williams-r`, `trix`, `dpo`, `divergence`
+Volume: `obv`, `ad-line`, `cmf`, `intraday-intensity`, `mfi`, `vwap`, `midas` (anchored VWAP), `midas-bands`, `topfinder`
 Other: `ichimoku`, `parabolic-sar`, `adx`, `pivot-points`, `fibonacci`, `elliott` (impulse 1-5 + ABC), `value-chart` (Helweg's Value Charts)
-Patterns: `pattern-double-top`, `pattern-double-bottom`, `pattern-head-shoulders`, `pattern-inverse-head-shoulders`, `pattern-triangle`, `pattern-flag`, `pattern-wedge`, `pattern-rectangle`, `pattern-cup-handle`, `gaps`
-Candles: `candle-doji`, `candle-hammer`, `candle-engulfing`, `candle-star`
-Investing / options calculators: `compounding`, `dca`, `expense-drag`, `diversification`, `margin-of-safety`, `payoff-call`, `payoff-put`, `payoff-covered-call`, `payoff-spread`, `payoff-straddle`, `payoff-iron-condor`, `position-size`, `backtest-ma`
+Patterns, all with the prefix `pattern-`: `double-top`, `double-bottom`, `triple-top`, `triple-bottom`, `head-shoulders`, `inverse-head-shoulders`, `triangle`, `ascending-triangle`, `descending-triangle`, `flag`, `bear-flag`, `pennant`, `wedge`, `falling-wedge`, `rectangle`, `cup-handle`, `rounding-bottom`, `broadening-top`, `diamond-top`, `dead-cat-bounce`, `pipe-bottom`, `horn-bottom`, `bump-and-run`, `high-tight-flag`, `measured-move`
+Gaps: `gaps`, `gap-common`, `gap-breakaway`, `gap-runaway`, `gap-exhaustion`, `gap-island`
+Candles, all with the prefix `candle-`: `doji`, `hammer`, `hanging-man`, `shooting-star`, `engulfing`, `bearish-engulfing`, `star`, `evening-star`, `piercing`, `dark-cloud`, `harami`, `tweezer-bottom`, `three-soldiers`, `three-crows`, `marubozu`
+Investing: `compounding`, `dca`, `expense-drag`, `diversification`, `rebalancing`, `bond-price`, `margin-of-safety`
+Options: `option-pricer`, and with the prefix `payoff-`: `call`, `put`, `short-put`, `covered-call`, `protective-put`, `collar`, `spread` (bull call), `bear-put-spread`, `bull-put-spread`, `straddle`, `strangle`, `butterfly`, `iron-condor`, `backspread`, `calendar`
+Risk and testing: `position-size`, `kelly`, `equity-sim`, `backtest-ma`, `data-mining`, `pairs-spread`
 
-Exercise `chart` tasks: `spot-pattern` (field `pattern` = one of the pattern ids without the `pattern-` prefix, or a candle id without `candle-`), `predict` (field `scenario` = free text id; the site draws a generic chart for the indicator named in it, e.g. `bollinger-squeeze`, `rsi-divergence`, `golden-cross`, `elliott-wave3`, `gap-breakaway`).
+Exercise `chart` tasks: `spot-pattern` (field `pattern` = a pattern id without `pattern-`, or a candle id without `candle-`), `predict` (field `scenario` = any of those, a gap id, or `uptrend`, `downtrend`, `range`, `choppy`, `breakout`, `pullback-ma`, `golden-cross`, `death-cross`, `bollinger-squeeze`, `rsi-divergence`, `bullish-divergence`, `elliott`, `elliott-down`, `elliott-wave3`, `gap-down-reversal`). The picture is a generated example of that id, so the wording must fit it: hammer, engulfing, star, piercing, harami, tweezer-bottom and three-soldiers follow a decline, the other candles an advance. `predict` charts for gaps, squeezes, divergences and breakouts stop at the decision point and show the rest after the answer. The build warns about unknown ids.
 
 ## Icons
 `book, chart, candle, trend, pattern, gap, average, bands, oscillator, wave, volume, lab, robot, option, shield, coin, etf, brain`
 
 ## Curriculum (order → id)
-1 `foundations` · 2 `value-investing` · 3 `passive-etf` · 4 `dow-trends` · 5 `candlesticks` · 6 `chart-patterns` · 7 `gaps` · 8 `moving-averages` · 9 `bollinger` · 10 `oscillators` · 11 `elliott-fibonacci` · 12 `volume-midas` · 13 `evidence-backtesting` · 14 `algorithmic` · 15 `options-basics` · 16 `options-strategies` · 17 `risk-psychology` · 18 `etf-trading` · 19 `intermarket-cycles`
+1 `foundations` · 2 `value-investing` · 3 `passive-etf` · 4 `dow-trends` · 5 `candlesticks` · 6 `chart-patterns` · 7 `gaps` · 8 `moving-averages` · 9 `bollinger` · 10 `oscillators` · 11 `elliott-fibonacci` · 12 `volume-midas` · 13 `evidence-backtesting` · 14 `algorithmic` · 15 `options-basics` · 16 `options-strategies` · 17 `risk-psychology` · 18 `etf-trading` · 19 `intermarket-cycles` · 20 `market-indicators`

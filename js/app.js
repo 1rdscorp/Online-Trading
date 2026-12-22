@@ -74,7 +74,7 @@
       h('div', { class: 'sec-h' }, h('h2', null, 'Practise what you learn'), h('a', { href: '#practice' }, 'All drills ›')),
       h('div', { class: 'cards3' },
         tile('#practice-replay', 'trend', 'Trade the chart', 'Replay real Bitcoin, Ethereum or simulated history bar by bar and test your decisions.'),
-        tile('#practice-patterns', 'pattern', 'Spot the pattern', 'Head and shoulders, flags, wedges, triangles: name them as they form.'),
+        tile('#practice-patterns', 'pattern', 'Spot the pattern', 'Twenty-six formations and fifteen candle signals, with fresh charts every time.'),
         tile('#practice-elliott', 'wave', 'Label Elliott waves', 'Mark waves 1 to 5 and get your count checked against the rules.'),
         tile('#markets', 'chart', 'Live markets terminal', 'Search any stock or coin, add moving averages, Bollinger Bands, RSI, MACD, Elliott counts and Fibonacci, and save it to a watchlist.'),
         tile('#practice-calc', 'target', 'Number drills', 'Position sizing, Fibonacci levels, option break-evens and more.'),
@@ -95,7 +95,7 @@
   const tile = (href, ic, t, d) => h('a', { class: 'tile', href }, h('h3', null, h('span', { class: 'ic' }, icon(ic, 22)), t), h('p', null, d));
 
   /* ---------- router ---------- */
-  const STUDY_FOR = { 'moving-averages': [{ id: 'sma', p: { n: 50 } }, { id: 'sma', p: { n: 200 } }, { id: 'ema', p: { n: 21 } }], bollinger: [{ id: 'bb' }, { id: 'pctb' }, { id: 'bw' }], oscillators: [{ id: 'rsi' }, { id: 'macd' }, { id: 'stoch' }], 'elliott-fibonacci': [{ id: 'elliott' }, { id: 'fib' }], 'volume-midas': [{ id: 'vwap' }, { id: 'midas' }, { id: 'obv' }, { id: 'mfi' }], 'dow-trends': [{ id: 'sr' }, { id: 'zigzag' }, { id: 'sma', p: { n: 50 } }], 'chart-patterns': [{ id: 'zigzag' }, { id: 'sr' }], gaps: [{ id: 'sma', p: { n: 20 } }], candlesticks: [{ id: 'sma', p: { n: 20 } }], 'etf-trading': [{ id: 'sma', p: { n: 50 } }, { id: 'sma', p: { n: 200 } }, { id: 'sr' }] };
+  const STUDY_FOR = { 'intermarket-cycles': [{ id: 'sma', p: { n: 50 } }, { id: 'sma', p: { n: 200 } }, { id: 'dpo' }], 'market-indicators': [{ id: 'sma', p: { n: 200 } }, { id: 'obv' }, { id: 'ad' }], 'moving-averages': [{ id: 'sma', p: { n: 50 } }, { id: 'sma', p: { n: 200 } }, { id: 'ema', p: { n: 21 } }], bollinger: [{ id: 'bb' }, { id: 'pctb' }, { id: 'bw' }], oscillators: [{ id: 'rsi' }, { id: 'macd' }, { id: 'stoch' }], 'elliott-fibonacci': [{ id: 'elliott' }, { id: 'fib' }], 'volume-midas': [{ id: 'vwap' }, { id: 'midas' }, { id: 'obv' }, { id: 'mfi' }], 'dow-trends': [{ id: 'sr' }, { id: 'zigzag' }, { id: 'sma', p: { n: 50 } }], 'chart-patterns': [{ id: 'zigzag' }, { id: 'sr' }], gaps: [{ id: 'sma', p: { n: 20 } }], candlesticks: [{ id: 'sma', p: { n: 20 } }], 'etf-trading': [{ id: 'sma', p: { n: 50 } }, { id: 'sma', p: { n: 200 } }, { id: 'sr' }] };
   function studiesFor(mod) { if (STUDY_FOR[mod]) G.Markets.setStudies(STUDY_FOR[mod]); }
   function route() {
     const hash = (location.hash || '#home').slice(1);

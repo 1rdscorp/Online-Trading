@@ -8,14 +8,20 @@
 
   /* ---------- progress ---------- */
   const P = {
-    get() { return store.get('progress', { lessons: {}, answers: {}, streak: { last: null, days: 0 }, xp: 0 }); },
+    get() {
+      const p = store.get('progress', { lessons: {}, answers: {}, streak: { last: null, days: 0 }, xp: 0 });
+      for (const k in p.answers) if (k.startsWith('drill:')) delete p.answers[k]; // older versions stored every practice drill here
+      return p;
+    },
     save(p) { store.set('progress', p); },
     lesson(id) { return this.get().lessons[id] || {}; },
     complete(id) { const p = this.get(); p.lessons[id] = Object.assign(p.lessons[id] || {}, { done: true, at: Date.now() }); this.touch(p); this.save(p); },
-    answer(key, ok) { const p = this.get(); const first = !(key in p.answers); p.answers[key] = ok; if (ok && first) p.xp += 10; this.touch(p); this.save(p); return first; },
-    touch(p) { const d = new Date(), today = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; if (p.streak.last !== today) { const y = new Date(Date.now() - 864e5), yd = `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}`; p.streak.days = p.streak.last === yd ? p.streak.days + 1 : 1; p.streak.last = today; } },
+    answer(key, ok) { const p = this.get(); if (key.startsWith('drill:')) { if (ok) p.xp += 2; this.touch(p); this.save(p); return true; } const first = !(key in p.answers); p.answers[key] = ok; if (ok && first) p.xp += 10; this.touch(p); this.save(p); return first; },
+    ymd(back = 0) { const d = new Date(); d.setDate(d.getDate() - back); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; },
+    streakNow(p) { return p.streak.last === this.ymd() || p.streak.last === this.ymd(1) ? p.streak.days : 0; }, // a missed day ends the streak
+    touch(p) { const today = this.ymd(); if (p.streak.last !== today) { const yd = this.ymd(1); p.streak.days = p.streak.last === yd ? p.streak.days + 1 : 1; p.streak.last = today; } },
     modulePct(m) { const p = this.get(); const n = m.lessons.filter(l => p.lessons[l.id] && p.lessons[l.id].done).length; return { n, of: m.lessons.length, pct: m.lessons.length ? n / m.lessons.length : 0 }; },
-    totals() { const p = this.get(); const done = Object.values(p.lessons).filter(x => x.done).length; const ans = Object.values(p.answers); return { done, lessons: C.stats.lessons || 0, correct: ans.filter(Boolean).length, answered: ans.length, xp: p.xp, streak: p.streak.days }; },
+    totals() { const p = this.get(); const done = Object.entries(p.lessons).filter(([id, x]) => x.done && lessonIndex.has(id)).length; const ans = Object.values(p.answers); return { done, lessons: C.stats.lessons || 0, correct: ans.filter(Boolean).length, answered: ans.length, xp: p.xp, streak: this.streakNow(p) }; },
     next() { for (const m of C.modules) for (const l of m.lessons) if (!this.lesson(l.id).done) return { m, l }; return null; }
   };
 
@@ -55,17 +61,24 @@
   const fmtAns = x => (x.unit === '$' ? '$' : '') + (+x.answer.toFixed(4)).toLocaleString('en-US', { maximumFractionDigits: 4 }) + (x.unit && x.unit !== '$' ? ' ' + x.unit : '');
   function chartEx(x, key, opts = {}) {
     const box = h('div', { class: 'ex-chart' });
-    const id = x.task === 'spot-pattern' ? x.pattern : x.scenario;
-    const bars = G.Synth.scenario(id, opts.seed || (key.length * 13 + 5));
+    const id = x.task === 'spot-pattern' ? x.pattern : x.scenario, S = G.Synth, candle = !!S.CANDLE_NAMES[String(id).replace(/^candle-/, '')] || /^candle-/.test(id);
+    const full = G.Synth.scenario(id, opts.seed || (key.length * 13 + 5));
     const wrap = h('div', null, box);
-    const ch = G.Demos.mkChart(box, { fitBars: x.task === 'spot-pattern' && /doji|hammer|engulf|star|candle/.test(id) ? 36 : 150, rightPad: 3 });
+    const ch = G.Demos.mkChart(box, { fitBars: candle ? 36 : 150, rightPad: 3 });
+    // "What happens next?" charts stop at the decision point; the rest appears once the question is answered
+    const cut = x.task === 'predict' ? S.cutAt(id) : 0, answered = P.get().answers[key] != null && !opts.shuffle;
+    const show = all => {
+    const bars = all || !cut ? full : full.slice(0, cut);
     ch.setData(bars);
     if (/rsi|divergence/.test(id)) ch.setPanes(G.Studies.build(bars, [{ id: 'rsi' }]).panes);
     else if (/bollinger|squeeze/.test(id)) ch.setOverlays(G.Studies.build(bars, [{ id: 'bb' }]).overlays);
     else if (/cross/.test(id)) ch.setOverlays(G.Studies.build(bars, [{ id: 'cross', p: { f: 20, s: 50 } }]).overlays);
     else if (/elliott/.test(id)) ch.setOverlays(G.Studies.build(bars, [{ id: 'zigzag', p: { pct: 6 } }]).overlays);
+    if (all && cut) ch.setOverlays(ch.overlays.concat({ type: 'zone', i1: cut, i2: bars.length - 1, color: 'rgba(242,193,78,.07)', label: 'What followed' }));
+    };
+    show(answered);
     const q = { q: x.q, options: x.options || [], answer: x.answer, explain: x.explain };
-    const qb = mcq(q, key, opts); qb.insertBefore(wrap, qb.children[1]);
+    const qb = mcq(q, key, Object.assign({}, opts, { onDone: ok => { show(true); opts.onDone && opts.onDone(ok); } })); qb.insertBefore(wrap, qb.children[1]);
     qb.querySelector('.qt').prepend(h('span', { class: 'tag', style: { marginRight: '8px' } }, x.task === 'spot-pattern' ? 'Spot the pattern' : 'What happens next?'));
     return qb;
   }
@@ -100,7 +113,21 @@
       h('div', { class: 'prac-head' }, h('h1', null, 'The course'), h('p', null, `${C.modules.length} modules and ${t.lessons} lessons distilled from ${new Set(C.modules.flatMap(m => (m.sources || []).map(s => s.book))).size} books, from first principles of investing to options and quantitative testing. Every lesson ends with a quiz; most include an interactive chart or calculator.`)),
       h('div', { class: 'stats-row' }, stat(t.done + ' / ' + t.lessons, 'Lessons completed'), stat(t.correct, 'Questions right'), stat(t.xp, 'Points'), stat(t.streak + (t.streak === 1 ? ' day' : ' days'), 'Study streak')),
       nx ? h('div', { class: 'banner info', style: { margin: '0 0 18px' } }, h('span', null, 'Next up: ', h('b', null, nx.l.title), ' · ', nx.m.title), h('span', { class: 'sp' }), h('a', { class: 'btn primary small', href: '#lesson-' + nx.l.id }, 'Continue')) : null,
-      levelGroups()));
+      lessonSearch(), levelGroups()));
+  }
+  /* Search box over every lesson: titles first, then the text itself */
+  const plain = l => [l.title, l.source, ...l.body.flatMap(b => [b.text, b.note, b.caption, ...(b.items || []), ...(b.head || []), ...(b.rows || []).flat()]), ...(l.takeaways || [])].filter(Boolean).join(' ').replace(/\*/g, '');
+  function lessonSearch() {
+    const inp = h('input', { type: 'search', placeholder: 'Search the lessons, e.g. squeeze, bonds, theta', 'aria-label': 'Search the lessons', style: { width: '100%', maxWidth: '460px' } }), out = h('ol', { class: 'lessons' });
+    let index = null;
+    const draw = G.U.debounce(() => {
+      const words = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean); if (words.join('').length < 2) { out.replaceChildren(); return; }
+      index = index || [...lessonIndex.values()].map(x => ({ x, t: x.l.title.toLowerCase(), raw: plain(x.l) })).map(o => Object.assign(o, { b: o.raw.toLowerCase() }));
+      const hits = index.filter(o => words.every(w => o.b.includes(w))).map(o => ({ o, s: words.reduce((a, w) => a + (o.t.includes(w) ? 100 : 0) + Math.min(20, o.b.split(w).length - 1), 0) })).sort((a, b) => b.s - a.s).slice(0, 12);
+      out.replaceChildren(...(hits.length ? hits.map(({ o }) => { const i = o.b.indexOf(words[0], o.t.length), s = i < 0 ? '' : o.raw.slice(Math.max(0, i - 50), i + 90); return h('li', null, h('a', { href: '#lesson-' + o.x.l.id }, h('span', { class: 'k' }, icon(o.x.m.icon, 16)), h('span', null, h('span', { class: 't' }, o.x.l.title), h('br'), h('span', { class: 'm' }, s ? '…' + s.trim() + '…' : '')), h('span', { class: 'm' }, o.x.m.title))); }) : [h('li', null, h('p', { class: 'muted' }, 'No lesson mentions that.'))]));
+    }, 120);
+    inp.addEventListener('input', draw);
+    return h('div', { style: { margin: '0 0 10px' } }, inp, out);
   }
   function levelGroups() {
     const out = [];

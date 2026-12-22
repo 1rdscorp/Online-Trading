@@ -4,7 +4,7 @@
   "title": "Dow Theory, Trends & Support/Resistance",
   "level": "Beginner",
   "icon": "trend",
-  "summary": "The foundations of chart reading: what technical analysis assumes, how charts and price scales work, Dow Theory, trendlines and channels, support and resistance, and how volume confirms a move.",
+  "summary": "The foundations of chart reading: what technical analysis assumes, how charts and scales work, Dow Theory and market phases, trendlines, channels and retracements, support, resistance and breakouts, and how volume confirms a move.",
   "sources": [
     {
       "book": "Technical Analysis of Stock Trends (9th ed.)",
@@ -15,6 +15,11 @@
       "book": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.)",
       "author": "Charles D. Kirkpatrick II & Julie R. Dahlquist",
       "year": 2010
+    },
+    {
+      "book": "The Handbook of Technical Analysis",
+      "author": "Mark Andrew Lim",
+      "year": 2015
     }
   ],
   "lessons": [
@@ -84,10 +89,10 @@
         {
           "q": "According to Edwards and Magee, what does the technician study?",
           "options": [
-            "Earnings reports and balance sheets",
-            "Interest rates and crop forecasts",
-            "The record of trading itself: price changes and volume",
-            "Management quality and plant capacity"
+            "Earnings reports, dividends and balance sheets",
+            "Interest rates, inflation and crop forecasts",
+            "The record of trading: prices and volume",
+            "The quality of management and plant capacity"
           ],
           "answer": 2,
           "explain": "Technical analysis records the actual history of trading, usually in chart form, and deduces the probable trend from it. The other choices are the fundamentalist's raw material."
@@ -95,10 +100,10 @@
         {
           "q": "Which statement best captures 'price discounts everything' as Kirkpatrick and Dahlquist describe it?",
           "options": [
-            "Price reflects known information plus how participants interpret it, including irrational expectations",
-            "Prices always equal intrinsic value",
-            "Only insider information matters",
-            "Prices ignore news until the close"
+            "Price holds known facts and how people read them, right or wrong",
+            "Price always equals the true value of the company once results are out",
+            "Price reflects only what insiders know and act upon",
+            "Price ignores news until the closing bell of each day"
           ],
           "answer": 0,
           "explain": "The technical version goes beyond the efficient-market idea: price includes information and the (possibly irrational) interpretation and expectations built on it."
@@ -108,7 +113,7 @@
           "options": [
             "Play the trend",
             "Control capital risk of loss",
-            "Manage your money to avoid ruin",
+            "Manage your money so as to avoid ruin",
             "Buy whenever a stock is below book value"
           ],
           "answer": 3,
@@ -117,7 +122,7 @@
         {
           "q": "A trader focuses on 10-week trends. What else should she analyze, according to Kirkpatrick and Dahlquist?",
           "options": [
-            "Nothing else; other trends are noise",
+            "Nothing else, because any other trend is only noise to her",
             "The next longer trend and the next shorter trend",
             "Only the intraday trend",
             "Only fundamental data"
@@ -204,7 +209,7 @@
         },
         {
           "type": "p",
-          "text": "Edwards and Magee recommended semi-log paper because traders care about percentages: it lets you compare high- and low-priced stocks directly and makes stop placement easier, and some trendlines behave better on it. Kirkpatrick and Dahlquist illustrate with gold: in April 2001 a $42 rise was about a 10% gain on a price near $420, but by June 2010, with gold near $1,250, the same $42 was only about 3%. An arithmetic chart draws both moves the same size. Their rule of thumb: if the price range on the chart is more than about 20%, use a log scale, and truly long-term charts (more than a few years) should always be logarithmic."
+          "text": "Edwards and Magee recommended semi-log paper because traders care about percentages: it lets you compare high- and low-priced stocks directly and makes stop placement easier, and some trendlines behave better on it. Kirkpatrick and Dahlquist illustrate with gold: a $42 rise is a 10% gain when gold trades near $420, but only about 3% when it trades near $1,250, as it did in June 2010. An arithmetic chart draws both moves the same size. Their rule of thumb: if the price range on the chart is more than about 20%, use a log scale, and truly long-term charts (more than a few years) should always be logarithmic."
         },
         {
           "type": "callout",
@@ -249,10 +254,10 @@
         {
           "q": "According to Kirkpatrick and Dahlquist, when should a log scale be preferred?",
           "options": [
-            "Only for intraday charts",
-            "When the price range on the chart exceeds roughly 20%, and for long-term charts",
-            "Never; arithmetic is always more accurate",
-            "Only for commodities"
+            "Only on intraday charts, where moves are small",
+            "When the range exceeds about 20% or spans years",
+            "Never, because arithmetic scales are more accurate",
+            "Only for commodities quoted in small units"
           ],
           "answer": 1,
           "explain": "Their rule of thumb is that a range above about 20% calls for a log scale, and charts spanning more than a few years should always be logarithmic."
@@ -260,10 +265,10 @@
         {
           "q": "Why did Edwards and Magee favor semi-log paper?",
           "options": [
-            "It hides volume",
-            "It is the only scale that shows the open",
-            "It removes the need for trendlines",
-            "It makes percentage comparisons between high- and low-priced stocks easy and helps with stop placement"
+            "It hides volume, which they thought misleading",
+            "It is the only paper on which the opening price can be drawn",
+            "It removes the need to draw trendlines at all",
+            "It makes percentage moves in different stocks comparable"
           ],
           "answer": 3,
           "explain": "Percentages matter to traders. Ratio scales let you compare stocks at different price levels and judge stop distances as percentages."
@@ -271,10 +276,10 @@
         {
           "q": "Which statement about the opening price is accurate?",
           "options": [
-            "Edwards considered it vital; candlestick users ignore it",
-            "No chart type uses it",
-            "Edwards considered it unimportant, while candlestick charting gives it great importance",
-            "It is only used on line charts"
+            "Edwards found it vital, while candlestick users ignore it",
+            "No common chart type makes any use of it",
+            "Edwards thought it unimportant, but candlesticks need it",
+            "It is used only to draw line charts of closing prices"
           ],
           "answer": 2,
           "explain": "Edwards wrote that the open seldom mattered, but the editor notes that in candlestick charts the open is essential, since the real body runs from open to close."
@@ -296,6 +301,179 @@
           "tolerance": 0.05,
           "unit": "%",
           "explain": "42 ÷ 1,250 = 0.0336, or 3.36%. The same $42 at about $420 was a 10% gain, yet an arithmetic chart draws both moves the same height."
+        }
+      ]
+    },
+    {
+      "id": "dow-other-chart-types",
+      "title": "Charts that do not run on the clock",
+      "minutes": 9,
+      "source": "Lim, ch. 3; Kirkpatrick & Dahlquist, ch. 11",
+      "body": [
+        {
+          "type": "p",
+          "text": "On most charts a new bar starts when the clock says so: every day, every hour, every five minutes. Lim points out that time is only one thing you can hold constant. A new bar can also start after a fixed price move, a fixed number of shares, a fixed number of trades or a fixed amount of volatility. The prices are the same. What changes is where the chart is cut into bars."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Chart",
+            "A new bar starts when...",
+            "What it brings out"
+          ],
+          "rows": [
+            [
+              "Time (the usual chart)",
+              "a set period ends",
+              "Dates, sessions and gaps"
+            ],
+            [
+              "Constant range",
+              "price has covered a set distance, such as 20 cents",
+              "Quiet hours shrink to a few bars; fast hours fill many"
+            ],
+            [
+              "Constant volume",
+              "a set number of shares or contracts has traded",
+              "Busy periods, whatever the hour"
+            ],
+            [
+              "Tick",
+              "a set number of transactions has printed",
+              "Bursts of trading activity"
+            ],
+            [
+              "Volatility-based",
+              "price has moved a multiple of its average range, such as 2 × ATR",
+              "A bar size that adapts to the market"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "One tick is one transaction of unknown size. Lim stresses that a trade for 100 shares and a trade for 50,000 shares each count as a single tick, so a tick chart measures how often people trade, not how much."
+        },
+        {
+          "type": "h",
+          "text": "Renko and three-line break"
+        },
+        {
+          "type": "p",
+          "text": "**Renko** charts replace bars with bricks of a fixed size. Each time price moves one brick further in the same direction, a new brick is drawn in the next column. To turn, price must travel back through the whole last brick and then one more, so a reversal takes a move of two bricks. Anything smaller leaves no mark."
+        },
+        {
+          "type": "p",
+          "text": "A **three-line break** chart has no fixed size at all. A new line is added whenever the close makes a new high (in a rise) or a new low (in a fall). After three lines in a row the same way, the chart turns only when price passes the far end of all three lines. A strong trend therefore needs a large reversal before the chart admits it."
+        },
+        {
+          "type": "formula",
+          "text": "Renko reversal level (after up bricks) = top of last brick − 2 × brick size",
+          "note": "After down bricks, add two brick sizes to the bottom of the last brick instead."
+        },
+        {
+          "type": "p",
+          "text": "**Point-and-figure** charts belong to the same family. They use columns of Xs and Os, a box size, and usually a three-box reversal. The intermarket module has a full lesson on them. Heikin-Ashi charts, which average the prices themselves, are covered in the candlestick module."
+        },
+        {
+          "type": "chart",
+          "demo": "point-figure",
+          "caption": "Point-and-figure is the best-known chart without a time axis. Raise the box size and the reversal setting, and watch small swings vanish while the large ones stay."
+        },
+        {
+          "type": "h",
+          "text": "What you give up"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**A regular time axis.** A volume or Renko chart stretches some days and squeezes others. Lim warns that this changes the slope of trendlines and the shape of chart patterns, so a line that is straight on one chart may bend on another.",
+            "**Detail.** A smoother chart is smoother because it has thrown prices away. A stop placed from a Renko chart still trades in the real market, where price may swing well inside one brick.",
+            "**The order of events.** An ordinary bar has this problem too: it shows a high and a low but not which came first."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Two things to check on any chart"
+        },
+        {
+          "type": "p",
+          "text": "First, Lim separates the four prices of a bar. The high and low are prices where trading was turned back. The open and close are only the prices at the moments the clock started and stopped. That is why the open and close carry more meaning on daily and longer bars, or after a gap, than on a five-minute bar of a market that never shuts."
+        },
+        {
+          "type": "p",
+          "text": "Second, find out which price is plotted. Many currency charts show the **bid**. If the spread is 5 cents and your buy order sits at $10.05, it fills when the chart shows only $10.00, and it looks as if price never reached you."
+        }
+      ],
+      "takeaways": [
+        "A bar can be cut by time, range, volume, number of trades or volatility.",
+        "A Renko chart needs a two-brick move to reverse; a three-line break chart must pass the last three lines.",
+        "A tick is one transaction of any size, so tick charts show activity, not volume.",
+        "Charts without a regular time axis change trendline slopes and pattern shapes.",
+        "The high and low mark rejected prices; the open and close mark moments in time."
+      ],
+      "quiz": [
+        {
+          "q": "A stock trades 2 million shares in the first hour and 200,000 in the lunch hour. On a constant-volume chart, how do the two hours compare?",
+          "options": [
+            "Both hours get the same number of bars",
+            "The lunch hour gets about ten times as many bars",
+            "The first hour gets about ten times as many bars",
+            "The first hour gets fewer bars, but each one is taller"
+          ],
+          "answer": 2,
+          "explain": "Each bar holds the same number of shares, so ten times the volume makes about ten times the bars."
+        },
+        {
+          "q": "What does a 500-tick chart hold constant?",
+          "options": [
+            "500 transactions per bar, whatever their size",
+            "500 shares or contracts, whatever number of trades it takes",
+            "500 price changes of one cent",
+            "500 seconds of trading time"
+          ],
+          "answer": 0,
+          "explain": "Lim defines a tick here as one transaction of unspecified size. Share count belongs to a constant-volume chart."
+        },
+        {
+          "q": "After three rising lines on a three-line break chart, when is the first falling line drawn?",
+          "options": [
+            "When price closes below the previous close",
+            "When price falls by a fixed number of points set in advance",
+            "When three falling closes have occurred",
+            "When price drops below the low end of all three lines"
+          ],
+          "answer": 3,
+          "explain": "The chart reverses only when the extreme of the last three lines is passed. It has no fixed reversal distance."
+        },
+        {
+          "q": "Why does Lim warn about trendlines on range, volume or Renko charts?",
+          "options": [
+            "Those charts leave out the closing price",
+            "The time axis is uneven, so slopes and shapes change",
+            "They can only be drawn on a log scale",
+            "They always give their signals later than a normal bar chart"
+          ],
+          "answer": 1,
+          "explain": "Bars no longer represent equal time, so the same prices can give a different slope or pattern."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A Renko chart uses $2 bricks. The last brick is an up brick that runs from $56 to $58. To what price must the market fall before the first down brick is drawn?",
+          "answer": 54,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "A reversal needs two bricks: back through the last brick (58 to 56) and one brick more (56 to 54). 58 − 2 × 2 = $54. A dip to $54.50 would leave no mark."
+        },
+        {
+          "type": "calc",
+          "q": "A futures contract trades 1.25 million contracts in a day, 40% of them in the first hour. On a chart with 50,000 contracts per bar, how many bars does the first hour produce?",
+          "answer": 10,
+          "tolerance": 0.05,
+          "unit": "bars",
+          "explain": "First-hour volume = 1,250,000 × 0.40 = 500,000 contracts. 500,000 ÷ 50,000 = 10 bars. The whole day gives 25."
         }
       ]
     },
@@ -350,7 +528,7 @@
         },
         {
           "type": "p",
-          "text": "The usual complaint is that Dow Theory is 'too late'. Edwards and Magee concede the 1942-1946 bull market ran from 92.92 to 212.50 on the Industrials, but strict Dow theorists could not buy until 125.88 and did not sell until 191.04, capturing roughly 65 of the 119.58 points. Their reply is a record computed by Richard Durant: $100 invested when the theory signaled a bull market in July 1897, switched to cash only on confirmed bear signals, grew to about $11,237 by 1956 with 15 purchases and 15 sales. Buying once at the all-time low in 1896 and selling at the 1956 high would have turned $100 into only about $1,758. (These figures ignore commissions and dividends.)"
+          "text": "The usual complaint is that Dow Theory is 'too late'. Edwards and Magee concede the 1942-1946 bull market ran from 92.92 to 212.50 on the Industrials, but strict Dow theorists could not buy until 125.88 and did not sell until 191.04, capturing roughly 65 of the 119.58 points. Their reply is a record computed by Richard Durant: $100 invested when the theory signaled a bull market in July 1897, switched to cash only on confirmed bear signals, grew to about $11,237 by 1956 with 15 purchases and 15 sales. Buying once at the all-time low in 1896 and selling at the 1956 high would have turned $100 into only about $1,758. (These figures ignore commissions and dividends. Leaving out dividends flatters the switching method, because the buy-and-hold investor would have collected them all.)"
         },
         {
           "type": "p",
@@ -373,10 +551,10 @@
         {
           "q": "Under Dow Theory, which typically marks a secondary reaction?",
           "options": [
-            "A one-day move of 1%",
-            "A countertrend move lasting at least three weeks and retracing at least one third of the prior primary swing",
-            "Any move that sets a new all-time high",
-            "A move that retraces 90% within two days"
+            "A single-day move of about 1% against the trend",
+            "A countertrend move of three weeks or more that retraces at least a third",
+            "Any move that carries the average to a new all-time high",
+            "A fast move that retraces 90% of the last primary swing within one or two days"
           ],
           "answer": 1,
           "explain": "Edwards and Magee give two criteria: duration of about three weeks or more and retracement of at least one third of the preceding primary move."
@@ -384,10 +562,10 @@
         {
           "q": "The Industrials make a higher high after a bear-market rally, but the Transports have not exceeded their prior rally high. What does Dow Theory conclude?",
           "options": [
-            "The primary trend is still presumed down until the second average confirms",
-            "A new bull market is confirmed",
-            "Sell everything immediately",
-            "The theory no longer applies"
+            "The primary trend is still presumed down",
+            "A new bull market has been confirmed",
+            "The primary trend has become sideways",
+            "The theory no longer applies to this market"
           ],
           "answer": 0,
           "explain": "No valid change in trend comes from one average alone. Until the Transports confirm, the presumption stays with the existing bear trend."
@@ -408,7 +586,7 @@
           "options": [
             "Accumulation",
             "The second phase of steady advance",
-            "The speculative third phase",
+            "The third phase of rampant speculation",
             "The panic phase"
           ],
           "answer": 1,
@@ -417,10 +595,10 @@
         {
           "q": "What was the main criticism of Dow Theory that Edwards and Magee address with the 1942-1946 example?",
           "options": [
-            "It is too fast and causes whipsaws",
-            "It ignores price",
-            "It is 'too late': it misses the first and last parts of major moves",
-            "It only works on commodities"
+            "It is too fast and causes many whipsaws",
+            "It ignores price and looks only at volume",
+            "It is too late and misses both ends of major moves",
+            "It works on commodities but not on stocks"
           ],
           "answer": 2,
           "explain": "Strict theorists bought at 125.88 and sold at 191.04 in a move from 92.92 to 212.50. The authors argue few real investors did better, and the long-term record supports the method."
@@ -442,6 +620,529 @@
           "tolerance": 0.3,
           "unit": "%",
           "explain": "Captured = 191.04 − 125.88 = 65.16 points. Total = 212.50 − 92.92 = 119.58 points. 65.16 ÷ 119.58 ≈ 54.5%, a little more than half, which is the 'too late' criticism in numbers."
+        }
+      ]
+    },
+    {
+      "id": "dow-theory-in-practice",
+      "title": "A Dow Theory signal step by step, and the critics",
+      "minutes": 12,
+      "source": "Edwards, Magee & Bassetti, ch. 4, 5 and 5.1; Kirkpatrick & Dahlquist, ch. 6; Lim, ch. 2",
+      "body": [
+        {
+          "type": "p",
+          "text": "The rules of Dow Theory look simple on paper. Edwards and Magee devote a whole chapter to applying them day by day to the 1942-1946 bull market. The example shows how slow, and how exact, the method really is. The two averages are the Dow Industrials and the Dow Rails (today's Transports), and only closing prices count."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Date",
+            "Industrials / Rails",
+            "What the Dow theorist sees"
+          ],
+          "rows": [
+            [
+              "Spring 1942",
+              "92.92 / 23.31",
+              "Final lows of the bear market, known only later"
+            ],
+            [
+              "Nov-Dec 1942",
+              "Rails slip from 29.28 to 26.03",
+              "A reaction that stops above the old low"
+            ],
+            [
+              "Feb 1, 1943",
+              "125.88 / 29.55",
+              "Rails close above 29.28, confirming the Industrials: **bull market**"
+            ],
+            [
+              "Feb-June 1944",
+              "Rails make a new high; Industrials need until June 15 (145.86)",
+              "Four months in doubt, but the bull market is presumed to continue"
+            ],
+            [
+              "Feb 1946",
+              "206.97 / 68.23, then down to 186.02 / 60.53",
+              "A normal secondary reaction"
+            ],
+            [
+              "May-June 1946",
+              "212.50 / 68.31",
+              "Rails beat their old high by only 0.08. It counts"
+            ],
+            [
+              "July-Aug 1946",
+              "195.22 / 60.41, then a rally to 204.52 / 63.12",
+              "The rally falls short in both averages"
+            ],
+            [
+              "Aug 27, 1946",
+              "191.04 / 58.04",
+              "Both close below the July lows: **bear market**"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The fall went on to 163.12 by October 9. The 0.08 mattered. Many followers refused to accept such a small new high and wanted a full point. Without the June high, their warning level stayed at the February lows, and Edwards and Magee note that they sold at least 13 points lower. The authors' conclusion is that any penetration by a closing price counts, because a private margin only adds a second opinion to the rule."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Until both averages give an opposite signal, the old primary trend is presumed to be in force. One average moving alone means only that the signal is not confirmed."
+        },
+        {
+          "type": "chart",
+          "demo": "dow-trend",
+          "caption": "Raise the swing-size slider and the small swings disappear. The rules read cleanly on large swings, but nobody can tell you in advance which size counts as a secondary."
+        },
+        {
+          "type": "h",
+          "text": "What the critics say"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**It is late.** The signal comes well after the turn. Lim says a third or more of a trend can be gone.",
+            "**It is not precise.** Kirkpatrick and Dahlquist note that the trends have no strict definition. Bassetti adds that experts still disagree on the dates of some signals.",
+            "**The averages are odd.** Dow chose makers and shippers of goods. Lim points out that many companies in today's Dow ship nothing, and that some analysts compare the S&P 500 with the Russell 2000 instead.",
+            "**Closing prices hide rejection.** An intraday spike that fails says something, and the theory ignores it.",
+            "**The primary trend can be pushed.** Rhea said it could not be manipulated. Lim asks whether central-bank bond buying and interest-rate policy have made that less true."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Reading the track record"
+        },
+        {
+          "type": "p",
+          "text": "Bassetti's edition carries a table supplied by Jack Schannep, who publishes Dow Theory signals. By his count, $100 put into the Industrials on the bull signals from 1897 on, and held as cash after bear signals, became $345,781.94 by the end of 2005. Buying once at 29.64 and selling at the January 2000 high gave $39,685.03."
+        },
+        {
+          "type": "p",
+          "text": "Read that with care. The table leaves out dividends, interest and costs, and a holder who never sells collects far more dividends than one who sits in cash. The signals also needed judgment. A stronger piece of evidence is the study by Brown, Goetzmann and Kumar, who tested Hamilton's published calls. Kirkpatrick and Dahlquist report that the authors also tried a model of his method on data from September 1930 to December 1997. It still worked, mainly by lowering volatility."
+        }
+      ],
+      "takeaways": [
+        "A bull signal needs a reaction that holds above the old lows, then new highs in both averages.",
+        "Any close beyond the earlier extreme counts, even by a few hundredths of a point.",
+        "Without a confirmed opposite signal, the old trend is presumed to continue.",
+        "The theory's price is lateness: it gives up the first and last part of each trend.",
+        "Published records leave out dividends and interest, so compare them carefully."
+      ],
+      "quiz": [
+        {
+          "q": "In June 1946 the Rails passed their February high by 0.08. How did strict Dow theorists treat it?",
+          "options": [
+            "As noise, because the margin was under one point",
+            "As a bear signal, because the average was struggling",
+            "As valid only once the Industrials fell",
+            "As a valid confirmation of the bull market"
+          ],
+          "answer": 3,
+          "explain": "Any closing penetration counts. Followers who demanded a full point ended up selling at least 13 points lower."
+        },
+        {
+          "q": "In early 1944 the Rails made a new high but the Industrials did not for four months. What was the correct stance?",
+          "options": [
+            "Sell, because the averages disagreed",
+            "Presume the bull market was still in force",
+            "Switch your money from the Industrials to the Rails",
+            "Declare the trend sideways"
+          ],
+          "answer": 1,
+          "explain": "Lack of confirmation cancels nothing. The existing primary trend stands until both averages reverse it."
+        },
+        {
+          "q": "What is the main weakness of the $345,781.94 record in Bassetti's edition?",
+          "options": [
+            "It leaves out dividends and interest, which favors switching",
+            "It covers only the 1942-1946 bull market",
+            "It was calculated from intraday prices",
+            "It assumes that every single signal was closed at a loss"
+          ],
+          "answer": 0,
+          "explain": "The buy-and-hold figure has no dividends in it. A permanent holder would have collected them the whole time."
+        },
+        {
+          "q": "Which pair does Lim mention as a modern substitute for the two Dow averages?",
+          "options": [
+            "Gold and the dollar index",
+            "The Nikkei and the FTSE 100",
+            "The S&P 500 and the Russell 2000",
+            "The VIX and Treasury yields"
+          ],
+          "answer": 2,
+          "explain": "The idea is to compare large companies with small ones, because makers and shippers of goods no longer stand for the whole economy."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A strict Dow theorist bought the Industrials at 125.88 in February 1943 and sold at 191.04 in August 1946. What was the percentage gain, before dividends? (one decimal)",
+          "answer": 51.8,
+          "tolerance": 0.2,
+          "unit": "%",
+          "explain": "(191.04 − 125.88) ÷ 125.88 = 65.16 ÷ 125.88 = 51.8%. From the exact low (92.92) to the exact high (212.50) the rise was 128.7%, but no rule could have caught that."
+        },
+        {
+          "type": "calc",
+          "q": "In Schannep's table $100 became $345,781.94 in about 108.5 years (July 1897 to December 2005). What is the average compound return per year? (one decimal)",
+          "answer": 7.8,
+          "tolerance": 0.1,
+          "unit": "%",
+          "explain": "(345,781.94 ÷ 100)^(1 ÷ 108.5) − 1 = 3,457.8^0.009217 − 1 ≈ 0.078, or 7.8% a year. Long periods make modest rates look enormous."
+        }
+      ]
+    },
+    {
+      "id": "dow-market-phases",
+      "title": "Accumulation, trend and distribution",
+      "minutes": 10,
+      "source": "Lim, ch. 4; Edwards, Magee & Bassetti, ch. 3",
+      "body": [
+        {
+          "type": "p",
+          "text": "Dow's three phases of a bull market describe what people are doing. Lim turns the same idea into a simple map of price: a market is either going somewhere or going sideways. A sideways stretch near the lows, where informed buyers slowly take stock from tired holders, is called **accumulation**. A sideways stretch near the highs, where they pass it on to latecomers, is **distribution**. Between them lie the uptrend and the downtrend."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "You cannot name a range while you are in it. The same sideways box is 'accumulation' if price later leaves upward and 'distribution' if it leaves downward. Lim makes the point that the label is only certain afterwards. Until then, call it a consolidation."
+        },
+        {
+          "type": "h",
+          "text": "How the phases tend to look"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Accumulation",
+            "Uptrend",
+            "Distribution",
+            "Downtrend"
+          ],
+          "rows": [
+            [
+              "Price",
+              "Flat, narrow, dull",
+              "Higher highs and lows",
+              "Flat, wide swings",
+              "Lower highs and lows, often fast"
+            ],
+            [
+              "Length",
+              "Often the longest",
+              "Longer than the downtrend",
+              "Shorter than the base",
+              "Shortest"
+            ],
+            [
+              "Volume",
+              "Low, dries up late",
+              "Expands on rallies",
+              "High but price stalls",
+              "Needs no volume, spikes in panic"
+            ],
+            [
+              "Moving averages",
+              "Flat and tangled",
+              "Fanned out, rising",
+              "Flat and tangled",
+              "Fanned out, falling"
+            ],
+            [
+              "Mood",
+              "Boredom, disbelief",
+              "Growing confidence",
+              "Excitement",
+              "Denial, then fear"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lim gives a plain reason why bases are quieter than tops. At low prices less money is at risk per share and few people care. At high prices positions are worth more, opinions are strong, and each swing hurts or thrills more people."
+        },
+        {
+          "type": "p",
+          "text": "These are tendencies, not measurements. Lim offers them as typical behavior, without test results."
+        },
+        {
+          "type": "chart",
+          "demo": "ma-ribbon",
+          "caption": "A bundle of moving averages shows the phase at a glance. Averages that bunch together and cross back and forth mean consolidation. Averages that spread out in order mean trend."
+        },
+        {
+          "type": "h",
+          "text": "When has a range ended?"
+        },
+        {
+          "type": "p",
+          "text": "Lim lists three ways to decide that a consolidation is complete. They run from fastest to safest:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Any breakout.** Price closes outside the box. Early, with many false alarms.",
+            "**A percentage filter.** Price moves 3% to 5% beyond the boundary.",
+            "**The minimum objective.** Price travels a distance equal to the height of the range. Safe, but much of the move is over."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Minimum objective = breakout level ± height of the range",
+          "note": "Add the height after an upward breakout, subtract it after a downward one."
+        },
+        {
+          "type": "p",
+          "text": "He also gives clues that a breakout is near. Volume dries up inside the range, moving averages converge, and in futures open interest climbs while price goes nowhere, because both sides are adding positions and one of them will be trapped. A longer base usually leads to a stronger move, but the length does not tell you the direction."
+        },
+        {
+          "type": "h",
+          "text": "Why the phase matters"
+        },
+        {
+          "type": "p",
+          "text": "The phase decides which tools make sense. Moving averages, trendlines and breakout rules lose money slowly in a range and earn it back in a trend. Oscillators, and buying low to sell high, do the opposite. Much disappointment with indicators comes from using a trend tool in a sideways market. So the first question about any chart is not 'buy or sell?' but 'trend or range?'"
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A stock swings between $40 and $46 for five months on falling volume. The range is $6 high. A close at $46.40 is a breakout. A 3% filter asks for $47.38. The minimum objective is $46 + $6 = $52."
+        }
+      ],
+      "takeaways": [
+        "Markets alternate between consolidation and trend; accumulation and distribution are both consolidations.",
+        "Which kind of range it was is known only after price leaves it.",
+        "Bases tend to be long and quiet; tops tend to be shorter and more violent.",
+        "The minimum objective after a breakout is the height of the range, added to the breakout level.",
+        "Decide first whether the market is trending or ranging, then choose the tool."
+      ],
+      "quiz": [
+        {
+          "q": "A stock has moved sideways for four months after a long decline. What can you safely call it?",
+          "options": [
+            "Accumulation, because it follows a long decline",
+            "A consolidation, until price leaves the range",
+            "Distribution, because volume is low",
+            "A new uptrend in its first phase"
+          ],
+          "answer": 1,
+          "explain": "It may be a base or only a pause before the next leg down. The label becomes certain only after the breakout."
+        },
+        {
+          "q": "Why does Lim expect distribution to be more volatile than accumulation?",
+          "options": [
+            "Exchanges widen the daily price limits near a high",
+            "Fewer shares exist after a long advance",
+            "More money and stronger opinions are at stake",
+            "Moving averages lag more at a top"
+          ],
+          "answer": 2,
+          "explain": "Positions are worth more near the top and more people are watching, so each swing has a bigger effect on them."
+        },
+        {
+          "q": "In futures, price is flat and open interest keeps rising. What does Lim read into it?",
+          "options": [
+            "A faster breakout is likely, direction unknown",
+            "A downtrend is certain",
+            "Traders on both sides are closing their positions",
+            "The range will last at least a year"
+          ],
+          "answer": 0,
+          "explain": "Both sides are adding. When price leaves the range, the losing side must get out, which adds fuel in either direction."
+        },
+        {
+          "q": "Which tool is most likely to lose money inside a long sideways range?",
+          "options": [
+            "Selling near the top of the range",
+            "An overbought and oversold oscillator",
+            "Waiting for the breakout",
+            "A moving-average crossover system"
+          ],
+          "answer": 3,
+          "explain": "Crossovers need a trend. In a range the averages tangle and give one false signal after another."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A range runs from $40 to $46 and price breaks out upward at $46. What is Lim's minimum objective?",
+          "answer": 52,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Height = 46 − 40 = $6. Objective = 46 + 6 = $52. For a downward break at $40 it would be 40 − 6 = $34."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "range",
+          "q": "Price has swung between roughly the same highs and lows for weeks, with no steady run of higher highs or lower lows. Which statement does Lim's map support?",
+          "options": [
+            "It is distribution, so expect a fall",
+            "It is accumulation, so expect a rise",
+            "It is an uptrend, because price now stands above its first bar",
+            "It is a consolidation; its direction shows only at the break"
+          ],
+          "answer": 3,
+          "explain": "The shape shows only that supply and demand are balanced. Accumulation or distribution can be told apart only after price leaves the range."
+        }
+      ]
+    },
+    {
+      "id": "dow-trend-quality",
+      "title": "Is this trend healthy? Reading trend quality",
+      "minutes": 11,
+      "source": "Lim, ch. 5; Kirkpatrick & Dahlquist, ch. 2 and 12",
+      "body": [
+        {
+          "type": "p",
+          "text": "Higher highs and higher lows tell you a trend exists. They do not tell you whether it is strong, tired or about to end. Lim lists a long set of signs for judging the quality of a trend. They come down to five questions."
+        },
+        {
+          "type": "h",
+          "text": "1. Are the swings growing or shrinking?"
+        },
+        {
+          "type": "p",
+          "text": "Measure each push in the direction of the trend, from swing low to swing high. If the pushes are 10, 9, 6 and 4 points, buyers are getting less for their effort. Lim calls this shrinking amplitude and treats it as an early warning. A pullback that is larger or lasts longer than all earlier pullbacks in the same trend carries the same message."
+        },
+        {
+          "type": "h",
+          "text": "2. Where do the bars close?"
+        },
+        {
+          "type": "p",
+          "text": "In a strong uptrend most bars close near their highs. When closes slip toward the middle and then the bottom of the bars, sellers are taking over late in the session. You can put a number on it:"
+        },
+        {
+          "type": "formula",
+          "text": "Close location = (Close − Low) ÷ (High − Low)",
+          "note": "1 means the bar closed at its high, 0 at its low. Lim averages the last three bars to smooth it."
+        },
+        {
+          "type": "h",
+          "text": "3. Is the slope changing?"
+        },
+        {
+          "type": "p",
+          "text": "A steady slope can last. A slope that keeps getting steeper usually cannot. Lim's example is gold, which rose about $3.30 a day, sped up to about $10.30 a day, and then fell sharply. A trend can also fade the other way, with a flattening slope and shrinking bars. A sudden change in either direction deserves attention."
+        },
+        {
+          "type": "h",
+          "text": "4. What stands in the way?"
+        },
+        {
+          "type": "p",
+          "text": "A trend that heads into an old high, a round number or a long-term trendline is more likely to pause than one with open space ahead. The number of gaps matters too. Lim follows the old rule that the third gap in a trend is often close to the end."
+        },
+        {
+          "type": "h",
+          "text": "5. Does volume agree?"
+        },
+        {
+          "type": "p",
+          "text": "Rising volume with the trend supports it. Lower volume at each new high is a divergence. The volume lessons at the end of this module go into the details."
+        },
+        {
+          "type": "chart",
+          "demo": "adx",
+          "caption": "The ADX line puts one number on trend strength. It rises while a trend runs, up or down, and sinks in a range. Compare its peaks with the steepest parts of the chart."
+        },
+        {
+          "type": "h",
+          "text": "Two popular claims, checked"
+        },
+        {
+          "type": "p",
+          "text": "**'Markets trend only 20% of the time.'** You will hear this often, sometimes as 30%. Kirkpatrick and Dahlquist trace it to counts of how often the ADX indicator was above a chosen level, and say it is not proven. The answer depends on the indicator, the level and the time frame. The useful part is true: ranges are common, so check for one first."
+        },
+        {
+          "type": "p",
+          "text": "**'Peaks and troughs define a trend.'** Usually. But a move that runs straight up makes no troughs to count, although it is plainly a trend. For such cases Lim suggests other definitions: price stays above a rising moving average or trendline, or has not yet reversed by a set amount."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Lim gives more weight to a change in the larger swings. A lower low on the hourly chart matters little while the daily chart is still making higher highs and lows. Note which size of swing just broke before you call a trend over."
+        },
+        {
+          "type": "p",
+          "text": "None of these signs is a sell signal. A trend can lose volume, shrink its swings and still run for months. Treat the list as a reason to tighten the exit you already planned, not to bet against the trend."
+        }
+      ],
+      "takeaways": [
+        "Trend quality is judged by swing size, close location, slope, obstacles and volume.",
+        "Shrinking swings and closes that slip down the bar are early signs of tiring.",
+        "A slope that keeps steepening is usually not sustainable.",
+        "The claim that markets trend 20% of the time depends on the indicator used and is unproven.",
+        "Weak quality is a reason to manage an exit, not to trade against the trend."
+      ],
+      "quiz": [
+        {
+          "q": "An uptrend's last four rallies gained 12, 11, 7 and 4 points, each to a new high. What does Lim's checklist say?",
+          "options": [
+            "The trend is speeding up, so add to it",
+            "The trend is over, so sell short",
+            "The trend is intact but its pushes are weakening",
+            "Nothing at all, since every one of the rallies made a new high"
+          ],
+          "answer": 2,
+          "explain": "Shrinking amplitude is a warning about quality. It is not proof that the trend has ended, because the highs are still rising."
+        },
+        {
+          "q": "A bar has a high of $52, a low of $48 and a close of $49. What is its close location?",
+          "options": [
+            "0.25",
+            "0.50",
+            "0.75",
+            "1.00"
+          ],
+          "answer": 0,
+          "explain": "(49 − 48) ÷ (52 − 48) = 1 ÷ 4 = 0.25. The close is in the bottom quarter, so sellers held control at the end."
+        },
+        {
+          "q": "What do Kirkpatrick and Dahlquist say about the claim that markets trend about 20% of the time?",
+          "options": [
+            "It is proven for all liquid stocks and futures markets",
+            "It comes from ADX counts and is not proven",
+            "It applies only to daily bars",
+            "It understates the true figure by half"
+          ],
+          "answer": 1,
+          "explain": "The number comes from counting ADX readings above a chosen level. Change the level or the period and the answer changes."
+        },
+        {
+          "q": "Price rises almost vertically for three weeks without a single pullback. Why does the peak-and-trough definition struggle?",
+          "options": [
+            "Vertical moves are never trends",
+            "The definition works only in downtrends",
+            "It needs volume data to work",
+            "There are no troughs to compare"
+          ],
+          "answer": 3,
+          "explain": "Without pullbacks there is nothing to count. Another test, such as price staying above a rising moving average, still shows the trend."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Three bars in an uptrend: high 30.0, low 29.0, close 29.9; high 30.6, low 29.6, close 30.1; high 30.9, low 29.9, close 30.0. What is the average close location of the three bars? (two decimals)",
+          "answer": 0.5,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Bar 1: 0.9 ÷ 1.0 = 0.90. Bar 2: 0.5 ÷ 1.0 = 0.50. Bar 3: 0.1 ÷ 1.0 = 0.10. Average = 1.50 ÷ 3 = 0.50. Every high was higher, yet the closes slid from the top of the bar to the bottom."
+        },
+        {
+          "type": "calc",
+          "q": "Lim's gold example: the advance sped up from about $3.30 a day to about $10.30 a day. How many times steeper did the slope become? (one decimal)",
+          "answer": 3.1,
+          "tolerance": 0.1,
+          "unit": "×",
+          "explain": "10.30 ÷ 3.30 = 3.1. An advance that triples its pace needs more and more new buyers each day, which is why such slopes rarely last."
         }
       ]
     },
@@ -495,7 +1196,7 @@
         },
         {
           "type": "p",
-          "text": "After a break, price frequently makes a **pullback** (throwback) to the underside of the old line, and Edwards and Magee observed that these pullbacks stop at the old line remarkably often. An intermediate trendline serves two purposes: its break tells the intermediate trader the advance has run out, and while it holds, a small top pattern forming well above it can often be ignored."
+          "text": "After a break, price frequently makes a **pullback** (Edwards and Magee use this word and 'throwback' loosely) to the underside of the old line, and Edwards and Magee observed that these pullbacks stop at the old line remarkably often. An intermediate trendline serves two purposes: its break tells the intermediate trader the advance has run out, and while it holds, a small top pattern forming well above it can often be ignored."
         },
         {
           "type": "h",
@@ -508,11 +1209,11 @@
         {
           "type": "chart",
           "demo": "channels",
-          "caption": "Add a return line parallel to the trendline through the first rally top. Look for a rally that stops short of the upper line before the break."
+          "caption": "The solid line is fitted to the closes and the dashed lines run parallel to it, so this is a statistical version of the hand-drawn channel. Draw your own trendline through two rising lows, then compare its slope. Look for rallies that stop short of the upper line."
         },
         {
           "type": "p",
-          "text": "Kirkpatrick and Dahlquist also describe **accelerating** trendlines, which must be redrawn steeper and steeper as in a bubble and are unsustainable, and **fan lines**, successive flatter lines drawn as a trend decelerates. Practitioners expect a reversal after the third fan line breaks. On charts covering a wide range (beyond roughly 20-40%), draw trendlines on a log scale."
+          "text": "Kirkpatrick and Dahlquist also describe **accelerating** trendlines, which must be redrawn steeper and steeper as in a bubble and are unsustainable, and **fan lines**, successive flatter lines drawn from the same starting point as a trend decelerates. Practitioners expect a reversal after the third fan line breaks. Edwards and Magee are stricter: they use the rule only for corrections inside a larger trend. A later lesson shows how to draw them. On charts covering a wide range (beyond roughly 20-40%), draw trendlines on a log scale."
         }
       ],
       "takeaways": [
@@ -548,10 +1249,10 @@
         {
           "q": "Which trendline is generally the most significant when broken?",
           "options": [
-            "A very steep line from two bottoms two days apart",
-            "A line drawn through one bottom only",
-            "A flatter line that has been touched four times over several months",
-            "A line through random intraday spikes"
+            "A very steep line drawn from two lows two days apart",
+            "A line drawn through a single major low",
+            "A flatter line touched four times over several months",
+            "A line drawn through intraday spikes of the last week"
           ],
           "answer": 2,
           "explain": "More touches, greater length and a flatter angle all add authority. Very steep, short lines are fragile and easily broken by a pause."
@@ -559,10 +1260,10 @@
         {
           "q": "In an established rising channel, a rally turns down well short of the return line. What does this usually signal?",
           "options": [
-            "Deterioration; the next decline may penetrate the basic trendline by a similar margin",
-            "Strengthening trend",
-            "A guaranteed new high",
-            "Nothing; return lines have no meaning"
+            "The trend is weakening and may soon break its basic line",
+            "The trend is getting stronger and will speed up from here",
+            "A new high is guaranteed on the next rally",
+            "Nothing, because return lines carry no information"
           ],
           "answer": 0,
           "explain": "Edwards and Magee treat a failure to reach the return line as a warning, and note the shortfall often matches the later penetration of the lower line."
@@ -587,6 +1288,502 @@
           "tolerance": 0.02,
           "unit": "$",
           "explain": "3% of $48.00 is $1.44, so $48.00 − $1.44 = $46.56. A close at or below that level is decisive; a smaller penetration needs help from heavy volume or a close near the day's low."
+        }
+      ]
+    },
+    {
+      "id": "dow-trendline-craft",
+      "title": "Redrawing, doubling and projecting trendlines",
+      "minutes": 12,
+      "source": "Edwards, Magee & Bassetti, ch. 14, 15 and 15.1; Kirkpatrick & Dahlquist, ch. 12; Lim, ch. 5",
+      "body": [
+        {
+          "type": "p",
+          "text": "The first trendline you draw is a guess. Lim calls it tentative until price has touched it a third time and turned. This lesson covers what to do afterwards: when to redraw a line, when to leave it alone and what it can tell you once it breaks. One rule comes first in all three books: a line must not cut through the prices between its two anchor points."
+        },
+        {
+          "type": "h",
+          "text": "Redraw, or leave it?"
+        },
+        {
+          "type": "table",
+          "head": [
+            "What happened",
+            "What Edwards and Magee do"
+          ],
+          "rows": [
+            [
+              "A line with only two touches is broken by a small margin at the third low",
+              "Redraw it from the first low to the new third low, or from the second to the third"
+            ],
+            [
+              "A line already tested three or four times is broken by a small margin",
+              "Ignore the break and keep the line"
+            ],
+            [
+              "An intraday dip below the line, with a close above it",
+              "Ignore it. Closes often make the better line"
+            ],
+            [
+              "The third low forms well above the line",
+              "Keep the old line, add a new one through the second and third lows, and see which survives"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist add that a line that must be redrawn steeper again and again marks a trend that is speeding up and will not last at that pace."
+        },
+        {
+          "type": "h",
+          "text": "Double trendlines"
+        },
+        {
+          "type": "p",
+          "text": "Some uptrends fit two parallel lines better than one. Quiet pullbacks stop at the inner, upper line. Sharp shakeouts reach the outer, lower line and bounce back quickly. Edwards and Magee found such pairs common, and say the trend is not over until the **outer** line is clearly broken. The warning sign is a slow, steady slide to the outer line, followed by a weak rally that cannot get back above the inner one."
+        },
+        {
+          "type": "h",
+          "text": "Reading the channel's other side"
+        },
+        {
+          "type": "p",
+          "text": "The return line, drawn parallel along the rally tops, gives two mirror-image hints. If a rally falls short of it by a certain margin, the next decline often breaks the basic line by about the same margin. If a pullback stops above the basic line by some margin, the next rally often passes the return line by about as much. Kirkpatrick and Dahlquist warn against trading either one before it happens."
+        },
+        {
+          "type": "chart",
+          "demo": "trendline",
+          "caption": "Draw a first line through two rising lows. Then load a new example, and redraw only when the table above tells you to. Notice how often the first line was the wrong one."
+        },
+        {
+          "type": "h",
+          "text": "Long-term lines"
+        },
+        {
+          "type": "p",
+          "text": "For trends of many months or years, Edwards and Magee's chapter 15 adds some habits worth knowing:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The best line often does not start at the exact low of the bear market but at the next important low after it.",
+            "Many stocks curve upward on an arithmetic scale and run straight on a log scale. Test both, because a stock tends to keep its habit from one cycle to the next.",
+            "Down trendlines in major bear markets are seldom useful. Those declines tend to steepen as they go. The straight line of 1929-1932 was the exception.",
+            "For a broad average a 2% close beyond the line is enough. For a single stock they keep 3%."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What a break can and cannot tell you"
+        },
+        {
+          "type": "p",
+          "text": "A broken line says that the old rate of climb has ended. It does not say that price must fall. Bassetti points out in chapter 15.1 that a sideways market can follow just as well. For the case where price does fall, Lim gives a rough target: measure the greatest vertical distance between price and the line while the trend was running, and project it from the break."
+        },
+        {
+          "type": "formula",
+          "text": "Line value at bar n = P₁ + (P₂ − P₁) ÷ (n₂ − n₁) × (n − n₁)",
+          "note": "P₁ and P₂ are the anchor prices at bars n₁ and n₂. This is for an arithmetic scale; on a log scale, use the logarithms of the prices."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Ignore advice that a 45-degree trendline is the strongest. Stretch the chart window and the angle changes while the prices do not. What you can compare is the slope in dollars or percent per bar."
+        },
+        {
+          "type": "p",
+          "text": "Two named methods remove some of the guesswork. **Sperandeo's** uptrend line runs from the lowest low to the highest minor low that came before the highest high. **DeMark's** joins the two most recent qualified swing lows, working from right to left, so it reacts faster and breaks more often."
+        }
+      ],
+      "takeaways": [
+        "A trendline is tentative until a third touch holds.",
+        "Redraw an untested line after a small break, but keep a well-tested one.",
+        "With double trendlines, the trend ends only when the outer line breaks.",
+        "A break ends the old rate of climb; a sideways market can follow as easily as a fall.",
+        "Compare slopes in dollars or percent per bar, not in degrees."
+      ],
+      "quiz": [
+        {
+          "q": "An up trendline has held four separate lows. Price then closes 0.5% below it and rallies back the next day. What would Edwards and Magee do?",
+          "options": [
+            "Sell at once, because the line is broken",
+            "Redraw the line through the new low",
+            "Keep the original line in force",
+            "Turn the line into a return line"
+          ],
+          "answer": 2,
+          "explain": "A line confirmed by several tests can survive a small, indecisive break. Redrawing is for lines that rested on only two points."
+        },
+        {
+          "q": "In a trend with double trendlines, which event is the real break?",
+          "options": [
+            "A clear close below the outer line",
+            "A touch of the inner line",
+            "A sharp dip between the two lines",
+            "A rally that passes the return line and then fades"
+          ],
+          "answer": 0,
+          "explain": "Shakeouts normally reach the outer line. Only a decisive break of that line ends the trend."
+        },
+        {
+          "q": "What does a decisive break of an up trendline prove?",
+          "options": [
+            "A bear market has begun",
+            "Price will fall by the height of the trend",
+            "The breakout was caused by news",
+            "The earlier rate of climb has ended"
+          ],
+          "answer": 3,
+          "explain": "A sideways stretch is as possible as a decline. The measured target is a guide for the case where price does fall."
+        },
+        {
+          "q": "Why is a 45-degree trendline a meaningless target on most screens?",
+          "options": [
+            "Price cannot rise at 45 degrees",
+            "The angle depends on how the chart is stretched",
+            "Trendlines have a meaning only when drawn on log scales",
+            "The angle is set by the exchange"
+          ],
+          "answer": 1,
+          "explain": "The same prices can be drawn at any angle by resizing the axes. A slope per bar stays the same."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An up trendline joins a low of $40.00 at bar 0 and a low of $44.00 at bar 20. On an arithmetic chart, what is the line's value at bar 50?",
+          "answer": 50,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "Slope = (44 − 40) ÷ 20 = $0.20 per bar. At bar 50: 40 + 0.20 × 50 = $50.00."
+        },
+        {
+          "type": "calc",
+          "q": "Using that $50.00 line value and Edwards and Magee's 3% rule for a single stock, what close would be a decisive break?",
+          "answer": 48.5,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "3% of 50.00 is 1.50, so 50.00 − 1.50 = $48.50. For a broad market average they accept 2%, which would be 49.00."
+        }
+      ]
+    },
+    {
+      "id": "dow-fans-speed-pitchfork",
+      "title": "Fan lines, speed lines and the pitchfork",
+      "minutes": 12,
+      "source": "Edwards, Magee & Bassetti, ch. 14; Kirkpatrick & Dahlquist, ch. 12; Lim, ch. 5 and 19",
+      "body": [
+        {
+          "type": "p",
+          "text": "A single trendline assumes that a trend keeps one speed. The tools in this lesson handle trends that change speed, or give you a ready-made set of lines from two or three points. They look precise. The books are much less sure that they work."
+        },
+        {
+          "type": "h",
+          "text": "The three-fan rule"
+        },
+        {
+          "type": "p",
+          "text": "Edwards and Magee use fan lines only for **corrections**, the declines that interrupt a bull market or the rallies that interrupt a bear market. Take a correction in a bull market. It starts with a sharp drop, and you draw a down trendline from the top. A small rally breaks that line and price slides again, more slowly. You draw a second, flatter line from the *same* top across the peak of that rally. The process repeats and gives a third line. When the third line is broken upward, the rule says the low of the correction has been seen."
+        },
+        {
+          "type": "p",
+          "text": "They say it works in most cases but not all, and value it because a stop can sit close by, just under the correction's low. Kirkpatrick and Dahlquist, and Lim, use the idea more widely, for any trend that slows down in stages."
+        },
+        {
+          "type": "h",
+          "text": "Speed lines"
+        },
+        {
+          "type": "p",
+          "text": "Edson Gould drew a box around a move, from its low at the lower left to its high at the upper right. He marked the right-hand side at one third and two thirds of the height and drew lines from the low through the marks. The lines were meant to act as support on the way back down. Newer versions use 38.2%, 50% and 61.8% instead."
+        },
+        {
+          "type": "formula",
+          "text": "Speed line at bar t = Low + fraction × (High − Low) × t ÷ (bars from low to high)",
+          "note": "Count t from the low. The one-third line climbs at a third of the trend's average pace, and the two-thirds line at two thirds of it."
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist doubt that speed lines deserve much credit, because retracements do not stop at fixed fractions."
+        },
+        {
+          "type": "h",
+          "text": "Andrews' pitchfork"
+        },
+        {
+          "type": "p",
+          "text": "Alan Andrews used three turning points: the start of the move (1), the end of the first swing (2) and the end of the first retracement (3). The **median line** runs from point 1 through the midpoint between 2 and 3. Two parallels pass through points 2 and 3. Users claim that price returns to the median line about 80% of the time. Kirkpatrick and Dahlquist note that nobody has tested the figure, and call the tool's usefulness suspect."
+        },
+        {
+          "type": "h",
+          "text": "Gann fan lines"
+        },
+        {
+          "type": "p",
+          "text": "W. D. Gann drew lines from a low at set ratios of price to time. The 1 × 1 line moves one price unit per time unit. The others move at two, three, four or eight times that speed, or at the matching fractions of it. (Writers disagree on whether to call the double-speed line 1 × 2 or 2 × 1.) The lines depend completely on the unit you choose. Lim shows one way to set it: gold fell from $1,920.92 to $1,527.00 in 179 days, so one unit is $393.92 ÷ 179 = $2.20 a day. Without such a scale, a '45-degree line' means nothing."
+        },
+        {
+          "type": "h",
+          "text": "Regression channel"
+        },
+        {
+          "type": "p",
+          "text": "A regression channel lets the arithmetic choose the line. The computer fits the straight line closest to all closes in a window and adds parallels one or two standard deviations away. It uses every bar instead of two or three hand-picked ones. The weakness is that the line moves with each new bar, so old signals change after the fact."
+        },
+        {
+          "type": "chart",
+          "demo": "linreg",
+          "caption": "Change the number of bars and watch the slope, and the width of the channel, change with it. The same price history can give very different 'trends'."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "The more lines you draw, the more likely it is that price will turn near one of them by chance. A fan plus a pitchfork plus speed lines puts a line under almost every bar. Choose one method, write down its rules and check it on past data before you rely on it."
+        }
+      ],
+      "takeaways": [
+        "Edwards and Magee's fan rule applies to corrections: a break of the third line says the correction is over.",
+        "All fan lines start at the same point; each new one is flatter than the last.",
+        "Speed lines and Gann lines rest on fixed fractions that testing has not supported.",
+        "The pitchfork's 80% claim is untested according to Kirkpatrick and Dahlquist.",
+        "A regression channel is objective but shifts as each new bar arrives."
+      ],
+      "quiz": [
+        {
+          "q": "Where do all three fan lines of a bull-market correction start?",
+          "options": [
+            "At the low of the correction",
+            "At the top where the correction began",
+            "At three different rally peaks",
+            "At the first day of the bull market that came before"
+          ],
+          "answer": 1,
+          "explain": "Each line runs from the original high across the latest minor rally peak, so each one is flatter than the last."
+        },
+        {
+          "q": "What do Kirkpatrick and Dahlquist say about the pitchfork's 80% claim?",
+          "options": [
+            "It was confirmed by tests on commodity futures data",
+            "It holds only in downtrends",
+            "It lacks testing, and the tool's use is suspect",
+            "It should be raised to 90%"
+          ],
+          "answer": 2,
+          "explain": "They report the claim but not any evidence for it."
+        },
+        {
+          "q": "What must you fix before a Gann 1 × 1 line has any meaning?",
+          "options": [
+            "The price move that equals one unit of time",
+            "The color of the candles",
+            "The volume that was traded on the day of the low",
+            "A minimum of 200 trading days"
+          ],
+          "answer": 0,
+          "explain": "The line rises one price unit per time unit, so without a chosen unit its slope is arbitrary."
+        },
+        {
+          "q": "What is a drawback of a regression channel?",
+          "options": [
+            "It uses only two prices",
+            "It cannot be drawn in a downtrend or a sideways market",
+            "It ignores closing prices",
+            "The line shifts whenever a new bar is added"
+          ],
+          "answer": 3,
+          "explain": "Each new close changes the best fit, so today's channel is not the one you would have seen last month."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock rose from $40 to $70 in 60 trading days. What is the value of the one-third speed line on day 90, counted from the low?",
+          "answer": 55,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "40 + (1/3) × 30 × (90 ÷ 60) = 40 + 10 × 1.5 = $55. The two-thirds line would be at 40 + 20 × 1.5 = $70."
+        },
+        {
+          "type": "calc",
+          "q": "Pitchfork points: (1) $50 at bar 0, (2) $62 at bar 10, (3) $54 at bar 20. What is the value of the median line at bar 30?",
+          "answer": 66,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Midpoint of points 2 and 3: bar 15, price (62 + 54) ÷ 2 = $58. Slope from point 1 = (58 − 50) ÷ 15 = 0.5333 per bar. At bar 30: 50 + 0.5333 × 30 = $66."
+        }
+      ]
+    },
+    {
+      "id": "dow-retracements",
+      "title": "Retracements: how far should a pullback go?",
+      "minutes": 10,
+      "source": "Kirkpatrick & Dahlquist, ch. 12 and 13; Lim, ch. 5 and 19; Edwards, Magee & Bassetti, ch. 3 and 13",
+      "body": [
+        {
+          "type": "p",
+          "text": "Trends move in steps, so every trend trader waits for pullbacks. A **retracement** is the part of the last swing that a pullback gives back, in percent. If a stock runs from $40 to $60 and slips to $53, it has given back $7 of $20, or 35%."
+        },
+        {
+          "type": "formula",
+          "text": "Retracement % = (Swing high − Pullback low) ÷ (Swing high − Swing low) × 100",
+          "note": "For a rally in a downtrend, measure upward from the swing low instead."
+        },
+        {
+          "type": "h",
+          "text": "The popular levels"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Tradition",
+            "Levels",
+            "Pullback prices for a $40 to $60 swing"
+          ],
+          "rows": [
+            [
+              "Dow Theory",
+              "One third, one half, two thirds",
+              "$53.33, $50.00, $46.67"
+            ],
+            [
+              "Fibonacci",
+              "38.2%, 50%, 61.8%",
+              "$52.36, $50.00, $47.64"
+            ],
+            [
+              "Gann",
+              "Eighths and thirds; 50% matters most",
+              "$57.50, $55.00, $52.50, $50.00 and so on"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The three systems overlap, and together they put a level almost everywhere between 33% and 67%. That is one reason a pullback so often seems to 'respect' some level."
+        },
+        {
+          "type": "chart",
+          "demo": "fibonacci",
+          "caption": "The levels are drawn on the last swing. Load several new examples and note how often the pullback turns between levels instead of on one."
+        },
+        {
+          "type": "h",
+          "text": "Do pullbacks really stop there?"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist cite two counts. Arthur Merrill measured swings in the Dow Industrials (published in 1989) and found that retracements did not bunch at any particular percentage. Thom Hartle reached a similar result in *Active Trader* in 2004. A 38.2% or 50% line may still be useful as a yardstick. It has not been shown to be a price where markets prefer to turn."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Their advice is to look first at things the market itself has made: earlier retracements in the same trend, nearby support and resistance zones, and the longer trendline."
+        },
+        {
+          "type": "h",
+          "text": "What the depth does tell you"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Shallow (less than about half).** The trend is strong. Kirkpatrick and Dahlquist note that strong trends usually give back less than 50%.",
+            "**Deep (more than half).** The longer trendline is now at risk. Dow Theory still accepts up to two thirds as a normal secondary reaction; beyond that the trend is in doubt.",
+            "**Complete (100%).** The swing has been erased. In an uptrend the next lower price is a lower low."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Using a retracement in a plan"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Check that a trend exists and which direction it has.",
+            "Mark the last swing and any support that lies inside the 33% to 67% area: an old top, a trendline, a high-volume price.",
+            "Wait for price to turn up there. A pullback that is still falling has no low to measure yet.",
+            "Put the stop below the pullback low, and work out the distance before you enter.",
+            "Compare the risk with the distance to the old high. If the reward is small, skip the trade."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A stock runs from $40 to $60. An old top lies at $51, which is a 45% retracement. Price dips to $50.60 and closes back at $52. Entry at $52 with a stop at $50.40 risks $1.60 for $8 of room to the old high, a ratio of 5 to 1. The old top gives the trade its logic. The percentage only shows that the pullback is normal in size."
+        },
+        {
+          "type": "p",
+          "text": "Buying pullbacks has its own cost. The strongest trends pull back the least, so an order waiting at 50% often misses them, while it always fills in the trends that are failing."
+        }
+      ],
+      "takeaways": [
+        "Retracement is the share of the last swing that a pullback gives back.",
+        "Dow, Fibonacci and Gann levels overlap and cover most of the 33% to 67% area.",
+        "Counts by Merrill and Hartle found no bunching at special percentages.",
+        "Strong trends usually give back less than half; more than two thirds puts the trend in doubt.",
+        "Prefer support that the market has made over a percentage, and wait for the turn."
+      ],
+      "quiz": [
+        {
+          "q": "A stock rises from $80 to $120 and pulls back to $105. How large is the retracement?",
+          "options": [
+            "12.5%",
+            "25%",
+            "62.5%",
+            "37.5%"
+          ],
+          "answer": 3,
+          "explain": "(120 − 105) ÷ (120 − 80) = 15 ÷ 40 = 37.5%. Dividing by the high price (12.5%) measures the percentage fall, not the retracement."
+        },
+        {
+          "q": "What did Merrill's count of Dow Industrials retracements find?",
+          "options": [
+            "No bunching at any special percentage",
+            "A strong peak at 61.8%",
+            "Most of them stopping at almost exactly 50%",
+            "Retracements above 66% never happen"
+          ],
+          "answer": 0,
+          "explain": "Hartle's later study agreed. The levels are measuring marks and not proven turning points."
+        },
+        {
+          "q": "Which pullback says most about a strong uptrend?",
+          "options": [
+            "One that gives back 80% of the swing",
+            "One that lasts much longer than the rally",
+            "One that gives back 30% and turns up",
+            "One that stops at a Gann eighth"
+          ],
+          "answer": 2,
+          "explain": "Strong trends usually give back less than half. Where it lands on a list of ratios matters less."
+        },
+        {
+          "q": "Why can always waiting for a 50% pullback hurt your results?",
+          "options": [
+            "Brokers do not accept such orders",
+            "It misses the strongest trends and catches the failing ones",
+            "It works only on log charts",
+            "The 50% level cannot be worked out until the pullback has ended"
+          ],
+          "answer": 1,
+          "explain": "Strong trends often turn before 50%. Failing trends always reach it on the way down."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock advances from $48 to $72. At what price would a 50% retracement end?",
+          "answer": 60,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "The swing is 72 − 48 = $24. Half is $12, so 72 − 12 = $60. A Dow-style normal range is $64 (one third) to $56 (two thirds)."
+        },
+        {
+          "type": "calc",
+          "q": "Entry $52.00, stop $50.40, target at the old high of $60.00. What is the reward-to-risk ratio?",
+          "answer": 5,
+          "tolerance": 0.05,
+          "unit": "to 1",
+          "explain": "Risk = 52.00 − 50.40 = $1.60. Reward = 60.00 − 52.00 = $8.00. 8.00 ÷ 1.60 = 5."
         }
       ]
     },
@@ -626,7 +1823,7 @@
           "items": [
             "**Volume at the level.** A selling-climax bottom where thousands of shares traded creates much more overhead supply than a quiet minor low.",
             "**Distance price has moved away.** Owners must feel they made a mistake before they wait to sell. Edwards and Magee suggest not expecting much supply from a bottom in stocks priced around 20-35 unless price later falls more than about 10% below it; the rule does not fit very low-priced stocks.",
-            "**Number of tests.** Kirkpatrick and Dahlquist note the more often price halts at a zone, the stronger it is likely to be.",
+            "**Number of tests.** The books disagree. Kirkpatrick and Dahlquist, and Lim, say that the more often price halts at a zone, the stronger it is likely to be. Edwards and Magee argue that each visit uses up some of the waiting orders, so a third attack on resistance often succeeds. Read many touches as proof that the level matters, not as proof that it will hold.",
             "**Recency.** More recent reversals carry more weight; as they put it, human memory fades quickly.",
             "**Round numbers** such as 20, 30, 50 or 100 often attract support or resistance, especially in new-high territory where there is no chart history."
           ]
@@ -646,13 +1843,13 @@
         },
         {
           "type": "p",
-          "text": "Trading back and forth inside a range is, in their view, nearly impossible for non-professionals once costs, fuzzy boundaries and stop placement are considered. The more reliable play is the **breakout**: once price leaves the zone, you know who won. They mention Richard Donchian's four-week rule (buy a break of the four-week high, sell a break of the four-week low), which a 2003 Active Trader study found still profitable, especially in futures."
+          "text": "Trading back and forth inside a range is, in their view, nearly impossible for non-professionals once costs, fuzzy boundaries and stop placement are considered. The more reliable play is the **breakout**: once price leaves the zone, you know who won. They mention Richard Donchian's four-week rule (buy a break of the four-week high, sell a break of the four-week low), which a 2003 *Active Trader* study found still profitable, especially in futures. The breakout lesson covers filters and false breaks."
         }
       ],
       "takeaways": [
         "Support is concentrated demand; resistance is concentrated supply.",
         "Broken resistance tends to become support, and broken support becomes resistance.",
-        "A level is stronger with heavy volume, more tests, more recent activity and a larger move away from it.",
+        "A level matters more with heavy volume, several tests, recent activity and a larger move away from it, but repeated attacks can also wear it out.",
         "Draw zones, not single lines, where several horizontal levels cluster.",
         "Breakouts from ranges are generally more tradable than bouncing inside them."
       ],
@@ -671,10 +1868,10 @@
         {
           "q": "Which old level should create the most overhead resistance?",
           "options": [
-            "A high-volume selling-climax bottom that price later fell far below",
-            "A quiet minor low on light volume",
-            "A level price only touched intraday once",
-            "A level from 20 years ago with tiny volume"
+            "A busy selling-climax low that price later fell far below",
+            "A quiet minor low that formed on light volume",
+            "A price that was touched only once during the day",
+            "A low from 20 years ago that formed on very little volume"
           ],
           "answer": 0,
           "explain": "Resistance depends on how many shares are 'trapped' there and how disappointed their owners are. Heavy volume plus a deep subsequent decline creates the most supply."
@@ -682,10 +1879,10 @@
         {
           "q": "Why do Kirkpatrick and Dahlquist discourage range trading for non-professionals?",
           "options": [
-            "Ranges never occur",
-            "Brokers forbid it",
-            "Ranges are recognized late, boundaries are zones, costs eat profits, and stops are hard to place",
-            "It works only in bear markets"
+            "Because prices almost never move inside ranges",
+            "Because brokers do not accept orders at range boundaries",
+            "Because edges are vague and costs eat small profits",
+            "Because ranges can be traded only in bear markets"
           ],
           "answer": 2,
           "explain": "All of these practical problems shrink the profit potential relative to risk, so they recommend waiting for the breakout instead."
@@ -694,8 +1891,8 @@
           "q": "What does the Gann two-day rule use to confirm a support point?",
           "options": [
             "Two following bars with lower lows",
-            "Two following bars with higher highs than the low bar",
-            "Volume doubling on the low bar",
+            "Two following bars with higher highs",
+            "Volume that doubles on the low bar",
             "A close above the 200-day average"
           ],
           "answer": 1,
@@ -704,10 +1901,10 @@
         {
           "q": "Which statement about round numbers is consistent with both books?",
           "options": [
-            "They never matter",
-            "They matter only below $5",
-            "They only matter for bonds",
-            "They can attract support and resistance, especially in new-high territory, though the effect is widely known"
+            "They never have any effect on prices",
+            "They matter only for stocks that are priced below $5",
+            "They matter for bonds but not for stocks",
+            "They can halt price, above all at new highs"
           ],
           "answer": 3,
           "explain": "Edwards and Magee note resistance at round figures when a stock reaches new highs; Kirkpatrick and Dahlquist add that because everyone knows this, entries are better based on the technical picture than on the round number itself."
@@ -725,10 +1922,194 @@
       ]
     },
     {
+      "id": "dow-breakouts",
+      "title": "Breakouts: filters, false breaks and stops",
+      "minutes": 12,
+      "source": "Kirkpatrick & Dahlquist, ch. 13; Lim, ch. 5 and 7",
+      "body": [
+        {
+          "type": "p",
+          "text": "A breakout happens when price leaves a support or resistance zone, a range or a trendline. It is often the first sign of a new trend, and it is often false. Kirkpatrick and Dahlquist spend most of a chapter on the question every breakout trader faces: how much proof do you want? More proof means fewer false signals and a worse entry price."
+        },
+        {
+          "type": "h",
+          "text": "Filters"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Filter",
+            "Rule",
+            "Weak point"
+          ],
+          "rows": [
+            [
+              "Close",
+              "Ignore intraday pokes and act on a close beyond the level",
+              "The close may already be far away"
+            ],
+            [
+              "Time",
+              "Two closes, or two bars, beyond the level",
+              "No limit on how far price has run"
+            ],
+            [
+              "Percent",
+              "A set distance beyond, most often 3%",
+              "Too wide for quiet stocks, too narrow for wild ones"
+            ],
+            [
+              "ATR",
+              "A multiple of the 14-day average true range, for example 1.5",
+              "Needs calculating each day"
+            ],
+            [
+              "Volume",
+              "Above-average volume on the break",
+              "Good breakouts sometimes come on light volume"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "ATR filter level (upward) = Resistance + multiple × ATR(14)",
+          "note": "For a downward break, subtract the same amount from support."
+        },
+        {
+          "type": "p",
+          "text": "Lim sorts filters by what they fix in advance. A price filter tells you the price but not the day. A time filter tells you the day but not the price. A rule such as 'wait for the close' fixes neither, so he suggests adding a maximum distance: if the close is too far beyond the level, let the trade go."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Measure from the outer edge of the zone. If resistance is a band from $49 to $50, a close at $49.60 is not a breakout."
+        },
+        {
+          "type": "chart",
+          "demo": "donchian",
+          "caption": "A range breakout without drawing: the channel marks the highest high and lowest low of the last n bars. A classic rule buys when price passes the *previous* bar's upper line. Shorten the channel and count how many breaks fail."
+        },
+        {
+          "type": "h",
+          "text": "Three places to enter"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Before the break,** when lows rise toward resistance and volume builds. Best price, least proof.",
+            "**At the break,** with a stop order or on the close. Fair price, average proof.",
+            "**On the return move,** when price comes back to the broken level and holds. A second chance with a close stop, but the strongest breakouts never come back."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Names differ here. Kirkpatrick and Dahlquist call the return after an upward breakout a **throwback** and the return after a downward one a **pullback**. Edwards and Magee use the two words more loosely."
+        },
+        {
+          "type": "h",
+          "text": "When the break fails"
+        },
+        {
+          "type": "p",
+          "text": "A false breakout traps people. Buyers above resistance now hold losses, and their selling pushes price the other way. Kirkpatrick and Dahlquist call this a specialist breakout, from the days when floor specialists were suspected of running price through obvious stop levels. Because the trapped traders must get out, a failed break can be a signal in the other direction, with a stop just beyond the failed extreme. Sperandeo's name for the pattern is the **2B**."
+        },
+        {
+          "type": "h",
+          "text": "Stops and size"
+        },
+        {
+          "type": "p",
+          "text": "Decide the stop before the entry. A natural place after an upward breakout is below the zone just broken, because a return deep into the old range says the idea was wrong. Kirkpatrick and Dahlquist insist on two habits: never move a stop further away, and test any stop rule before trusting it. They also give the traditional minimum: the distance to the next barrier should be at least three times the distance to the stop."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Resistance is $50, ATR is $1.20 and the filter is 1.5 × ATR, so the breakout level is $51.80. With a stop at $49.40 the risk is $2.40 a share. At 3 to 1 the next resistance should be no nearer than $51.80 + $7.20 = $59.00."
+        }
+      ],
+      "takeaways": [
+        "Every filter trades a better entry price for fewer false signals.",
+        "Measure a breakout from the outer edge of the zone, and prefer closes to intraday pokes.",
+        "An ATR filter adapts to each market's normal movement; a fixed 3% does not.",
+        "A failed breakout traps traders and can become a signal in the other direction.",
+        "Set the stop first, never widen it, and check that the reward justifies the risk."
+      ],
+      "quiz": [
+        {
+          "q": "Resistance is a zone from $49 to $50. Which event is the soundest breakout?",
+          "options": [
+            "An intraday high of $50.30 and a close at $49.70",
+            "A close at $49.60 on heavy volume",
+            "A close at $50.90 above the whole zone",
+            "A gap to $49.50 at the open"
+          ],
+          "answer": 2,
+          "explain": "The close must clear the outer edge. Intraday pokes and closes inside the zone do not."
+        },
+        {
+          "q": "What does Lim add to a 'wait for the close' filter?",
+          "options": [
+            "A maximum distance beyond the level",
+            "A second average of volume over a longer period",
+            "A minimum of ten closes",
+            "A fixed profit target"
+          ],
+          "answer": 0,
+          "explain": "The close fixes neither the price nor the timing in advance. A limit keeps you from chasing a bar that closed far away."
+        },
+        {
+          "q": "Why can a false breakout be a useful signal in the other direction?",
+          "options": [
+            "Exchanges cancel the trades above the level",
+            "Volume is always lower on the way back",
+            "A failed break nearly always marks the start of a bear market",
+            "Trapped traders have to close losing positions"
+          ],
+          "answer": 3,
+          "explain": "Their selling after a failed upward break adds pressure downward. The stop goes just beyond the failed extreme."
+        },
+        {
+          "q": "What is the cost of waiting for the return move to the broken level?",
+          "options": [
+            "The stop has to be much wider than at the break itself",
+            "Some of the strongest breakouts never return",
+            "The breakout no longer counts",
+            "It needs twice the capital"
+          ],
+          "answer": 1,
+          "explain": "A return entry gives a good price and a close stop, but you miss the breakouts that never look back."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Resistance is at $90.00 and the 14-day ATR is $1.20. With a filter of 1.5 × ATR, above what price is the breakout confirmed?",
+          "answer": 91.8,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "1.5 × 1.20 = 1.80. 90.00 + 1.80 = $91.80. A 3% filter would ask for $92.70 whatever the stock's volatility."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "breakout",
+          "q": "After several failed attempts at the same ceiling, price has just closed above the range. According to the books, which plan makes most sense?",
+          "options": [
+            "Sell short, since the ceiling has held before",
+            "Use a preset filter and a stop back inside the range",
+            "Buy without any stop, since breakouts from a range seldom fail",
+            "Wait until price has doubled"
+          ],
+          "answer": 1,
+          "explain": "The break is a real signal but it can fail. A filter decides whether to act, and a stop below the broken ceiling limits the loss if price falls back. On this chart the move went on, but others will not."
+        }
+      ]
+    },
+    {
       "id": "dow-volume",
       "title": "Volume: confirming the trend",
       "minutes": 9,
-      "source": "Edwards, Magee & Bassetti, ch. 3, 14 and 28; Kirkpatrick & Dahlquist, ch. 18",
+      "source": "Edwards, Magee & Bassetti, ch. 3, 14, 27 and 28; Kirkpatrick & Dahlquist, ch. 18",
       "body": [
         {
           "type": "p",
@@ -793,7 +2174,7 @@
         {
           "type": "chart",
           "demo": "volume",
-          "caption": "Compare the volume bars on the up legs and the pullbacks. Healthy uptrends show heavier volume on rallies; watch for a spike when the advance stalls."
+          "caption": "Compare the volume bars on the up legs and the pullbacks. A healthy uptrend shows heavier volume on rallies and lighter volume on pullbacks. The prices are simulated, so not every example will oblige; load several."
         },
         {
           "type": "h",
@@ -823,7 +2204,7 @@
         },
         {
           "type": "p",
-          "text": "Joseph Granville's On-Balance Volume (1976) adds the day's volume to a running total when the close is up and subtracts it when the close is down. The level means nothing; its trend relative to price matters. A new price high without a new OBV high is a negative divergence, and an OBV break of its own range can hint at the direction of a coming price breakout. The volume module covers OBV and related tools in depth."
+          "text": "On-Balance Volume, made popular by Joseph Granville in his books of the 1960s and 1970s, adds the day's volume to a running total when the close is up and subtracts it when the close is down. The level means nothing; its trend relative to price matters. A new price high without a new OBV high is a negative divergence, and an OBV break of its own range can hint at the direction of a coming price breakout. The volume module covers OBV and related tools in depth."
         },
         {
           "type": "formula",
@@ -865,7 +2246,7 @@
           "q": "A stock in a strong advance suddenly trades three times its normal volume but does not make a new high. What did Edwards and Magee suggest this often means?",
           "options": [
             "The minor move is likely ending",
-            "The move is accelerating",
+            "The move is gathering speed and will go on",
             "Volume is irrelevant here",
             "A dividend is coming"
           ],
@@ -875,10 +2256,10 @@
         {
           "q": "Why do Kirkpatrick and Dahlquist warn about volume in heavily traded index stocks?",
           "options": [
-            "Volume data is not published",
-            "Volume only matters for options",
-            "Index stocks never trend",
-            "Program trading and arbitrage inflate volume that has nothing to do with trend direction"
+            "Their volume figures are not published until weeks later",
+            "Volume matters only for options on those stocks",
+            "Index stocks never form trends that volume could confirm",
+            "Program trading adds volume unrelated to the trend"
           ],
           "answer": 3,
           "explain": "Arbitrage between stocks, futures, ETFs and options generates volume unrelated to the supply/demand trend, so readings can mislead."
@@ -900,6 +2281,176 @@
           "tolerance": 0.05,
           "unit": "×",
           "explain": "4.2 ÷ 1.4 = 3.0. Measuring volume relative to the stock's own average is how Edwards and Magee and Kirkpatrick and Dahlquist suggest judging 'heavy' volume."
+        }
+      ]
+    },
+    {
+      "id": "dow-volume-price-rules",
+      "title": "Effort and result: reading volume with the bar",
+      "minutes": 11,
+      "source": "Lim, ch. 6; Kirkpatrick & Dahlquist, ch. 18; Edwards, Magee & Bassetti, ch. 28",
+      "body": [
+        {
+          "type": "p",
+          "text": "The last lesson compared volume with the trend. You can also read it one bar at a time. Think of volume as the effort and the bar's range as the result. Most of the time big effort brings a big move. The interesting bars are the ones where the two do not match."
+        },
+        {
+          "type": "h",
+          "text": "Four kinds of bar"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Range",
+            "Volume",
+            "How Lim reads it"
+          ],
+          "rows": [
+            [
+              "Wide",
+              "High",
+              "Effort and result agree. The move may continue if the bar closes near its extreme"
+            ],
+            [
+              "Wide",
+              "Low",
+              "Easy movement with few traders. Suspect until more volume arrives"
+            ],
+            [
+              "Narrow",
+              "High",
+              "Much effort, no progress. Someone is absorbing the orders; a reversal may be near"
+            ],
+            [
+              "Narrow",
+              "Low",
+              "The market is resting"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The third row is the most useful. If a stock trades three times its normal volume near a high and hardly moves, large sellers are meeting every buyer. In the middle of a trend it can also be only a pause, so location matters."
+        },
+        {
+          "type": "h",
+          "text": "How heavy is heavy?"
+        },
+        {
+          "type": "p",
+          "text": "Compare volume with its own recent average, not with other stocks. A stricter test counts standard deviations. Lim suggests putting Bollinger Bands on the volume bars and noting readings two or three deviations above the average."
+        },
+        {
+          "type": "formula",
+          "text": "Volume score = (Today's volume − Average volume) ÷ Standard deviation of volume",
+          "note": "Use the same look-back, such as 20 or 50 days, for the average and the deviation. Above 2 is unusual; above 3 is extreme."
+        },
+        {
+          "type": "chart",
+          "demo": "volume",
+          "caption": "Look for bars where a tall volume bar goes with a small price range, and for wide bars on light volume. On-Balance Volume below the chart adds up the daily balance."
+        },
+        {
+          "type": "h",
+          "text": "Climaxes"
+        },
+        {
+          "type": "p",
+          "text": "A **buying climax**, or blow-off, is a steep last rush upward on extreme volume. A **selling climax** is the panic version at a low. In both, one side uses up its strength in a few days. Edwards and Magee describe the final blow-off of an advance as busier than any of the earlier minor tops. Lim adds the honest part: you can be sure it was a climax only afterwards. Many days that look like one are followed by another."
+        },
+        {
+          "type": "p",
+          "text": "Turns also come quietly. A low with almost no volume shows that sellers have finished. A high made on very low volume shows that buyers have lost interest. That is why both very high and very low volume appear in lists of reversal signs, and why volume alone does not decide the matter."
+        },
+        {
+          "type": "h",
+          "text": "What volume can and cannot prove"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**It carries information.** Kirkpatrick and Dahlquist cite a 1994 paper by Blume, Easley and O'Hara, which argued that volume tells traders something price alone does not.",
+            "**It is not a simple signal.** They also report that Larry Williams, in short-term studies, found little or no correlation between volume and advances or declines.",
+            "**A trend can run on flat volume.** Lim warns that steady volume does not mean that a trend is about to end.",
+            "**Some volume is noise.** Arbitrage, index trading and high-frequency trading add shares without adding opinions.",
+            "**Currency markets have no central count.** Forex charts use tick volume, the number of price changes, as a stand-in."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Compare like with like. Volume is normally higher at the open and the close than at midday, and very high on index rebalancing and option expiration days. A volume spike on one of those days needs no story."
+        }
+      ],
+      "takeaways": [
+        "Volume is the effort and the bar's range is the result; look for bars where they disagree.",
+        "High volume with a narrow range shows absorption and can come before a reversal.",
+        "Judge volume by its distance from its own average, in standard deviations.",
+        "A climax can be confirmed only after the event.",
+        "Volume supports a price signal; it does not replace one."
+      ],
+      "quiz": [
+        {
+          "q": "After a long advance a stock trades four times its normal volume, yet the bar's range is tiny. How does Lim read it?",
+          "options": [
+            "A resting market",
+            "Easy movement with few traders",
+            "Sellers are absorbing the demand",
+            "The start of a stronger advance"
+          ],
+          "answer": 2,
+          "explain": "Great effort with no result means sellers are meeting the demand. A resting market would show low volume."
+        },
+        {
+          "q": "A wide upward bar forms on very light volume. What is the best reading?",
+          "options": [
+            "Suspect until more volume supports it",
+            "The strongest possible sign of real demand",
+            "Proof that the trend is ending",
+            "A selling climax"
+          ],
+          "answer": 0,
+          "explain": "Price moved easily because few traders were present. It may hold, but nobody has committed much to it."
+        },
+        {
+          "q": "When can you be certain that a bar was a selling climax?",
+          "options": [
+            "As soon as volume passes twice its average",
+            "At the open of the climax day",
+            "When the bar has a narrow range",
+            "Only later, once price has turned"
+          ],
+          "answer": 3,
+          "explain": "Panic days often come in groups. Extreme volume shows stress, but only later prices show that it was the end."
+        },
+        {
+          "q": "What does the volume bar on most forex charts show?",
+          "options": [
+            "The total traded worldwide",
+            "The number of price changes at one data source",
+            "The number of open positions",
+            "The dollar value of all orders waiting to be filled"
+          ],
+          "answer": 1,
+          "explain": "There is no central exchange, so charts use tick volume as a stand-in."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock's 50-day average volume is 2.0 million shares with a standard deviation of 0.5 million. Today it trades 3.6 million. How many standard deviations above average is that? (one decimal)",
+          "answer": 3.2,
+          "tolerance": 0.05,
+          "unit": "σ",
+          "explain": "(3.6 − 2.0) ÷ 0.5 = 1.6 ÷ 0.5 = 3.2. Anything above 3 is extreme on Lim's scale."
+        },
+        {
+          "type": "calc",
+          "q": "Yesterday the stock moved $2.40 from low to high on 3.0 million shares. Today it moved $0.60 on 4.5 million. How many times more volume did each dollar of range take today than yesterday?",
+          "answer": 6,
+          "tolerance": 0.05,
+          "unit": "×",
+          "explain": "Yesterday: 3.0 ÷ 2.40 = 1.25 million shares per dollar. Today: 4.5 ÷ 0.60 = 7.5 million. 7.5 ÷ 1.25 = 6. Much more effort for each dollar of movement is what absorption looks like."
         }
       ]
     }
