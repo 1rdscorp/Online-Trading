@@ -296,9 +296,10 @@
     try {
       const m = await D.cryptoMovers(); if (!ui) return;
       if (!m.length) throw new Error('none');
-      const up = m.slice().sort((a, b) => b.changePct - a.changePct).slice(0, 5), dn = m.slice().sort((a, b) => a.changePct - b.changePct).slice(0, 5);
+      const up = m.filter(x => x.changePct > 0).sort((a, b) => b.changePct - a.changePct).slice(0, 5), dn = m.filter(x => x.changePct < 0).sort((a, b) => a.changePct - b.changePct).slice(0, 5);
+      const none = way => h('p', { class: 'muted', style: { fontSize: '13px', margin: 0 } }, `None of the ${m.length} coins tracked here is ${way} over 24 hours.`);
       const row = x => h('button', { class: 'mv', onclick: () => load({ type: 'crypto', symbol: x.symbol, name: x.name }) }, h('b', null, x.symbol), h('span', { class: 'num' }, fmt.price(x.price)), h('span', { class: 'num ' + G.U.tone(x.changePct) }, fmt.pct(x.changePct, 1)));
-      box.replaceChildren(h('h3', null, 'Top gainers (24h)'), ...up.map(row), h('h3', null, 'Top losers (24h)'), ...dn.map(row));
+      box.replaceChildren(h('h3', null, 'Top gainers (24h)'), ...(up.length ? up.map(row) : [none('up')]), h('h3', null, 'Top losers (24h)'), ...(dn.length ? dn.map(row) : [none('down')]));
     } catch (e) { if (ui) box.replaceChildren(h('h3', null, 'Crypto movers'), h('p', { class: 'muted', style: { fontSize: '13px', margin: 0 } }, 'Live movers are not reachable from here.')); }
   }
 
