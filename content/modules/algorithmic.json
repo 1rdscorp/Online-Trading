@@ -1,0 +1,873 @@
+{
+  "id": "algorithmic",
+  "order": 14,
+  "title": "Algorithmic Trading: Mean Reversion, Momentum & Risk",
+  "level": "Advanced",
+  "icon": "robot",
+  "summary": "Build and judge systematic strategies the way a quant does: avoid the backtesting traps that inflate results, test for mean reversion and momentum, trade Bollinger-band and pairs models, and size positions with the Kelly formula, following Ernest Chan's Algorithmic Trading.",
+  "sources": [
+    {
+      "book": "Algorithmic Trading: Winning Strategies and Their Rationale",
+      "author": "Ernest P. Chan",
+      "year": 2013
+    }
+  ],
+  "lessons": [
+    {
+      "id": "algo-backtest-pitfalls",
+      "title": "Backtesting pitfalls that inflate results",
+      "minutes": 11,
+      "source": "Algorithmic Trading, ch. 1 (Backtesting and Automated Execution: The Importance of Backtesting; Common Pitfalls of Backtesting)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Ernest Chan insists that every strategy be backtested by the trader who will run it, even one copied from a reputable publication. Profitability often hinges on details an article glosses over: market-on-open order or a market order just after the open, the 4:00 p.m. stock close or the 4:15 p.m. futures close, bid, ask or last price. Coding the backtest yourself forces you to pin these down. Ideally the backtest program and the live trading program are the same code, fed historical data in one case and live data in the other."
+        },
+        {
+          "type": "p",
+          "text": "A backtest of a published strategy also gives you a **true out-of-sample test**: the period after publication. Authors can claim \"out-of-sample verification\" after quietly tweaking parameters until the reserved data looked good. Only once a strategy is published and frozen does genuine out-of-sample testing begin."
+        },
+        {
+          "type": "h",
+          "text": "The common pitfalls"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pitfall",
+            "What goes wrong",
+            "Defence"
+          ],
+          "rows": [
+            [
+              "Look-ahead bias",
+              "Using information not yet available, e.g., using the day's high or low to trigger an entry on that same day.",
+              "Run the identical code for backtest and live trading; a live program cannot see the future."
+            ],
+            [
+              "Data-snooping bias",
+              "Too many free parameters fitted to random past patterns.",
+              "Few parameters, simple linear models, cross-validation, then a walk-forward test with real money at low leverage."
+            ],
+            [
+              "Unadjusted splits and dividends",
+              "An N-for-1 split looks like a crash; ex-dividend drops look like losses.",
+              "Back-adjust prices for splits and dividends."
+            ],
+            [
+              "Survivorship bias",
+              "The database omits delisted stocks, so a strategy that buys beaten-down stocks never meets the ones that went bankrupt.",
+              "Use survivorship-free data, or limit tests to the last few years."
+            ],
+            [
+              "Primary vs. consolidated prices",
+              "Historical opens, closes, highs and lows come from any venue, but MOO/MOC orders fill in the primary exchange auction.",
+              "Use primary-exchange prices for strategies that trade at the open or close."
+            ],
+            [
+              "Short-sale constraints",
+              "The backtest shorts stocks that were hard or impossible to borrow (e.g., financials during the 2008 short-sale ban).",
+              "Treat short-side returns of small caps with suspicion."
+            ],
+            [
+              "Ignoring transaction costs",
+              "Commissions, spreads and slippage are left out, especially damaging for frequent trading.",
+              "Model realistic costs; Chan's own book examples omit them for simplicity, and he urges readers to add them."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Survivorship bias** cuts in a predictable direction. It inflates long-only mean-reversion strategies the most, because those buy losers and the database has silently removed the losers that went to zero. It deflates short-only strategies, whose best trades (shorting stocks that later vanished) are missing. Momentum strategies are less affected."
+        },
+        {
+          "type": "h",
+          "text": "The beauty of linearity"
+        },
+        {
+          "type": "p",
+          "text": "Chan's main weapon against data snooping is simplicity. A model with few parameters but many complicated rules is just as prone to overfitting as one with many parameters. Nonlinear models usually have more of both. His examples: an equal-weight factor model that ranks stocks by summing z-scores, or Greenblatt's two-factor \"magic formula\" (return on capital plus earnings yield), which the book reports returned 30.8% a year from 1988 to 2004 versus 12.4% for the S&P 500. He quotes Kahneman's finding that equal-weight formulas often beat fitted ones because they are not affected by accidents of sampling."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "If you are unwilling to throw away a model after one bad out-of-sample result, use **cross-validation**: tune on several different subsets of the data and require the model to perform on each. Then run a walk-forward test. Chan notes most traders would be happy if live trading delivered a Sharpe ratio better than **half** of its backtest value."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**Regime shifts** can make even a flawless backtest irrelevant. Chan lists decimalization of US quotes (April 2001), Regulation NMS (2007), the removal of the uptick rule (2007) and the Alternative Uptick Rule (2010), and the 2008 crisis, which halved trading volumes and started a multiyear bear market for momentum strategies."
+        },
+        {
+          "type": "chart",
+          "demo": "backtest-ma",
+          "caption": "Run the moving-average backtest and ask Chan's questions: Are signals computed only from data available at the time? Have costs been included? Would the parameters you picked survive on a different period?"
+        }
+      ],
+      "takeaways": [
+        "Backtest every strategy yourself; details of execution can make or break it.",
+        "Look-ahead bias is a programming error; sharing code between backtest and live trading eliminates it.",
+        "Survivorship bias inflates long-only mean-reversion results and deflates short-only results.",
+        "Primary-exchange prices, borrow constraints and transaction costs must match what you could really trade.",
+        "Prefer simple, linear models with few parameters, and expect live Sharpe ratios well below the backtest."
+      ],
+      "quiz": [
+        {
+          "q": "A backtest buys a stock whenever it trades 2% below the day's high. What is wrong?",
+          "options": [
+            "Nothing, as long as costs are included",
+            "Survivorship bias",
+            "Look-ahead bias: the day's high is not known until the close",
+            "It uses too few parameters"
+          ],
+          "answer": 2,
+          "explain": "Until the session ends, you cannot know which price will be the day's high. Using it to trigger an intraday entry uses future information."
+        },
+        {
+          "q": "A long-only strategy buys the stocks that fell most yesterday. The database contains only companies listed today. How is the backtest likely to be distorted?",
+          "options": [
+            "Returns are understated",
+            "Returns are overstated, because the stocks that fell and later went bankrupt are missing",
+            "There is no effect on a long-only strategy",
+            "Only volatility is affected"
+          ],
+          "answer": 1,
+          "explain": "Survivorship bias is most dangerous for long-only mean-reversion strategies: the worst outcomes (delistings) are silently excluded from the data."
+        },
+        {
+          "q": "Why does Chan prefer linear models?",
+          "options": [
+            "They always have higher returns",
+            "They work only on ETFs",
+            "They need no out-of-sample testing",
+            "They have fewer free parameters and are less susceptible to data-snooping bias"
+          ],
+          "answer": 3,
+          "explain": "Nonlinear models are more complicated and usually carry more parameters, so they fit past noise more easily. A linear approximation usually exists, and a good reason is needed not to use it."
+        },
+        {
+          "q": "A mean-reversion strategy places market-on-close orders. Which price data should the backtest use?",
+          "options": [
+            "Consolidated closing prices from any venue",
+            "The day's VWAP",
+            "The primary exchange's closing auction price",
+            "The next day's open"
+          ],
+          "answer": 2,
+          "explain": "MOC orders are routed to the primary exchange auction. Consolidated closes can be odd small prints on other venues, and mean-reversion backtests that trade at those outliers look unrealistically good."
+        }
+      ]
+    },
+    {
+      "id": "algo-sharpe-drawdown",
+      "title": "Judging a strategy: Sharpe ratio, significance and drawdown",
+      "minutes": 10,
+      "source": "Algorithmic Trading, ch. 1 (Statistical Significance of Backtesting; When Not to Backtest a Strategy; Will a Backtest Be Predictive?) and ch. 5 (excess returns and the Sharpe ratio)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Raw return is a poor yardstick. Chan judges strategies mainly by their **Sharpe ratio**, their **maximum drawdown** and how long that drawdown lasted, and by whether the result is statistically meaningful."
+        },
+        {
+          "type": "formula",
+          "text": "Sharpe ratio = mean(excess return) / std(excess return), annualized: daily Sharpe × √252",
+          "note": "Excess return = return of the positions minus their financing cost. For intraday-only, dollar-neutral long-short, or futures positions the financing cost is roughly zero."
+        },
+        {
+          "type": "p",
+          "text": "**Drawdown** is the decline from the equity curve's previous high-water mark. The *maximum drawdown* is the deepest such decline; the *maximum drawdown duration* is the longest time spent below a prior high. Chan favors high-Sharpe strategies with short drawdown durations partly because they pass cross-validation almost automatically: the only subsets where they fail are the rare drawdown periods."
+        },
+        {
+          "type": "h",
+          "text": "Is the backtest statistically significant?"
+        },
+        {
+          "type": "p",
+          "text": "Any backtest has a finite sample, so a good result may be luck. Chan's hypothesis-testing recipe: take the average daily return as the test statistic, assume the true mean is zero (the null hypothesis), find the distribution of the statistic under that assumption, and compute the p-value, the probability of a result at least as good as the backtest. If returns are assumed Gaussian, the test statistic is simply the daily Sharpe ratio times the square root of the number of days."
+        },
+        {
+          "type": "formula",
+          "text": "z = daily Sharpe × √n;   z ≥ 2.326 → p ≤ 0.01",
+          "note": "So high-Sharpe strategies are more statistically significant, and so are long track records."
+        },
+        {
+          "type": "p",
+          "text": "Alternatives to the Gaussian assumption include Monte Carlo methods: generate simulated price series with the same moments (mean, volatility, skew, kurtosis) as the real data, run the strategy on each, and see how often random data does as well. Chan's TU (2-year Treasury note future) momentum example shows the value: a random series with the same kurtosis but no serial correlation matched the strategy's return in about 12% of simulations, which reveals that fat tails alone can favor momentum rules."
+        },
+        {
+          "type": "h",
+          "text": "Strategies not worth backtesting"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**30% annual return, Sharpe 0.3, two-year maximum drawdown duration**: inconsistent; the high return is probably a fluke or data snooping, and few traders can sit under water for two years.",
+            "**Long-only crude oil strategy: +20% in 2007, Sharpe 1.5**: buy-and-hold of front-month crude returned 47% that year with a Sharpe of 1.7. Always compare with the right benchmark; for long-only strategies that is buy-and-hold (the information ratio).",
+            "**Buy the 10 lowest-priced stocks, +388% in 2001**: almost certainly survivorship bias.",
+            "**Neural network with about 100 nodes, Sharpe 6**: at least 100 fitted parameters can fit anything.",
+            "**High-frequency E-mini strategy, 200% a year, Sharpe 6, 50-second holding period**: results depend on order types and other traders' reactions that a backtest cannot reproduce."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Even a clean, significant backtest assumes the statistical properties of prices stay the same. Regime shifts break that assumption, so treat every backtest as conditional on the future resembling the past."
+        },
+        {
+          "type": "chart",
+          "demo": "backtest-ma",
+          "caption": "Read the backtest statistics: compare the strategy's Sharpe ratio and maximum drawdown with buy-and-hold over the same period, not just its total return."
+        }
+      ],
+      "takeaways": [
+        "Judge strategies by Sharpe ratio, maximum drawdown and drawdown duration, not by raw return.",
+        "Annualize a daily Sharpe ratio by multiplying by √252; use excess returns.",
+        "Under a Gaussian assumption, daily Sharpe × √n ≥ 2.326 gives p ≤ 0.01.",
+        "Compare against the right benchmark: a long-only strategy must beat buy-and-hold.",
+        "Skip strategies with high return but low Sharpe, very long drawdowns, survivorship-biased data or huge parameter counts."
+      ],
+      "quiz": [
+        {
+          "q": "A strategy has a daily Sharpe ratio of 0.05. Approximately what is its annualized Sharpe ratio?",
+          "options": [
+            "0.05",
+            "0.79",
+            "1.26",
+            "12.6"
+          ],
+          "answer": 1,
+          "explain": "0.05 × √252 ≈ 0.05 × 15.87 ≈ 0.79."
+        },
+        {
+          "q": "A long-only crude oil strategy made 20% with a Sharpe ratio of 1.5 in a year when holding front-month crude made 47% with a Sharpe of 1.7. What is Chan's verdict?",
+          "options": [
+            "Excellent, because the Sharpe ratio exceeds 1",
+            "Not superior: it underperformed the appropriate buy-and-hold benchmark",
+            "It proves crude oil is mean reverting",
+            "It needs more leverage"
+          ],
+          "answer": 1,
+          "explain": "For a long-only strategy the right comparison is buy-and-hold of the same asset. This strategy added nothing over simply holding crude."
+        },
+        {
+          "q": "Under a Gaussian null hypothesis, what test statistic does Chan use for a backtest?",
+          "options": [
+            "Daily Sharpe ratio multiplied by the square root of the number of days",
+            "Total return divided by maximum drawdown",
+            "Number of winning trades divided by losing trades",
+            "Annual return minus the risk-free rate"
+          ],
+          "answer": 0,
+          "explain": "Mean divided by standard deviation, times √n, is the standard statistic for a Gaussian mean; values of 2.326 or more correspond to p ≤ 0.01."
+        },
+        {
+          "q": "What does \"maximum drawdown duration\" measure?",
+          "options": [
+            "The deepest percentage loss from a peak",
+            "The number of losing months in a row",
+            "The average holding period of losing trades",
+            "The longest period the equity curve stayed below a previous high"
+          ],
+          "answer": 3,
+          "explain": "Depth (maximum drawdown) and length (duration) are separate. A two-year duration is a warning that the strategy is inconsistent."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A strategy's daily excess returns have a mean of 0.06% and a standard deviation of 1.0%. What is its annualized Sharpe ratio (252 trading days)?",
+          "answer": 0.95,
+          "tolerance": 0.02,
+          "unit": "",
+          "explain": "Daily Sharpe = 0.06/1.0 = 0.06. Annualized = 0.06 × √252 = 0.06 × 15.87 ≈ 0.95."
+        },
+        {
+          "type": "calc",
+          "q": "A backtest covers 900 trading days with a daily Sharpe ratio of 0.08. What is the test statistic z = daily Sharpe × √n? (Is it above the 2.326 needed for p ≤ 0.01?)",
+          "answer": 2.4,
+          "tolerance": 0.02,
+          "unit": "",
+          "explain": "√900 = 30, so z = 0.08 × 30 = 2.4. It exceeds 2.326, so under the Gaussian assumption the p-value is below 0.01."
+        }
+      ]
+    },
+    {
+      "id": "algo-mean-reversion-tests",
+      "title": "Mean reversion: stationarity, ADF, Hurst and half-life",
+      "minutes": 12,
+      "source": "Algorithmic Trading, ch. 2 (The Basics of Mean Reversion)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Mean reversion is everywhere in nature (Chan shows the Nile's water levels from 622 to 1284 AD) and in sport (the \"Sports Illustrated jinx\": a record season is usually followed by a more average one). Most financial prices, however, are **geometric random walks**: their *returns* scatter around zero, but the *price level* wanders without a home. You cannot profit from returns reverting to zero. Price series that do revert are called **stationary**, and finding or building them is the mean-reversion trader's job."
+        },
+        {
+          "type": "p",
+          "text": "Chan separates two kinds. **Time-series mean reversion**: a price reverts to its own historical mean. **Cross-sectional mean reversion**: the relative returns of stocks in a basket revert, so recent relative winners tend to lag and relative losers tend to catch up (covered in chapter 4)."
+        },
+        {
+          "type": "h",
+          "text": "Test 1: Augmented Dickey-Fuller (ADF)"
+        },
+        {
+          "type": "p",
+          "text": "If a series mean-reverts, today's level tells you something about tomorrow's move: above the mean, the next move tends to be down. The ADF test regresses the price change on the previous price level:"
+        },
+        {
+          "type": "formula",
+          "text": "Δy(t) = λ·y(t−1) + μ + βt + α1·Δy(t−1) + ... + αk·Δy(t−k) + ε",
+          "note": "The test statistic is λ / SE(λ). For mean reversion λ must be negative, and more negative than the Dickey-Fuller critical value. Chan sets the drift β to zero and usually uses lag k = 1."
+        },
+        {
+          "type": "p",
+          "text": "Chan's example: USD.CAD gave an ADF statistic of about −1.84 against a 90% critical value of −2.594, so stationarity could not be confirmed, although the negative λ showed the series was at least not trending."
+        },
+        {
+          "type": "h",
+          "text": "Test 2: Hurst exponent and Variance Ratio"
+        },
+        {
+          "type": "p",
+          "text": "A stationary series diffuses away from its starting value more slowly than a random walk. For log prices z, the variance of the change over a lag τ grows like τ^(2H):"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Hurst exponent H",
+            "Behaviour"
+          ],
+          "rows": [
+            [
+              "H < 0.5",
+              "mean reverting (stronger as H falls toward 0)"
+            ],
+            [
+              "H = 0.5",
+              "geometric random walk"
+            ],
+            [
+              "H > 0.5",
+              "trending (stronger as H rises toward 1)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "USD.CAD's H was 0.49, only weakly mean reverting. Because H is estimated from a finite sample, the **Variance Ratio test** checks whether the difference from 0.5 is significant; for USD.CAD the p-value was about 0.37, so a random walk could not be ruled out."
+        },
+        {
+          "type": "h",
+          "text": "Half-life: the practical measure"
+        },
+        {
+          "type": "p",
+          "text": "The formal tests demand 90% or more certainty, but profitable trading often needs much less. Ignoring drift and lags, the ADF equation becomes the Ornstein-Uhlenbeck process, whose expected value decays exponentially toward the mean −μ/λ. That gives a direct, intuitive number:"
+        },
+        {
+          "type": "formula",
+          "text": "Half-life = −ln(2) / λ",
+          "note": "Estimate λ by regressing y(t) − y(t−1) on y(t−1) plus a constant."
+        },
+        {
+          "type": "list",
+          "items": [
+            "If λ is positive, the series is not mean reverting: do not trade it with a mean-reversion model.",
+            "If λ is close to zero, the half-life is long and you will complete few round trips.",
+            "The half-life sets a natural time scale: use a lookback that is a small multiple of it instead of optimizing the lookback (with a 20-day half-life, a 5-day moving average makes no sense)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "USD.CAD's half-life came out at about 115 days. Chan then demonstrates a **linear mean-reversion strategy**: hold a position equal to the negative z-score, −(price − moving average) / moving standard deviation, with the lookback set to the half-life. It is almost parameter-free, but impractical, because it rebalances constantly and needs unlimited capital when deviations grow."
+        },
+        {
+          "type": "chart",
+          "demo": "percent-b",
+          "caption": "%b measures where price sits between the Bollinger Bands, which is a rescaled z-score: %b = 0.5 means price is at its moving average, 0 and 1 mean it is two standard deviations away. A linear mean-reversion strategy holds a position proportional to minus this deviation."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Why run tests at all instead of simply backtesting? The tests use every bar of data, so they are usually more statistically significant than a backtest with a handful of round trips, and they do not depend on one particular set of trading parameters."
+        }
+      ],
+      "takeaways": [
+        "Most prices are random walks; stationary (mean-reverting) series are rare and valuable.",
+        "The ADF test asks whether λ in Δy = λy(t−1) + ... is significantly negative.",
+        "Hurst exponent: H < 0.5 mean reverting, 0.5 random walk, H > 0.5 trending; the Variance Ratio test checks significance.",
+        "Half-life = −ln 2 / λ tells you how long reversion takes and which lookback to use.",
+        "A series can be tradeable with a short half-life even if it fails the strict 90% tests."
+      ],
+      "quiz": [
+        {
+          "q": "A series has a Hurst exponent of 0.35. What does that suggest?",
+          "options": [
+            "It is trending",
+            "It is mean reverting",
+            "It is a pure random walk",
+            "Its volatility is zero"
+          ],
+          "answer": 1,
+          "explain": "H below 0.5 means the series diffuses more slowly than a random walk, i.e., it tends to revert. The Variance Ratio test would tell you whether the deviation from 0.5 is significant."
+        },
+        {
+          "q": "In the ADF regression, what value of λ indicates mean reversion?",
+          "options": [
+            "λ exactly equal to 1",
+            "A significantly positive λ",
+            "A significantly negative λ",
+            "Any λ different from μ"
+          ],
+          "answer": 2,
+          "explain": "Negative λ means a price above the mean tends to be followed by a decline and vice versa. The statistic λ/SE(λ) must be more negative than the critical value."
+        },
+        {
+          "q": "Regression gives λ = +0.01 for a spread. What should you conclude?",
+          "options": [
+            "It mean-reverts with a 69-day half-life",
+            "Its half-life is 0.01 days",
+            "It is stationary with high certainty",
+            "It is not mean reverting; do not trade it with a mean-reversion strategy"
+          ],
+          "answer": 3,
+          "explain": "A positive λ means deviations grow rather than decay. The half-life formula only makes sense for negative λ."
+        },
+        {
+          "q": "A spread has a half-life of 20 days. Which lookback for its moving average and standard deviation fits Chan's guidance?",
+          "options": [
+            "About 20 days, or a small multiple of it",
+            "5 days",
+            "250 days",
+            "Whatever maximizes the backtest return"
+          ],
+          "answer": 0,
+          "explain": "The half-life provides a natural time scale and avoids brute-force optimization of a free parameter (which invites data snooping)."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Regressing the daily change of a spread on its previous level gives λ = −0.0231. What is the half-life of mean reversion, in days?",
+          "answer": 30,
+          "tolerance": 0.3,
+          "unit": "days",
+          "explain": "Half-life = −ln(2)/λ = −0.6931 / −0.0231 ≈ 30.0 days."
+        },
+        {
+          "type": "calc",
+          "q": "A price is 104, its 20-day moving average is 100, and its 20-day standard deviation is 2.5. Under Chan's linear mean-reversion strategy the position is the negative z-score. How many units should be held? (Negative = short.)",
+          "answer": -1.6,
+          "tolerance": 0.01,
+          "unit": "units",
+          "explain": "z = (104 − 100)/2.5 = 1.6. Position = −z = −1.6 units, i.e., short 1.6 units, growing as the deviation grows."
+        }
+      ]
+    },
+    {
+      "id": "algo-bollinger-pairs",
+      "title": "Bollinger-band mean reversion, pairs and cointegration",
+      "minutes": 12,
+      "source": "Algorithmic Trading, ch. 2 (Cointegration), ch. 3 (Implementing Mean Reversion Strategies) and ch. 4 (Mean Reversion of Stocks and ETFs)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Few individual assets are stationary, but you can *manufacture* stationary series. If a combination of two or more non-stationary price series is stationary, the series are **cointegrated**. Going long one and short the other in the right ratio, the familiar pairs trade, then produces a spread that reverts."
+        },
+        {
+          "type": "h",
+          "text": "Testing for cointegration"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**CADF (Engle-Granger, 1987)**: regress one price on the other to estimate the **hedge ratio**, form the spread y − hedgeRatio·x, and run an ADF test on it. Works for pairs only, and the result can depend on which series is the independent variable.",
+            "**Johansen test**: works for any number of series and, as a by-product, gives the weights (hedge ratios) of a stationary portfolio."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chan's showcase pair is **EWA/EWC**, the Australian and Canadian stock-index ETFs. Both are commodity-driven economies, the scatter plot of their prices lies on a line, and the residual spread looks stationary. He prefers ETF pairs to stock pairs: the economics of a basket change much more slowly than those of one company, so ETF pairs are less likely to break apart out of sample. Sector ETFs offer more candidates (the book cites RTH with XLP)."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "**GLD vs. GDX.** Gold and gold miners cointegrated with 99% probability (Johansen) from May 2006 to July 14, 2008, then lost cointegration. July 14, 2008 is when crude oil peaked near $145: expensive energy raised mining costs, so miners lagged gold. Adding the oil fund USO restored cointegration of the triplet over 2006-2012. Chan's moral: when a strategy breaks, form a hypothesis about why and test it, as a scientist would."
+        },
+        {
+          "type": "h",
+          "text": "Bollinger-band mean reversion"
+        },
+        {
+          "type": "p",
+          "text": "The linear strategy from the previous lesson needs unlimited capital. The practical version uses **Bollinger Bands** on the spread's z-score:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Compute the moving average and moving standard deviation of the spread over a lookback (optimized on a training set, or set to the half-life).",
+            "z = (spread − moving average) / moving standard deviation.",
+            "Enter long when z < −entryZscore; enter short when z > +entryZscore.",
+            "Exit when the spread reverts to within exitZscore of the mean (exitZscore < entryZscore). exitZscore = 0 exits at the mean; exitZscore = −entryZscore exits at the opposite band, flipping the position."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Only zero or one unit is ever held, so capital allocation and risk control are simple. Shorter lookbacks and smaller z-thresholds give shorter holding periods and more round trips. Chan's GLD-USO example with entryZscore = 1 and exitZscore = 0 produced an APR of 17.8% and a Sharpe ratio of 0.96, much better than the linear version on the same pair."
+        },
+        {
+          "type": "chart",
+          "demo": "bollinger",
+          "caption": "The bands are the moving average ± k standard deviations, so price touching a band is the same as a z-score of ±k. For mean reversion, a close below the lower band is a buy signal and a return to the middle band is the exit."
+        },
+        {
+          "type": "h",
+          "text": "Scaling in, and other practical points"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Scaling in** (entries at z = 1, 2, 3...) feels natural, and Schoenberg and Corwin proved that in a backtest a single \"all-in\" level always beats it. Chan still finds scaling in useful live, because volatility and probabilities change over time.",
+            "**Price spreads, log-price spreads or ratios**: use prices for a fixed number of shares, log prices for fixed market values, and ratios often for currency pairs. A Kalman filter can update the hedge ratio, mean and standard deviation dynamically.",
+            "**Data errors** inflate mean-reversion backtests (a bad tick looks like a deviation that instantly reverts) but not momentum backtests. Spread strategies are especially sensitive.",
+            "**Momentum filters help.** In Chan's Buy-on-Gap model, stocks that gapped down more than one standard deviation are bought only if they opened above their 20-day moving average, and positions are closed at the close. Small, liquidity-driven drops revert; drops caused by news often do not."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Stock pairs can look superb in backtests and then fail when one company's fundamentals change. Chan's own book examples omit transaction costs and sometimes fit the hedge ratio on the same data used for the backtest; he warns readers to fix both before trading."
+        }
+      ],
+      "takeaways": [
+        "Cointegrated series can be combined (pairs, triplets) into a stationary, tradable spread.",
+        "CADF tests pairs; the Johansen test handles many series and supplies hedge ratios.",
+        "Bollinger mean reversion: enter beyond ±entryZscore, exit when the z-score returns within exitZscore.",
+        "ETF pairs break down less often than stock pairs; when a pair breaks, look for the economic reason.",
+        "Watch out for data errors and add momentum filters to mean-reversion entries."
+      ],
+      "quiz": [
+        {
+          "q": "What does it mean for two price series to be cointegrated?",
+          "options": [
+            "Their daily returns are highly correlated",
+            "They are both random walks with the same volatility",
+            "A linear combination of the two non-stationary series is stationary",
+            "They always move in opposite directions"
+          ],
+          "answer": 2,
+          "explain": "Correlation of returns is not enough. Cointegration means a weighted spread of the price levels mean-reverts, which is what a pairs trade exploits."
+        },
+        {
+          "q": "In a Bollinger-band mean-reversion strategy with entryZscore = 2 and exitZscore = 0, what happens when the spread's z-score falls to −2.1?",
+          "options": [
+            "Go long the spread",
+            "Go short the spread",
+            "Exit all positions",
+            "Double the existing short"
+          ],
+          "answer": 0,
+          "explain": "A z-score below −entryZscore means the spread is unusually cheap, so you buy it and hold until the z-score returns to 0 (the mean)."
+        },
+        {
+          "q": "Why did the GLD/GDX pair stop cointegrating after mid-2008, according to Chan?",
+          "options": [
+            "Gold stopped trading on exchanges",
+            "The pair was never cointegrated",
+            "GDX changed its index provider",
+            "High oil prices raised gold miners' costs, so their shares lagged gold"
+          ],
+          "answer": 3,
+          "explain": "Oil peaked around $145 on July 14, 2008. Adding USO to the portfolio restored cointegration, supporting the explanation."
+        },
+        {
+          "q": "What did Schoenberg and Corwin show about scaling into Bollinger-band positions?",
+          "options": [
+            "Scaling in always maximizes backtest returns",
+            "A single optimal entry level (\"all-in\") always beats multiple entry levels in a backtest",
+            "Scaling in eliminates drawdowns",
+            "Scaling in only works with momentum strategies"
+          ],
+          "answer": 1,
+          "explain": "In backtests, all-in at one level is never beaten by averaging in. Chan notes scaling in can still help live, where volatility and probabilities shift."
+        },
+        {
+          "q": "Why are data errors more dangerous for mean-reversion backtests than for momentum backtests?",
+          "options": [
+            "A bad tick looks like a large deviation that immediately reverts, creating fake profitable trades",
+            "Momentum strategies do not use prices",
+            "Mean-reversion strategies trade less often",
+            "Data errors only occur in futures"
+          ],
+          "answer": 0,
+          "explain": "The erroneous price triggers an entry, and the next correct price looks like a reversion, which inflates the backtest."
+        }
+      ]
+    },
+    {
+      "id": "algo-momentum",
+      "title": "Momentum: time-series vs. cross-sectional",
+      "minutes": 11,
+      "source": "Algorithmic Trading, ch. 6 (Interday Momentum Strategies) and ch. 7 (Intraday Momentum Strategies)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Momentum is the opposite bet: what has gone up keeps going up. Chan lists four main causes: (1) in futures, the persistence of the sign of **roll returns** (contango or backwardation lasts for long periods); (2) the slow diffusion, analysis and acceptance of new information; (3) forced buying and selling by funds, for example mutual funds liquidating holdings after large redemptions; and (4) manipulation by high-frequency traders, such as triggering clusters of stop orders."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "Definition",
+            "Typical implementation"
+          ],
+          "rows": [
+            [
+              "Time-series momentum",
+              "An asset's own past returns are positively correlated with its future returns.",
+              "Long if the past N-day return is positive, short if negative."
+            ],
+            [
+              "Cross-sectional momentum",
+              "Assets that outperformed their peers keep outperforming, and vice versa.",
+              "Rank a universe by past return; buy the top, short the bottom."
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Testing for time-series momentum"
+        },
+        {
+          "type": "p",
+          "text": "Compute the correlation between past returns over a lookback and future returns over a holding period, for many combinations, together with p-values. Use non-overlapping periods so the pairs are independent. You can also correlate only the signs of returns, or use the Hurst exponent and Variance Ratio test (H > 0.5 indicates trending). For the 2-year Treasury note future TU, lookback/holding pairs such as 60/10, 250/10 and 250/25 showed significant positive correlation (250/25: 0.27, p ≈ 0.02), even though the Variance Ratio test could not reject a random walk. Many series trend on some horizons and revert on others."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "**TU momentum strategy** (after Moskowitz, Yao and Pedersen): buy if the price is above its level 250 days ago, sell if below, hold 25 days, investing 1/25 of capital each day. Book's result, June 2004 to May 2012: Sharpe ratio about 1, APR 1.7% on notional value, maximum drawdown 2.5%. BR and HG futures, with other lookbacks, showed APRs around 18% with Sharpe ratios near 1.05-1.09."
+        },
+        {
+          "type": "p",
+          "text": "Other entry signals work in the same spirit: a new N-day high, price above its moving average or exponential moving average, price above the upper Bollinger band, or Alexander's filter (buy after a rise of x%, reverse after a fall of x% from a later high). The S&P Diversified Trends Indicator, long futures above their EMA and short below, had a Sharpe of 1.3 and a maximum drawdown of −16.6% from 1988 to 2010 (versus 0.61 and −50.96% for the S&P 500, according to Dever)."
+        },
+        {
+          "type": "chart",
+          "demo": "backtest-ma",
+          "caption": "A moving-average rule is a simple time-series momentum strategy: long above the average, short or flat below. Try a long average (e.g., 200 days) and notice how few independent signals it gives. That is one reason momentum Sharpe ratios are modest."
+        },
+        {
+          "type": "h",
+          "text": "Cross-sectional momentum"
+        },
+        {
+          "type": "p",
+          "text": "Daniel and Moskowitz ranked 52 commodity futures by 12-month return, buying the best and shorting the worst for one month. Chan's test showed 18% APR (Sharpe 1.37) from mid-2005 to 2007, then −33% in 2008-2009. For US stocks, buying the top decile of 12-month returns and shorting the bottom decile (one-month holding) earned 16.7% a year with a Sharpe of 0.83 from 1947 to 2007 in their study, but lost about 30% a year in 2008-2009 in Chan's test. News-sentiment factors and the contagion of mutual-fund fire sales are further evidence of slow information diffusion."
+        },
+        {
+          "type": "h",
+          "text": "Pros and cons versus mean reversion"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Cons:** long lookbacks and holding periods mean few independent signals and lower Sharpe ratios; **momentum crashes**: performance is often dismal for years after a financial crisis (after 1929 a representative momentum strategy took more than 30 years to regain its high); and momentum horizons shrink as more traders exploit them (earnings drift once lasted days, now barely until the close).",
+            "**Pros:** risk control is natural, because a reversed signal or a stop-loss exits a losing trade, so losses per position are limited; upside is open-ended; momentum *benefits* from black swans and fat-tailed (high-kurtosis) return distributions; and momentum works across futures, currencies and stocks, so it diversifies mean-reversion portfolios."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Combining both families can beat either alone. Chan's crude oil example buys when the price is below its level of 30 days ago but above its level of 40 days ago (and the reverse for shorts): 12% APR, Sharpe 1.1."
+        }
+      ],
+      "takeaways": [
+        "Time-series momentum: an asset's own past returns predict its future returns; cross-sectional: relative winners keep winning.",
+        "Causes include persistent roll returns, slow information diffusion, forced fund flows, and HFT stop hunting.",
+        "Test with non-overlapping lookback/holding correlations; series can trend and revert on different horizons.",
+        "Momentum has lower Sharpe ratios and crashes after crises, but limited losses per trade and gains from fat tails.",
+        "Mixing momentum and mean reversion improves diversification."
+      ],
+      "quiz": [
+        {
+          "q": "A portfolio ranks 50 futures by their 12-month returns, buys the top five and shorts the bottom five. What kind of strategy is it?",
+          "options": [
+            "Time-series momentum",
+            "Cross-sectional momentum",
+            "Time-series mean reversion",
+            "Pairs trading"
+          ],
+          "answer": 1,
+          "explain": "It bets on relative performance within a universe, not on each asset's own trend."
+        },
+        {
+          "q": "According to Chan, why do many futures show time-series momentum over long horizons?",
+          "options": [
+            "Futures have no transaction costs",
+            "Futures are always mean reverting",
+            "The sign of roll returns (contango or backwardation) tends to persist for long periods",
+            "Exchanges limit daily moves"
+          ],
+          "answer": 2,
+          "explain": "Spot returns change sign quickly, but roll returns keep the same sign for long stretches. When roll returns dominate, total returns become serially correlated."
+        },
+        {
+          "q": "Why are stop-losses natural for momentum strategies but awkward for mean-reversion strategies?",
+          "options": [
+            "Momentum strategies never lose money",
+            "A losing momentum trade means momentum has reversed, so exiting is consistent with the signal; a mean-reversion loss means the entry signal is getting stronger",
+            "Stop-losses only work on futures",
+            "Mean-reversion strategies have no drawdowns"
+          ],
+          "answer": 1,
+          "explain": "For momentum, a reversed signal effectively acts as a stop. For mean reversion, a further move away from the mean is exactly when the model says the trade is more attractive."
+        },
+        {
+          "q": "Which market condition tends to favor momentum strategies?",
+          "options": [
+            "Very low kurtosis with no extreme moves",
+            "The years immediately after a financial crisis",
+            "Constant volatility with tight trading ranges",
+            "Fat-tailed returns with frequent extreme events"
+          ],
+          "answer": 3,
+          "explain": "Momentum's upside is unlimited and its losses are cut, so black swans and high kurtosis help. The years right after crises have been some of momentum's worst (\"momentum crashes\")."
+        }
+      ]
+    },
+    {
+      "id": "algo-risk-kelly",
+      "title": "Risk management: Kelly leverage, CPPI and stop-losses",
+      "minutes": 12,
+      "source": "Algorithmic Trading, ch. 8 (Risk Management)",
+      "body": [
+        {
+          "type": "p",
+          "text": "For Chan, risk management is not about avoiding the feeling of losing. Research suggests people need about $2 of potential gain to accept a $1 risk, which may explain the emotional appeal of a Sharpe ratio of 2, but that aversion is not rational in itself. The goal is the **maximum long-term compounded growth of equity**, and risk is avoided only insofar as it threatens that goal. The key tool is the prudent use of **leverage**."
+        },
+        {
+          "type": "h",
+          "text": "The Kelly formula"
+        },
+        {
+          "type": "formula",
+          "text": "f = m / s²",
+          "note": "Optimal leverage when returns are Gaussian: m = mean excess return, s² = variance of excess returns (use the same period, e.g., both annualized)."
+        },
+        {
+          "type": "p",
+          "text": "With profits reinvested, Kelly leverage maximizes compounded growth, *if* the Gaussian assumption holds and *if* the mean and variance are estimated correctly. Errors are asymmetric: overestimating the mean or underestimating the variance pushes leverage too high and can eventually ruin the account, while underestimating leverage merely lowers growth. Hence many traders use **half-Kelly**. Chan treats the Kelly number as an upper bound; backtested Kelly leverage often exceeds what a broker allows, and with fat tails it can wipe out the account even in the backtest."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Chan estimated the Kelly leverage of the Russell 1000 and Russell 2000 at about 1.8. Triple-leveraged ETFs on those indexes run at 3, well beyond Kelly, so there is a real danger their value decays toward zero; buy-and-hold of such products is not advisable."
+        },
+        {
+          "type": "p",
+          "text": "For several strategies sharing one pool of equity, the Kelly allocation is **F = C⁻¹M** (C = covariance matrix of the strategies' returns, M = vector of mean excess returns). If the broker's maximum leverage is far below the total Kelly leverage, it is often better for growth to concentrate in the strategy with the highest mean excess return than to scale all of them down proportionally. When returns are fat-tailed, optimize growth numerically using simulated returns (Chan fits a Pearson-system distribution with the same mean, standard deviation, skew and kurtosis) or the historical returns themselves, keeping data snooping in mind."
+        },
+        {
+          "type": "h",
+          "text": "Keep leverage constant"
+        },
+        {
+          "type": "p",
+          "text": "Every growth-optimal scheme requires constant leverage: sell into losses, buy into gains. With $100K equity and leverage 5 you hold $500K. Lose $10K and equity is $90K, so the portfolio must shrink to $450K: sell another $40K. Gain $20K the next day and equity is $110K, so the portfolio must grow to $550K: buy $80K. Chan notes this selling into losses, done by many funds holding similar positions, is blamed for contagion such as the August 2007 quant meltdown."
+        },
+        {
+          "type": "h",
+          "text": "Limiting drawdowns"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Constant proportion portfolio insurance (CPPI)**: to cap drawdown at −D, put only D of the equity into a trading sub-account traded at Kelly leverage f; keep the rest in cash. When total equity makes a new high, reset the sub-account to D of the total; after losses, move no cash in. If the sub-account is wiped out, the strategy has hit its maximum drawdown and is retired, a principled way to wind it down. CPPI is not the same as running leverage f×D on the whole account.",
+            "**Stop-losses** work only if the market is open and liquid when they trigger; overnight gaps and liquidity withdrawals defeat them (on May 6, 2010, a sell stop on Accenture filled at $0.01).",
+            "**For mean reversion**, stops almost always lower backtest returns, but that is partly survivorship bias: strategies whose series turned into trends never made it into your catalog. Set the stop wider than the backtest's worst intraday drawdown, so it never triggers in the backtest but protects against a regime change.",
+            "**For momentum**, stops are natural: a reversed signal is itself a stop."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Finally, **leading risk indicators** try to avoid dangerous periods instead of reacting to them. Candidates include the VIX (35 is a common high-risk threshold), the TED spread, HYG, and order flow. Effects differ by strategy: after a VIX close above 35, Chan's buy-on-gap model actually earned more (17.2% annualized versus about 8.7% overall), while his FSTX opening-gap momentum strategy fell from about 13% to 2.6%, a clear signal to stand aside. Beware of data snooping when testing such indicators."
+        },
+        {
+          "type": "chart",
+          "demo": "position-size",
+          "caption": "Position sizing turns a leverage or risk decision into a number of shares. Change the account size and risk inputs and watch how quickly exposure grows: leverage multiplies both gains and drawdowns."
+        }
+      ],
+      "takeaways": [
+        "Aim for maximum long-term compounded growth; use leverage as the main risk control.",
+        "Kelly leverage f = m/s² is an upper bound; half-Kelly protects against estimation error and fat tails.",
+        "Growth-optimal leverage must be kept constant, which means selling into losses and buying into gains.",
+        "CPPI caps drawdown at D by trading only D of the equity at Kelly leverage.",
+        "Stops suit momentum naturally; for mean reversion, place them beyond the backtest's worst drawdown."
+      ],
+      "quiz": [
+        {
+          "q": "A strategy's annualized mean excess return is 10% and its annualized standard deviation is 25%. What is its Kelly leverage?",
+          "options": [
+            "0.4",
+            "1.6",
+            "2.5",
+            "4.0"
+          ],
+          "answer": 1,
+          "explain": "f = m/s² = 0.10 / 0.25² = 0.10 / 0.0625 = 1.6."
+        },
+        {
+          "q": "Why do many traders use half-Kelly instead of full Kelly?",
+          "options": [
+            "Full Kelly ignores returns",
+            "Half-Kelly always produces higher growth",
+            "Overestimating leverage can lead to ruin, while underestimating it only lowers growth",
+            "Brokers require it by law"
+          ],
+          "answer": 2,
+          "explain": "Estimation error and non-Gaussian returns make full Kelly dangerous. The cost of being too conservative is mild by comparison."
+        },
+        {
+          "q": "Your strategy's optimal leverage is 4 and you are at a new equity high of $50,000. Under CPPI with a maximum allowed drawdown of 20%, what is the market value of the portfolio?",
+          "options": [
+            "$10,000",
+            "$40,000",
+            "$50,000",
+            "$200,000"
+          ],
+          "answer": 1,
+          "explain": "Sub-account = D × equity = 0.20 × $50,000 = $10,000. Market value = f × sub-account = 4 × $10,000 = $40,000. The other $40,000 stays in cash."
+        },
+        {
+          "q": "How does Chan recommend setting a stop-loss for a mean-reverting strategy?",
+          "options": [
+            "Very tight, at 1% below entry",
+            "Wider than the backtest's maximum intraday drawdown, so it never triggers in the backtest but guards against a regime change",
+            "Never use stops for any strategy",
+            "At the opposite Bollinger band"
+          ],
+          "answer": 1,
+          "explain": "Tight stops contradict the mean-reversion signal and lower returns while the series keeps reverting, but a distant stop protects against the series turning into a trend."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A strategy's annual mean excess return is 12% and its annual standard deviation is 20%. What is the half-Kelly leverage?",
+          "answer": 1.5,
+          "tolerance": 0.01,
+          "unit": "×",
+          "explain": "Full Kelly f = 0.12 / 0.20² = 0.12 / 0.04 = 3. Half-Kelly = 1.5."
+        },
+        {
+          "type": "calc",
+          "q": "Equity is $100,000 and you keep a constant leverage of 5 (portfolio $500,000). The portfolio loses $10,000 in a day. How many dollars of positions must you sell to restore leverage 5?",
+          "answer": 40000,
+          "tolerance": 1,
+          "unit": "$",
+          "explain": "New equity = $90,000, so the target portfolio is 5 × $90,000 = $450,000. The portfolio is now $490,000, so sell $40,000 (Chan's Example 8.1)."
+        }
+      ]
+    }
+  ]
+}

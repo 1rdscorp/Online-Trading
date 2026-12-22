@@ -1,0 +1,851 @@
+{
+  "id": "foundations",
+  "order": 1,
+  "title": "Investing Foundations",
+  "level": "Beginner",
+  "icon": "book",
+  "summary": "What separates investing from speculation, how stocks, bonds and cash behave, why compounding and inflation matter, and how orders and costs work when you actually buy and sell.",
+  "sources": [
+    {
+      "book": "The Intelligent Investor (Revised Edition, with commentary by Jason Zweig)",
+      "author": "Benjamin Graham",
+      "year": 2003
+    },
+    {
+      "book": "The Power of Passive Investing",
+      "author": "Richard A. Ferri",
+      "year": 2010
+    }
+  ],
+  "lessons": [
+    {
+      "id": "foundations-invest-vs-speculate",
+      "title": "Investment versus speculation",
+      "minutes": 9,
+      "source": "The Intelligent Investor, ch. 1 and Zweig's commentary on ch. 1",
+      "body": [
+        {
+          "type": "p",
+          "text": "Benjamin Graham opens *The Intelligent Investor* by insisting on a distinction that Wall Street likes to blur. In his 1934 textbook *Security Analysis* he defined an investment operation as one that, **upon thorough analysis, promises safety of principal and an adequate return**. Anything that fails those tests is speculation. Graham kept that definition, nearly word for word, for almost four decades."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Graham's definition has three parts, and Jason Zweig's commentary stresses that you need all three: (1) a thorough analysis of the business before you buy, (2) deliberate protection against serious loss, and (3) an aim for *adequate*, not extraordinary, results."
+        },
+        {
+          "type": "h",
+          "text": "Everyone is called an investor"
+        },
+        {
+          "type": "p",
+          "text": "Graham complained that the financial press calls anyone who buys or sells a share an investor, whatever they buy, at whatever price, and whether with cash or borrowed money. He pointed to a 1962 newspaper headline about \"small investors\" selling odd lots short, which appeared right before a major rally, as a sign of how confused the language had become. He also noted the irony that in 1948, when stocks were cheap, most of the public considered them a gamble, while after a long boom pushed them to dangerous levels the same public happily called them investments."
+        },
+        {
+          "type": "p",
+          "text": "Zweig sums up the difference this way: an investor works out what a stock is worth from the value of the business, while a speculator bets that the price will rise because someone else will pay more. Graham's test, quoted by Zweig, is to ask whether you would still want to own the shares on these terms if there were no market quote for them at all."
+        },
+        {
+          "type": "h",
+          "text": "Intelligent and unintelligent speculation"
+        },
+        {
+          "type": "p",
+          "text": "Graham did not say speculation is wicked. Some of it is necessary, since someone must carry the risk of new and untested companies. But he named three ways speculation becomes unintelligent:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Speculating while believing you are investing.**",
+            "**Speculating seriously rather than as a pastime** when you lack the knowledge and skill for it.",
+            "**Risking more money than you can afford to lose.**"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "He also said that any non-professional who buys on margin (with borrowed money) is speculating by definition, and that buying a hot new issue is speculating or gambling. If you want to speculate, his advice was to set aside a separate fund, *the smaller the better*, never top it up because it has been winning, and never mix it with your investment account, or even in your thinking."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Zweig's numbers on trading: buying or selling a small, hot stock can cost 2% to 4% each way once you add commissions, the spread and market impact. With short-term taxes on top, he estimates a trader needs roughly a 10% gain just to break even on a round trip."
+        },
+        {
+          "type": "h",
+          "text": "Why this matters on a charting site"
+        },
+        {
+          "type": "p",
+          "text": "Later modules teach chart reading and trading tools. Graham was openly skeptical of methods that tell you to buy because a price has gone up and sell because it has gone down; he said that in fifty years he had not known anyone who lastingly made money that way. You do not have to agree with him to benefit from his rule: **know which activity you are doing**, size it accordingly, and keep the two accounts separate."
+        },
+        {
+          "type": "chart",
+          "demo": "line-vs-candle",
+          "caption": "A price chart shows what Mr. Market is quoting, not what the business is worth. Toggle between line and candle views and ask: would my reason for buying survive if this chart disappeared?"
+        }
+      ],
+      "takeaways": [
+        "Graham's investment test: thorough analysis, safety of principal, adequate return. Fail any one and it is speculation.",
+        "Buying on margin or chasing hot new issues is speculation by Graham's definition.",
+        "Speculation is acceptable only with money you can afford to lose, kept in a separate account.",
+        "Trading costs and taxes mean a frequent trader starts every round trip well behind."
+      ],
+      "quiz": [
+        {
+          "q": "According to Graham's definition, which element is NOT required for an operation to count as an investment?",
+          "options": [
+            "Thorough analysis",
+            "Safety of principal",
+            "A return that beats the market",
+            "An adequate return"
+          ],
+          "answer": 2,
+          "explain": "Graham asked only for an adequate return. Aiming to beat the market is not part of the definition, and Zweig stresses that aiming for adequate results is one of the three essentials."
+        },
+        {
+          "q": "Graham says a non-professional who buys stocks on margin is:",
+          "options": [
+            "Speculating, by definition",
+            "Investing, if the stocks are high quality",
+            "Hedging against inflation",
+            "Following the defensive investor's policy"
+          ],
+          "answer": 0,
+          "explain": "Graham states that anyone operating on margin is speculating, and that the broker has a duty to say so."
+        },
+        {
+          "q": "What does Graham recommend for someone who wants to speculate?",
+          "options": [
+            "Speculate only with borrowed money so savings stay safe",
+            "Speculate with half the portfolio to balance risk",
+            "Add to the speculative fund whenever it is profitable",
+            "Use a separate, small fund and never mix it with investments"
+          ],
+          "answer": 3,
+          "explain": "He suggests a separate fund, the smaller the better, that you never top up because it has been winning and never mingle with your investment account."
+        },
+        {
+          "q": "Graham's suggested test for an investor is to ask:",
+          "options": [
+            "Has the stock gone up for three months in a row?",
+            "Would I be content to own this if there were no market quote?",
+            "Do analysts expect higher earnings next quarter?",
+            "Is the stock in a popular industry?"
+          ],
+          "answer": 1,
+          "explain": "Zweig quotes Graham: ask whether you would be willing to own the business on these terms if there were no market for the shares."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You buy $5,000 of a small stock. Trading costs (commission, spread and impact) are 2% when you buy and 2% when you sell. By what percentage must the shares rise before you break even?",
+          "answer": 4.08,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Buying costs 2% of $5,000 = $100, so you have spent $5,100. When you sell a position worth V you keep 0.98 × V. Break even: 0.98V = 5,100, so V = $5,204.08. That is a rise of 204.08 / 5,000 = 4.08%. Add short-term taxes and the hurdle grows, which is Zweig's point."
+        }
+      ]
+    },
+    {
+      "id": "foundations-asset-classes",
+      "title": "Stocks, bonds and cash",
+      "minutes": 9,
+      "source": "The Intelligent Investor, ch. 1, 4 and 5; The Power of Passive Investing, ch. 11",
+      "body": [
+        {
+          "type": "p",
+          "text": "Almost every portfolio in this course is built from three ingredients. Graham built his whole policy for ordinary investors around how they behave and how to split money among them."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Asset",
+            "What you own",
+            "Main return source",
+            "Main risk"
+          ],
+          "rows": [
+            [
+              "Stocks (equities)",
+              "A share of a business",
+              "Dividends plus growth in value from reinvested profits",
+              "Large price swings; overpaying"
+            ],
+            [
+              "Bonds",
+              "A loan to a government or company",
+              "Fixed interest; principal back at maturity",
+              "Inflation; rising rates cut the price of long bonds; default"
+            ],
+            [
+              "Cash and equivalents",
+              "Bank deposits, money market funds, short-term bills",
+              "Short-term interest",
+              "Losing purchasing power to inflation"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Why stocks earned more"
+        },
+        {
+          "type": "p",
+          "text": "Graham gave two reasons stocks had beaten bonds over the long run: they offered some protection against inflation, and they had a higher total return, made up of dividends plus a gradual rise in value as companies reinvested profits. But he warned that both advantages vanish if you pay too much. After the 1929 peak, the Dow did not regain its high until November 1954, which Zweig notes is more than a quarter of a century."
+        },
+        {
+          "type": "h",
+          "text": "Why bonds still belong"
+        },
+        {
+          "type": "p",
+          "text": "Graham's 1972 edition contains a lesson he admitted he had underplayed: high-grade long-term bonds can fall sharply too. When interest rates rose after 1964, 20-year bonds lost up to about 38% of their market price, while short-term issues and savings bonds lost nothing. Zweig adds that bonds act as insurance against deflation and against the kind of stock crash that makes people abandon their plans."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Graham's core rule for the defensive investor: never less than 25% and never more than 75% in common stocks, with the rest in high-grade bonds. The simplest version is 50/50."
+        },
+        {
+          "type": "h",
+          "text": "The 50/50 formula in practice"
+        },
+        {
+          "type": "p",
+          "text": "Graham recommended keeping as close as practical to an equal split. When a rising market pushes stocks to about 55% of the total, sell enough stock (about one-eleventh of the stock portion) to return to 50/50, and do the reverse after a fall. He admitted the formula might not produce the best results, but liked that it is simple, points in the right direction, and stops an investor from being drawn deeper into stocks as prices rise to dangerous heights."
+        },
+        {
+          "type": "h",
+          "text": "Cash as a separate layer"
+        },
+        {
+          "type": "p",
+          "text": "Richard Ferri's investment pyramid puts cash at the bottom: money for living costs and big expenses due within a year. He suggests most people aim for about **12 months of living expenses** in cash so that a job loss or health problem does not force them to sell long-term holdings at a bad time. Long-term liquid investments such as index funds form the middle; illiquid and speculative holdings sit at the narrow top."
+        },
+        {
+          "type": "chart",
+          "demo": "diversification",
+          "caption": "Mix stocks and bonds in different proportions and watch how the range of outcomes narrows as bonds are added."
+        }
+      ],
+      "takeaways": [
+        "Stocks earn more over long periods, but only if you avoid paying excessive prices.",
+        "Long-term bonds can lose heavily when rates rise; short-term bonds and cash hold their value.",
+        "Graham's defensive split: 25% to 75% in stocks, 50/50 as the default, rebalanced when it drifts about 5 points.",
+        "Keep roughly a year of expenses in cash so you are never forced to sell investments in a slump."
+      ],
+      "quiz": [
+        {
+          "q": "What range for stocks did Graham set for the defensive investor?",
+          "options": [
+            "0% to 50%",
+            "25% to 75%",
+            "50% to 100%",
+            "40% to 60% only"
+          ],
+          "answer": 1,
+          "explain": "Graham's rule was never less than 25% or more than 75% in common stocks, with a 50/50 split as the simple default."
+        },
+        {
+          "q": "What happened to good long-term bonds after 1964, according to Graham?",
+          "options": [
+            "They rose steadily as inflation fell",
+            "They were unaffected because they are guaranteed",
+            "They outperformed stocks every year",
+            "They lost up to about 38% of market price as interest rates rose"
+          ],
+          "answer": 3,
+          "explain": "Rising rates cut the price of 20-year bonds by as much as about 38%, a risk Graham said he had not stressed enough."
+        },
+        {
+          "q": "Under Graham's 50/50 formula, stocks have grown to 55% of the portfolio. What should you do?",
+          "options": [
+            "Sell about one-eleventh of the stocks and buy bonds",
+            "Nothing until stocks reach 75%",
+            "Sell all stocks and wait for a crash",
+            "Buy more stocks because they are rising"
+          ],
+          "answer": 0,
+          "explain": "Selling one-eleventh of a 55% stock holding (5 points of the total) restores 50/50."
+        },
+        {
+          "q": "Why does Ferri suggest holding about 12 months of expenses in cash?",
+          "options": [
+            "Cash has the highest long-term return",
+            "Because index funds cannot be sold quickly",
+            "To avoid selling long-term investments during emergencies",
+            "To time the market better"
+          ],
+          "answer": 2,
+          "explain": "The cash layer covers job loss or health costs so long-term investments are not liquidated at depressed prices."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A 50/50 investor's portfolio has grown to $110,000: $60,500 in stocks (55%) and $49,500 in bonds. How many dollars of stock should be sold to restore a 50/50 split?",
+          "answer": 5500,
+          "tolerance": 1,
+          "unit": "$",
+          "explain": "Target stocks = 50% × $110,000 = $55,000. Sell $60,500 − $55,000 = $5,500 and move it to bonds. Note $5,500 is one-eleventh of $60,500, exactly Graham's rule."
+        }
+      ]
+    },
+    {
+      "id": "foundations-risk-return-compounding",
+      "title": "Risk, return and compounding",
+      "minutes": 10,
+      "source": "The Intelligent Investor, Introduction, ch. 3-5 and Zweig's commentary; The Power of Passive Investing, ch. 11",
+      "body": [
+        {
+          "type": "p",
+          "text": "Most textbooks say return should be proportional to risk. Graham disagreed. He wrote that the return you should aim for depends on **the amount of intelligent effort you are willing and able to put in**, not on how much risk you take. The passive investor who wants safety and freedom from worry earns the minimum; the enterprising investor who brings maximum skill earns the most. A cheap bargain stock, he argued, can carry less real risk than a supposedly safe long-term bond."
+        },
+        {
+          "type": "h",
+          "text": "What risk really means"
+        },
+        {
+          "type": "p",
+          "text": "Richard Ferri notes that risk means different things to different people. Portfolio managers measure it as volatility (standard deviation). Institutions think of it as being unable to pay their obligations. Individuals feel it as the prospect of losing money. In its purest form, Ferri says, risk is the chance of a **permanent** loss, and in a diversified passive portfolio volatility usually becomes permanent only when the owner sells in a panic."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Ferri's advice on measuring your own risk tolerance: we feel brave in rising markets, so the honest time to decide is after a 20% to 30% decline. Choose a level of risk low enough that you will follow the plan in every market."
+        },
+        {
+          "type": "h",
+          "text": "The engine: compounding"
+        },
+        {
+          "type": "formula",
+          "text": "Future value = Present value × (1 + r)^n",
+          "note": "r = annual return, n = years. Returns earn returns, so growth accelerates over time."
+        },
+        {
+          "type": "p",
+          "text": "A quick shortcut is the **Rule of 72**, which Zweig explains in a footnote: divide 72 by the growth rate to estimate the years it takes money to double. At 6% a sum doubles in about 12 years; at Graham's 7.1% growth-stock threshold, earnings double in about 10 years."
+        },
+        {
+          "type": "h",
+          "text": "Dividends are the hidden half"
+        },
+        {
+          "type": "p",
+          "text": "Zweig cites research by Dimson, Marsh and Staunton: $1 put into U.S. stocks in 1900 grew to about $198 by 2000 if the dividends were spent, but to about **$16,797** if they were reinvested. Reinvested income is the single biggest force in long-run stock returns."
+        },
+        {
+          "type": "h",
+          "text": "Compounding does not promise smooth riches"
+        },
+        {
+          "type": "p",
+          "text": "In 1929 the General Motors executive John J. Raskob claimed that $15 a month invested in good stocks, with dividends reinvested, would grow to $80,000 in twenty years from only $3,600 of contributions. Graham calculated that following the plan from 1929 to 1948 would have produced about $8,500. Still, that was better than 8% a year compounded even though the Dow started near 300 and ended at 177, which Graham presented as evidence for steady monthly buying."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Compounding rewards **time**: the last decade of a 30-year plan adds more dollars than the first.",
+            "Compounding works on **costs** too, which is why small fees matter (see the passive module).",
+            "Forecasts of fast compounding, like Raskob's, often assume returns that the market does not deliver."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "compounding",
+          "caption": "Change the rate, years and monthly contribution. Notice how much of the final value comes from growth on growth in the later years."
+        }
+      ],
+      "takeaways": [
+        "Graham tied expected return to the intelligent effort you invest, not to risk taken.",
+        "For individuals, the real risk is permanent loss, usually caused by selling in a panic.",
+        "FV = PV × (1 + r)^n; the Rule of 72 gives quick doubling times.",
+        "Reinvested dividends account for most of the long-run growth of stocks."
+      ],
+      "quiz": [
+        {
+          "q": "According to Graham, what should determine the return an investor aims for?",
+          "options": [
+            "The size of the portfolio",
+            "The amount of risk accepted",
+            "The intelligent effort the investor can bring",
+            "The current interest rate only"
+          ],
+          "answer": 2,
+          "explain": "Graham explicitly rejected the risk-return proportion idea; he linked return to the effort and skill the investor applies."
+        },
+        {
+          "q": "Using the Rule of 72, how long does money take to double at 8% a year?",
+          "options": [
+            "About 6 years",
+            "About 9 years",
+            "About 12 years",
+            "About 14 years"
+          ],
+          "answer": 1,
+          "explain": "72 / 8 = 9 years."
+        },
+        {
+          "q": "In the Dimson, Marsh and Staunton figures cited by Zweig, what made the difference between $198 and $16,797?",
+          "options": [
+            "Buying only small companies",
+            "Using leverage",
+            "Timing the market",
+            "Reinvesting dividends"
+          ],
+          "answer": 3,
+          "explain": "The same $1 grew to $198 with dividends spent and to $16,797 with dividends reinvested."
+        },
+        {
+          "q": "How does Ferri define risk in its purest form?",
+          "options": [
+            "Daily price volatility",
+            "The probability of a permanent loss",
+            "Underperforming the S&P 500 in any year",
+            "Holding too much cash"
+          ],
+          "answer": 1,
+          "explain": "Ferri describes pure risk as the probability of permanent loss, which in a passive portfolio usually comes from selling at a loss."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You invest $10,000 and earn 7% a year, compounded annually, for 30 years with no further deposits. What is the ending value?",
+          "answer": 76122.55,
+          "tolerance": 5,
+          "unit": "$",
+          "explain": "FV = 10,000 × 1.07^30 = 10,000 × 7.6123 = $76,122.55. Your money roughly doubled about every 10 years (72 / 7 ≈ 10.3), so it doubled almost three times."
+        }
+      ]
+    },
+    {
+      "id": "foundations-inflation",
+      "title": "Inflation and real returns",
+      "minutes": 8,
+      "source": "The Intelligent Investor, ch. 2 and Zweig's commentary on ch. 2",
+      "body": [
+        {
+          "type": "p",
+          "text": "A dollar return is only half the story. What matters is how much more you can buy. Graham devoted a full chapter to inflation, and Zweig's commentary explains why investors routinely underestimate it."
+        },
+        {
+          "type": "formula",
+          "text": "Real return = (1 + nominal return) / (1 + inflation) − 1",
+          "note": "A quick approximation is nominal minus inflation, but the exact formula is better at high rates."
+        },
+        {
+          "type": "h",
+          "text": "The money illusion"
+        },
+        {
+          "type": "p",
+          "text": "Zweig describes the money illusion: a 2% raise in a year of 4% inflation feels better than a 2% pay cut with zero inflation, although both leave you 2% poorer in real terms. Investors were thrilled with 11% bank CDs around 1980, when inflation was higher still, and unhappy with 2% in 2003, when they were roughly keeping pace. Judge results by what you **keep after inflation**, not by the number in the bank's window."
+        },
+        {
+          "type": "h",
+          "text": "Inflation is not dead"
+        },
+        {
+          "type": "list",
+          "items": [
+            "From 1973 to 1982 U.S. prices more than doubled, nearly 9% a year; 1979 alone was 13.3%. Goods costing $100 in early 1973 cost $230 by the end of 1982.",
+            "Since 1960, about 69% of market-oriented countries have had at least one year of inflation at 25% or more, destroying on average about half of investors' purchasing power (Zweig's figures).",
+            "Governments that borrow benefit from repaying in cheaper dollars, so they have limited reason to eliminate inflation."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Are stocks an inflation hedge?"
+        },
+        {
+          "type": "p",
+          "text": "Graham's answer was: only partly. He found no close link, over five-year periods, between inflation and stock earnings or prices. From 1966 to 1970 the cost of living rose 22%, yet stock earnings and prices fell. Corporate returns on capital had not risen with inflation either. Zweig's data for 1926 to 2002 show stocks did poorly both in deflation years and when inflation ran above about 6%. He calls stocks *half a hedge*."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Graham's conclusion: since stocks are no guarantee against inflation and bonds offer no protection at all, the defensive investor should hold both rather than betting everything on either. Zweig adds that Treasury Inflation-Protected Securities (TIPS), introduced in 1997, now give a direct inflation hedge on the bond side."
+        },
+        {
+          "type": "h",
+          "text": "A planning habit from Ferri"
+        },
+        {
+          "type": "p",
+          "text": "Richard Ferri suggests estimating goals such as retirement spending in **today's dollars** and working with real (after-inflation) returns. It is much easier to picture what something costs now than its inflated price in 25 years, and the arithmetic comes out the same if you are consistent."
+        },
+        {
+          "type": "chart",
+          "demo": "compounding",
+          "caption": "Set the return to the nominal rate, then to the real rate (nominal minus inflation). The gap after 30 years is the purchasing power inflation takes."
+        }
+      ],
+      "takeaways": [
+        "Measure success in real terms: (1 + nominal) / (1 + inflation) − 1.",
+        "The money illusion makes nominal gains feel better than they are.",
+        "Stocks are only a partial inflation hedge; bonds and cash give none unless inflation-linked.",
+        "Plan in today's dollars with real returns to keep the arithmetic honest."
+      ],
+      "quiz": [
+        {
+          "q": "A savings account pays 4% while inflation is 4%. Your real return is about:",
+          "options": [
+            "4%",
+            "8%",
+            "0%",
+            "−4%"
+          ],
+          "answer": 2,
+          "explain": "(1.04 / 1.04) − 1 = 0%. Your balance grows, but its buying power does not."
+        },
+        {
+          "q": "What did Graham find about inflation and stock prices over five-year periods?",
+          "options": [
+            "Inflation had no effect on bonds",
+            "Stocks always rose faster than inflation",
+            "Stocks fell whenever inflation rose",
+            "There was no close link; 1966-1970 saw high inflation and falling stock prices"
+          ],
+          "answer": 3,
+          "explain": "Graham found no close time connection. His key example was 1966-1970, when living costs rose 22% while stock earnings and prices declined."
+        },
+        {
+          "q": "Zweig calls stocks 'half a hedge' against inflation because:",
+          "options": [
+            "They did badly in deflation and in years of high inflation",
+            "Half of all stocks are inflation-protected",
+            "They pay dividends only half the time",
+            "They only rise half as fast as prices"
+          ],
+          "answer": 0,
+          "explain": "His 1926-2002 data showed poor stock returns both when prices fell and when inflation exceeded about 6%."
+        },
+        {
+          "q": "Goods costing $100 in early 1973 cost $230 by late 1982. A 1973 dollar was then worth roughly:",
+          "options": [
+            "$0.77",
+            "$0.43",
+            "$0.23",
+            "$1.30"
+          ],
+          "answer": 1,
+          "explain": "$1 / 2.30 ≈ $0.43, which Zweig describes as shriveling the dollar to less than 45 cents."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A bond fund returns 6% in a year when inflation is 3%. What is the exact real return?",
+          "answer": 2.91,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explain": "Real = 1.06 / 1.03 − 1 = 0.02913, or 2.91%. The shortcut 6% − 3% = 3% slightly overstates it."
+        }
+      ]
+    },
+    {
+      "id": "foundations-defensive-enterprising",
+      "title": "The defensive and the enterprising investor",
+      "minutes": 9,
+      "source": "The Intelligent Investor, ch. 1, 4-7 and Zweig's commentary on ch. 14",
+      "body": [
+        {
+          "type": "p",
+          "text": "Graham divided investors into two types, not by wealth or courage but by how much time and effort they will commit. Choosing your type honestly is the first decision in this course, because everything else follows from it."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Defensive (passive) investor",
+            "Enterprising (active) investor"
+          ],
+          "rows": [
+            [
+              "Goal",
+              "Safety plus freedom from bother",
+              "Better than average results"
+            ],
+            [
+              "Effort",
+              "Low; a few hours a year",
+              "Substantial and continuing"
+            ],
+            [
+              "Portfolio",
+              "High-grade bonds plus a diversified list of large, sound stocks (or index funds)",
+              "Bonds plus carefully analysed undervalued stocks, bargains and special situations"
+            ],
+            [
+              "Main danger",
+              "Paying too much in a boom",
+              "Doing worse than the defensive investor despite the work"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "What the defensive investor should expect"
+        },
+        {
+          "type": "p",
+          "text": "Writing in early 1972, Graham told defensive investors to expect stock returns of about the dividend yield (3.5% then) plus around 4% growth from reinvested profits, or roughly 7.5% before tax. Zweig notes this is a version of the Gordon equation: expected return ≈ dividend yield + earnings growth. Graham also listed three helpers for the defensive investor: well-established investment funds, professional management, and **dollar-cost averaging**, putting the same dollar amount into stocks every month or quarter."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Zweig's modern translation: the defensive investor can simply buy a low-cost total stock market index fund. If you enjoy picking stocks, keep about 90% of your stock money in the index fund and experiment with no more than 10%."
+        },
+        {
+          "type": "h",
+          "text": "The enterprising investor's hard truth"
+        },
+        {
+          "type": "p",
+          "text": "Graham warned that energy, study and talent channelled in the wrong direction become indistinguishable from handicaps. He reviewed three popular approaches and rejected them for most people:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Trading the market**: buying after rises and selling after falls. He ruled this out of investment altogether.",
+            "**Short-term selectivity**: buying companies expected to report higher earnings soon. Everyone else is doing the same, so it is usually priced in.",
+            "**Long-term selectivity**: buying glamorous growth stories. The forecasts are often wrong, and even when right the price may already reflect them."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "His conclusion: to have a reasonable chance of beating the average over time, an investor must follow policies that are **inherently sound and promising and also unpopular on Wall Street**. The value-investing module covers what those are, chiefly buying neglected issues below their value. Graham added that the extra work is not worth it unless you can realistically hope to add about 5% a year before taxes to the stock portion's return."
+        },
+        {
+          "type": "h",
+          "text": "No middle ground for behaviour"
+        },
+        {
+          "type": "p",
+          "text": "Graham observed that most people cannot be part-time enterprising investors; the role demands a business-like approach. Ferri makes a similar point from the passive side: a half-converted portfolio, partly in index funds and partly in leftover active bets, tends to slide back toward the active side."
+        },
+        {
+          "type": "chart",
+          "demo": "dca",
+          "caption": "Graham's simplest tool for the defensive investor: invest a fixed amount on a schedule. Watch how equal dollar amounts buy more shares when prices are low."
+        }
+      ],
+      "takeaways": [
+        "Pick your type by the effort you will reliably commit, not by appetite for risk.",
+        "Defensive: bonds plus a diversified list of leading stocks or an index fund; expect roughly dividend yield plus growth.",
+        "Enterprising: only policies that are sound and unpopular give a real chance of beating the average.",
+        "Extra effort is worth it only if it can plausibly add several points a year."
+      ],
+      "quiz": [
+        {
+          "q": "Graham defined the defensive investor mainly by a desire for:",
+          "options": [
+            "Maximum returns",
+            "Frequent trading",
+            "Safety and freedom from bother",
+            "Exposure to growth stocks"
+          ],
+          "answer": 2,
+          "explain": "The defensive or passive investor wants safety plus freedom from effort and worry."
+        },
+        {
+          "q": "Which approach did Graham rule out of investment altogether?",
+          "options": [
+            "Trading the market by following its moves",
+            "Dollar-cost averaging",
+            "Buying bargain issues",
+            "Holding high-grade bonds"
+          ],
+          "answer": 0,
+          "explain": "He said stock trading does not offer safety of principal and a satisfactory return on thorough analysis, so it is not investment."
+        },
+        {
+          "q": "To have a reasonable chance of beating the average, Graham said an enterprising investor's policies must be:",
+          "options": [
+            "Concentrated in technology stocks",
+            "Popular and widely followed",
+            "Based on next year's earnings forecasts",
+            "Sound and promising, and not popular on Wall Street"
+          ],
+          "answer": 3,
+          "explain": "Popular approaches are already crowded and priced in; only sound but unpopular policies leave room for better results."
+        },
+        {
+          "q": "Zweig's suggestion for a defensive investor who enjoys picking stocks is to:",
+          "options": [
+            "Pick stocks with the whole portfolio",
+            "Keep about 90% in a total market index fund and use at most 10% for picks",
+            "Alternate between index funds and stocks each year",
+            "Avoid index funds entirely"
+          ],
+          "answer": 1,
+          "explain": "He recommends the index fund as the foundation and only a small slice for experiments."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Using the Gordon-style estimate Graham applied in 1972, a stock market yields 3.5% in dividends and you expect 4% annual growth from reinvested earnings. What total annual return (in %) does this suggest?",
+          "answer": 7.5,
+          "tolerance": 0.01,
+          "unit": "%",
+          "explain": "Expected return ≈ dividend yield + growth = 3.5% + 4% = 7.5% before taxes, exactly Graham's early-1972 figure."
+        }
+      ]
+    },
+    {
+      "id": "foundations-markets-orders-costs",
+      "title": "How markets work: quotes, orders and costs",
+      "minutes": 9,
+      "source": "The Intelligent Investor, Zweig's commentary on ch. 1, 6 and 9; The Power of Passive Investing, Preface and ch. 1",
+      "body": [
+        {
+          "type": "p",
+          "text": "Neither Graham nor Ferri wrote a manual on order types, but both care intensely about what trading costs you. This lesson covers the mechanics you need on this site, with the books' warnings attached."
+        },
+        {
+          "type": "h",
+          "text": "Reading a quote"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Bid**: the highest price a buyer is currently willing to pay. You sell at the bid.",
+            "**Ask (offer)**: the lowest price a seller will accept. You buy at the ask.",
+            "**Spread**: ask minus bid. It is a cost you pay on every round trip, even with zero commission.",
+            "**Last**: the price of the most recent trade, which may be stale for thinly traded shares."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Order types"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Order",
+            "What it does",
+            "Trade-off"
+          ],
+          "rows": [
+            [
+              "Market order",
+              "Fills right away at the best available price",
+              "Certain to fill, but the price is not guaranteed; costly in thin or fast markets"
+            ],
+            [
+              "Limit order",
+              "Fills only at your price or better",
+              "Controls price, but may never fill"
+            ],
+            [
+              "Stop order",
+              "Becomes a market order once a trigger price trades",
+              "Used to limit losses; can fill well below the trigger in a gap"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Zweig on market impact: an eager buyer may have to bid 10 cents above the last price to get shares. Push the price up just 5 cents on a 1,000-share order and you have paid an invisible $50 that never appears on your statement. Panicked sellers pay the same toll in reverse."
+        },
+        {
+          "type": "h",
+          "text": "Other terms from the books"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Margin account**: buying with money borrowed from your broker. Gains and losses are magnified, and you must add cash if your holdings fall. Graham: this is speculation.",
+            "**Short selling**: borrowing shares, selling them and buying them back later. Zweig notes the potential loss is unlimited if the price rises.",
+            "**Index**: a rules-based list of securities. Ferri explains that the S&P index became cap-weighted in 1923 and expanded to 500 stocks in 1957; the Dow, created in 1896, is still weighted by price."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Costs used to be enormous"
+        },
+        {
+          "type": "p",
+          "text": "Ferri cites a 1951 estimate that buying one share of each Dow stock cost about $1,800, with commissions on the purchase and later sale equal to about 11% of the price. Fixed commissions were deregulated in 1975, which helped make the first public index fund (Vanguard, 1976) practical. Ferri also explains the key structural difference: a traditional mutual fund trades once a day at its closing value with the fund company, while an **ETF trades continuously on an exchange** like a stock, so it has a bid, an ask and a spread."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Lower commissions made trading cheaper per trade but encouraged far more of it. Zweig notes NYSE turnover was about 20% a year in 1973 and soared in the late 1990s. The more you trade, the less you keep."
+        },
+        {
+          "type": "chart",
+          "demo": "candles",
+          "caption": "Each candle summarises open, high, low and close. The spread and market impact are invisible here, but you pay them every time you trade."
+        }
+      ],
+      "takeaways": [
+        "You buy at the ask and sell at the bid; the spread is a real cost on every round trip.",
+        "Market orders guarantee a fill, limit orders guarantee a price; use limits in thin or fast markets.",
+        "Market impact and spreads are invisible costs that frequent trading multiplies.",
+        "ETFs trade all day like stocks; traditional index funds trade once a day at net asset value."
+      ],
+      "quiz": [
+        {
+          "q": "A stock is quoted $24.90 bid / $25.00 ask. If you place a market order to buy, you will most likely pay about:",
+          "options": [
+            "$24.90",
+            "$24.95",
+            "$25.00",
+            "The previous day's close"
+          ],
+          "answer": 2,
+          "explain": "Buyers pay the ask. A market order fills at the best available offer, here $25.00 (or higher if the order is large)."
+        },
+        {
+          "q": "Which order type guarantees your price but not your fill?",
+          "options": [
+            "Market order",
+            "Stop order",
+            "Margin order",
+            "Limit order"
+          ],
+          "answer": 3,
+          "explain": "A limit order executes only at your limit price or better, so it may never fill."
+        },
+        {
+          "q": "What structural difference between ETFs and traditional mutual funds does Ferri highlight?",
+          "options": [
+            "ETFs trade continuously on an exchange; mutual funds trade at end of day with the fund company",
+            "ETFs cannot hold stocks",
+            "Mutual funds have no fees",
+            "ETFs are always actively managed"
+          ],
+          "answer": 0,
+          "explain": "Ferri describes the ETF's intraday exchange trading as the main difference from open-end funds."
+        },
+        {
+          "q": "Zweig's example of 'market impact' refers to:",
+          "options": [
+            "Taxes on short-term gains",
+            "The broker's commission",
+            "Moving the price against yourself by being eager to trade",
+            "Dividends lost when selling"
+          ],
+          "answer": 2,
+          "explain": "An eager buyer bids the price up (or a panicked seller drives it down), an invisible cost that never appears on the statement."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock is quoted $49.95 bid / $50.05 ask. You buy 200 shares with a market order and, changing your mind, immediately sell them with a market order. Ignoring commissions, how much money do you lose?",
+          "answer": 20,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "You buy at the ask, $50.05, and sell at the bid, $49.95, losing the $0.10 spread on each share: 0.10 × 200 = $20. That is 0.2% of the position, paid for doing nothing."
+        }
+      ]
+    }
+  ]
+}

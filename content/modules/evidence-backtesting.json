@@ -1,0 +1,939 @@
+{
+  "id": "evidence-backtesting",
+  "order": 13,
+  "title": "Evidence-Based TA & Backtesting",
+  "level": "Advanced",
+  "icon": "lab",
+  "summary": "Test trading ideas like a scientist. Turn chart lore into objective rules, learn the mental traps that fool chartists, and judge backtests with proper statistics and data-mining corrections, following David Aronson's Evidence-Based Technical Analysis.",
+  "sources": [
+    {
+      "book": "Evidence-Based Technical Analysis",
+      "author": "David Aronson",
+      "year": 2007
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ebta-objective-rules",
+      "title": "Objective vs. subjective technical analysis",
+      "minutes": 9,
+      "source": "Evidence-Based Technical Analysis, Introduction and ch. 1 (Objective Rules and Their Evaluation)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Aronson splits technical analysis (TA) into two camps. **Subjective TA** uses methods that are not precisely defined, so the conclusion depends on the private judgment of whoever applies it. Two analysts can look at the same chart with the same method and reach opposite conclusions. Because nobody can say exactly what the method would have done in the past, its claims can never be tested, and untestable claims are where market myths grow."
+        },
+        {
+          "type": "p",
+          "text": "**Objective TA** is defined so precisely that its signals are unambiguous. That makes it possible to run the method over historical data and measure exactly how it would have performed: a *back test*. A back test is a repeatable experiment, so a claim of profitability can be checked and, if it is false, refuted with evidence."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "**The programmability criterion:** a method is objective if and only if it can be written as a computer program that outputs an unambiguous market position (long, short or neutral) for every bar. Anything that cannot be reduced to such a program is, by default, subjective."
+        },
+        {
+          "type": "h",
+          "text": "What a rule is"
+        },
+        {
+          "type": "p",
+          "text": "In the book, every objective method is simply called a **rule**. A rule is a function: it takes one or more input time series (prices, breadth, interest-rate spreads...) and transforms them, through mathematical and logical operators, into an output series of positions. The convention is +1 for long and -1 for short. A *signal* is a change in the output, for example a flip from +1 to -1, which means closing the long and opening a short."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Binary rules** have only two output states. All rules in Aronson's case study are binary long/short *reversal* rules: always in the market, either long or short.",
+            "**Thresholds** separate meaningful moves from noise. When the input crosses the threshold, the output changes.",
+            "**Variable thresholds** suit trending series. The classic example is the moving-average-cross rule: output +1 when price is above its moving average, otherwise -1. The moving average is a threshold that travels with the trend.",
+            "**Fixed thresholds** suit stationary series (oscillators) that fluctuate around a stable mean. A trending series can be made stationary by *detrending* it, for example by dividing price by its moving average.",
+            "**Flip-flop logic** handles two thresholds. In a moving-average band rule (fixed-percentage bands or Bollinger Bands) an upward break of the upper band sets +1, and that state is held until a downward break of the lower band sets -1."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "MA-cross rule: position(t) = +1 if Close(t) > SMA(n)(t), else -1",
+          "note": "A complete, programmable rule: there is no room for interpretation."
+        },
+        {
+          "type": "h",
+          "text": "Traditional and inverse rules"
+        },
+        {
+          "type": "p",
+          "text": "A **traditional rule** follows the usual TA interpretation (above the moving average = bullish). Aronson also tests the **inverse rule**, which simply flips the output (above the average = short). There are two reasons. Traditional lore may simply be wrong: a pattern believed to be bullish could actually predict falling prices. And for many inputs, such as the yield spread between BAA and AAA bonds, there is no obvious \"right\" direction, so both readings must be tested."
+        },
+        {
+          "type": "chart",
+          "demo": "backtest-ma",
+          "caption": "Pick a moving-average length and watch the rule's output switch between long and short as price crosses the average. Every trade is determined by the rule, so the equity curve can be computed exactly. That is what makes it objective."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**Look-ahead bias.** If a rule uses the day's close, you cannot assume you traded at that same close. Aronson's tests assume execution at the *next day's open*: the return for day 0 is the position held at day 0's close multiplied by the change from the open of day +1 to the open of day +2. Assuming information that was not yet available inflates results."
+        },
+        {
+          "type": "p",
+          "text": "Aronson does not claim subjective analysts are fools. His point is narrower: if a method cannot be tested, nobody, including the person using it, can know whether it works. Evidence-based TA (EBTA) therefore limits itself to claims that can be checked objectively."
+        }
+      ],
+      "takeaways": [
+        "Subjective TA depends on private interpretation, so it cannot be back tested or refuted.",
+        "A method is objective only if it can be programmed to give unambiguous long/short/neutral positions.",
+        "Rules transform input series into position series using thresholds (fixed or variable) and logic such as flip-flops.",
+        "Test inverse rules too: traditional interpretations may be backwards or meaningless.",
+        "Avoid look-ahead bias: signals known at the close are traded at the next open."
+      ],
+      "quiz": [
+        {
+          "q": "According to Aronson, what is the acid test that separates objective from subjective TA?",
+          "options": [
+            "Whether the method uses indicators rather than chart patterns",
+            "Whether the method has been published by a recognized expert",
+            "Whether the method can be programmed to give unambiguous market positions",
+            "Whether the method was profitable over the last ten years"
+          ],
+          "answer": 2,
+          "explain": "The programmability criterion: a method is objective if and only if a computer program can produce unambiguous positions from it. Indicators can be used subjectively too, and profitability or reputation says nothing about testability."
+        },
+        {
+          "q": "A rule goes long when an oscillator rises above 60 and stays long until the oscillator falls below 40, then stays short until the next rise above 60. What kind of logic is this?",
+          "options": [
+            "Flip-flop logic with two thresholds",
+            "A variable threshold",
+            "A single fixed threshold",
+            "An inverse rule"
+          ],
+          "answer": 0,
+          "explain": "Two thresholds create three zones, so the rule needs two mutually exclusive events: one triggers +1 and the state is held until the other triggers -1. That is a flip-flop."
+        },
+        {
+          "q": "Why does Aronson test inverse rules alongside traditional ones?",
+          "options": [
+            "To double the number of profitable rules found",
+            "To remove the effect of transaction costs",
+            "Because inverse rules are always less risky",
+            "Because traditional interpretations may be wrong, and for some inputs the correct direction is not obvious"
+          ],
+          "answer": 3,
+          "explain": "A pattern assumed to be bullish may actually predict declines, and for series such as bond yield spreads there is no accepted bullish direction, so both readings are tested."
+        },
+        {
+          "q": "A rule's signal is computed from today's closing price. Under Aronson's testing convention, when is the trade assumed to be executed?",
+          "options": [
+            "At today's close",
+            "At the next day's open",
+            "At today's high",
+            "At the next day's close"
+          ],
+          "answer": 1,
+          "explain": "The close is only known once the market has closed, so the earliest realistic fill is the next day's open. Assuming a fill at today's close leaks future information (look-ahead bias)."
+        }
+      ]
+    },
+    {
+      "id": "ebta-cognitive-biases",
+      "title": "Why chartists fool themselves: cognitive biases",
+      "minutes": 10,
+      "source": "Evidence-Based Technical Analysis, ch. 2 (The Illusory Validity of Subjective Technical Analysis)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Chapter 2 explains why so many traders sincerely believe in subjective methods that have never been shown to work. Aronson opens with his own story: as a teenager he devoured Darvas boxes, point-and-figure and Edwards and Magee, and later traded as a proprietary trader. Looking back, his early profits were consistent with luck plus a bullish bias in a rising market; his returns roughly matched the market rather than beating it. The problem is not intelligence. Human minds are built to find patterns and to protect beliefs, and informal analysis gives those tendencies free rein."
+        },
+        {
+          "type": "h",
+          "text": "The main biases"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Bias",
+            "What it does to a chartist"
+          ],
+          "rows": [
+            [
+              "Overconfidence",
+              "People rate their knowledge and accuracy higher than evidence justifies. It is worst on hard tasks, and predicting rising versus falling stock prices is one of the tasks studied."
+            ],
+            [
+              "Optimism and self-attribution",
+              "Wins are credited to skill; losses are blamed on bad luck or on \"misreading the chart this time.\""
+            ],
+            [
+              "Illusion of control",
+              "Familiar, elaborate methods make outcomes feel more controllable than they are."
+            ],
+            [
+              "Hindsight bias",
+              "Once the outcome is known, the uncertainty you felt beforehand is forgotten, so patterns look as if they \"obviously\" predicted the move."
+            ],
+            [
+              "Second-hand information bias",
+              "A good story spreads more easily than accurate data; claims get repeated from expert to expert without anyone testing them."
+            ],
+            [
+              "Confirmation bias",
+              "Evidence that supports a belief is accepted; evidence against it is discounted or explained away."
+            ],
+            [
+              "Illusory correlation",
+              "Attention goes to the cases where the sign and the outcome both occurred, ignoring the cases where one happened without the other."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Confirmation bias** thrives on vagueness. When evaluation criteria are fuzzy, almost any outcome can be read as a success. Aronson identifies the methods most exposed to it: those with (1) an elaborate story about why they work, (2) high *retrofit power*, meaning they can be fitted to explain any past price history, and (3) no ability to make testable predictions. He names Elliott waves, Hurst cycles, astrology-based forecasting and Gann analysis. Because waves can be nested at many degrees, an Elliott count can be fitted to any historical segment; when a forecast fails, the usual explanation is that the count was misapplied, not that the method is flawed."
+        },
+        {
+          "type": "p",
+          "text": "**Illusory correlation** comes from looking only at the \"upper left cell\" of a 2×2 table: sign present and outcome present (for example, head-and-shoulders top followed by a downtrend). To judge whether a sign predicts anything, you need all four cells, including the times the pattern appeared and no decline followed, and the declines that came without the pattern. Chart reading naturally collects the confirming cases and rarely counts the others."
+        },
+        {
+          "type": "h",
+          "text": "Patterns in random walks"
+        },
+        {
+          "type": "p",
+          "text": "Statistician Harry Roberts showed that random-walk charts (build one by starting at $100 and adding $1 for each head, subtracting $1 for each tail) display head-and-shoulders tops, triangles, triple tops and trend channels. In Arditti's test, chartists shown a mix of real and random charts could not tell them apart better than guessing; Jeremy Siegel got the same result with Wall Street brokers, and Aronson with graduate students who had just finished a TA course. This does not prove markets are random. It shows that visual chart reading is a weak way to tell real structure from chance."
+        },
+        {
+          "type": "chart",
+          "demo": "pattern-head-shoulders",
+          "caption": "Study this textbook head-and-shoulders, then remember Roberts' point: shapes like this appear regularly in coin-flip charts. A shape alone is not evidence that it predicts anything."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "**The cure is a falsifiable forecast.** Aronson's example: \"The S&P 500 will be higher twelve months from now and will not fall more than 20% from today's level in the meantime.\" Either outcome is clear-cut, so you get real feedback. Write your forecasts this way and keep score."
+        },
+        {
+          "type": "p",
+          "text": "Aronson also covers the availability and representativeness heuristics: we judge likelihood by how easily examples come to mind and by how much a situation resembles a stereotype, and we expect small samples to look like the whole population. The practical conclusion of the chapter is that personal experience and expert testimony are not enough. Beliefs about what works need objective, quantified evidence, which is what the rest of the book builds."
+        }
+      ],
+      "takeaways": [
+        "Overconfidence, hindsight, self-attribution and confirmation bias let chartists keep beliefs that evidence does not support.",
+        "Methods with a compelling story, high retrofit power and no testable predictions (e.g., subjective Elliott counts) are most exposed to confirmation bias.",
+        "Judging a signal needs all four cells of the sign/outcome table, not just the memorable hits.",
+        "Classic chart patterns appear in random walks, and experts could not tell real charts from random ones.",
+        "Make falsifiable forecasts so that you get honest feedback."
+      ],
+      "quiz": [
+        {
+          "q": "Which three features, according to Aronson, make a subjective method most likely to survive on confirmation bias?",
+          "options": [
+            "An elaborate causal story, high retrofit power, and no falsifiable predictions",
+            "Simple rules, low cost, and wide popularity",
+            "Use of volume, use of moving averages, and use of oscillators",
+            "Short holding periods, high leverage, and frequent trading"
+          ],
+          "answer": 0,
+          "explain": "A compelling story attracts belief, the ability to fit any past data removes contradicting evidence, and the lack of testable forecasts means it can never be refuted."
+        },
+        {
+          "q": "A trader remembers 15 times a head-and-shoulders top was followed by a decline. What is missing before concluding the pattern is predictive?",
+          "options": [
+            "A larger number of confirming cases",
+            "A second indicator that confirms the pattern",
+            "The cases where the pattern appeared without a decline and the declines that occurred without the pattern",
+            "An Elliott wave count of the same period"
+          ],
+          "answer": 2,
+          "explain": "Focusing on the \"upper left cell\" creates illusory correlation. Predictive power can only be judged by comparing all four cells of the table."
+        },
+        {
+          "q": "What did Arditti's and Siegel's experiments with real and random-walk charts show?",
+          "options": [
+            "Experts identified the real charts about 90% of the time",
+            "Chart readers could not reliably distinguish real charts from random ones",
+            "Markets are a pure random walk",
+            "Random charts never contain recognizable patterns"
+          ],
+          "answer": 1,
+          "explain": "The experts did no better than guessing. Aronson stresses this does not prove markets are random, but it undermines visual chart reading as a way of acquiring knowledge."
+        },
+        {
+          "q": "Which forecast is falsifiable in Aronson's sense?",
+          "options": [
+            "\"The market is likely to see some volatility ahead.\"",
+            "\"Wave 5 should eventually complete, possibly extending.\"",
+            "\"Support should hold unless sellers take control.\"",
+            "\"The S&P 500 will be higher in 12 months and will not drop more than 20% in between.\""
+          ],
+          "answer": 3,
+          "explain": "It defines in advance which outcomes would prove it wrong. The others can be reconciled with almost any outcome after the fact."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "head-shoulders",
+          "q": "This chart could have been produced by real prices or by a coin-flip random walk. Which classic pattern does it show?",
+          "options": [
+            "Head and shoulders",
+            "Cup and handle",
+            "Flag",
+            "Double bottom"
+          ],
+          "answer": 0,
+          "explain": "It is a head-and-shoulders top. Aronson's point is that recognizing the shape is easy; knowing whether it predicts anything requires an objective test, because the same shapes appear in random data."
+        }
+      ]
+    },
+    {
+      "id": "ebta-scientific-method",
+      "title": "The scientific method and falsifiability",
+      "minutes": 9,
+      "source": "Evidence-Based Technical Analysis, ch. 3 (The Scientific Method and Technical Analysis)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Aronson argues that TA should be treated like any other empirical field: claims are hypotheses, and hypotheses are judged by how well their predictions hold up against new observations. Chapter 3 traces how science learned to separate real knowledge from attractive belief, from the mixed legacy of Greek reasoning, through Francis Bacon's insistence on observation, to the philosopher Karl Popper."
+        },
+        {
+          "type": "h",
+          "text": "Popper: science can disprove, not prove"
+        },
+        {
+          "type": "p",
+          "text": "Popper's central claim is that no amount of confirming evidence can prove a general hypothesis true, but a single solid contradiction can prove it false. Many hypotheses fit the same data. A missing shoe is consistent with a careless owner and also with a one-legged burglar, so the observation alone cannot decide between them. Seeing a thousand white swans does not prove that all swans are white; one black swan disproves it. The valid logical form is *falsification of the consequent*:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "If hypothesis H is true, then evidence E should appear under specified conditions (for example, in a back test).",
+            "E does not appear under those conditions.",
+            "Therefore H is false."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The reverse argument (H predicts E, E appeared, therefore H is true) is a logical error called *affirming the consequent*. Confirmatory evidence is **necessary but not sufficient**: four legs are consistent with the creature being a dog, but do not prove it. This is exactly the trap of informal TA, which collects confirming chart examples and treats them as proof."
+        },
+        {
+          "type": "h",
+          "text": "Consequences for traders"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**All knowledge is provisional.** A rule that has survived tests is the best current explanation, not a permanent truth. New data may falsify it.",
+            "**Only testable claims count.** A claim that makes no prediction about observations not yet made cannot be challenged and therefore says nothing of substance. Popper called such claims unfalsifiable.",
+            "**\"Prediction\" means unknown outcomes, not necessarily the future.** A back test of a rule on data the rule was not built from is a prediction in this sense. Fitting an explanation to data you already looked at is not.",
+            "**The demarcation problem.** Popper's criterion separates science from pseudoscience: propositions open to refutation by evidence are scientific; those that can absorb any outcome are not."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The hypothetico-deductive method"
+        },
+        {
+          "type": "p",
+          "text": "Modern science combines inductive guessing with deductive testing in five stages. Aronson stresses that real research is messier than the list, but it is a useful map for developing a trading rule:"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Observation**: you notice a possible pattern, e.g., the S&P 500 seems to rise after a certain breadth reading.",
+            "**Hypothesis**: you propose that the pattern is real and should appear in any similar data, not just the sample you looked at.",
+            "**Prediction**: you deduce a testable consequence: if the hypothesis is true, a rule based on it should earn more than a rule with no predictive power on data not used to discover it.",
+            "**Verification**: you run the test (here, a back test on fresh or properly controlled data).",
+            "**Conclusion**: you use statistical inference (confidence intervals, hypothesis tests) to decide whether the evidence contradicts the hypothesis."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Aronson's framing of a rule test: the efficient-markets view predicts that a TA rule's risk-adjusted profit in a back test will not exceed that of the market index. A rule test is a way of checking that prediction against data."
+        },
+        {
+          "type": "p",
+          "text": "Aronson also invokes **Occam's razor**: when two explanations fit the facts equally well, prefer the one that needs fewer assumptions. He uses it later to explain why the best rule found in a back test usually does worse afterwards: luck in the selection process explains the drop without assuming that \"the market changed.\""
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Turning lore into a hypothesis: \"Volume confirms breakouts\" is vague. \"On the S&P 500, a close at a 50-day high on volume above its 50-day average predicts a positive detrended return over the next 10 days\" is testable, and it can be shown false."
+        }
+      ],
+      "takeaways": [
+        "Evidence can falsify a hypothesis but can never prove it true; confirming examples are necessary, not sufficient.",
+        "Claims that do not make testable predictions are outside science, however convincing they sound.",
+        "Scientific knowledge, including any trading rule, is provisional and open to future refutation.",
+        "Develop rules through observation, hypothesis, prediction, verification and statistical conclusion.",
+        "Prefer explanations with fewer assumptions (Occam's razor)."
+      ],
+      "quiz": [
+        {
+          "q": "A trader argues: \"My rule predicts profits in bull markets. 2021 was a bull market and the rule made money. So the rule works.\" What is the logical problem?",
+          "options": [
+            "Nothing; this is valid deduction",
+            "It falsifies the hypothesis",
+            "It affirms the consequent: the profit is consistent with the rule working but does not prove it",
+            "It uses too many observations"
+          ],
+          "answer": 2,
+          "explain": "Confirming evidence only allows the hypothesis to be true. Other explanations (a long bias in a rising market, luck) fit the same data. Only a failed prediction delivers a logically certain conclusion, and that conclusion is that the hypothesis is false."
+        },
+        {
+          "q": "In Popper's view, what makes a statement scientific?",
+          "options": [
+            "It is endorsed by experts",
+            "It makes predictions that could be refuted by observation",
+            "It explains all past observations",
+            "It is supported by many confirming cases"
+          ],
+          "answer": 1,
+          "explain": "Falsifiability is the demarcation criterion. A theory that can explain every past observation and rules out nothing is not informative."
+        },
+        {
+          "q": "In the hypothetico-deductive method, which stage uses hypothesis tests and confidence intervals?",
+          "options": [
+            "Observation",
+            "Hypothesis",
+            "Prediction",
+            "Conclusion"
+          ],
+          "answer": 3,
+          "explain": "The conclusion stage judges how well the observations conform to the prediction, using statistical inference (chapters 4 and 5 of the book)."
+        },
+        {
+          "q": "Why does a back test on data that was already used to design the rule not count as a true \"prediction\"?",
+          "options": [
+            "Because an explanation can always be fitted to observations whose outcomes are already known",
+            "Because it is too short",
+            "Because back tests ignore commissions",
+            "Because only live trading is allowed in science"
+          ],
+          "answer": 0,
+          "explain": "A prediction is about observations whose outcomes are not yet known to the researcher. Known data can always be fitted after the fact, so it cannot test the hypothesis."
+        }
+      ]
+    },
+    {
+      "id": "ebta-statistical-inference",
+      "title": "Statistical inference: sampling distributions, tests and p-values",
+      "minutes": 12,
+      "source": "Evidence-Based Technical Analysis, ch. 4 (Statistical Analysis) and ch. 5 (Hypothesis Tests and Confidence Intervals)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A back test gives one number, for example an average return of +3.5% a year. That number is an indisputable fact about the past sample. The question that matters is what it says about the future. A rule's observed performance is a mix of any genuine predictive power and random luck from the particular sample of history it happened to be tested on. Statistics is the tool for separating the two."
+        },
+        {
+          "type": "h",
+          "text": "Samples, populations and the sampling distribution"
+        },
+        {
+          "type": "p",
+          "text": "Think of all the daily returns the rule could ever produce as a *population* with an unknown mean (its true expected return). The back test is one *sample*. If you could test the rule on many independent samples, its average return would vary from sample to sample. The probability distribution of those averages is the **sampling distribution**. Its width tells you how much a single back-test result can be trusted."
+        },
+        {
+          "type": "list",
+          "items": [
+            "As the sample grows, the sampling distribution of the mean approaches a normal (bell) shape.",
+            "Its width depends on two things: how variable the daily returns are, and how many observations there are.",
+            "More variable returns widen it; more observations narrow it, but only with the square root of the sample size. Ten times the data narrows it by a factor of about 3.16."
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Standard error of the mean: SE = s / √n",
+          "note": "s is the sample standard deviation of the daily returns (computed with n − 1 in the denominator); n is the number of observations."
+        },
+        {
+          "type": "h",
+          "text": "The hypothesis test"
+        },
+        {
+          "type": "p",
+          "text": "A test needs three ingredients: a hypothesis, a test statistic, and a way to generate the sampling distribution of that statistic *assuming the hypothesis is true*. For rule testing, the null hypothesis H0 says the rule's expected return is zero or less (no predictive power); the alternative HA says it is greater than zero. The test statistic is the rule's mean return in the back test, computed on detrended data so that zero is the right benchmark."
+        },
+        {
+          "type": "p",
+          "text": "The **p-value** is the probability of seeing a result at least as good as the observed one if H0 were true. Graphically it is the area of the sampling distribution, centred on zero, that lies at or beyond the observed mean. If the rule earned +3.5% and 10% of the distribution lies beyond +3.5%, the p-value is 0.10: a useless rule would do that well one time in ten just by luck."
+        },
+        {
+          "type": "table",
+          "head": [
+            "p-value",
+            "Usual label"
+          ],
+          "rows": [
+            [
+              "0.10",
+              "possibly significant"
+            ],
+            [
+              "0.05 or less",
+              "statistically significant (common cut-off)"
+            ],
+            [
+              "0.01 or less",
+              "highly significant"
+            ],
+            [
+              "0.001 or less",
+              "very highly significant"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Set the significance threshold **before** running the test. A **type I error** rejects H0 when it is true: you adopt a worthless rule and lose money. A **type II error** keeps H0 when it is false: you miss a good rule. Aronson considers type I the more serious for traders, because lost capital is worse than a missed opportunity."
+        },
+        {
+          "type": "formula",
+          "text": "t = (mean − 0) / (s / √n)",
+          "note": "How many standard errors the observed mean lies above the null value of zero. Around 1.65 corresponds to a one-sided p-value of 0.05 for large samples."
+        },
+        {
+          "type": "h",
+          "text": "Computer-intensive alternatives"
+        },
+        {
+          "type": "p",
+          "text": "Classical formulas assume a particular distribution shape. Aronson prefers two resampling methods that build the sampling distribution from the data itself:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Bootstrap** (Efron, 1979): resample the rule's daily returns *with replacement*, after shifting them to have a mean of zero, and recompute the mean thousands of times. Tests the hypothesis that the expected return is zero or less, and can also give confidence intervals.",
+            "**Monte Carlo permutation** (developed by Timothy Masters): randomly re-pair the rule's +1/-1 outputs with the market's detrended price changes, *without replacement*, and compute the return of each random pairing. Tests the hypothesis that the rule's signals are no better than a roulette wheel. It gives p-values but not confidence intervals."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In the book's example, rule TT-4-91 earned +4.84% annualized on detrended S&P 500 data, and the bootstrap gave a p-value of about 0.069: not quite significant at 0.05. Aronson notes that the two methods generally agree when applied to detrended data. These single-rule tests are valid only when one rule was tested; once you search through many rules, you need the corrections in the next lesson."
+        }
+      ],
+      "takeaways": [
+        "A back-test result is one draw from a sampling distribution; luck is always part of it.",
+        "The standard error s/√n shrinks only with the square root of the number of observations.",
+        "The p-value is the probability that a rule with no predictive power would do at least as well by chance.",
+        "Choose the significance level in advance; a type I error (trading a useless rule) is the costlier mistake.",
+        "Bootstrap and Monte Carlo permutation build the sampling distribution from the data without assuming a shape."
+      ],
+      "quiz": [
+        {
+          "q": "A rule's back test yields a p-value of 0.03. What does this mean?",
+          "options": [
+            "There is a 97% chance the rule will be profitable in the future",
+            "The rule loses money 3% of the time",
+            "The rule's true return is 3%",
+            "If the rule had no predictive power, a result this good or better would occur about 3% of the time by chance"
+          ],
+          "answer": 3,
+          "explain": "The p-value is a conditional probability computed assuming H0 (no predictive power) is true. It is not the probability that the rule works."
+        },
+        {
+          "q": "You quadruple the number of daily observations in a back test while return volatility stays the same. What happens to the standard error of the mean?",
+          "options": [
+            "It falls to one quarter",
+            "It falls to one half",
+            "It stays the same",
+            "It doubles"
+          ],
+          "answer": 1,
+          "explain": "SE = s/√n. Multiplying n by 4 multiplies √n by 2, so the standard error halves."
+        },
+        {
+          "q": "Which error does Aronson consider more serious for a trader?",
+          "options": [
+            "Type II: rejecting a good rule",
+            "Type I: accepting a rule that actually has no predictive power",
+            "Both are equally serious",
+            "Neither matters if the rule is simple"
+          ],
+          "answer": 1,
+          "explain": "A type I error commits real capital to a rule that is worthless, exposing it to risk with no expected reward. A type II error only costs an opportunity."
+        },
+        {
+          "q": "How does the Monte Carlo permutation method simulate a rule with no predictive power?",
+          "options": [
+            "By resampling the rule's returns with replacement",
+            "By reversing every signal",
+            "By randomly pairing the rule's +1/-1 outputs with the market's price changes, without replacement",
+            "By adding random noise to the price series"
+          ],
+          "answer": 2,
+          "explain": "If the signals are uninformative, any pairing of signals with market changes is as good as the actual one. The real result is compared with thousands of random pairings."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A rule's daily returns over n = 2,500 days have a mean of 0.05% and a standard deviation of 1.0%. What is the t-statistic for testing whether the mean is greater than zero?",
+          "answer": 2.5,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "SE = 1.0% / √2500 = 1.0% / 50 = 0.02%. t = 0.05% / 0.02% = 2.5. That is well beyond about 1.65, so for a single rule tested once the result would be significant at the 0.05 level (but see the next lesson on data mining)."
+        },
+        {
+          "type": "calc",
+          "q": "Daily returns have a sample standard deviation of 1.2% over 400 days. What is the standard error of the mean, in percent?",
+          "answer": 0.06,
+          "tolerance": 0.002,
+          "unit": "%",
+          "explain": "SE = s/√n = 1.2% / √400 = 1.2% / 20 = 0.06%."
+        }
+      ]
+    },
+    {
+      "id": "ebta-data-mining-bias",
+      "title": "Data-mining bias: the fool's gold of objective TA",
+      "minutes": 12,
+      "source": "Evidence-Based Technical Analysis, ch. 6 (Data-Mining Bias: The Fool's Gold of Objective TA)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Objective rules can be tested, but testing many of them creates a new trap. **Data mining** means back testing many candidate rules and picking the one with the best result. Aronson describes it as a *multiple comparison procedure*: a defined problem (timing long and short positions), a set of candidate solutions (the rules), and a figure of merit (average return, Sharpe ratio, return to Ulcer Index...). The winner is the rule with the highest score."
+        },
+        {
+          "type": "p",
+          "text": "The trouble is that observed performance is made of two parts: true predictive power plus luck, and luck is usually the larger part. Picking the top scorer systematically picks the rule that enjoyed the most good luck. The **data-mining bias** is the expected gap between the winner's back-tested performance and its true expected performance. Because luck does not repeat, the winner's out-of-sample results tend to fall back toward its real merit."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Why do mined rules disappoint after discovery? Two explanations fit: \"the market changed\" or \"the winner was lucky.\" Aronson applies Occam's razor: the data-mining explanation needs no extra assumption about changing markets, so it is preferred."
+        },
+        {
+          "type": "h",
+          "text": "Five factors that set the size of the bias"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Factor",
+            "Bias gets larger when..."
+          ],
+          "rows": [
+            [
+              "Number of rules tested",
+              "more rules are tested"
+            ],
+            [
+              "Number of observations",
+              "fewer observations are used to compute performance"
+            ],
+            [
+              "Correlation among rule returns",
+              "rule returns are less correlated with each other"
+            ],
+            [
+              "Positive outlier returns",
+              "a few very large winning days are present (diluted by more data)"
+            ],
+            [
+              "Variation in true merit among rules",
+              "the rules have similar true expected returns"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A simple consequence: if you test N rules that are all worthless at a 5% significance level, you should expect about 0.05 × N of them to look \"significant\" by luck. Test 100 worthless rules and roughly five will pass a naive test. A worse case is when *every* candidate is worthless: data mining will still crown a winner, and its fine-looking back test is pure fool's gold."
+        },
+        {
+          "type": "chart",
+          "demo": "backtest-ma",
+          "caption": "Try ten or twenty different moving-average lengths and keep the best one. You have just done data mining: the winning length's back test includes the luckiest draw among everything you tried, so expect it to do worse on new data."
+        },
+        {
+          "type": "formula",
+          "text": "Expected false positives = N × α;   P(at least one) = 1 − (1 − α)^N",
+          "note": "α is the significance level. The second formula assumes independent tests."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**Data snooping** is worse still: using rules or parameters found by *other* researchers. You do not know how many variations they tried, so you cannot correct for it. Aronson's example is Zweig's double 9-to-1 up/down volume rule, with three free parameters (9, 2 instances, 3 months) whose search history is unknown."
+        },
+        {
+          "type": "h",
+          "text": "Three ways to deal with it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Out-of-sample testing.** Hold back part of the data; mine only the in-sample part; evaluate the winner on the untouched part, which gives an unbiased estimate. *Walk-forward* testing repeats this with a moving window (training set + testing set = a fold), producing many independent out-of-sample estimates. Weakness: once you look at the out-of-sample data and go back to tweak, it is no longer virgin data, and holding data back reduces the sample used for discovery.",
+            "**Markowitz-Xu correction.** Shrink the winner's observed return toward the average of all rules tested: H' = R + B(H − R), with shrinkage factor B between 0 and 1. Useful as a rough guide; it can work well or fail badly.",
+            "**Randomization methods** that test the *best of N* rules. These let you use all the data and test as many rules as you like."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**White's Reality Check** (Halbert White, patented) bootstraps the sampling distribution of the best of N rules under the null hypothesis that all N have zero expected return. Each rule's daily returns are shifted to a zero mean, dates are resampled with replacement (the same dates for all rules, preserving their correlation), each rule's mean is computed, and the maximum is recorded. Repeating this thousands of times gives the distribution of \"the best of N useless rules.\" **Masters' Monte Carlo permutation** does the analogous thing by scrambling the market's price changes against all rules' signals with the same random pairing, recording the best mean each time, and repeating at least 500 times. The winner's p-value is the share of that distribution at or above its actual mean."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Key insight: the sampling distribution of the best of N worthless rules is **not centred at zero**. With thousands of rules, the luckiest one is expected to look impressive. Your winner must beat that inflated benchmark, not zero."
+        }
+      ],
+      "takeaways": [
+        "Picking the best of many back tests selects for luck, so the winner's back test overstates its future performance.",
+        "The bias grows with more rules, fewer observations, less correlated rules, outliers, and rules of similar true merit.",
+        "At significance level α, testing N worthless rules produces about N × α false discoveries.",
+        "Use untouched out-of-sample or walk-forward data, or best-of-N tests such as White's Reality Check or Monte Carlo permutation.",
+        "Borrowing other researchers' rules (data snooping) adds bias you cannot measure."
+      ],
+      "quiz": [
+        {
+          "q": "Why does the best rule from a large data-mining run usually perform worse out of sample?",
+          "options": [
+            "Markets always change right after a rule is discovered",
+            "Transaction costs rise over time",
+            "Out-of-sample data is always of lower quality",
+            "The selection process favors the rule that benefited most from luck, which does not repeat"
+          ],
+          "answer": 3,
+          "explain": "Observed performance = merit + luck. Selecting the top performer selects a large positive luck component, so future performance falls back toward true merit. Aronson prefers this to \"the market changed\" by Occam's razor."
+        },
+        {
+          "q": "Which change would INCREASE the data-mining bias?",
+          "options": [
+            "Testing many more candidate rules",
+            "Testing rules that are highly correlated with each other",
+            "Testing the rules on more years of data",
+            "Removing a few extreme outlier days"
+          ],
+          "answer": 0,
+          "explain": "More candidate rules mean more chances for one to be lucky. More data, higher correlation among rules and fewer outliers all reduce the bias."
+        },
+        {
+          "q": "What null hypothesis does White's Reality Check test?",
+          "options": [
+            "That the best rule's return equals the market's return",
+            "That the rules' returns are normally distributed",
+            "That all N rules examined during data mining have expected returns of zero",
+            "That the out-of-sample period is representative"
+          ],
+          "answer": 2,
+          "explain": "It builds the sampling distribution of the best of N rules assuming all N are worthless, so the winner is compared with what the luckiest useless rule would achieve."
+        },
+        {
+          "q": "Why must the same random pairing (or the same resampled dates) be used for every rule in a best-of-N randomization test?",
+          "options": [
+            "To preserve the correlation structure among the rules, one of the factors that drives the bias",
+            "To speed up the computation",
+            "To ensure every rule ends with a positive return",
+            "To make the test equivalent to an out-of-sample test"
+          ],
+          "answer": 0,
+          "explain": "Correlation among rule returns affects the size of the bias, so the simulation must keep it intact by applying identical randomization to all rules."
+        },
+        {
+          "q": "What is the main weakness of out-of-sample testing as a cure for data-mining bias?",
+          "options": [
+            "It cannot be used with moving averages",
+            "It requires patented software",
+            "It always rejects good rules",
+            "Once the researcher looks at the out-of-sample results and goes back to adjust the rule, the reserved data is no longer untouched"
+          ],
+          "answer": 3,
+          "explain": "Out-of-sample data gives an unbiased estimate only the first time it is used. Repeated tweaking turns it into in-sample data. It also reduces the data available for discovery."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "You back test 400 rules that, unknown to you, have no predictive power, using a significance level of 0.05 for each. How many rules would you expect to pass as \"significant\" purely by chance?",
+          "answer": 20,
+          "tolerance": 0.5,
+          "unit": "rules",
+          "explain": "Expected false positives = N × α = 400 × 0.05 = 20."
+        },
+        {
+          "type": "calc",
+          "q": "You test 20 independent worthless rules at α = 0.05. What is the probability (in %) that at least one appears significant?",
+          "answer": 64.2,
+          "tolerance": 0.5,
+          "unit": "%",
+          "explain": "P = 1 − 0.95^20 = 1 − 0.3585 = 0.6415, about 64.2%. Testing only 20 ideas already makes a fluke more likely than not."
+        }
+      ]
+    },
+    {
+      "id": "ebta-detrending-case-study",
+      "title": "Benchmarks, detrending, and the 6,402-rule case study",
+      "minutes": 11,
+      "source": "Evidence-Based Technical Analysis, ch. 1 (benchmarks and detrending), ch. 8 (Case Study of Rule Data Mining for the S&P 500) and ch. 9 (Case Study Results and the Future of TA)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A return figure means nothing without a benchmark. Earning 10% is poor if similar rules earned 30%, and impressive if most barely broke even. Aronson's benchmark is the lowest reasonable one: the performance of a rule with **no predictive power**, like a placebo in a drug trial. A good rule must beat it by a margin too large to blame on luck."
+        },
+        {
+          "type": "h",
+          "text": "Position bias plus market trend"
+        },
+        {
+          "type": "p",
+          "text": "A useless rule does not necessarily earn zero. Back-test results contain an unwanted component created by two things that have nothing to do with prediction: the rule's **long/short position bias** (how much of the time it is long versus short) and the market's **net trend** during the test. A rule whose short condition is rare will be long most of the time and will look good in a rising market even if its timing is random."
+        },
+        {
+          "type": "formula",
+          "text": "ER = p(L) × ADC − p(S) × ADC",
+          "note": "Expected return of a non-predictive rule. p(L), p(S) = proportion of time long and short; ADC = market's average daily change over the test period."
+        },
+        {
+          "type": "p",
+          "text": "The book's example uses the S&P 500 from 1976 to 2004, with an average daily return of about +0.035%. A random rule that is long 90% of the time expects (0.9 − 0.1) × 0.035% = 0.028% a day, about 7.3% a year. A random rule long 60% of the time expects about 0.007% a day, roughly 1.8% a year. Both look profitable and the first looks better, yet both have zero skill."
+        },
+        {
+          "type": "h",
+          "text": "The simple fix: detrend the market data"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Compute the average daily change (better: the average daily log return, log(P_t / P_t−1)) of the traded market over the test period.",
+            "Subtract that average from every day's change. The detrended series has an average daily change of exactly zero.",
+            "Generate signals from the actual data as usual, but compute the rule's daily returns from the detrended changes."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "With a zero-trend market, the ER formula gives zero for any position bias, so the benchmark for every rule becomes zero. A rule with genuine predictive power earns a positive return on detrended data. Aronson proves in the appendix that detrending is equivalent to subtracting a position-bias benchmark rule by rule."
+        },
+        {
+          "type": "chart",
+          "demo": "backtest-ma",
+          "caption": "Compare the moving-average rule's return with buy-and-hold and note how much of the time it is long. In a rising market, a rule that is mostly long looks good even without skill. That is the effect detrending removes."
+        },
+        {
+          "type": "h",
+          "text": "The case study"
+        },
+        {
+          "type": "p",
+          "text": "Aronson tested **6,402 binary long/short rules** on the S&P 500 from November 1980 to July 2005. Most rules used other inputs, in the spirit of intermarket analysis: other indexes such as the transports, breadth (advance/decline, up/down volume), price-volume indicators such as on-balance volume, bond prices and interest-rate spreads. Rules came from three themes: **trends**, **extremes and transitions**, and **divergences**, built with moving averages, channel breakouts and channel normalization (stochastics). Only simple rules were tested. To limit data snooping, he deliberately avoided including rules published by others. Performance was the mean return on detrended data, with next-open execution."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Result",
+            "Value (book's figures, S&P 500, 1980-2005)"
+          ],
+          "rows": [
+            [
+              "Best rule (E-12-28-10-30)",
+              "10.25% annualized on detrended data"
+            ],
+            [
+              "Its naive single-rule p-value",
+              "0.0005: would look highly significant"
+            ],
+            [
+              "White's Reality Check p-value",
+              "0.8164"
+            ],
+            [
+              "Monte Carlo permutation p-value",
+              "0.8194"
+            ],
+            [
+              "Centre of the best-of-6,402 distribution",
+              "about 11% (the expected return of the luckiest useless rule)"
+            ],
+            [
+              "Return needed for significance at 0.05",
+              "above about 15%"
+            ],
+            [
+              "Rules \"significant\" under naive tests",
+              "about 320, exactly what chance predicts (6,402 × 0.05)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So **no rule was statistically significant** once data-mining bias was accounted for. The best rule did slightly worse than the luckiest of 6,402 random rules would be expected to do. A naive tester would have reported hundreds of discoveries; the correct conclusion was that none could be distinguished from luck."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Aronson does not conclude that TA is worthless. He notes that Hsu and Kuan found significant rules on younger, less efficient indexes (NASDAQ, Russell 2000), and he suggests better indicators (cointegration for divergences, the Fisher transform for extremes), complex rules that combine signals, and testing on newer markets. The lesson is about method: evaluate rules with the right benchmark and the right statistics."
+        }
+      ],
+      "takeaways": [
+        "The proper benchmark is a rule with no predictive power, and its expected return depends on position bias times market trend.",
+        "Detrending the market's daily changes to a zero mean makes the benchmark zero for every rule.",
+        "Aronson's 6,402 S&P 500 rules (1980-2005) produced no statistically significant winner after correcting for data mining.",
+        "A naive test would have flagged about 320 \"significant\" rules, exactly the number chance predicts.",
+        "The case study shows why best-of-N statistics, not single-rule p-values, are required when many rules are mined."
+      ],
+      "quiz": [
+        {
+          "q": "A random rule is long 75% of the time in a market whose average daily change is +0.04%. What is its expected daily return?",
+          "options": [
+            "0.00%",
+            "0.01%",
+            "0.02%",
+            "0.03%"
+          ],
+          "answer": 2,
+          "explain": "ER = 0.75 × 0.04% − 0.25 × 0.04% = 0.5 × 0.04% = 0.02% per day, despite zero predictive power."
+        },
+        {
+          "q": "Why does detrending the market data make the benchmark zero for every rule?",
+          "options": [
+            "It removes all volatility from the data",
+            "With an average daily change of zero, a non-predictive rule earns zero whatever its long/short bias",
+            "It converts all rules into inverse rules",
+            "It forces every rule to be long half the time"
+          ],
+          "answer": 1,
+          "explain": "In the ER formula, if ADC = 0 then ER = 0 regardless of p(L) and p(S). Only genuine timing ability can then produce a positive mean return."
+        },
+        {
+          "q": "In Aronson's case study, the best of 6,402 rules earned 10.25% a year on detrended data. Why was it not significant?",
+          "options": [
+            "Because the expected return of the luckiest of 6,402 useless rules was itself about 11%",
+            "Because 10.25% is lower than buy-and-hold",
+            "Because the test period was too short",
+            "Because it was an inverse rule"
+          ],
+          "answer": 0,
+          "explain": "The best-of-N sampling distribution was centred near 11%, and significance at 0.05 required more than about 15%. The winner's p-value was about 0.82."
+        },
+        {
+          "q": "Roughly how many of the 6,402 rules would have looked significant at the 0.05 level using ordinary single-rule tests?",
+          "options": [
+            "None",
+            "About 32",
+            "About 320",
+            "About 3,200"
+          ],
+          "answer": 2,
+          "explain": "6,402 × 0.05 ≈ 320, exactly the number expected by chance among worthless rules. That is why ordinary tests are misleading after data mining."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Over a back test the market's average daily change is +0.035%. A random-timing rule is long 90% of the time and short 10%. What is its expected daily return, in percent?",
+          "answer": 0.028,
+          "tolerance": 0.001,
+          "unit": "%",
+          "explain": "ER = 0.90 × 0.035% − 0.10 × 0.035% = 0.80 × 0.035% = 0.028% per day, about 7.3% a year, from position bias alone (the book's own example)."
+        },
+        {
+          "type": "calc",
+          "q": "The average daily change of an index over a test period is +0.04%. On one day the index rose +0.50%. What is that day's detrended change, in percent?",
+          "answer": 0.46,
+          "tolerance": 0.001,
+          "unit": "%",
+          "explain": "Detrended change = actual change − average change = 0.50% − 0.04% = 0.46%."
+        }
+      ]
+    }
+  ]
+}

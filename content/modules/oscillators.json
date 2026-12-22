@@ -1,0 +1,1102 @@
+{
+  "id": "oscillators",
+  "order": 10,
+  "title": "Momentum Oscillators & Volatility",
+  "level": "Intermediate",
+  "icon": "oscillator",
+  "summary": "Momentum, ROC, RSI, Stochastics, MACD, CCI and Williams %R: how each is calculated, when overbought really means sell, how to read divergence, and how ATR and Helweg's Value Charts adjust 'overbought' for volatility.",
+  "sources": [
+    {
+      "book": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.)",
+      "author": "Charles D. Kirkpatrick II & Julie R. Dahlquist",
+      "year": 2010
+    },
+    {
+      "book": "The Handbook of Technical Analysis: The Practitioner's Comprehensive Guide to Technical Analysis",
+      "author": "Mark Andrew Lim",
+      "year": 2015
+    },
+    {
+      "book": "Dynamic Trading Indicators: Winning with Value Charts and Price Action Profile",
+      "author": "Mark W. Helweg & David C. Stendahl",
+      "year": 2002
+    }
+  ],
+  "lessons": [
+    {
+      "id": "osc-momentum-roc",
+      "title": "Momentum and rate of change",
+      "minutes": 9,
+      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 18 (What Is Momentum?, Rate of Change); Lim, Handbook of Technical Analysis, ch. 8.1-8.2, 8.5 (ROC and MOM)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A trend tells you *direction*. **Momentum** tells you how fast price is moving in that direction, and whether it is speeding up or slowing down. Kirkpatrick & Dahlquist compare it to a car. A car that keeps going faster, but adds less speed each second, is *decelerating* even though it still moves forward. Markets behave the same way: momentum usually fades before price actually turns, and that early warning is what makes momentum oscillators useful."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "A stock goes from $25 to $30 in five days: momentum is +$5 per five days. Over the next five days it rises to $34. The trend is still up, but momentum has slowed to +$4. (Kirkpatrick & Dahlquist)"
+        },
+        {
+          "type": "h",
+          "text": "Two ways to measure it"
+        },
+        {
+          "type": "formula",
+          "text": "MOM(n) = Pₜ − Pₜ₋ₙ      ROC(n) = (Pₜ − Pₜ₋ₙ) ÷ Pₜ₋ₙ × 100",
+          "note": "MOM is the difference method, in points. ROC is the ratio method, in percent. Both are zero when price equals its level n bars ago."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Rising** MOM/ROC: price is accelerating relative to n bars ago.",
+            "**Flat** MOM/ROC: price is moving at a constant speed, still trending.",
+            "**Falling toward zero**: the advance is losing speed even if price is still rising.",
+            "**Below zero**: price is lower than it was n bars ago."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**ROC is non-linear.** Lim points out that a $10 rise from $1 to $11 is +1,000%, while a $10 rise from $100 to $110 is +10%. A stock climbing a steady $10 every period will show a *falling* ROC, which can wrongly suggest the trend is weakening. MOM, measured in points, does not have this distortion."
+        },
+        {
+          "type": "p",
+          "text": "Both measures also suffer badly from the **drop-off effect**. Only two prices go into the calculation, so a big move n bars ago can push the indicator up or down today even when nothing new has happened. Some analysts smooth the ROC with a moving average for this reason."
+        },
+        {
+          "type": "h",
+          "text": "Bounded and unbounded oscillators"
+        },
+        {
+          "type": "p",
+          "text": "Lim sorts window oscillators into two families. **Bounded** oscillators such as RSI and Stochastics run from 0 to 100. That lets you compare overbought readings across markets, but in strong trends they stay pinned at the extremes. **Unbounded** oscillators such as MOM, ROC, MACD and CCI have no fixed limits, so overbought and oversold have to be read from each market's own historical peaks and troughs. ATR, ADX and volume have a floor of zero but no ceiling, so Lim calls them semi-bounded."
+        },
+        {
+          "type": "h",
+          "text": "How to use any oscillator"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick & Dahlquist list four standard ROC uses: position relative to zero shows the trend, divergence shows momentum changing, extremes show overbought or oversold, and zero-line crosses give signals. They add that *none* of these is reliable on its own. Lim widens the toolkit to eight methods: OB/OS extremes, equilibrium (50 or zero) crosses, signal-line crosses, divergence, trendlines and patterns drawn on the oscillator, bands or MAs drawn on the oscillator, horizontal support and resistance on the oscillator, and oscillator-on-oscillator analysis such as StochRSI."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Lim's distinction: an oscillator gives a **signal**; only **price** gives the **trigger**. Act only when price confirms by breaking a trendline, a moving average, support or resistance, or a pattern boundary."
+        },
+        {
+          "type": "chart",
+          "demo": "roc",
+          "caption": "Set a 12-period ROC. Find a top where price made a higher high but ROC made a lower peak, and note how many bars of warning that gave before price turned."
+        }
+      ],
+      "takeaways": [
+        "Momentum measures the speed of a trend and usually turns before price does.",
+        "MOM = price − price n bars ago; ROC = that change as a percentage.",
+        "ROC is non-linear and both measures suffer from the drop-off effect.",
+        "Oscillators give signals; wait for price to confirm before acting."
+      ],
+      "quiz": [
+        {
+          "q": "Price is still rising, but the 10-day ROC has fallen from +12% to +4%. What does that mean?",
+          "options": [
+            "The advance is slowing down",
+            "Price is now lower than 10 days ago",
+            "Volatility has increased",
+            "The uptrend has reversed"
+          ],
+          "answer": 0,
+          "explain": "ROC is still positive, so price is above its level 10 days ago, but the rate of gain has dropped. Momentum is fading."
+        },
+        {
+          "q": "Why can ROC fall even when a stock rises by the same dollar amount every period?",
+          "options": [
+            "Because ROC is bounded at 100",
+            "It can't",
+            "Because ROC uses volume",
+            "Because the same dollar gain is a smaller percentage of a higher price"
+          ],
+          "answer": 3,
+          "explain": "Lim's example: +$10 from $1 is +1,000%, but +$10 from $100 is only +10%. ROC is non-linear."
+        },
+        {
+          "q": "Which of these is an unbounded oscillator?",
+          "options": [
+            "Stochastic %K",
+            "MACD",
+            "Williams %R",
+            "RSI"
+          ],
+          "answer": 1,
+          "explain": "MACD has no fixed upper or lower limit. RSI, Stochastics and %R are bounded (0 to 100, or 0 to −100 for %R)."
+        },
+        {
+          "q": "According to Lim, what is required before acting on an oscillator signal?",
+          "options": [
+            "Price confirmation, such as a break of a trendline, MA or support/resistance",
+            "Nothing; the signal is enough",
+            "A news event",
+            "A second oscillator agreeing"
+          ],
+          "answer": 0,
+          "explain": "Oscillators give signals; price provides the trigger. A second price-based oscillator usually just repeats the first."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock closes at $46.20 today. Ten trading days ago it closed at $42.00. What is the 10-day ROC in percent?",
+          "answer": 10,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "ROC = (46.20 − 42.00) ÷ 42.00 × 100 = 4.20 ÷ 42.00 × 100 = 10.0%. The 10-day momentum (MOM) is +$4.20."
+        }
+      ]
+    },
+    {
+      "id": "osc-rsi",
+      "title": "RSI: Wilder's relative strength index",
+      "minutes": 11,
+      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 18 (Relative Strength Index); Lim, Handbook of Technical Analysis, ch. 8.6 (RSI) and 8.2 (OBOS levels)",
+      "body": [
+        {
+          "type": "p",
+          "text": "J. Welles Wilder introduced the **RSI** in *Commodities* magazine in June 1978. It compares the size of recent up-moves with recent down-moves. Kirkpatrick & Dahlquist stress a common misunderstanding: despite its name, RSI measures a security against **its own price history**, not against the market or other stocks."
+        },
+        {
+          "type": "h",
+          "text": "The calculation"
+        },
+        {
+          "type": "formula",
+          "text": "RS = Average gain ÷ Average loss      RSI = 100 − 100 ÷ (1 + RS)",
+          "note": "Losses are entered as positive numbers. Lim shows the same formula rearranged: RSI = 100 × G ÷ (G + L). RSI is 0 when there were no up days and 100 when there were no down days."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "List the close-to-close changes for the last 14 periods (Wilder's original length, still the most used).",
+            "First average gain = sum of gains ÷ 14; first average loss = sum of losses ÷ 14.",
+            "From then on use Wilder smoothing: Avg gainₜ = (Avg gainₜ₋₁ × 13 + today's gain) ÷ 14, and the same for losses.",
+            "Compute RS and RSI. Check that your software really uses Wilder's smoothing, because some packages substitute an SMA or EMA."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Reading RSI"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Midline:** above 50 usually means an uptrend, below 50 a downtrend.",
+            "**Wilder's levels:** above 70 is overbought, below 30 oversold. Chuck LeBeau uses 75/25.",
+            "**Trend-adjusted ranges (Constance Brown):** in uptrends RSI tends to hold between 40 and 90, in downtrends between 10 and 60. A dip to 40 in an uptrend can be a buy that the classic 30 line would miss.",
+            "**Divergence:** RSI failing to confirm a new price high or low warns of a reversal.",
+            "**Chart patterns on RSI:** triangles, flags and support/resistance appear on the RSI line itself, and breakouts from them count as signals."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Failure swings"
+        },
+        {
+          "type": "p",
+          "text": "A **failure swing** at a top works like this: RSI rises above 70, pulls back, rallies again but *fails* to get back above 70, then drops below its previous pullback low. The bottom version is the mirror image below 30. It is a momentum pattern that does not need price to make a new extreme. Kirkpatrick & Dahlquist also describe a short-term tactic for uptrends: when RSI falls 10 points from a peak above 70, place a buy stop above the day's high."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "**What the tests show.** Thomas (2003) found that the conventional 70/30 signals had little value. Taking positions *opposite* to them, the 'RSI is wrong' approach of buying strength, did better. An Active Trader test (19 futures, 1994–2003) that bought when RSI crossed above 75 and sold below 25 or after 20 days produced a steady equity curve. Bauer & Dahlquist (878 stocks, 1985–1996) called the conventional crossover results 'disappointing'. Yet in a 2005 survey RSI was traders' most popular indicator. The authors conclude that RSI can't be traded mechanically; it is informative only when you know the underlying trend."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Lim suggests requiring a confluence: wait for *both* RSI and the stochastic to dip below oversold, then buy when both rise back above it, with entry triggered above the high of the signal bar. Lim also notes RSI is less jumpy than the stochastic, which makes it a good substitute in volatile markets."
+        },
+        {
+          "type": "chart",
+          "demo": "rsi",
+          "caption": "Switch between 70/30 and 90/40 levels during an uptrend. Mark any failure swings and see whether the trend-adjusted 40 level caught dips that 30 never reached."
+        }
+      ],
+      "takeaways": [
+        "RSI = 100 − 100/(1+RS), with RS = Wilder-smoothed average gain ÷ average loss over 14 bars.",
+        "70/30 are the default levels, but trend-adjusted ranges (40–90 in uptrends, 10–60 in downtrends) often work better.",
+        "Failure swings and divergences are RSI's own reversal signals.",
+        "Tests of mechanical 70/30 trading are weak. Use RSI together with knowledge of the trend."
+      ],
+      "quiz": [
+        {
+          "q": "What does the RSI compare?",
+          "options": [
+            "The close with the 14-day range",
+            "A stock's return with the S&P 500",
+            "A security's average gains with its average losses over the lookback",
+            "Volume on up days with volume on down days"
+          ],
+          "answer": 2,
+          "explain": "RSI measures internal strength. Comparing with the market is a different indicator (relative strength comparison), a common confusion."
+        },
+        {
+          "q": "Which describes a bearish failure swing?",
+          "options": [
+            "RSI makes a new high above 80 while price falls",
+            "RSI tops above 70, pulls back, fails to exceed 70 on the next rally, then breaks its pullback low",
+            "RSI crosses above 50",
+            "RSI stays above 70 for a month"
+          ],
+          "answer": 1,
+          "explain": "The failed second push and the break of the intervening low form the failure swing. Price doesn't need to make a new high."
+        },
+        {
+          "q": "In a strong uptrend, which RSI range does Constance Brown suggest is typical?",
+          "options": [
+            "0–50",
+            "10–60",
+            "30–70",
+            "40–90"
+          ],
+          "answer": 3,
+          "explain": "Brown's trend-adjusted ranges are about 40–90 in uptrends and 10–60 in downtrends."
+        },
+        {
+          "q": "What did Thomas (2003) find about conventional RSI 70/30 signals?",
+          "options": [
+            "He did not test RSI",
+            "They were highly profitable",
+            "They had little value; taking the opposite position looked more promising",
+            "They only worked on bonds"
+          ],
+          "answer": 2,
+          "explain": "Thomas found the conventional signals failed, while positioning against them (the 'RSI is wrong' idea) showed promise."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Over the last 14 days the Wilder-smoothed average gain is $1.20 and the average loss is $0.80. What is the RSI?",
+          "answer": 60,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "RS = 1.20 ÷ 0.80 = 1.5. RSI = 100 − 100 ÷ (1 + 1.5) = 100 − 40 = 60. Equivalently, 100 × 1.20 ÷ (1.20 + 0.80) = 60."
+        },
+        {
+          "type": "calc",
+          "q": "Yesterday's 14-period average gain was $1.20. Today the stock gains $2.60. Using Wilder smoothing, what is today's average gain?",
+          "answer": 1.3,
+          "tolerance": 0.005,
+          "unit": "$",
+          "explain": "(1.20 × 13 + 2.60) ÷ 14 = (15.60 + 2.60) ÷ 14 = 18.20 ÷ 14 = $1.30. A single large gain moves the average only a little, which is what keeps RSI smoother than the stochastic."
+        }
+      ]
+    },
+    {
+      "id": "osc-stochastic",
+      "title": "Stochastics: where the close sits in the range",
+      "minutes": 10,
+      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 18 (Stochastic Oscillator); Lim, Handbook of Technical Analysis, ch. 8.3 (cycle tuning, StochRSI) and 8.6 (The Stochastic Oscillator)",
+      "body": [
+        {
+          "type": "p",
+          "text": "MACD and RSI smooth prices and so play down the latest bar. The **stochastic oscillator** does the opposite: it asks where the *most recent close* sits within the high–low range of a recent window. That makes it very sensitive to current action. The idea is that in rallies closes cluster near the top of the range, and as a rally tires closes slip lower even if highs still edge up."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "George Lane promoted stochastics from the 1950s, though Kirkpatrick & Dahlquist note the origin is unclear: Ralph Dystant taught it earlier through Investment Educators. The name stuck when CompuTrac's Tim Slater, needing a label for the software in 1978, saw 'stochastic process' handwritten on the course notes. It has nothing to do with randomness."
+        },
+        {
+          "type": "h",
+          "text": "The formulas"
+        },
+        {
+          "type": "formula",
+          "text": "%K = (C − Lₙ) ÷ (Hₙ − Lₙ) × 100",
+          "note": "C = latest close, Lₙ = lowest low and Hₙ = highest high of the last n bars (default 14). Lim's single-bar example: high 1.5020, low 1.4900, close 1.5000 gives %K = 83.3%."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Version",
+            "Main line",
+            "Signal line"
+          ],
+          "rows": [
+            [
+              "Fast stochastic",
+              "Raw %K",
+              "Fast %D = 3-period SMA of %K"
+            ],
+            [
+              "Slow stochastic",
+              "Slow %K = fast %D",
+              "Slow %D = 3-period SMA of slow %K"
+            ],
+            [
+              "Notation 14-3-3",
+              "14-bar window",
+              "smoothed by 3, then by 3 again"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The fast version reacts so sharply that it gives many false signals when prices are choppy, so most traders use the **slow** stochastic, which is the raw line smoothed twice. Lane himself used a 5-day window and smoothed the numerator and denominator separately. Lim notes the 14-bar default originally tracked the half-cycle of a monthly commodity cycle. Lim also tunes the window to the market's *dominant half-cycle*: on GBPUSD, with an average 75-day cycle, he used (75/2) + 1 = 38 bars, which caught the cycle lows with far fewer false oversold signals than 14."
+        },
+        {
+          "type": "h",
+          "text": "Signals"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Overbought/oversold:** 80/20 by default. Lim notes some traders shift up to 90/30 in markets with an upward bias.",
+            "**Crossovers:** %K crossing above %D is bullish, especially near oversold; crossing below is bearish, especially near overbought.",
+            "**Failure swings, divergences and trendline breaks** on the stochastic line.",
+            "**Support/resistance between lines:** Lim shows slow %K bouncing off %D in trends."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Kirkpatrick & Dahlquist say the stochastic works best in **trading ranges**, where crossovers and failure swings at 80/20 do well. In trends, rely on divergences, trendline breaks and failure swings instead. In a strong uptrend the oscillator may never reach oversold, so an overbought 'sell' is a reason to take profits on a long, *not* a reason to go short. Lim adds that when the window's range is very narrow, %K swings erratically between extremes."
+        },
+        {
+          "type": "p",
+          "text": "**Stochastic RSI** (Lim) applies the %K formula to RSI values instead of prices: (RSI − lowest RSI) ÷ (highest RSI − lowest RSI). It gives faster turns and, in Lim's Apple example, flagged buyable dips within an uptrend. Testing results are mixed, as with all oscillators. Thomas (2003) found that only extreme readings had some predictive value. Bauer & Dahlquist found long signals at peaks and troughs beyond the levels beat short signals, in a strongly rising 1985–1996 market."
+        },
+        {
+          "type": "chart",
+          "demo": "stochastic",
+          "caption": "Compare fast (14-3) and slow (14-3-3) stochastics in a range, then in a trend. Note how often 'overbought' was followed by more gains during the trend."
+        }
+      ],
+      "takeaways": [
+        "%K = (close − lowest low) ÷ (highest high − lowest low) × 100 over n bars (default 14).",
+        "Fast %D is a 3-bar SMA of %K; the slow stochastic smooths once more (14-3-3).",
+        "80/20 crossovers work best in ranges; in trends use divergence and failure swings.",
+        "An overbought reading in an uptrend means exit or tighten stops, not go short."
+      ],
+      "quiz": [
+        {
+          "q": "The 14-day high is 60, the low is 40 and today's close is 45. What is %K?",
+          "options": [
+            "25",
+            "45",
+            "75",
+            "112.5"
+          ],
+          "answer": 0,
+          "explain": "(45 − 40) ÷ (60 − 40) × 100 = 5/20 × 100 = 25. The close is in the lower quarter of the range."
+        },
+        {
+          "q": "In a 14-3-3 slow stochastic, what is the slow %D?",
+          "options": [
+            "A 14-period EMA of price",
+            "Raw %K",
+            "A 3-period SMA of raw %K",
+            "A 3-period SMA of the 3-period SMA of %K"
+          ],
+          "answer": 3,
+          "explain": "Slow %K is the 3-bar SMA of raw %K (equal to fast %D), and slow %D smooths it again with another 3-bar SMA."
+        },
+        {
+          "q": "In a strong uptrend the slow stochastic crosses down from above 80. What do Kirkpatrick & Dahlquist suggest?",
+          "options": [
+            "Treat it as a possible exit for longs, not a short entry",
+            "Double the long position",
+            "Ignore all stochastic signals",
+            "Open a short position"
+          ],
+          "answer": 0,
+          "explain": "In strong trends the oscillator may never reach oversold, so overbought sell signals are suspect as short entries."
+        },
+        {
+          "q": "Why does Lim tune the stochastic to 38 bars on GBPUSD?",
+          "options": [
+            "38 is a Fibonacci ratio",
+            "It is about half of the 75-day dominant cycle",
+            "Brokers require it",
+            "It removes the need for %D"
+          ],
+          "answer": 1,
+          "explain": "Lim tunes oscillators to the dominant half-cycle: (75/2) + 1 = 38.5, rounded down to 38."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Over the last 14 days the highest high is $58, the lowest low is $46, and today's close is $55. What is the raw %K?",
+          "answer": 75,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "%K = (55 − 46) ÷ (58 − 46) × 100 = 9 ÷ 12 × 100 = 75%. The close is three-quarters of the way up the 14-day range: strong, but below the 80 overbought line."
+        }
+      ]
+    },
+    {
+      "id": "osc-macd",
+      "title": "MACD: 12/26/9, histogram and signal crossovers",
+      "minutes": 10,
+      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 18 (Moving Average Convergence-Divergence); Lim, Handbook of Technical Analysis, ch. 8.6 (MACD and MACD Histogram) and ch. 11.2 (Detrended to Be an Oscillator)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Gerald Appel's **Moving Average Convergence-Divergence** turns a two-EMA crossover into an oscillator. Lim calls this *detrending*: subtracting one average from another removes the trend and leaves only the gap between them. When the trend strengthens, the fast EMA pulls away from the slow one (divergence) and MACD moves away from zero. When the trend tires, the averages converge and MACD drifts back toward zero."
+        },
+        {
+          "type": "formula",
+          "text": "MACD = EMA(12) − EMA(26)      Signal = EMA(9) of MACD      Histogram = MACD − Signal",
+          "note": "Lim notes Appel originally described 15% and 7.5% exponential averages, which work out to about 12 and 26 periods using n = 2/α − 1."
+        },
+        {
+          "type": "h",
+          "text": "Four ways to read MACD"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Zero line:** MACD above zero means the 12-EMA is above the 26-EMA. A zero-line cross is exactly the same signal as a 12/26 EMA crossover, so it adds nothing new and lags.",
+            "**Signal-line crossovers:** MACD crossing its 9-period signal line gives earlier signals than the zero line, and many practitioners prefer it (Lim). Kirkpatrick & Dahlquist add a trend filter: when MACD is above zero (uptrend), take the upward signal-line crosses. Downward crosses in an uptrend are 'not at all reliable'.",
+            "**Overbought/oversold:** MACD is unbounded, so extremes must be read from the market's own history. Thomas (2003) found such extremes performed well.",
+            "**Divergence:** a higher price high with a lower MACD peak is a warning. Bauer & Dahlquist found MACD divergences useful, especially in falling markets."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The histogram: double detrending"
+        },
+        {
+          "type": "p",
+          "text": "The histogram measures the gap between MACD and its signal line. It is zero whenever the two cross. Because it is detrended a second time, Lim notes it **turns before MACD itself**. A shrinking histogram warns that a crossover is coming. Its peaks and troughs can be used for divergence analysis and for spotting short swings within the larger trend."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Kirkpatrick & Dahlquist's Apple chart (late 2009 to early 2010) showed a significant negative divergence in January, when MACD failed to confirm a new price high. They handle a downward crossover from above the midpoint by placing an **entry stop just below the low of the signal bar**, so price must confirm. The protective stop goes at the previous high. Upward crossovers from below the midpoint are handled the same way in reverse."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "MACD is built from the same closes as every other price oscillator. Kirkpatrick & Dahlquist show a short 3/10 MACD tracking the 14-day RSI almost line for line. Adding both to a chart does not double your evidence."
+        },
+        {
+          "type": "chart",
+          "demo": "macd",
+          "caption": "Watch the histogram shrink before each signal-line cross. Then filter: count only bullish crosses while MACD is above zero and compare the hit rate."
+        }
+      ],
+      "takeaways": [
+        "MACD = EMA12 − EMA26; signal = 9-period EMA of MACD; histogram = MACD − signal.",
+        "A zero-line cross is just a 12/26 EMA crossover; signal-line crosses come earlier.",
+        "In an uptrend (MACD above zero), favor bullish signal crosses and distrust bearish ones.",
+        "The histogram turns first. Divergences need price confirmation, such as an entry stop beyond the signal bar."
+      ],
+      "quiz": [
+        {
+          "q": "A MACD zero-line crossing is equivalent to...",
+          "options": [
+            "the histogram peaking",
+            "RSI crossing 50",
+            "the 12-period EMA crossing the 26-period EMA",
+            "price crossing its 9-period EMA"
+          ],
+          "answer": 2,
+          "explain": "MACD = EMA12 − EMA26, so it equals zero exactly when the two EMAs cross."
+        },
+        {
+          "q": "Why does the MACD histogram tend to reverse before the MACD line?",
+          "options": [
+            "It is double-detrended (MACD minus its own average), which reduces lag",
+            "It is plotted ahead in time",
+            "It uses a longer lookback",
+            "It uses volume"
+          ],
+          "answer": 0,
+          "explain": "Lim: each round of detrending removes lag. The histogram shrinks as MACD and its signal line converge, before they actually cross."
+        },
+        {
+          "q": "MACD is above zero in a clear uptrend and crosses below its signal line. How do Kirkpatrick & Dahlquist rate that signal?",
+          "options": [
+            "Identical to a death cross",
+            "A volume signal",
+            "A highly reliable short entry",
+            "Not reliable while the trend is up"
+          ],
+          "answer": 3,
+          "explain": "They advise taking upward crossovers in an uptrend. Downward crossovers against the trend are unreliable."
+        },
+        {
+          "q": "Why can't fixed levels such as 70/30 be used for MACD overbought/oversold?",
+          "options": [
+            "MACD is bounded between −1 and +1",
+            "MACD is unbounded and point-based, so extremes depend on each market's history and price level",
+            "MACD has no extremes",
+            "Exchanges forbid it"
+          ],
+          "answer": 1,
+          "explain": "Unbounded oscillators require historical extremes for each instrument, as Lim explains."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "The 12-period EMA is $103.40 and the 26-period EMA is $101.15. What is the MACD value?",
+          "answer": 2.25,
+          "tolerance": 0.005,
+          "unit": "",
+          "explain": "MACD = 103.40 − 101.15 = +2.25. It is positive, so the fast average is above the slow one, consistent with an uptrend."
+        },
+        {
+          "type": "calc",
+          "q": "Using the MACD of 2.25 from the previous question, the 9-period signal line is 1.80. What is the histogram value?",
+          "answer": 0.45,
+          "tolerance": 0.005,
+          "unit": "",
+          "explain": "Histogram = MACD − signal = 2.25 − 1.80 = +0.45. If it shrinks over the next bars, a bearish signal-line cross is approaching."
+        }
+      ]
+    },
+    {
+      "id": "osc-cci-williams",
+      "title": "CCI, Williams %R and the redundancy trap",
+      "minutes": 9,
+      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 18 (Williams %R, Commodity Channel Index, Similarities Between Oscillators); Lim, Handbook of Technical Analysis, ch. 8.2 (OBOS levels for CCI, multicollinearity)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Kirkpatrick & Dahlquist group these two with the stochastic because all three ask a similar question: how far has price stretched away from its recent norm? Knowing them helps you read other people's charts. Their main lesson, though, is that you shouldn't stack them."
+        },
+        {
+          "type": "h",
+          "text": "Williams %R: an inverted stochastic"
+        },
+        {
+          "type": "formula",
+          "text": "%R = (Hₙ − C) ÷ (Hₙ − Lₙ) × (−100)",
+          "note": "Measures the close relative to the window's *high* instead of its low. Most platforms show it from 0 (close at the high) to −100 (close at the low). Kirkpatrick & Dahlquist print it without the minus sign."
+        },
+        {
+          "type": "p",
+          "text": "Because it is a mirror image of raw %K (%R = %K − 100 on the negative scale), %R gives the same information. The common reading is that values above −20 are overbought and below −80 oversold. The same caution applies: in a strong rally, %R can stay pinned near 0 for weeks."
+        },
+        {
+          "type": "h",
+          "text": "Commodity Channel Index (CCI)"
+        },
+        {
+          "type": "p",
+          "text": "Donald Lambert described the CCI in *Commodities* magazine in October 1980. Despite the name, it works on any market. It measures how far the **typical price** is from its moving average, scaled by the average size of such deviations."
+        },
+        {
+          "type": "formula",
+          "text": "TP = (H + L + C) ÷ 3      CCI = (TP − SMA(TP, n)) ÷ (0.015 × Mean deviation)",
+          "note": "Lambert used n = 20 (Kirkpatrick & Dahlquist chart a 14-period version). The 0.015 constant was chosen so most readings fall between −100 and +100."
+        },
+        {
+          "type": "list",
+          "items": [
+            "CCI is **unbounded**: readings beyond ±100 are common, which bothers some analysts.",
+            "Lim's levels: +100 overbought, −100 oversold. These line up roughly with a 1-standard-deviation Bollinger Band, and ±200 with the 2-sigma bands.",
+            "Zero-line crosses act as trend signals, much like RSI crossing 50.",
+            "Barbara Star (Active Trader, 2004) runs a stochastic on the CCI to bound and smooth it. In trends she uses it for entries with the trend only; in ranges she uses it for overbought and oversold."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The redundancy trap (multicollinearity)"
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Lim calls it **multicollinearity**. RSI, CCI, stochastics, ROC, MACD and momentum are all built from the same closes, so they agree with one another almost automatically. On Lim's Goldman Sachs chart, default RSI 50-line crosses and CCI zero-line crosses were nearly identical. Kirkpatrick & Dahlquist show the CCI and fast stochastic tracing the same path and call using both a duplication of effort that breeds false confidence."
+        },
+        {
+          "type": "p",
+          "text": "The fix is to add *different information*, not more of the same. Pair one price oscillator with a volume-based tool (money flow, OBV), a breadth or sentiment measure (McClellan Oscillator, put/call ratio), or a trend-strength gauge like ADX. If you want more than one price oscillator, Kirkpatrick & Dahlquist suggest using different periods rather than different formulas over the same period. Both books end on the same advice: master one or two oscillators thoroughly rather than following mechanical signals from many."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Oscillator",
+            "Bounded?",
+            "Typical OB / OS",
+            "Built from"
+          ],
+          "rows": [
+            [
+              "Stochastic %K",
+              "0 to 100",
+              "80 / 20",
+              "Close vs n-bar range"
+            ],
+            [
+              "Williams %R",
+              "0 to −100",
+              "−20 / −80",
+              "Close vs n-bar range (inverted)"
+            ],
+            [
+              "RSI",
+              "0 to 100",
+              "70 / 30",
+              "Avg gain vs avg loss"
+            ],
+            [
+              "CCI",
+              "Unbounded",
+              "+100 / −100",
+              "Typical price vs its SMA"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "cci",
+          "caption": "Plot CCI(20) and look for readings beyond ±100. Then overlay RSI(14) and count how often their signals coincide."
+        },
+        {
+          "type": "chart",
+          "demo": "williams-r",
+          "caption": "Compare Williams %R(14) with the stochastic from the previous lesson. They are mirror images."
+        }
+      ],
+      "takeaways": [
+        "%R = (highest high − close) ÷ range × −100; it mirrors the stochastic.",
+        "CCI = (typical price − its SMA) ÷ (0.015 × mean deviation); ±100 are the usual extremes.",
+        "Price-based oscillators are highly correlated, so stacking them gives false confidence.",
+        "Diversify with volume, breadth or trend-strength data, and master one or two oscillators."
+      ],
+      "quiz": [
+        {
+          "q": "The 14-day high is 80, the low is 60 and the close is 75. What is Williams %R?",
+          "options": [
+            "−25",
+            "−75",
+            "+25",
+            "75"
+          ],
+          "answer": 0,
+          "explain": "%R = (80 − 75) ÷ (80 − 60) × −100 = 5/20 × −100 = −25. The close is near the top of the range."
+        },
+        {
+          "q": "What does the CCI measure?",
+          "options": [
+            "The deviation of typical price from its moving average, scaled by mean deviation",
+            "Average gain divided by average loss",
+            "Volume relative to its average",
+            "The close relative to the highest high"
+          ],
+          "answer": 0,
+          "explain": "Lambert's CCI compares typical price with its SMA and divides by 0.015 × mean deviation."
+        },
+        {
+          "q": "Why do Lim and Kirkpatrick & Dahlquist warn against showing RSI, CCI and stochastics together?",
+          "options": [
+            "They only work on futures",
+            "They contradict each other",
+            "They come from the same price data, so their agreement is redundant (multicollinearity)",
+            "They need different charts"
+          ],
+          "answer": 2,
+          "explain": "Agreement among collinear oscillators adds no independent evidence. Add volume, breadth or sentiment data instead."
+        },
+        {
+          "q": "According to Lim, CCI readings of ±200 correspond roughly to...",
+          "options": [
+            "RSI 50",
+            "±2 standard deviation Bollinger Bands",
+            "The 200-day moving average",
+            "A MACD zero cross"
+          ],
+          "answer": 1,
+          "explain": "Lim relates ±100 to roughly 1-sigma bands and ±200 to the 2-sigma Bollinger Bands."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Highest high $58, lowest low $46, close $55 (14 bars). What is Williams %R?",
+          "answer": -25,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "%R = (58 − 55) ÷ (58 − 46) × −100 = 3/12 × −100 = −25. Compare the stochastic: %K = 75 on the same data, and −25 = 75 − 100."
+        },
+        {
+          "type": "calc",
+          "q": "Today's typical price is 105.00, its 20-period SMA is 100.00, and the mean deviation is 2.50. What is the CCI?",
+          "answer": 133.33,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "CCI = (105 − 100) ÷ (0.015 × 2.50) = 5 ÷ 0.0375 = 133.33. That is above +100, so overbought by Lim's convention, but in a strong uptrend CCI can stay above +100 for some time."
+        }
+      ]
+    },
+    {
+      "id": "osc-divergence-regimes",
+      "title": "Divergence, and overbought/oversold in trends vs ranges",
+      "minutes": 10,
+      "source": "Lim, Handbook of Technical Analysis, ch. 8.2 (OBOS, Price-Oscillator Divergence), 8.5 (Trend Trading Using Oscillators), ch. 9.1-9.3 (Divergence Analysis); Kirkpatrick & Dahlquist, Technical Analysis, ch. 18 (What Is Momentum?, Combinations—Determining Trend and Trading Range, Conclusion)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Two mistakes cause most oscillator losses. One is selling every 'overbought' reading in a rising market. The other is treating divergence as a trade by itself. This lesson fixes both, using Lim's divergence framework and Kirkpatrick & Dahlquist's trend-versus-range rules."
+        },
+        {
+          "type": "h",
+          "text": "Overbought first means strong"
+        },
+        {
+          "type": "p",
+          "text": "Lim puts it plainly: an overbought reading is *first and foremost* a sign that a strong uptrend is under way, and only second a sign that a reversal is possible. Oversold works the same way for downtrends. Bounded oscillators in particular stay pinned at extremes during powerful trends. Kirkpatrick & Dahlquist's conclusion is that oscillators are most useful as overbought/oversold gauges in **trading ranges**. In **trends** they work better as *warnings* of a trend change, and they are skewed in the trend's direction, so they give poor countertrend entries."
+        },
+        {
+          "type": "h",
+          "text": "Standard and reverse divergence (Lim)"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Type",
+            "Price",
+            "Oscillator",
+            "Implication"
+          ],
+          "rows": [
+            [
+              "Standard bullish",
+              "Lower low",
+              "Higher low",
+              "Possible upside reversal"
+            ],
+            [
+              "Standard bearish",
+              "Higher high",
+              "Lower high",
+              "Possible downside reversal"
+            ],
+            [
+              "Reverse bullish (hidden)",
+              "Higher low",
+              "Lower low",
+              "Uptrend likely to continue"
+            ],
+            [
+              "Reverse bearish (hidden)",
+              "Lower high",
+              "Higher high",
+              "Downtrend likely to continue"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Lim's **divergence master heuristic**: compare adjacent *peaks* in price and the oscillator. If they point in different directions, expect weakness. Compare adjacent *troughs*. If they point in different directions, expect strength. This one rule covers both standard and reverse divergence."
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick & Dahlquist also describe a **negative reversal** on the ROC: the oscillator makes a new high but price fails to. That is the reverse of a classic divergence and is also bearish. Divergence is valuable because it turns a lagging indicator into a *leading* one: momentum fades before price turns. Lim adds that divergence is most informative between **non-correlated** series, for example price against a volume or breadth indicator, and that it can appear on every timeframe and wave degree."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "**Divergence is a setup, not a trigger.** A strong trend can produce two or three divergences in a row before it actually turns. Lim requires price confirmation: a broken trendline, a moving-average cross, or a break of support or resistance. Kirkpatrick & Dahlquist use entry stops beyond the signal bar for the same reason."
+        },
+        {
+          "type": "h",
+          "text": "Match the tool to the market regime"
+        },
+        {
+          "type": "p",
+          "text": "Moving averages profit in trends and oscillators profit in ranges, so first decide which regime you are in. Kirkpatrick & Dahlquist's standard combination is Wilder's ADX with an oscillator and a moving average:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**ADX below 20:** trading range, low volatility. Use oscillator overbought/oversold readings and patterns.",
+            "**ADX around 30:** strong trend. Use MA crossovers and patterns. Take only oscillator signals that agree with the trend.",
+            "**ADX above 45:** trend overextended. Watch for divergences, oscillator failures and reversal patterns."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Trading with the trend using oscillators (Lim)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "In an uptrend, act only on bullish oscillator signals: a cross above the midline or signal line, a rise back out of oversold, a bullish standard or reverse divergence, or an upside break of a trendline drawn on the oscillator.",
+            "In a downtrend, act only on the bearish mirror-image signals.",
+            "In a strong, prolonged trend, rely more on price tools (support/resistance, trendlines, MAs, bands) than on oscillators."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "divergence",
+          "caption": "Mark two successive price peaks and the matching RSI peaks. Label the setup as standard or reverse, then find the price event (trendline break or MA cross) that would have confirmed it."
+        }
+      ],
+      "takeaways": [
+        "Overbought first signals strength; selling it in an uptrend fights the trend.",
+        "Standard divergence warns of reversal; reverse (hidden) divergence points to continuation.",
+        "Compare adjacent peaks for bearish clues and adjacent troughs for bullish clues.",
+        "Use ADX to pick the regime: oscillators in ranges, MAs in trends. Always wait for price confirmation."
+      ],
+      "quiz": [
+        {
+          "q": "Price makes a higher low while RSI makes a lower low. Which divergence is this?",
+          "options": [
+            "Reverse (hidden) bearish",
+            "Standard bullish",
+            "Standard bearish",
+            "Reverse (hidden) bullish"
+          ],
+          "answer": 3,
+          "explain": "Higher trough in price with a lower trough in the oscillator is Lim's reverse bullish divergence, which points to the uptrend continuing."
+        },
+        {
+          "q": "Price makes a higher high and MACD makes a lower high. What does Lim say you need before acting?",
+          "options": [
+            "An earnings report",
+            "Nothing; sell immediately",
+            "Price confirmation, such as a trendline or support break",
+            "A second divergence on CCI"
+          ],
+          "answer": 2,
+          "explain": "Divergence is a setup awaiting confirmation. Trends can produce several divergences before turning."
+        },
+        {
+          "q": "According to Kirkpatrick & Dahlquist, where are oscillators most useful as overbought/oversold indicators?",
+          "options": [
+            "Only on weekly charts",
+            "Only for currencies",
+            "In strong trends",
+            "In trading ranges"
+          ],
+          "answer": 3,
+          "explain": "In trends, oscillators are skewed in the trend's direction and work better as warnings of change. In ranges, OB/OS readings work."
+        },
+        {
+          "q": "ADX is 12 and falling. Which approach best fits?",
+          "options": [
+            "Oscillator overbought/oversold trading within the range",
+            "Pyramiding breakouts",
+            "Ignoring all indicators",
+            "MA crossover trend-following"
+          ],
+          "answer": 0,
+          "explain": "Low ADX means no trend. Oscillators and range tactics fit, and crossovers would whipsaw."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "rsi-divergence",
+          "q": "After a long rally, price makes a new high but RSI(14) peaks well below its previous high. Price then breaks its rising trendline. What is the most reasonable reading?",
+          "options": [
+            "Bearish standard divergence, now confirmed by price, so reduce longs or tighten stops",
+            "Bullish continuation signal",
+            "Meaningless because RSI is above 50",
+            "A buy signal because RSI is not overbought"
+          ],
+          "answer": 0,
+          "explain": "Higher price peak plus lower RSI peak is a standard bearish divergence. The trendline break supplies the price confirmation Lim requires before acting."
+        }
+      ]
+    },
+    {
+      "id": "osc-atr-value-charts",
+      "title": "Volatility: ATR, Value Charts and the Price Action Profile",
+      "minutes": 12,
+      "source": "Kirkpatrick & Dahlquist, Technical Analysis, ch. 13 (ATR as a breakout filter); Lim, Handbook of Technical Analysis, ch. 8.6 (Average True Range); Helweg & Stendahl, Dynamic Trading Indicators, ch. 2 (Value Charts), ch. 3 (Price Action Profile), ch. 4 and 6",
+      "body": [
+        {
+          "type": "p",
+          "text": "A move of $2 is huge for a quiet utility and trivial for a volatile tech stock. Volatility tools adjust for this. **ATR** measures how much a market typically moves. Helweg's **Value Charts** go further and redraw price in volatility units, so 'overbought' means the same thing in every market and every period."
+        },
+        {
+          "type": "h",
+          "text": "Average True Range (Wilder)"
+        },
+        {
+          "type": "formula",
+          "text": "TR = max(H − L, |H − Cprev|, |L − Cprev|)      ATR = average of TR over n bars (usually 14)",
+          "note": "Using the previous close captures gaps that a plain high–low range would miss. Kirkpatrick & Dahlquist specify Wilder's smoothing; Lim describes a simple average of TR. Platforms differ."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Breakout filter (K&D):** add a multiple such as 1.5 × the 14-day ATR to a resistance line. Volatile stocks then need a bigger move to confirm a breakout and dull stocks a smaller one.",
+            "**Stops (Lim):** stop distances are usually set as a multiple of ATR.",
+            "**Trend clues (Lim):** rising ATR in an uptrend is bullish and falling ATR in an uptrend is a warning. Extreme ATR readings tend to coincide with price peaks and troughs.",
+            "ATR has no direction and a floor of zero (semi-bounded)."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Value Charts: price relative to fair value, in volatility units"
+        },
+        {
+          "type": "p",
+          "text": "Helweg & Stendahl argue that traders care about *value*, meaning whether price is cheap or expensive relative to where most buyers and sellers trade, not price itself. Their first step plots each bar's open, high, low and close relative to a **floating axis** that stands for fair value. That 'relative chart' fails on its own: as a market gets more volatile, the deviations simply grow. In soybeans in 1988 the relative chart's swings grew by roughly 400%. Dividing by a **dynamic volatility unit** fixes this."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Floating axis = 5-bar simple average of the median price (H + L)/2.",
+            "Volatility unit = (5-bar average of daily range H − L) × 0.20.",
+            "Value Chart price = (price − floating axis) ÷ volatility unit, calculated for each of O, H, L and C."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Helweg's AT&T example (Aug 30, 1999): high 41.39, floating axis 41.23, volatility unit 0.42, giving a Value Chart high of (41.39 − 41.23) ÷ 0.42 = 0.38, which is fair value. On Sept 23, 1999 the Value Chart low reached −9.24, in the significantly oversold zone."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Value Chart reading",
+            "Zone"
+          ],
+          "rows": [
+            [
+              "Above +8",
+              "Significantly overbought"
+            ],
+            [
+              "+4 to +8",
+              "Moderately overbought"
+            ],
+            [
+              "−4 to +4",
+              "Fair value"
+            ],
+            [
+              "−4 to −8",
+              "Moderately oversold"
+            ],
+            [
+              "Below −8",
+              "Significantly oversold"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "The Price Action Profile"
+        },
+        {
+          "type": "p",
+          "text": "Stack every historical Value Chart bar sideways into a histogram and you get the **Price Action Profile**. On about 30 years of daily soybeans data it formed a bell curve. The relative chart's profile was a useless 'thorn' shape. In the book's soybeans profile, 67.03% of activity fell between −4 and +4 and 95.25% between −8 and +8, while trading below −8 happened only 2.08% of the time. That is why ±4 and ±8 approximate one and two standard deviations. Helweg found similar profiles across very different markets and decades, which supports using the same zones everywhere."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Applications from the book: in the 1995 S&P 500 futures bull market, buying when the Value Chart fell below −6 (a level traded only 4.87% of the time) found 17 entries, 9 of which never showed a loss over the next 100 days. Helweg adds that this was an ideal bull market and urges combining Value Charts with other tools. In choppy 1999 soybeans, a trend-following system bought at +9.61 and +9.56, levels seen only 1.37% of the time. Waiting for −6/+6 entries instead improved prices by $5,100 per contract over three trades."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Helweg is explicit that a short-term (daily) Value Chart says nothing about the *long-term* direction. It identifies attractive and unattractive entry levels. A market that is oversold can still become more oversold. The minimum rule: don't buy in the significantly overbought zone and don't sell in the significantly oversold zone."
+        },
+        {
+          "type": "chart",
+          "demo": "atr",
+          "caption": "Plot ATR(14) and add a 1.5 × ATR band above a resistance line. See how the breakout threshold widens as volatility rises."
+        },
+        {
+          "type": "chart",
+          "demo": "value-chart",
+          "caption": "Turn on the Value Chart with ±4 and ±8 bands. Find bars that pierced +8 or −8 and check what price did over the next few sessions."
+        }
+      ],
+      "takeaways": [
+        "True range includes gaps by using the prior close; ATR averages it, usually over 14 bars.",
+        "Multiples of ATR adjust breakout filters and stops to each market's volatility.",
+        "Value Chart = (price − 5-bar median average) ÷ (0.2 × 5-bar average range).",
+        "±4 is fair value and beyond ±8 is significantly overbought or oversold (about 2 standard deviations in the Price Action Profile).",
+        "Value Charts time short-term entries. They do not forecast long-term direction."
+      ],
+      "quiz": [
+        {
+          "q": "Yesterday's close was $50. Today the high is $49 and the low is $47 after a gap down. What is today's true range?",
+          "options": [
+            "$2",
+            "$1",
+            "$3",
+            "$4"
+          ],
+          "answer": 2,
+          "explain": "Candidates: H − L = 2; |49 − 50| = 1; |47 − 50| = 3. The true range is the largest, $3, which captures the gap."
+        },
+        {
+          "q": "How is Helweg's dynamic volatility unit calculated?",
+          "options": [
+            "14-day ATR × 2",
+            "5-bar average of (high − low) × 0.20",
+            "Standard deviation of closes × 0.015",
+            "The 20-day SMA of closes"
+          ],
+          "answer": 1,
+          "explain": "The volatility unit is one-fifth of the 5-bar average daily range. Dividing by it puts deviations on a common scale."
+        },
+        {
+          "q": "A Value Chart close of +6.3 falls in which zone?",
+          "options": [
+            "Moderately oversold",
+            "Fair value",
+            "Moderately overbought",
+            "Significantly overbought"
+          ],
+          "answer": 2,
+          "explain": "+4 to +8 is moderately overbought. Above +8 would be significantly overbought."
+        },
+        {
+          "q": "Why did Helweg reject simple 'relative' charts (price minus moving average)?",
+          "options": [
+            "Their deviations grew with volatility, so fixed overbought levels stopped working",
+            "They required volume",
+            "They only worked on stocks",
+            "They were too smooth"
+          ],
+          "answer": 0,
+          "explain": "Without volatility adjustment the deviations widened as markets became more volatile (soybeans 1988), and the profile was shaped like a thorn instead of a bell curve."
+        },
+        {
+          "q": "What does the soybeans Price Action Profile show about the ±8 Value Chart range?",
+          "options": [
+            "It is never exceeded",
+            "It equals one standard deviation",
+            "It contains about 50% of activity",
+            "It contains about 95% of activity, close to two standard deviations"
+          ],
+          "answer": 3,
+          "explain": "In the book's soybeans profile, 95.25% of Value Chart activity fell between −8 and +8, close to the Empirical Rule's two-sigma 95%."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Today: high $52.40, low $50.90. Yesterday's close: $53.10. What is today's true range?",
+          "answer": 2.2,
+          "tolerance": 0.005,
+          "unit": "$",
+          "explain": "H − L = 1.50; |52.40 − 53.10| = 0.70; |50.90 − 53.10| = 2.20. TR = the largest = $2.20. The gap down from 53.10 makes the true range larger than the bar's own range."
+        },
+        {
+          "type": "calc",
+          "q": "A stock's floating axis (5-bar average of median prices) is $60.00 and its 5-bar average daily range is $1.75. Today's high is $62.10. What is the Value Chart high?",
+          "answer": 6,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Volatility unit = 1.75 × 0.20 = 0.35. Value Chart high = (62.10 − 60.00) ÷ 0.35 = 2.10 ÷ 0.35 = +6.0, which is moderately overbought (+4 to +8). It is not yet in the significantly overbought zone above +8."
+        }
+      ]
+    }
+  ]
+}

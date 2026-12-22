@@ -1,0 +1,893 @@
+{
+  "id": "gaps",
+  "order": 7,
+  "title": "Price Gaps",
+  "level": "Intermediate",
+  "icon": "gap",
+  "summary": "What gaps are, how to tell common, breakaway, runaway and exhaustion gaps apart, island reversals, whether gaps really must be filled, and what large-sample research says about trading them.",
+  "sources": [
+    {
+      "book": "Technical Analysis of Gaps: Identifying Profitable Gaps for Trading",
+      "author": "Julie R. Dahlquist, Richard J. Bauer Jr.",
+      "year": 2012
+    },
+    {
+      "book": "Technical Analysis of Stock Trends, 9th ed.",
+      "author": "Robert D. Edwards, John Magee, W.H.C. Bassetti",
+      "year": 2007
+    },
+    {
+      "book": "Encyclopedia of Chart Patterns, 2nd ed.",
+      "author": "Thomas N. Bulkowski",
+      "year": 2005
+    }
+  ],
+  "lessons": [
+    {
+      "id": "gap-basics",
+      "title": "What a gap is: full, partial and meaningless gaps",
+      "minutes": 9,
+      "source": "Dahlquist & Bauer, Technical Analysis of Gaps, ch. 1-3; Edwards & Magee, ch. 12 (Which Gaps Are Significant?)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A gap is a hole in the price chart: price jumps from one trading period to the next and skips a range of prices where no shares change hands. Dahlquist and Bauer start with a simple example: if a stock's lowest price one day was $5.20 and its highest price the next day was $5.01, nothing traded between $5.01 and $5.20, leaving a 19-cent gap down."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Gap up**: today's low is above yesterday's high.",
+            "**Gap down**: today's high is below yesterday's low.",
+            "On a candlestick chart the Japanese call these **rising windows** and **falling windows**. The candles, wicks included, must not overlap."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Full gaps versus partial (opening) gaps"
+        },
+        {
+          "type": "p",
+          "text": "A **full gap** leaves the whole day's range outside the previous day's range, so the hole is still on the daily chart at the close. A **partial gap** (Dahlquist and Bauer call it an **opening gap**) opens beyond the prior day's range, but trading during the day moves back and overlaps it. On a daily bar chart the hole disappears, though it still shows on intraday charts. Every gap starts as an opening gap; most do not survive the session. In their January-June 2010 sample of 1,702 stocks there were 52,616 opening gaps, and only 12,746 remained unfilled at the close, so about **76% of opening gaps closed the same day**. Traders often watch the first half hour: an opening gap that has not filled by then is said to have better odds of running in the gap's direction."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Dahlquist and Bauer label the gap day **Day 0**. You only know it was a full gap at Day 0's close, so the earliest realistic entry is the **open of Day 1**. All their returns are measured from that open, which keeps the research honest."
+        },
+        {
+          "type": "h",
+          "text": "Measuring gap size"
+        },
+        {
+          "type": "formula",
+          "text": "Up gap size % = (Day 0 low - Day -1 high) / Day -1 high × 100",
+          "note": "Down gap size % = (Day 0 high - Day -1 low) / Day -1 low × 100, which gives a negative number. Wick to wick, as in Dahlquist and Bauer."
+        },
+        {
+          "type": "p",
+          "text": "Using that definition, their 1995-2011 database of liquid US stocks contained 213,932 gaps: 116,903 up and 97,029 down. The average up gap was **1.11%** and the average down gap **-1.34%**; most gaps were under 1%. Gaps are not disappearing, despite decimal pricing and faster news: they found 32,232 gaps in 2011 alone, about 128 per trading day, more than double the count five years earlier. To keep the study realistic they only counted stocks trading at least $5 million a day and 100,000 shares a day (scaled down for earlier years)."
+        },
+        {
+          "type": "h",
+          "text": "Gaps that mean nothing"
+        },
+        {
+          "type": "p",
+          "text": "Edwards & Magee strip out three kinds of gaps before analysing anything:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Gaps no wider than the normal tick-to-tick price change for that stock.",
+            "Gaps in thin issues that gap habitually; if a chart is full of gaps, no single one means much.",
+            "**Ex-dividend gaps**, caused by a mechanical drop in value, not by a change in supply and demand."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "What remains are gaps that are unusual for that stock, in issues active enough to normally produce solid charts. Those may carry forecasting value, and the next lessons sort them into types."
+        },
+        {
+          "type": "chart",
+          "demo": "gaps",
+          "caption": "Find the gaps on the chart. For each, check that the bars do not overlap at all, then compute its size as a percentage of the prior day's high or low."
+        }
+      ],
+      "takeaways": [
+        "A full gap up means today's low is above yesterday's high; a full gap down means today's high is below yesterday's low.",
+        "Partial (opening) gaps fill within the day about 76% of the time in Dahlquist and Bauer's 2010 sample.",
+        "Gap size is measured wick to wick as a percentage; the average was about 1.1% for up gaps and -1.3% for down gaps.",
+        "Ignore tiny gaps, gaps in habitually thin stocks, and ex-dividend gaps.",
+        "A gap is only confirmed at the close, so the first realistic entry is the next day's open."
+      ],
+      "quiz": [
+        {
+          "q": "Which condition defines a full gap up?",
+          "options": [
+            "Today's open is above yesterday's close",
+            "Today's low is above yesterday's high",
+            "Today's close is above yesterday's high",
+            "Today's high is above yesterday's high"
+          ],
+          "answer": 1,
+          "explain": "The bars must not overlap at all. An open above yesterday's close (or high) that later trades back into yesterday's range is only a partial, opening gap."
+        },
+        {
+          "q": "In Dahlquist and Bauer's January-June 2010 sample, roughly what share of opening gaps filled during the same session?",
+          "options": [
+            "About 76%",
+            "About 24%",
+            "About 50%",
+            "About 95%"
+          ],
+          "answer": 0,
+          "explain": "Of 52,616 opening gaps, 12,746 survived the day, so about 76% closed intraday and about 24% became true gaps on the daily chart."
+        },
+        {
+          "q": "Why do Dahlquist and Bauer measure returns from the open of Day 1?",
+          "options": [
+            "Because Day 1 always has the highest volume",
+            "To include the gap itself in the profit",
+            "Because opening prices are adjusted for dividends",
+            "Because you cannot know a full gap occurred until Day 0 closes"
+          ],
+          "answer": 3,
+          "explain": "A gap may fill intraday, so it is only confirmed at the close. Entering at the next open avoids hindsight bias."
+        },
+        {
+          "q": "Which gap do Edwards & Magee say has no trend significance at all?",
+          "options": [
+            "A gap out of an ascending triangle",
+            "A gap in the middle of a fast advance",
+            "An ex-dividend gap",
+            "A gap after a long rally on huge volume"
+          ],
+          "answer": 2,
+          "explain": "Ex-dividend gaps reflect a mechanical change in value, not a change in supply and demand. The others may be breakaway, runaway or exhaustion gaps."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Yesterday's high was $50.00. Today the stock's low is $51.20 and it never trades lower. What is the gap size in percent (Dahlquist and Bauer's wick-to-wick method)?",
+          "answer": 2.4,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Up gap size = (51.20 - 50.00) / 50.00 × 100 = 1.20 / 50 × 100 = 2.4%. That is more than twice the 1.11% average up gap in their database."
+        },
+        {
+          "type": "calc",
+          "q": "Yesterday's low was $80.00. Today's high is $76.40. What is the down gap size in percent? (Enter a negative number.)",
+          "answer": -4.5,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "Down gap size = (76.40 - 80.00) / 80.00 × 100 = -3.60 / 80 × 100 = -4.5%. A gap this large relative to the -1.34% average deserves attention."
+        }
+      ]
+    },
+    {
+      "id": "gap-four-types",
+      "title": "Common, breakaway, runaway and exhaustion gaps",
+      "minutes": 11,
+      "source": "Edwards & Magee, ch. 12 (Gaps); Bulkowski, Encyclopedia of Chart Patterns, ch. 23 (Gaps); Dahlquist & Bauer, ch. 1",
+      "body": [
+        {
+          "type": "p",
+          "text": "Once meaningless gaps are removed, Edwards & Magee sort the rest by **where they occur**: inside a congestion area, at the exit from one, in the middle of a fast move, or at its end. Context, not size, tells you the type. Bulkowski and Dahlquist and Bauer use the same four classes."
+        },
+        {
+          "type": "h",
+          "text": "1. Common (area or pattern) gaps"
+        },
+        {
+          "type": "p",
+          "text": "These appear **inside** trading ranges such as rectangles and triangles, where trading is thin in the middle of the range. Edwards & Magee say their forecasting value is practically nil, except that they tell you a congestion area is forming, and they appear more often in consolidations than in reversals. Bulkowski describes a distinctive **hook**: price curls back and closes the gap within days, often the next session, with no new highs or lows after it. In his sample, area gaps closed in **3 days** on average and about 90% closed within a week. His verdict: too short-lived to trade profitably."
+        },
+        {
+          "type": "h",
+          "text": "2. Breakaway gaps"
+        },
+        {
+          "type": "p",
+          "text": "A breakaway gap happens as price **leaves** a congestion area or breaks a trendline, and it marks the start of a trend. Edwards & Magee explain why flat-topped patterns produce them: sellers who watched price stall at, say, $40 time after time leave few offers just above it, so when the supply at $40 is gone, the next buyer has to jump the price. Their observations:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "False breakouts are **seldom** accompanied by gaps, so a gap helps confirm a genuine breakout.",
+            "Given two stocks breaking out of similar triangles, they would prefer the one that gapped out.",
+            "Breakaway gaps carry **no measuring implication** of their own.",
+            "Volume test: if most trading happened at the takeoff level and little beyond the gap, there is perhaps a 50-50 chance the next minor reaction fills it. If heavy volume developed on the far side, a near-term fill is unlikely."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bulkowski adds that breakaway gaps come with high volume, usually from some fundamental event, and that the trend continues long enough to make several new highs (or lows). They rarely close quickly: only 1-9% closed within a week, and in bull markets just 66% of upward breakaway gaps had closed after a year. Dahlquist and Bauer call breakaway gaps the most profitable type in traditional theory, because they put you on a new trend early."
+        },
+        {
+          "type": "h",
+          "text": "3. Runaway (continuation or measuring) gaps"
+        },
+        {
+          "type": "p",
+          "text": "These occur in the middle of a fast, straight-line move, well away from any congestion area, when price is moving most easily relative to volume. They stay open while price keeps making new highs or lows. Edwards & Magee say they are less frequent than the first two types but far more useful, because they tend to appear near the **halfway point** of the move. The next lesson covers the measuring rule."
+        },
+        {
+          "type": "h",
+          "text": "4. Exhaustion gaps"
+        },
+        {
+          "type": "p",
+          "text": "Exhaustion gaps come at the **end** of a fast move, often unusually wide and on very heavy volume: one last leap before the trend stops. Price makes few or no new extremes afterwards and the gap closes quickly. Dahlquist and Bauer point out the practical problem: an exhaustion gap looks almost identical to a runaway gap on the day it happens. It is often only obvious in hindsight."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Gap type (Bulkowski, US stocks)",
+            "Closed within a week, up gaps (bull / bear)",
+            "Closed within a week, down gaps (bull / bear)"
+          ],
+          "rows": [
+            [
+              "Area (common)",
+              "89% / 93%",
+              "92% / 89%"
+            ],
+            [
+              "Breakaway",
+              "2% / 9%",
+              "1% / 1%"
+            ],
+            [
+              "Continuation (runaway)",
+              "4% / 20%",
+              "9% / 13%"
+            ],
+            [
+              "Exhaustion",
+              "61% / 78%",
+              "64% / 63%"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Speed of closing is itself a classifier. A gap that hooks shut within days was probably an area or exhaustion gap; one that stays open while price keeps making new extremes was probably breakaway or runaway."
+        },
+        {
+          "type": "chart",
+          "demo": "gaps",
+          "caption": "Label each gap by its location: inside a range (common), leaving a range (breakaway), mid-move (runaway), or at the end of the move (exhaustion). Check how quickly each one closes."
+        }
+      ],
+      "takeaways": [
+        "Gap type depends on location: inside a range, leaving a range, mid-trend, or at the end of a trend.",
+        "Common gaps close within days (about 90% within a week) and have little forecasting value.",
+        "Breakaway gaps confirm breakouts, rarely fill quickly, and carry no measuring rule of their own.",
+        "Runaway gaps tend to appear near the halfway point of a fast move.",
+        "Exhaustion gaps are wide, high-volume and quick to close, but hard to tell from runaway gaps on the day."
+      ],
+      "quiz": [
+        {
+          "q": "A stock trading in a five-week rectangle gaps up in the middle of the range and closes the gap two days later. What type of gap was it most likely?",
+          "options": [
+            "Breakaway",
+            "Common (area)",
+            "Runaway",
+            "Exhaustion"
+          ],
+          "answer": 1,
+          "explain": "It formed inside a congestion area and hooked shut within days, the classic area gap. Bulkowski found about 90% of these close within a week."
+        },
+        {
+          "q": "What do Edwards & Magee say about gaps and false breakouts?",
+          "options": [
+            "False moves are seldom accompanied by gaps",
+            "Most false breakouts start with a gap",
+            "Gaps make false moves more likely in triangles",
+            "There is no relationship"
+          ],
+          "answer": 0,
+          "explain": "A conspicuous gap out of a pattern is good evidence the breakout is genuine, and they would favour the stock that gapped out over one that crept out."
+        },
+        {
+          "q": "In Bulkowski's data, which gap type was least likely to close within a week?",
+          "options": [
+            "Area",
+            "Exhaustion",
+            "Ex-dividend",
+            "Breakaway"
+          ],
+          "answer": 3,
+          "explain": "Only 1-9% of breakaway gaps closed within a week, compared with about 90% of area gaps and 61-78% of exhaustion gaps."
+        },
+        {
+          "q": "Why do Dahlquist and Bauer say classifying gaps is a practical problem for traders?",
+          "options": [
+            "Gaps are too rare to study",
+            "Breakaway gaps cannot be seen on daily charts",
+            "The type is often clear only in hindsight, especially runaway versus exhaustion",
+            "Volume data are unavailable"
+          ],
+          "answer": 2,
+          "explain": "Traditional theory says trade breakaway and runaway gaps with the trend and fade exhaustion gaps, but on the gap day itself these can look the same."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "gap-breakaway",
+          "q": "After ten weeks in a tight ascending triangle with a flat top at $40, the stock opens at $41.80 on triple its average volume, never trades back to $40, and heavy volume continues above the gap. What does the book evidence suggest?",
+          "options": [
+            "An area gap that will likely fill within a few days",
+            "A breakaway gap; a quick fill is unlikely, so treat it as the start of a new up-move",
+            "An exhaustion gap; sell immediately",
+            "Nothing; gaps out of triangles have no meaning"
+          ],
+          "answer": 1,
+          "explain": "A gap out of a flat-topped congestion area on heavy volume is a breakaway gap. Edwards & Magee note that when heavy trading develops on the far side of the gap, a near-term fill is unlikely; Bulkowski found only a few percent of breakaway gaps close within a week."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "gap-common",
+          "q": "A stock has been moving sideways between $25 and $28 for a month. It gaps up from $26.10 to $26.40 on a slightly higher volume day, then drifts back the next session. What is the most likely outcome?",
+          "options": [
+            "The gap closes within days and the range continues",
+            "The gap marks the halfway point of a big advance",
+            "A new downtrend begins",
+            "The gap stays open for years"
+          ],
+          "answer": 0,
+          "explain": "A gap inside a trading range with no new highs after it is a common (area) gap. Edwards & Magee give these practically no forecasting value; Bulkowski's average closing time was 3 days."
+        }
+      ]
+    },
+    {
+      "id": "gap-measuring-exhaustion-islands",
+      "title": "Measuring gaps, exhaustion gaps and island reversals",
+      "minutes": 11,
+      "source": "Edwards & Magee, ch. 12 (Measuring Implications, Exhaustion Gaps, Island Reversals); Bulkowski, Encyclopedia of Chart Patterns, ch. 23 and 30",
+      "body": [
+        {
+          "type": "h",
+          "text": "The measuring-gap rule"
+        },
+        {
+          "type": "p",
+          "text": "Edwards & Magee describe how a dynamic move develops: volume peaks on the breakout, eases in the middle, and surges again at the end. The runaway gap tends to appear when the move is at full speed, roughly **halfway** between the breakout and the eventual stopping point. That gives a rough projection:"
+        },
+        {
+          "type": "formula",
+          "text": "Target ≈ gap + (gap - start of the move)",
+          "note": "Bulkowski's version: measure from the trend start to the centre of the continuation gap, then add (or subtract) that distance from the gap centre."
+        },
+        {
+          "type": "p",
+          "text": "How close to halfway? Bulkowski measured the gap's position in the price trend: in bull markets upward continuation gaps sat on average **43%** of the way from trend start to trend end, and downward ones about **57%**. Dahlquist and Bauer cite these figures. So, on average, there is a little more room after an up gap and a little less after a down gap. Edwards & Magee reach the same conclusion: the rule works best on semi-log charts, and on arithmetic charts you can expect a bit more on the upside and a bit less on the downside."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Edwards & Magee: use the measuring gap for **getting out, not getting in**. It does not guarantee the move continues to the target, but once the target is reached, the move is probably near its end. If two or three gaps appear, place the halfway point between them and lean conservative, because each new gap brings the move closer to exhaustion."
+        },
+        {
+          "type": "p",
+          "text": "Bulkowski's sample trade shows the method: a trader measured from the trend low of $54.75 to the centre of a continuation gap at $60.25 (5.50 points) and projected a top near $65.75. The stock peaked at $66 that day."
+        },
+        {
+          "type": "h",
+          "text": "Telling exhaustion from continuation"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**The day after** is the best test: if volume explodes but price makes little progress, suspect exhaustion. A **reversal day** closing back near the gap edge makes it almost certain.",
+            "If the move has already fulfilled the measuring implications of the pattern it came from, exhaustion is more likely; if the target is still far away, continuation is more likely.",
+            "An exhaustion gap is seldom the **first** gap of a runaway move; treat the first gap as continuation and each later, wider gap with more suspicion.",
+            "Exhaustion gaps usually close within **2 to 5 days** (Edwards & Magee). Bulkowski's averages were 7-14 days, with about two-thirds closed within a week."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "An exhaustion gap says 'stop', not necessarily 'reverse'. Price may reverse or simply build a congestion area. Edwards & Magee still advise closing positions at once, since you can always re-enter if the old trend resumes. Bulkowski's tactic: close out the day after new highs (or lows) fail to appear, and expect violent reversals to follow some exhaustion gaps."
+        },
+        {
+          "type": "h",
+          "text": "Island reversals"
+        },
+        {
+          "type": "p",
+          "text": "An **island** is a compact trading range cut off from the move that led into it by an exhaustion gap, and from the move that follows by a breakaway gap at about the same price level. It can last a single day or a week or so, usually on high volume. Edwards & Magee say an island is not a major reversal signal by itself, but it usually sends price back far enough to retrace the whole minor move that preceded it. Islands often appear inside larger turning patterns, such as the head of a head-and-shoulders top."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Island reversals, bull market (Bulkowski)",
+            "Tops (down breakout)",
+            "Bottoms (up breakout)"
+          ],
+          "rows": [
+            [
+              "Performance rank",
+              "21 of 21",
+              "23 of 23"
+            ],
+            [
+              "Break-even failure rate",
+              "17%",
+              "18%"
+            ],
+            [
+              "Average decline / rise",
+              "-17%",
+              "+23%"
+            ],
+            [
+              "Pullbacks / throwbacks",
+              "65%",
+              "70%"
+            ],
+            [
+              "Met price target",
+              "62%",
+              "69%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bulkowski calls island performance mediocre: last in both bull-market rankings. Trading every island is 'a way to drown in losses'. Because the second gap usually closes quickly (frequent pullbacks and throwbacks), he suggests waiting for that retrace to finish and for price to resume the breakout direction before entering."
+        },
+        {
+          "type": "chart",
+          "demo": "gaps",
+          "caption": "Measure from the start of the move to the middle of the runaway gap and project it. Then look for the exhaustion gap and any island formed when a breakaway gap goes the other way."
+        }
+      ],
+      "takeaways": [
+        "A runaway gap tends to mark the halfway point: project the distance from the move's start to the gap beyond the gap.",
+        "Bulkowski found up gaps averaged 43% and down gaps 57% of the way through the price trend.",
+        "Use the measuring gap to plan exits rather than entries.",
+        "Exhaustion clues: heavy volume with no progress the next day, a reversal day, a late and wide gap, and a quick fill.",
+        "Islands combine an exhaustion gap and a breakaway gap; Bulkowski ranked them last, so wait for the throwback or pullback."
+      ],
+      "quiz": [
+        {
+          "q": "What do Edwards & Magee recommend using the measuring-gap rule for?",
+          "options": [
+            "Choosing entry points",
+            "Setting option strike prices",
+            "Identifying common gaps",
+            "Getting out of a position rather than getting in"
+          ],
+          "answer": 3,
+          "explain": "The rule does not guarantee the move will reach the target, but reaching it suggests the move is near its end, which makes it an exit tool."
+        },
+        {
+          "q": "Which observation most strongly suggests a gap is an exhaustion gap rather than a runaway gap?",
+          "options": [
+            "It is the first gap since the breakout",
+            "Volume is below average on the gap day",
+            "The next day shows huge volume but little price progress, then reverses and closes near the gap edge",
+            "The gap stays open for three months"
+          ],
+          "answer": 2,
+          "explain": "Edwards & Magee call the day after the gap the best test. Extraordinary volume without progress, especially with a reversal day, marks exhaustion. A first gap is usually continuation."
+        },
+        {
+          "q": "How do Edwards & Magee describe an island reversal?",
+          "options": [
+            "Two gaps in the same direction a week apart",
+            "A compact range separated by an exhaustion gap on one side and a breakaway gap on the other, at about the same level",
+            "A gap that fills on the same day",
+            "A gap at the apex of a triangle"
+          ],
+          "answer": 1,
+          "explain": "The island stands alone on the chart, cut off by gaps on both sides. It usually retraces the minor move that preceded it."
+        },
+        {
+          "q": "In Bulkowski's bull-market rankings, how did island reversals perform?",
+          "options": [
+            "Last among both bullish and bearish patterns",
+            "First among bullish patterns",
+            "Middle of the table",
+            "They were not tested"
+          ],
+          "answer": 0,
+          "explain": "Island tops ranked 21 of 21 and island bottoms 23 of 23 in bull markets, with failure rates of 17-18%."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "An uptrend starts at $40. After a fast run, a continuation gap opens with its centre at $52, and price keeps making new highs. Using the measuring-gap rule, what is the projected target?",
+          "answer": 64,
+          "tolerance": 0.05,
+          "unit": "$",
+          "explain": "Distance from trend start to gap centre = 52 - 40 = $12. Project it from the gap centre: 52 + 12 = $64. Since Bulkowski found up gaps on average sit at 43% of the move, there may be a little more upside, but Edwards & Magee advise planning to sell somewhat short of the goal."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "gap-exhaustion",
+          "q": "A stock has risen 60% in five weeks with two earlier gaps. Today it gaps up again, the widest gap yet, on the heaviest volume of the move, but closes near the day's low. It has already exceeded its pattern target. What does the book suggest?",
+          "options": [
+            "Add to the position; it is a runaway gap",
+            "Ignore it; gaps fill only after years",
+            "Short immediately and hold for a 50% decline",
+            "Treat it as a likely exhaustion gap and close or protect the position"
+          ],
+          "answer": 3,
+          "explain": "A late, unusually wide gap on climax volume after the target has been met, with weak follow-through, fits Edwards & Magee's exhaustion profile. It signals 'stop', so close out; it does not guarantee a big reversal, so an aggressive short is not implied."
+        }
+      ]
+    },
+    {
+      "id": "gap-filling-research",
+      "title": "Must gaps be filled? What the research found",
+      "minutes": 10,
+      "source": "Dahlquist & Bauer, Technical Analysis of Gaps, ch. 4, 9, 10; Edwards & Magee, ch. 12; Bulkowski, Encyclopedia of Chart Patterns, ch. 23",
+      "body": [
+        {
+          "type": "p",
+          "text": "Ask non-traders what they know about gaps and they will say 'the gap is always filled.' Dahlquist and Bauer started their research partly because so much folklore surrounds gaps and so little systematic testing existed. Their work won the Market Technicians Association's Charles H. Dow Award in 2011."
+        },
+        {
+          "type": "h",
+          "text": "The old view: eventually, maybe"
+        },
+        {
+          "type": "p",
+          "text": "Edwards & Magee were sceptical decades earlier. Must a gap be closed before price moves far? Certainly not. Will it be closed eventually? Probably, but perhaps only in the next major swing, years later. Their example: an investor who bought Chesapeake & Ohio in October 1929 counting on a gap to fill waited nearly **seven years** to break even, watching the shares fall below a sixth of his price in between. Hundreds of 1929-30 gaps were never covered. They add that the same 'probably eventually' applies to any price a stock has ever traded at, so it says little about gaps in particular."
+        },
+        {
+          "type": "h",
+          "text": "The data: half close within about a week"
+        },
+        {
+          "type": "p",
+          "text": "Dahlquist and Bauer studied 10,766 gaps (5,373 up, 5,393 down) in 1,702 stocks from January to June 2010, a period without a strong bias up or down, and tracked them to the end of 2011. A gap up counts as closed when a later day's low trades below the gap day's high (any intraday fill counts)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Time after the gap",
+            "Up gaps closed",
+            "Down gaps closed"
+          ],
+          "rows": [
+            [
+              "Next day (Day 1)",
+              "22.6%",
+              "about 22%"
+            ],
+            [
+              "Day 3",
+              "over 40%",
+              "about 36%"
+            ],
+            [
+              "Day 5 / Day 6",
+              "53.6% (Day 5)",
+              "55% (Day 6)"
+            ],
+            [
+              "Two-thirds closed by",
+              "Day 8",
+              "Day 11"
+            ],
+            [
+              "Still open after 25 days",
+              "18%",
+              "22%"
+            ],
+            [
+              "Still open after at least 18 months",
+              "about 4%",
+              "a little over 3%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The median time to close was **5 trading days** for up gaps and **6** for down gaps. So gaps usually do close, and fairly quickly, but a few percent stayed open for well over a year, and those can be expensive to wait on."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Japanese candlestick lore says a window that stays open for three sessions signals enough power to run for about 13 more. Dahlquist and Bauer tested it: of the gaps still open after Day 3, more than half had closed by Day 11, only 8 days later. The rule was not supported. (Note that candlestick analysts close a window only when a real body closes beyond it, a stricter test than an intraday fill.)"
+        },
+        {
+          "type": "p",
+          "text": "Bulkowski's numbers show how much the answer depends on gap type: area gaps closed in about 3 days, exhaustion gaps in 7-14 days, continuation gaps in 43-98 days on average, and in bull markets only 66% of upward breakaway gaps had closed within a year."
+        },
+        {
+          "type": "h",
+          "text": "Returns after gaps"
+        },
+        {
+          "type": "formula",
+          "text": "N-day return = (close on Day N - open on Day 1) / open on Day 1",
+          "note": "Dahlquist and Bauer's definition, with no trading costs, for a long position entered the morning after the gap."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Average return, 1995-2011",
+            "1 day",
+            "3 days",
+            "5 days",
+            "10 days",
+            "30 days"
+          ],
+          "rows": [
+            [
+              "After down gaps (97,029)",
+              "-0.02%",
+              "+0.02%",
+              "+0.37%",
+              "+0.48%",
+              "+1.36%"
+            ],
+            [
+              "After up gaps (116,903)",
+              "-0.09%",
+              "-0.18%",
+              "-0.02%",
+              "-0.05%",
+              "+0.94%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The pattern fits the closing data. After a **down gap**, price on average kept falling for a day, then reversed, giving positive returns from Day 3 onward. After an **up gap**, buying the next morning lost money on average for up to 10 days, consistent with many up gaps filling, before returns turned positive by Day 30. The averages look tiny, but they are statistically meaningful at this scale: 0.37% over 5 days compounds to roughly 20% a year before costs. Market-adjusted returns were smaller still, so part of these gains simply reflected a rising market."
+        },
+        {
+          "type": "chart",
+          "demo": "gaps",
+          "caption": "Count how many trading days each gap on the chart takes to close. Compare them with the median of 5-6 days and notice which types stay open."
+        }
+      ],
+      "takeaways": [
+        "Gaps do not have to fill before a trend continues; some stay open for years.",
+        "In Dahlquist and Bauer's 2010 sample, the median gap closed in 5 (up) or 6 (down) trading days.",
+        "About 4% of up gaps and 3% of down gaps were still open 18 months later.",
+        "The candlestick 'three sessions' rule did not hold up: most gaps open on Day 3 closed by Day 11.",
+        "On average, up gaps reversed for about two weeks and down gaps reversed after one day."
+      ],
+      "quiz": [
+        {
+          "q": "What was the median time for an up gap to close in Dahlquist and Bauer's 2010 sample?",
+          "options": [
+            "1 day",
+            "30 trading days",
+            "5 trading days",
+            "About a year"
+          ],
+          "answer": 2,
+          "explain": "The median was 5 trading days for up gaps and 6 for down gaps, roughly one trading week."
+        },
+        {
+          "q": "What lesson do Edwards & Magee draw from the Chesapeake & Ohio gap of 1929?",
+          "options": [
+            "Gaps always fill within a month",
+            "Buying to wait for a gap to fill can tie up money for years and allow large losses in between",
+            "Down gaps never fill",
+            "Gaps only matter in bear markets"
+          ],
+          "answer": 1,
+          "explain": "The investor waited nearly seven years to break even, while the stock fell below a sixth of his price. 'Eventually' can be a very long time."
+        },
+        {
+          "q": "What did Dahlquist and Bauer find about the candlestick rule that a window unfilled after three sessions will hold for about 13 more?",
+          "options": [
+            "It was not supported: over half of gaps still open on Day 3 had closed by Day 11",
+            "It worked in about 90% of cases",
+            "It worked only for down gaps",
+            "They did not test it"
+          ],
+          "answer": 0,
+          "explain": "Of the gaps still open after Day 3, more than half were filled within the next 8 days, contradicting the rule."
+        },
+        {
+          "q": "On average across 1995-2011, what happened when you bought a stock at the open the day after an up gap?",
+          "options": [
+            "Steady gains from Day 1",
+            "Large losses at every horizon",
+            "No difference from down gaps",
+            "Small average losses out to 10 days, then a positive 30-day return"
+          ],
+          "answer": 3,
+          "explain": "Returns were -0.09%, -0.18%, -0.02% and -0.05% at 1, 3, 5 and 10 days, then +0.94% at 30 days: a short-term reversal followed by recovery."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock gaps up on Day 0. You buy at the Day 1 open at $25.00 and the Day 5 close is $25.60. What is your 5-day return in percent, using Dahlquist and Bauer's formula?",
+          "answer": 2.4,
+          "tolerance": 0.05,
+          "unit": "%",
+          "explain": "5-day return = (25.60 - 25.00) / 25.00 = 0.60 / 25 = 0.024 = 2.4%. Note that the average 5-day return after up gaps in their study was slightly negative (-0.02%)."
+        },
+        {
+          "type": "calc",
+          "q": "Down gaps in Dahlquist and Bauer's study returned an average of 0.3712% over 5 days. If that could be repeated every 5 trading days for a 250-day year with compounding (50 periods), what annual return would it equal? (Answer in %, ignoring costs.)",
+          "answer": 20.35,
+          "tolerance": 0.3,
+          "unit": "%",
+          "explain": "(1.003712)^50 - 1 ≈ 1.2035 - 1 = 20.35%. The authors give this example to show that small per-trade edges add up, before transaction costs, which they do not deduct."
+        }
+      ]
+    },
+    {
+      "id": "gap-trading",
+      "title": "Trading gaps: tactics and evidence",
+      "minutes": 11,
+      "source": "Bulkowski, Encyclopedia of Chart Patterns, ch. 23 (Trading Tactics); Dahlquist & Bauer, ch. 5-8 and 10; Edwards & Magee, ch. 12",
+      "body": [
+        {
+          "type": "p",
+          "text": "Two pieces of folk wisdom about gaps contradict each other: 'the gap is always filled' (trade against the gap) and 'trade in the direction of the gap' (go with it). Dahlquist and Bauer call these the **reversal** and **continuation** strategies and test both. Traditional theory says use continuation for breakaway and runaway gaps and reversal for exhaustion gaps, but the gap's type is often only clear afterwards."
+        },
+        {
+          "type": "h",
+          "text": "Bulkowski's tactics by gap type"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Gap type",
+            "Bulkowski's tactic"
+          ],
+          "rows": [
+            [
+              "Area (common)",
+              "Too short-lived to trade profitably and consistently."
+            ],
+            [
+              "Breakaway",
+              "If high volume appears at the start of a trend, trade with the trend, after checking the identification guidelines."
+            ],
+            [
+              "Continuation",
+              "Usually marks the halfway point: project the trend start-to-gap distance beyond the gap to plan the exit."
+            ],
+            [
+              "Exhaustion",
+              "After an abnormally wide gap or a gap late in a trend, close out when the trend reverses; consider trading the new direction. Exit the day after new highs (or lows) fail to appear."
+            ],
+            [
+              "Stops",
+              "About 0.15 beyond the far rim of the gap (the lower rim for up gaps). Gaps that do not close quickly act as near-term support or resistance."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "He also found that **larger gaps performed better** than smaller ones; for upward breakaway gaps in bull markets, gaps above the median size led to average rises of 41% versus 35%. Bull-market gaps did best when they occurred near the yearly high. Edwards & Magee agree on the logic: a breakout with a conspicuous gap suggests stronger demand, and false breakouts seldom gap."
+        },
+        {
+          "type": "h",
+          "text": "What Dahlquist and Bauer's data add"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Up gaps: do not chase.** Across 116,903 up gaps, buying the next morning lost money on average for up to 10 days. This held at almost every relative price level and on both high and low volume.",
+            "**Down gaps tend to reverse.** After one more down day on average, prices rose. A black candle followed by a black down-gap candle (Black-Down-Black) was followed by positive returns at every horizon, suggesting the selling had overshot. A white candle followed by a black down-gap candle stayed negative for 10 days.",
+            "**Volume adds less than expected.** Low-volume down gaps tended to reverse on Day 1, while high-volume down gaps kept falling until after Day 3. About 71% of up gaps came on above-average volume.",
+            "**Relative price matters.** Most gaps occur within 75-125% of the stock's moving average. Stocks that gapped down while trading **above** their moving average tended to reverse immediately, so buying at the next open was profitable on average. But stocks that gapped down from **extremely high** relative prices showed large negative 30-day returns.",
+            "**Market context.** All 25 days with the most gaps (1995-2011) came after 2007, 14 of them in 2011. On heavy down-gap days, continuation worked for Day 1, then reversal. If the market itself had been falling sharply over the prior 1-10 days, down-gapping stocks often kept falling for 1-5 more days."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Dahlquist and Bauer close by admitting they found no Holy Grail. Volume, for example, helped less than they hoped. But they argue that knowing which ideas do not work is valuable too: it tells you where not to dig."
+        },
+        {
+          "type": "h",
+          "text": "A gap-trading checklist"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Discard ex-dividend, habitual and tiny gaps.",
+            "Classify by location: inside a range, leaving a range, mid-trend, or late in a trend.",
+            "Check volume beyond the gap, gap size versus the stock's norm, and the market's recent direction.",
+            "Decide continuation or reversal. Remember that, on average, up gaps reversed short-term and down gaps reversed after a day.",
+            "Enter no earlier than the next open; place the stop beyond the gap rim; size the position so that stop is an acceptable loss.",
+            "Plan the exit: the measuring-gap target, or the first day that fails to make a new extreme after a suspected exhaustion gap."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "gaps",
+          "caption": "For each gap, decide continuation or reversal, then place a stop just beyond the gap rim and see whether it would have held."
+        }
+      ],
+      "takeaways": [
+        "Bulkowski: skip area gaps, trade breakaway gaps with the trend on high volume, and exit on exhaustion.",
+        "Stops go just beyond the far rim of the gap, which often acts as support or resistance.",
+        "Large-sample evidence: buying right after up gaps lost money on average for about two weeks.",
+        "Down gaps, especially at above-average prices or after a black candle, tended to reverse upward.",
+        "Volume added little; market direction and relative price added more."
+      ],
+      "quiz": [
+        {
+          "q": "What is Bulkowski's view on trading area (common) gaps?",
+          "options": [
+            "They are the most profitable gaps",
+            "Trade them with a measuring rule",
+            "They are too short-lived to trade profitably and consistently",
+            "Fade them only in bear markets"
+          ],
+          "answer": 2,
+          "explain": "Area gaps close in about 3 days on average, leaving too little room for a consistent edge."
+        },
+        {
+          "q": "Where does Bulkowski suggest placing a stop after buying an upward breakaway gap?",
+          "options": [
+            "At the previous year's low",
+            "About 0.15 below the lower rim of the gap",
+            "Halfway inside the gap",
+            "Above the gap"
+          ],
+          "answer": 1,
+          "explain": "The lower rim often acts as near-term support. A stop slightly below it gets you out if the gap turns out to be an area gap that fills."
+        },
+        {
+          "q": "According to Dahlquist and Bauer, which down-gap situation tended to reverse upward immediately?",
+          "options": [
+            "A stock gapping down while trading above its moving average",
+            "A stock gapping down from an extremely high relative price, held for 30 days",
+            "A high-volume down gap on Day 1",
+            "Any down gap during a strongly falling market"
+          ],
+          "answer": 0,
+          "explain": "Down gaps at above-average prices reversed quickly on average. But gaps down from extremely high prices showed large negative 30-day returns, and high-volume or weak-market down gaps often kept falling for a few days."
+        },
+        {
+          "q": "What did Dahlquist and Bauer conclude about volume as a gap-trading filter?",
+          "options": [
+            "It doubled returns",
+            "High-volume up gaps were the best buys",
+            "Volume data were unavailable",
+            "It added less information than expected; mainly, low-volume down gaps reversed sooner than high-volume ones"
+          ],
+          "answer": 3,
+          "explain": "Volume mostly changed the timing of the reversal after down gaps, not the overall picture, which disappointed the authors."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A stock gaps up from yesterday's high of $47.80 and you buy at the next open, $50.00. Following Bulkowski, you place the stop 0.15 below the lower gap rim. How much do you risk per share?",
+          "answer": 2.35,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Stop = 47.80 - 0.15 = $47.65. Risk per share = 50.00 - 47.65 = $2.35. If your rule is to risk $470 per trade, you could buy 470 / 2.35 = 200 shares."
+        },
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "gap-down-reversal",
+          "q": "A stock trading 10% above its 30-day moving average prints a black candle, then gaps down 2% the next day into another black candle on below-average volume. The broad market has been flat. Based on Dahlquist and Bauer's averages, what is the more likely short-term path?",
+          "options": [
+            "Continued decline for 30 days",
+            "An immediate further gap down",
+            "A reversal upward starting within a day or so",
+            "No movement at all"
+          ],
+          "answer": 2,
+          "explain": "Three of their findings point the same way: down gaps at above-average prices tended to reverse immediately, Black-Down-Black gaps were followed by positive returns, and low-volume down gaps reversed sooner. These are averages, not guarantees, so a stop is still needed."
+        }
+      ]
+    }
+  ]
+}

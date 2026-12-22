@@ -1,0 +1,701 @@
+{
+  "id": "volume-midas",
+  "order": 12,
+  "title": "Volume, VWAP and MIDAS",
+  "level": "Advanced",
+  "icon": "volume",
+  "summary": "Read volume like a professional: VWAP, Paul Levine's MIDAS anchored-VWAP support and resistance curves, how to choose launch points, the Topfinder/Bottomfinder, MIDAS standard deviation bands, nominal curves, and confirming with OBV and Money Flow.",
+  "sources": [
+    {
+      "book": "MIDAS Technical Analysis: A VWAP Approach to Trading and Investing in Today's Markets",
+      "author": "Andrew Coles and David G. Hawkins",
+      "year": 2011
+    },
+    {
+      "book": "Bollinger on Bollinger Bands",
+      "author": "John Bollinger",
+      "year": 2002
+    }
+  ],
+  "lessons": [
+    {
+      "id": "volume-vwap-basics",
+      "title": "Volume and the volume-weighted average price",
+      "minutes": 8,
+      "source": "MIDAS Technical Analysis (Coles & Hawkins, 2011), ch. 1 (MIDAS and Its Core Constituents); Bollinger on Bollinger Bands, ch. 18",
+      "body": [
+        {
+          "type": "p",
+          "text": "Price tells you where trades happened; volume tells you how much conviction was behind them. John Bollinger calls volume indicators the most important group for a technician because they bring an **independent variable** into analysis built on price. Underneath most of them is the idea that *volume precedes price*: informed money accumulates during a base and quietly leaves before a top."
+        },
+        {
+          "type": "chart",
+          "demo": "volume",
+          "caption": "Compare volume on up days and down days inside a base, and look for the volume surge that accompanies a breakout."
+        },
+        {
+          "type": "h",
+          "text": "VWAP"
+        },
+        {
+          "type": "formula",
+          "text": "VWAP = Σ(Price × Volume) / Σ(Volume)",
+          "note": "The more volume traded at a price, the more that price pulls on the average."
+        },
+        {
+          "type": "p",
+          "text": "Coles stresses that VWAP was not invented for forecasting. Its original motivations were practical: a closing value that is harder to distort with late, unusual trades (he cites the May 2010 Flash Crash as an extreme distortion); **guaranteed VWAP executions**, where brokers promise clients the day's VWAP; and institutional **execution quality**. A pension fund trying to trade passively aims to buy in line with the market's volume, and a fill above the day's VWAP counts as slippage."
+        },
+        {
+          "type": "h",
+          "text": "Two ways to compute it"
+        },
+        {
+          "type": "p",
+          "text": "Coles's example uses three 5-minute DAX futures bars: 5,827 on 2,856 contracts, 5,819.5 on 1,729, and 5,816.5 on 2,271. The simple average price is 5,821. The **cumulative** VWAP sums price × volume (39,913,099) and divides by total volume (6,856), giving 5,821.630. The **iterative** method updates the last VWAP with each new trade and gives 5,821.830 here; the two converge as more trades accumulate."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Don't confuse terms. The volume-weighted moving average (VWMA) uses the same formula over a rolling window (a sum), while VWAP accumulates from a fixed start (a cumulative). They plot very differently, and neither is the same as a MIDAS curve."
+        },
+        {
+          "type": "h",
+          "text": "How traders use VWAP"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The first published use as an entry filter Coles finds is Kevin Haggerty (1999): favour longs above the daily VWAP and shorts below it.",
+            "Brett Steenbarger plots VWAP from the session open and reads its slope as the intraday trend: in trending days stay on one side, in range days trade both sides.",
+            "Bob English treats the previous day's closing VWAP as a strong support/resistance pivot for the next day.",
+            "Institutions use it as a benchmark to judge their own fills."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A VWAP anchored at today's open is still a plain VWAP. Coles shows that unless the open marks a genuine change in market psychology, such a curve simply drifts and then gets left far behind when the market trends. That limitation is exactly what Paul Levine's MIDAS method addresses, as the next lesson explains."
+        },
+        {
+          "type": "chart",
+          "demo": "vwap",
+          "caption": "Watch the session VWAP: on a trend day price stays on one side; on a range day it crosses back and forth."
+        }
+      ],
+      "takeaways": [
+        "Volume is an independent variable; volume often leads price.",
+        "VWAP = Σ(price × volume) / Σ(volume), accumulated from a starting point.",
+        "VWAP began as an execution benchmark (guaranteed VWAP, slippage measurement, distortion-resistant pricing).",
+        "Cumulative and iterative VWAP differ slightly and converge over time; VWMA uses a rolling window instead.",
+        "A VWAP started at an arbitrary point (like the open) is weaker than one anchored at a real turning point."
+      ],
+      "quiz": [
+        {
+          "q": "What was VWAP originally used for, before it became a trading signal?",
+          "options": [
+            "Forecasting market tops",
+            "Calculating dividends",
+            "Execution benchmarks and distortion-resistant pricing",
+            "Measuring volatility"
+          ],
+          "answer": 2,
+          "explain": "Coles lists distortion-resistant closes, guaranteed VWAP executions, minimizing market impact and assessing fills."
+        },
+        {
+          "q": "How does a VWMA differ from a VWAP?",
+          "options": [
+            "VWMA uses a rolling window (sum); VWAP accumulates from a fixed start",
+            "They are identical",
+            "VWMA ignores volume",
+            "VWAP is always smoothed exponentially"
+          ],
+          "answer": 0,
+          "explain": "Same basic formula, different procedure: sum over a moving window versus cumulative from a start."
+        },
+        {
+          "q": "An institution buys at $50.40 when the day's VWAP is $50.10. How is this fill usually judged?",
+          "options": [
+            "Excellent: above VWAP is good for buyers",
+            "Negatively: slippage relative to the VWAP benchmark",
+            "Irrelevant: VWAP applies only to sellers",
+            "As a breakout signal"
+          ],
+          "answer": 1,
+          "explain": "Buying above the benchmark implies higher transaction cost."
+        },
+        {
+          "q": "Kevin Haggerty's simple VWAP rule was to:",
+          "options": [
+            "Buy every VWAP touch",
+            "Short above VWAP and buy below it",
+            "Use VWAP only on weekly charts",
+            "Favour longs above the daily VWAP and shorts below it"
+          ],
+          "answer": 3,
+          "explain": "Coles cites this 1999 interview as the first published use of VWAP as an entry criterion."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Compute the VWAP for these four bars: $20.00 × 1,000 shares; $20.50 × 3,000; $21.00 × 4,000; $20.75 × 2,000.",
+          "answer": 20.7,
+          "tolerance": 0.005,
+          "unit": "$",
+          "explain": "Σ(P×V) = 20,000 + 61,500 + 84,000 + 41,500 = 207,000. Σ(V) = 10,000. VWAP = 207,000 / 10,000 = $20.70. The simple average of the four prices is only $20.5625; heavy volume at $21 pulls VWAP up."
+        },
+        {
+          "type": "calc",
+          "q": "Two trades: 500 shares at $10.00 and 1,500 shares at $10.40. What is the VWAP?",
+          "answer": 10.3,
+          "tolerance": 0.005,
+          "unit": "$",
+          "explain": "(500 × 10.00 + 1,500 × 10.40) / 2,000 = (5,000 + 15,600) / 2,000 = 20,600 / 2,000 = $10.30."
+        }
+      ]
+    },
+    {
+      "id": "midas-curves",
+      "title": "Paul Levine's MIDAS: anchored VWAP support and resistance",
+      "minutes": 9,
+      "source": "MIDAS Technical Analysis (Coles & Hawkins, 2011), ch. 1 (Coles) and ch. 2 (Hawkins: Applying Standard MIDAS Curves)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Paul Levine, a research physicist, published a series of online lectures on his **MIDAS** method in 1995 (David Hawkins followed the 18 articles week by week). MIDAS has two indicators: standard **support/resistance (S/R) curves** and the more specialised **Topfinder/Bottomfinder**. Its key idea is captured in the popular name *anchored VWAP*: instead of moving averages, use averages fixed at the point where the trend reversed."
+        },
+        {
+          "type": "formula",
+          "text": "MIDAS = [ΣPV(now) − ΣPV(launch)] / [ΣV(now) − ΣV(launch)]",
+          "note": "Cumulative price×volume and cumulative volume measured from the launch bar. Levine used the mean price (H+L)/2."
+        },
+        {
+          "type": "h",
+          "text": "Levine's philosophy in five tenets (Coles's summary)"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Price behaviour is a fractal hierarchy of support and resistance levels.",
+            "The interplay of support and resistance is accumulation versus distribution.",
+            "Measured from raw price and volume, it shows a mathematical symmetry between support and resistance (one formula serves both).",
+            "That symmetry can be used to anticipate tops and bottoms.",
+            "The VWAP measured from a reversal in trend, a change in crowd psychology, is the key data."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So **where you launch** is the method. Support is found at the VWAP of all trading since the last real change of sentiment. And because Levine saw the same greed and fear at every time scale, curves should be launched at *every* degree of trend, producing a hierarchy. Coles links this to fractal market research: when the Hurst exponent is above 0.5 (a persistent, trending series; fractal dimension D = 2 − H below 1.5), MIDAS curves work best. In choppy, antipersistent markets (H < 0.5) they work poorly."
+        },
+        {
+          "type": "h",
+          "text": "How price behaves at a curve"
+        },
+        {
+          "type": "p",
+          "text": "Hawkins describes a MIDAS curve as a **fight-or-flight** place. When price reaches it, price tends either to turn away decisively or to force straight through. It does not meander around the curve as if it were not there. The curve doesn't predict which outcome will occur, but it tells you in advance *where* the decision will happen. A turn at a curve is more significant than a random wiggle, and a clean break shows strong sentiment, which makes a spot just beyond a curve a logical stop location."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Which price?** Hawkins calculates support curves from the **lows** and resistance curves from the **highs** so that bars touch the curve cleanly on modern bar and candle charts. Levine plotted only mean prices.",
+            "**Support becomes resistance.** A support curve that price has broken often resists later rallies (and vice versa), with no change to the formula. Hawkins shows a GE support curve from a minor 1998 low capping a 2002 high within 4 cents.",
+            "**Equivolume display.** Levine plotted price against cumulative volume; Richard Arms called this Equivolume (first introduced by Edward Quinn in the late 1940s). On such charts MIDAS curves look smooth, and quiet periods take up little space.",
+            "**Porosity.** Price sometimes pokes slightly through a curve before respecting it. Check the curve from the same launch point on the next longer time frame, and check OBV for divergence."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Turning curves into a trading plan"
+        },
+        {
+          "type": "p",
+          "text": "Levine never discussed trade management. Coles fills the gap using Van Tharp's checklist for a trading system. The setup is price pulling back to a curve. The entry is a candlestick reversal at the curve (for example a hammer), triggered when price breaks the hammer's high, ideally together with a small down-trend line. The stop goes at the reversal candle's low; it can't be tighter because candles often pierce curves slightly. Re-entry follows porosity, and targets are the next curve in the hierarchy."
+        },
+        {
+          "type": "chart",
+          "demo": "midas",
+          "caption": "Anchor a support curve at a major swing low and a resistance curve at a major high. Note where pullbacks turn and where a decisive break sends price toward the next curve."
+        }
+      ],
+      "takeaways": [
+        "MIDAS curves are VWAPs anchored at trend reversals: Levine's alternative to moving averages.",
+        "The launch point, a real change in market psychology, is what makes a curve meaningful.",
+        "Curves mark fight-or-flight zones: price either reverses or breaks through decisively.",
+        "Use lows for support curves and highs for resistance curves; broken support tends to become resistance.",
+        "Add trade management yourself: candlestick entries at the curve, stops at the reversal bar, targets at the next curve."
+      ],
+      "quiz": [
+        {
+          "q": "What distinguishes a MIDAS curve from a plain session VWAP?",
+          "options": [
+            "It ignores volume",
+            "It uses a 20-period window",
+            "It is anchored at a significant trend reversal rather than an arbitrary start",
+            "It is always smoother on time-based charts"
+          ],
+          "answer": 2,
+          "explain": "Levine said the choice of averaging interval, starting at the reversal point, uniquely distinguishes the method."
+        },
+        {
+          "q": "Hawkins calls MIDAS curves \"fight or flight\" places. What does that mean?",
+          "options": [
+            "Price either reverses there or breaks through decisively, rather than meandering",
+            "Price always reverses there",
+            "Price always breaks through",
+            "Volume always dries up there"
+          ],
+          "answer": 0,
+          "explain": "The curve identifies where the decision happens, not which way it will go."
+        },
+        {
+          "q": "Which inputs does Hawkins use to compute support and resistance curves?",
+          "options": [
+            "Closes for both",
+            "Mean price for both",
+            "Highs for support and lows for resistance",
+            "Lows for support and highs for resistance"
+          ],
+          "answer": 3,
+          "explain": "This makes bars touch the curves cleanly on bar and candle charts."
+        },
+        {
+          "q": "According to Coles, in what kind of market do MIDAS curves work best?",
+          "options": [
+            "Persistent, trending markets with a Hurst exponent above 0.5",
+            "Antipersistent, choppy markets with H below 0.5",
+            "Markets with no volume data only",
+            "Only during the first hour of trading"
+          ],
+          "answer": 0,
+          "explain": "Persistent series (H > 0.5, fractal dimension < 1.5) are most amenable to MIDAS."
+        },
+        {
+          "q": "Price reverses on a MIDAS support curve with a hammer candle. Where does Coles place the entry and the stop?",
+          "options": [
+            "Enter at the close; stop 1% below",
+            "Enter on a break above the hammer's high; stop at the hammer's low",
+            "Enter at the next curve; no stop",
+            "Enter on a break below the hammer's low"
+          ],
+          "answer": 1,
+          "explain": "Candlestick reversals filter the curve signal; the low of the reversal bar defines risk."
+        }
+      ]
+    },
+    {
+      "id": "midas-launch-points-trends",
+      "title": "Choosing launch points and tracking trends",
+      "minutes": 9,
+      "source": "MIDAS Technical Analysis (Coles & Hawkins, 2011), ch. 2 (Hawkins: Applying Standard MIDAS Curves to the Investor Timeframes)",
+      "body": [
+        {
+          "type": "p",
+          "text": "A MIDAS curve is only as good as its anchor. The default launch point is a **significant swing high or low**, the place where the crowd's mind changed. Hawkins adds several special cases learned over 15 years of use."
+        },
+        {
+          "type": "h",
+          "text": "Special launch points"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**The Left Side.** If the extreme is a flat area or has several near-equal bars, launch from the *beginning* (left edge) of the flat zone. In his Exxon example, the left-side curve held three later pullbacks while curves from the middle and right bars were porous.",
+            "**The IPO.** The first trading day captures every trade in the stock's history. Launch both an S and an R curve from it on monthly and quarterly charts. In his Staples example, the IPO resistance curve supported the 2008 low 19 years later.",
+            "**The down gap.** After a big gap down on bad news, launch a resistance curve (Rg) from the bar *before* the gap. A rebound that fails below Rg is a dead-cat bounce; a decisive break above it marks a real recovery.",
+            "**Highest R / lowest S.** Sliding the launch point back in time from a major high produces higher R curves up to a maximum. That highest curve is worth keeping (Intel's 2004 high was capped by a curve launched in July 1999). Likewise for the lowest S curve below a major low."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Trend or trading range?"
+        },
+        {
+          "type": "p",
+          "text": "Launch a support curve at each new low. If a nascent rally falls back and **breaks** the curve, it was not an uptrend; the market is ranging. If pullbacks of similar depth stop well short of the curve, it is a real uptrend. The mirror image applies to resistance curves when testing whether a decline is a new downtrend."
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Levine's favourite pattern was the **Foothill**: price stays in a narrow range but bounces repeatedly off a rising support curve. Without the curve, little seems to be happening. It often precedes a powerful new uptrend, and a break of a nearby resistance curve gives the entry."
+        },
+        {
+          "type": "h",
+          "text": "The hierarchy of curves"
+        },
+        {
+          "type": "p",
+          "text": "To follow a trend, launch a curve at its start and a new one from the extreme of **each significant pullback**. Most trends show three or four such pullbacks, less often two or five, rarely one or six. **When price breaks the latest curve in the hierarchy, the trend is over.** Afterwards it may consolidate, reverse, or start another trend."
+        },
+        {
+          "type": "p",
+          "text": "Hawkins's Corning (GLW) example on weekly bars: entry on the break of the Foothill resistance curve at $12.32, then a stop trailed about 30 cents below each successive support curve (S1 to S5). The exit came at $26.38 when S5 broke. The whole trend ran from $10.77 to $29.61, so the trade captured about 75% of it, and about 80% using a sharper daily-chart entry at $11.35."
+        },
+        {
+          "type": "h",
+          "text": "Time frames"
+        },
+        {
+          "type": "p",
+          "text": "Hawkins uses Alexander Elder's Triple Screen. The long-term chart defines the trend, the intermediate chart shows pullbacks to curves (the setup), and the short-term chart gives the trigger, a break of the nearest resistance curve. If a trend rises almost vertically with no pullbacks to anchor curves, drop to a shorter time frame. Curves from the same launch date differ between time frames (because highs and lows differ), and a curve that seems to fail on a daily chart is often respected by the weekly version."
+        },
+        {
+          "type": "chart",
+          "demo": "midas",
+          "caption": "Build a hierarchy: anchor S1 at the trend low and a new curve at each pullback low. Where does price finally break the latest curve?"
+        }
+      ],
+      "takeaways": [
+        "Launch curves at significant highs and lows; for flat extremes use the left edge.",
+        "Special anchors: the IPO (both S and R), the bar before a down gap, and the highest R or lowest S curve.",
+        "A rally that breaks its support curve signals a trading range, not an uptrend.",
+        "Track trends with a hierarchy of curves from each pullback; a break of the latest curve ends the trend.",
+        "Check curves from the same launch point on the next longer time frame when porosity appears."
+      ],
+      "quiz": [
+        {
+          "q": "A low is a flat shelf of five bars at nearly the same price. Where does Hawkins launch the support curve?",
+          "options": [
+            "From the lowest close",
+            "From the left side (the first bar of the flat zone)",
+            "From the middle bar",
+            "From the last bar"
+          ],
+          "answer": 1,
+          "explain": "The left-side launch usually gives better-behaved curves; bars inside the flat zone crossing it are not breaks."
+        },
+        {
+          "q": "A stock gaps down 40% on news and bounces for a week, stalling just below the resistance curve launched from the day before the gap. What does this suggest?",
+          "options": [
+            "A genuine recovery",
+            "A Foothill pattern",
+            "A dead-cat bounce; avoid going long until Rg is broken",
+            "An IPO curve signal"
+          ],
+          "answer": 2,
+          "explain": "The Rg curve test: a rebound that rolls over below Rg is a dead-cat bounce."
+        },
+        {
+          "q": "In a hierarchy of MIDAS support curves, what signals that the trend is over?",
+          "options": [
+            "Price breaks the most recently launched curve",
+            "Price touches the first curve",
+            "Volume falls",
+            "Five pullbacks have occurred"
+          ],
+          "answer": 0,
+          "explain": "The break of the latest curve in the hierarchy is the end-of-trend signal."
+        },
+        {
+          "q": "What is a Foothill pattern?",
+          "options": [
+            "A sharp V-bottom",
+            "A gap above resistance",
+            "A narrow range in which price repeatedly bounces off a rising support curve, often before a strong uptrend",
+            "A series of lower highs"
+          ],
+          "answer": 2,
+          "explain": "Levine considered it his most useful pattern for low-risk, high-reward entries."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "A trend ran from $10.77 to $29.61. A trader entered at $12.32 and exited on the break of the last MIDAS curve at $26.38. What percentage of the trend did the trade capture?",
+          "answer": 74.6,
+          "tolerance": 0.3,
+          "unit": "%",
+          "explain": "Trend = 29.61 − 10.77 = $18.84. Profit = 26.38 − 12.32 = $14.06. Capture = 14.06 / 18.84 = 74.6%. Hawkins reports about 75% for his weekly-chart entry."
+        }
+      ]
+    },
+    {
+      "id": "midas-topfinder-bands",
+      "title": "The Topfinder/Bottomfinder and MIDAS bands",
+      "minutes": 10,
+      "source": "MIDAS Technical Analysis (Coles & Hawkins, 2011), ch. 4 (Coles: The Topfinder/Bottomfinder), ch. 5 (Hawkins), ch. 14-15 (Displacement Channel, Standard Deviation Bands)",
+      "body": [
+        {
+          "type": "p",
+          "text": "Standard MIDAS curves can fail in one situation: the **accelerated trend**. Price races away from a curve, and every newly launched curve is also left behind almost immediately. For these trends, Levine built the **Topfinder/Bottomfinder (TB-F)**, which fits the trend's trajectory and also forecasts how much more volume the move can consume before it ends."
+        },
+        {
+          "type": "formula",
+          "text": "TB-F = [ΣPV(now) − ΣPV(now − e)] / e,   with   e = d × (1 − d / D)",
+          "note": "d = cumulative volume since launch; D = the \"duration\", a fixed amount of cumulative volume chosen by fitting."
+        },
+        {
+          "type": "p",
+          "text": "The standard curve averages over a window that keeps lengthening. In the TB-F, the parabolic term makes the effective window shrink after the midpoint of the move, as if the launch point were moving forward toward the present. Levine described D as the move's **fuel**. When the cumulative volume since launch reaches D, the fuel is burnt, the curve stalls, and the trend is expected to change its character."
+        },
+        {
+          "type": "h",
+          "text": "Fitting a TB-F"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Launch a standard curve at the start of the move. Levine's condition: if the first pullback fails to come back to that new curve (the trend has accelerated), launch a TB-F from the same start.",
+            "Adjust D until the TB-F just touches that first pullback. Too much D underfits (the curve lies down near the standard curve); too little overfits (the curve rises above the trend and burns out quickly).",
+            "If the trend keeps running without pullbacks, refit iteratively to later pullbacks as the move matures.",
+            "Keep the original standard curve on the chart: it becomes the first target once the accelerated trend ends."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "D is a potential, not a promise. A trend can end early, and when it does it **breaks emphatically through** the TB-F. When D is used up, the trend may rest or reverse; the first thing to watch for is a move back to the last active standard curve. Coles found that combining mean-price standard curves with high/low-price TB-F curves lets Levine's condition be relaxed into a sufficient one, so TB-Fs can often be launched right at the start of a trend."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Coles's arithmetic: if cumulative volume at the first pullback is 350,000 units and that pullback is one-third of the way through the move, D = 3 × 350,000 = 1,050,000 units."
+        },
+        {
+          "type": "h",
+          "text": "MIDAS standard deviation bands"
+        },
+        {
+          "type": "formula",
+          "text": "Upper band = MIDAS (or VWAP) + multiplier × σ;   Lower band = MIDAS − multiplier × σ",
+          "note": "σ = standard deviation of (close − VWAP), accumulated from the launch bar."
+        },
+        {
+          "type": "p",
+          "text": "The bands evolved from VWAP bands coded on TradeStation forums in 2007; NinjaTrader then anchored them to a chosen start, making them hybrid MIDAS bands. Because the deviation is cumulative, they **keep expanding** and never contract the way Bollinger Bands do. They work in ranges and trends, and the multiplier should be reduced on short segments. In narrowing, pennant-like markets they lose their usefulness after the early bars. Coles's **MIDAS Displacement Channel** instead fixes each band to the first swing high or low on either side of the curve, which avoids an arbitrary multiplier."
+        },
+        {
+          "type": "chart",
+          "demo": "midas",
+          "caption": "Find an accelerated leg where a new support curve is left behind at once. Imagine a curve fitted to the first pullback, and add deviation bands around a standard curve to see how they keep widening."
+        }
+      ],
+      "takeaways": [
+        "Use the TB-F for accelerated trends where standard curves are immediately left behind.",
+        "TB-F replaces d with e = d(1 − d/D); D is the cumulative-volume \"fuel\" found by fitting to the first pullback.",
+        "When D is exhausted, expect a rest or reversal, starting with a move back to the last standard curve; an early, emphatic break also ends the trend.",
+        "MIDAS standard deviation bands use the cumulative σ of (close − VWAP), so they only widen.",
+        "The Displacement Channel anchors bands to actual swing points instead of a chosen multiplier."
+      ],
+      "quiz": [
+        {
+          "q": "When is a Topfinder/Bottomfinder appropriate?",
+          "options": [
+            "In sideways markets",
+            "When there is no volume data",
+            "Only on monthly charts",
+            "In accelerated trends where newly launched standard curves are immediately left behind"
+          ],
+          "answer": 3,
+          "explain": "The TB-F is designed for accelerating trends; standard curves suit ordinary trends."
+        },
+        {
+          "q": "If you put too little cumulative volume into D, what happens to the TB-F?",
+          "options": [
+            "It overfits: plots above the trend and burns out quickly",
+            "It underfits and lies near the standard curve",
+            "Nothing changes",
+            "It turns into a VWAP"
+          ],
+          "answer": 0,
+          "explain": "Too little D makes the curve overfit and expire early; too much D underfits."
+        },
+        {
+          "q": "An accelerated trend breaks sharply through its TB-F before D is used up. What does this mean?",
+          "options": [
+            "The TB-F was wrong and should be ignored",
+            "The trend has ended early",
+            "D should be doubled",
+            "A new TB-F should be launched in the same direction immediately"
+          ],
+          "answer": 1,
+          "explain": "D is a potential; an emphatic break before burnout signals a premature end."
+        },
+        {
+          "q": "How do MIDAS standard deviation bands differ from Bollinger Bands?",
+          "options": [
+            "They use a 20-period window",
+            "They contract sharply in quiet markets",
+            "They accumulate deviation from the launch point and keep expanding",
+            "They ignore volume"
+          ],
+          "answer": 2,
+          "explain": "Their cumulative calculation makes them fan out continuously."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "At the first pullback in an accelerated trend, cumulative volume since launch is 400,000 shares, and you judge the pullback to be 40% of the way through the move. What D (duration) should you enter?",
+          "answer": 1000000,
+          "tolerance": 1000,
+          "unit": "shares",
+          "explain": "D = 400,000 / 0.40 = 1,000,000 shares of cumulative volume, the \"fuel\" for the whole move."
+        },
+        {
+          "type": "calc",
+          "q": "With D = 1,000,000, what is the TB-F displacement e when cumulative volume since launch d = 750,000?",
+          "answer": 187500,
+          "tolerance": 100,
+          "unit": "shares",
+          "explain": "e = d × (1 − d/D) = 750,000 × (1 − 0.75) = 750,000 × 0.25 = 187,500. The averaging window keeps shrinking as the move approaches burnout."
+        }
+      ]
+    },
+    {
+      "id": "midas-obv-mfi-nominal",
+      "title": "Nominal curves, OBV and Money Flow: using MIDAS with other tools",
+      "minutes": 9,
+      "source": "MIDAS Technical Analysis (Coles & Hawkins, 2011), ch. 1, ch. 10-11 (nominal curves, price/volume rules), ch. 16 (N-OBV curves), ch. 17; Bollinger on Bollinger Bands, ch. 18",
+      "body": [
+        {
+          "type": "h",
+          "text": "Nominal versus volume-weighted curves"
+        },
+        {
+          "type": "p",
+          "text": "Cash forex has no central volume. Coles's solution is to replace each bar's volume with a **nominal 1**, which turns a MIDAS curve into a time-weighted anchored average. On daily and weekly GBP/USD charts these nominal curves still captured key swing points. Comparing standard and nominal curves on currency futures, the correlation stayed between +0.985 and +1.0 roughly 90-95% of the time. Even the TB-F works with a nominal 1."
+        },
+        {
+          "type": "p",
+          "text": "Volume still matters, though, because **volume trends shift standard curves** relative to nominal ones. Coles's four rules:"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Price trend + volume trend",
+            "Effect on the standard MIDAS curve"
+          ],
+          "rows": [
+            [
+              "Rising price + rising volume",
+              "Support curve pulled up toward price"
+            ],
+            [
+              "Rising price + falling volume",
+              "Support curve pulled down away from price"
+            ],
+            [
+              "Falling price + falling volume",
+              "Resistance curve pulled up away from price"
+            ],
+            [
+              "Falling price + rising volume",
+              "Resistance curve pulled down toward price"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So when volume fades during a trend, a nominal curve may capture pullbacks better than the volume-weighted one, and the reverse when volume swells."
+        },
+        {
+          "type": "h",
+          "text": "On Balance Volume"
+        },
+        {
+          "type": "formula",
+          "text": "OBV(today) = OBV(yesterday) + Volume if close is up; − Volume if close is down; unchanged if flat",
+          "note": "Joe Granville, early 1960s. The level is meaningless; its direction relative to price is what counts."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Confirmation:** OBV trending with price means volume is heavier on bars in the trend direction.",
+            "**Divergence:** price makes a new high but OBV does not (or a new low that OBV refuses to confirm). A trend change becomes more likely.",
+            "**Breakout lead:** OBV often breaks out of its own consolidation before price does."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "OBV was Levine's favourite companion to MIDAS. When OBV confirms the trend, assume a curve will hold and price will bounce. When OBV diverges, assume the curve will fail and target the next curve. Coles shows OBV turning up hours before a porous dip through a support curve, which signalled that the dip would not become a breakdown. He also plots **N-OBV curves**: nominal MIDAS curves drawn on the OBV line itself, which can catch turns that price-based curves miss."
+        },
+        {
+          "type": "chart",
+          "demo": "obv",
+          "caption": "Look for an OBV divergence near a MIDAS curve: price makes a new low, OBV does not. That is a clue that the curve will hold."
+        },
+        {
+          "type": "h",
+          "text": "Money Flow Index"
+        },
+        {
+          "type": "p",
+          "text": "From Bollinger's book: MFI is RSI with volume. Positive and negative money flow (typical price × volume) replace RSI's up and down averages. It asks whether volume on up days confirms momentum. Because it swings more than RSI, use **80/20** rather than 70/30. Typical lengths are 9 or 14 (10 when paired with 20-period bands). Bollinger's broader rule applies to MIDAS too: use one volume indicator alongside your price tool, not several that say the same thing."
+        },
+        {
+          "type": "chart",
+          "demo": "mfi",
+          "caption": "Compare MFI at successive tests of the same MIDAS support curve. Rising MFI at a lower or equal low supports a bounce."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "A compact MIDAS workflow: anchor curves at real turning points, read the hierarchy for trend status, time entries with candlestick reversals at a curve, check OBV or MFI for confirmation or divergence, place stops just beyond the curve or the reversal bar, and target the next curve."
+        }
+      ],
+      "takeaways": [
+        "Nominal MIDAS curves (volume = 1) work in markets without volume, such as cash FX.",
+        "Rising volume pulls standard curves toward price; falling volume pushes them away.",
+        "OBV adds volume on up closes and subtracts it on down closes; watch direction and divergences, not the level.",
+        "Levine assumed curves hold when OBV confirms and fail when OBV diverges.",
+        "MFI is a volume-weighted RSI; use 80/20 thresholds."
+      ],
+      "quiz": [
+        {
+          "q": "How do you draw MIDAS curves on a market with no volume data?",
+          "options": [
+            "You cannot",
+            "Use open interest as volume",
+            "Use a nominal volume of 1 for every bar",
+            "Use the closing price as volume"
+          ],
+          "answer": 2,
+          "explain": "Coles's nominal curves substitute a 1 for volume, which gives a time-weighted anchored average."
+        },
+        {
+          "q": "Price is rising while volume steadily declines. According to Coles's rules, where will the standard MIDAS support curve sit relative to a nominal one?",
+          "options": [
+            "Pulled up toward price",
+            "Pulled down away from price",
+            "Exactly on top of it",
+            "Above price"
+          ],
+          "answer": 1,
+          "explain": "Rule 2: a rising price with decreasing volume pulls the support curve down from the trend."
+        },
+        {
+          "q": "Price makes a new low at a MIDAS support curve, but OBV makes a higher low. How would Levine read this?",
+          "options": [
+            "The curve is likely to hold: positive divergence",
+            "The curve will fail",
+            "OBV is irrelevant at curves",
+            "Sell short immediately"
+          ],
+          "answer": 0,
+          "explain": "OBV disconfirming the price low suggests the support will hold."
+        },
+        {
+          "q": "What does the OBV value of 2,350,000 tell you by itself?",
+          "options": [
+            "The stock is overbought",
+            "The stock will rise",
+            "Nothing much: only the direction of OBV relative to price matters",
+            "Volume today was 2,350,000"
+          ],
+          "answer": 2,
+          "explain": "OBV's level depends on the starting point; its trend and divergences carry the information."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Starting OBV is 0. Closes and volumes: Day 1 $10.00; Day 2 $10.50 (1,500 shares); Day 3 $10.20 (1,200); Day 4 $10.20 (900); Day 5 $10.80 (2,000). What is OBV after Day 5?",
+          "answer": 2300,
+          "tolerance": 0.5,
+          "unit": "shares",
+          "explain": "Day 2 up: +1,500 → 1,500. Day 3 down: −1,200 → 300. Day 4 unchanged close: no change → 300. Day 5 up: +2,000 → 2,300."
+        }
+      ]
+    }
+  ]
+}

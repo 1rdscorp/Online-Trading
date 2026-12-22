@@ -1,0 +1,864 @@
+{
+  "id": "candlesticks",
+  "order": 5,
+  "title": "Japanese Candlesticks",
+  "level": "Beginner",
+  "icon": "candle",
+  "summary": "Read the battle between buyers and sellers in every bar: candle anatomy, the key one-, two- and three-candle patterns, what testing says about them, and why location and confirmation matter more than the pattern name.",
+  "sources": [
+    {
+      "book": "Technical Analysis: The Complete Resource for Financial Market Technicians (2nd ed.)",
+      "author": "Charles D. Kirkpatrick II & Julie R. Dahlquist",
+      "year": 2010
+    },
+    {
+      "book": "The Handbook of Technical Analysis",
+      "author": "Mark Andrew Lim",
+      "year": 2015
+    },
+    {
+      "book": "How to Spot Candlestick Formations in Any Market",
+      "author": "Market Traders Institute",
+      "year": 2015
+    },
+    {
+      "book": "Technical Analysis of Stock Trends (9th ed.)",
+      "author": "Robert D. Edwards, John Magee & W.H.C. Bassetti",
+      "year": 2007
+    }
+  ],
+  "lessons": [
+    {
+      "id": "candle-anatomy",
+      "title": "Anatomy of a candle",
+      "minutes": 8,
+      "source": "Kirkpatrick & Dahlquist, ch. 11 and 17; Lim, ch. 14.1; Market Traders Institute guide",
+      "body": [
+        {
+          "type": "p",
+          "text": "Candlestick charts come from Japan, where rice traders used them as early as the mid-1600s; Kirkpatrick and Dahlquist mention the famous rice trader Sokyu Honma in the 1750s. Western traders barely knew them until Steve Nison's *Japanese Candlestick Charting Techniques* in 1991. Today almost every charting package offers them."
+        },
+        {
+          "type": "p",
+          "text": "A candle uses the same four prices as a bar (open, high, low, close), but draws the span between the open and the close as a box called the **real body**. The thin lines above and below are the **upper and lower shadows** (also called wicks or tails); they reach to the high and the low."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**White / hollow body:** the close is above the open. Buyers won the session.",
+            "**Black / filled body:** the close is below the open. Sellers won the session.",
+            "Note the difference from Western usage, where a 'down day' means a close below the *previous* close. A candle can be black and still close higher than yesterday."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "candles",
+          "caption": "Hover over individual candles to read their open, high, low and close. Compare tall bodies with tiny ones, and long shadows with short ones."
+        },
+        {
+          "type": "h",
+          "text": "What the shapes say"
+        },
+        {
+          "type": "p",
+          "text": "Kirkpatrick and Dahlquist emphasize that the analytical difference between candles and Western bars is the weight given to the open and close. A relatively **large body** signals strength in its direction; a **small body** signals indecision and, after a meaningful trend, a possible reversal. A **long shadow** shows that price could not hold its extreme, a warning of trouble. The Market Traders Institute guide puts it simply: large bodies with small wicks mean one side is in control; small bodies with large wicks mean the two sides are fighting."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Kirkpatrick and Dahlquist's flash-crash example: on May 6, 2010, Alcoa opened at $12.34, traded between $12.64 and $11.25, and closed at $11.94. The range was $1.39 (over 10%), but the body was only $0.40, leaving a long lower shadow."
+        },
+        {
+          "type": "formula",
+          "text": "Body = |Close − Open|; Upper shadow = High − max(Open, Close); Lower shadow = min(Open, Close) − Low",
+          "note": "Many pattern definitions compare these three lengths with each other and with the full range (High − Low)."
+        },
+        {
+          "type": "h",
+          "text": "Building longer candles"
+        },
+        {
+          "type": "p",
+          "text": "Lim explains how to combine short candles into a longer one, for example five daily candles into a weekly candle: use the **open of the first**, the **close of the last**, and the **highest high and lowest low** of the group. He recommends checking the higher time frame for agreement. A bearish pattern on an hourly chart that is echoed by a bearish daily candle has better odds, because larger time frames have more influence on price."
+        },
+        {
+          "type": "h",
+          "text": "Strengths and weaknesses"
+        },
+        {
+          "type": "p",
+          "text": "Lim lists the strengths: clear visuals, easy to learn, compatible with trendlines and other Western tools, and popular enough that patterns can become somewhat self-fulfilling. The weaknesses: a candle cannot tell you whether the high or the low came first; there are hundreds of named patterns; and most patterns are reversal signals, which means trading against the existing trend. Kirkpatrick and Dahlquist add that you must wait for the close to see a pattern, and candles are useless in markets that do not report reliable opening prices."
+        }
+      ],
+      "takeaways": [
+        "The real body spans open to close; shadows reach the high and low.",
+        "White (hollow) means close above open; black (filled) means close below open.",
+        "Big bodies show control; small bodies and long shadows show indecision or rejection.",
+        "A higher time-frame candle uses the first open, last close, highest high and lowest low.",
+        "Candles carry the same data as bars, so all Western tools still apply."
+      ],
+      "quiz": [
+        {
+          "q": "A candle opens at $20.00, trades up to $20.80, down to $19.70, and closes at $19.90. What does it look like?",
+          "options": [
+            "White body with a long lower shadow",
+            "Black body with no shadows",
+            "Black body $0.10 tall with an upper shadow of $0.80 and a lower shadow of $0.20",
+            "A white marubozu"
+          ],
+          "answer": 2,
+          "explain": "Close < open, so the body is black and 20.00 − 19.90 = $0.10 tall. Upper shadow = 20.80 − 20.00 = $0.80; lower shadow = 19.90 − 19.70 = $0.20."
+        },
+        {
+          "q": "Today's candle is black, but today's close is above yesterday's close. How is that possible?",
+          "options": [
+            "The stock gapped up at the open and then drifted lower, closing below its open but above yesterday's close",
+            "It is impossible",
+            "Black always means a lower close than yesterday",
+            "The data must be wrong"
+          ],
+          "answer": 0,
+          "explain": "Candle color compares the close with the same session's open, not with the previous close. A gap-up open followed by selling can create a black candle on an up day."
+        },
+        {
+          "q": "How do you construct a weekly candle from five daily candles, according to Lim?",
+          "options": [
+            "Average the five opens and five closes",
+            "The largest daily body",
+            "Friday's open and close only",
+            "Monday's open, Friday's close, the week's highest high and lowest low"
+          ],
+          "answer": 3,
+          "explain": "Open of the first period, close of the last, and the extreme high and low of the group."
+        },
+        {
+          "q": "Which is a weakness of candlestick charts that Lim points out?",
+          "options": [
+            "They cannot show the close",
+            "You cannot tell whether the high or the low occurred first",
+            "They cannot be used with trendlines",
+            "They only work on daily data"
+          ],
+          "answer": 1,
+          "explain": "A single candle summarizes the period but not the order of events within it. Trendlines and other tools work fine on candle charts."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "calc",
+          "q": "Alcoa on May 6, 2010: open $12.34, high $12.64, low $11.25, close $11.94. What percentage of the day's full range was the real body? (one decimal)",
+          "answer": 28.8,
+          "tolerance": 0.3,
+          "unit": "%",
+          "explain": "Body = 12.34 − 11.94 = $0.40. Range = 12.64 − 11.25 = $1.39. 0.40 ÷ 1.39 ≈ 28.8%. Most of the range is shadow, especially the $0.69 lower shadow (11.94 − 11.25)."
+        },
+        {
+          "type": "calc",
+          "q": "Five daily candles: Monday opens at $50.20; the week's high is $52.90 (Thursday) and low is $49.60 (Tuesday); Friday closes at $52.10. How tall is the weekly candle's real body?",
+          "answer": 1.9,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explain": "Weekly open = Monday's open $50.20; weekly close = Friday's close $52.10. Body = 52.10 − 50.20 = $1.90, a white weekly candle with shadows to $52.90 and $49.60."
+        }
+      ]
+    },
+    {
+      "id": "candle-single",
+      "title": "Single-candle patterns: doji, hammer, shooting star, marubozu, spinning top",
+      "minutes": 11,
+      "source": "Kirkpatrick & Dahlquist, ch. 17; Lim, ch. 14.1-14.2; Market Traders Institute guide",
+      "body": [
+        {
+          "type": "p",
+          "text": "Single-candle patterns are the building blocks of everything else. Their meaning depends heavily on where they appear, so each description below assumes a clear prior trend."
+        },
+        {
+          "type": "h",
+          "text": "Doji"
+        },
+        {
+          "type": "p",
+          "text": "A doji forms when the open and close are equal or nearly so, leaving a body that is just a horizontal line. Kirkpatrick and Dahlquist describe it as equilibrium and indecision: in a trend it shows the moment enthusiasm stalls, so it warns of a possible reversal but is not a reversal signal on its own. Lim adds that a doji works well when it interrupts a trend and is of little use inside a narrow consolidation. In Kirkpatrick and Dahlquist's ranking of Jack Schwager's tests (six patterns on ten commodities, 1990-1994), the doji came last on net profit, average trade, drawdown and percent winners."
+        },
+        {
+          "type": "chart",
+          "demo": "candle-doji",
+          "caption": "Find the doji after the advance. Notice it means little by itself; watch what the next candles do."
+        },
+        {
+          "type": "h",
+          "text": "Hammer and hanging man"
+        },
+        {
+          "type": "p",
+          "text": "Both have a small body at the top of the range, a long lower shadow and little or no upper shadow. Kirkpatrick and Dahlquist require the lower shadow to be at least two to three times the body, with the open and close in roughly the top third of the range; Lim says the body should be no more than a quarter to a third of the whole range. Color does not matter. At a trough it is a **hammer** (sellers pushed price down, buyers drove it back up); at a peak the same shape is a **hanging man**. In the Schwager-based ranking these were the best performers, roughly tied with the morning and evening stars."
+        },
+        {
+          "type": "chart",
+          "demo": "candle-hammer",
+          "caption": "Spot the hammer at the end of the decline. Compare the length of its lower shadow with its body."
+        },
+        {
+          "type": "h",
+          "text": "Shooting star and inverted hammer"
+        },
+        {
+          "type": "p",
+          "text": "These are the hammer turned upside down: a small body near the low of the range with a long upper shadow. At a peak it is a **shooting star**: buyers tried to push higher and sellers slammed price back down. At a bottom it is an **inverted hammer**. Lim says a longer upper shadow means more bearishness and the body's color is insignificant. In the Schwager-based ranking these fell in the middle. Watch the naming: the Market Traders Institute guide calls the bottom version a 'bullish shooting star', which other authors call an inverted hammer."
+        },
+        {
+          "type": "h",
+          "text": "Marubozu and spinning top"
+        },
+        {
+          "type": "p",
+          "text": "A **marubozu** is a long body with no (or almost no) shadows: one side controlled the entire session. Lim notes that large candles tend to dominate later price action, but a marubozu that is already overextended compared with earlier ones often fails to follow through. A **spinning top** has a small body with shadows on both sides; like the doji it signals indecision, and Lim notes its color is of little significance."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pattern",
+            "Shape",
+            "Where it matters",
+            "Message"
+          ],
+          "rows": [
+            [
+              "Doji",
+              "Open ≈ close",
+              "Interrupting a trend",
+              "Indecision; warning only"
+            ],
+            [
+              "Hammer",
+              "Small top body, long lower shadow",
+              "After a decline",
+              "Rejection of lower prices"
+            ],
+            [
+              "Hanging man",
+              "Same as hammer",
+              "After an advance",
+              "Selling appeared intraday"
+            ],
+            [
+              "Shooting star",
+              "Small low body, long upper shadow",
+              "After an advance",
+              "Rejection of higher prices"
+            ],
+            [
+              "Marubozu",
+              "Long body, no shadows",
+              "Breakouts, trend starts",
+              "Strong control by one side"
+            ],
+            [
+              "Spinning top",
+              "Small body, two shadows",
+              "After a trend",
+              "Indecision"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Lim's confirmation rules: for a hammer, the trigger is the hammer's high, a close above it confirms, and the stop goes at the low. For a shooting star, the standard trigger is the midpoint of the preceding candle (or its low), a close below confirms, and the stop goes at the shooting star's high."
+        }
+      ],
+      "takeaways": [
+        "A doji shows indecision; it warns of a turn but needs confirmation.",
+        "Hammer and hanging man share one shape; the prior trend decides the name and meaning.",
+        "Long shadows show rejection: lower shadows reject lower prices, upper shadows reject higher prices.",
+        "In the cited tests, hammers/hanging men ranked best and the doji ranked worst.",
+        "Body color matters little for small-bodied candles; size and location matter more."
+      ],
+      "quiz": [
+        {
+          "q": "A candle with a small body near the top of its range and a lower shadow three times the body appears after a long rally. What is it called?",
+          "options": [
+            "Hanging man",
+            "Hammer",
+            "Shooting star",
+            "Marubozu"
+          ],
+          "answer": 0,
+          "explain": "The shape is a hammer's, but at a peak it is called a hanging man. Location in the trend determines the name."
+        },
+        {
+          "q": "Why do Kirkpatrick and Dahlquist call the doji a warning rather than a reversal pattern?",
+          "options": [
+            "It only appears in bear markets",
+            "It always continues the trend",
+            "It shows a stall in enthusiasm, and it can appear almost anywhere in a trend or range",
+            "It requires a gap"
+          ],
+          "answer": 2,
+          "explain": "A doji reflects equilibrium. Because it appears so often, in trends and ranges, it is hard to assess alone, and it tested poorly."
+        },
+        {
+          "q": "Which single-candle shape ranked best in Kirkpatrick and Dahlquist's interpretation of Schwager's tests?",
+          "options": [
+            "Doji",
+            "Hammer / hanging man",
+            "Shooting star",
+            "Spinning top"
+          ],
+          "answer": 1,
+          "explain": "Hammers and hanging men ranked best, nearly tied with morning and evening stars. The doji ranked last and the shooting star was in the middle."
+        },
+        {
+          "q": "Under Lim's rules, where does the stop go when trading a confirmed hammer?",
+          "options": [
+            "At the hammer's high",
+            "No stop is needed",
+            "At the prior day's high",
+            "At the hammer's low"
+          ],
+          "answer": 3,
+          "explain": "The trigger is the hammer's high (confirmed by a close above it) and the protective stop sits at the hammer's low, the price the pattern says buyers defended."
+        },
+        {
+          "q": "A long white candle with no shadows appears at the start of a breakout. What is it?",
+          "options": [
+            "Spinning top",
+            "Doji",
+            "White marubozu",
+            "Inverted hammer"
+          ],
+          "answer": 2,
+          "explain": "A marubozu has a long body and no shadows, showing buyers controlled the session from open to close."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "doji",
+          "q": "After a steady advance, which candle pattern appears at the highlighted bar?",
+          "options": [
+            "Marubozu",
+            "Doji",
+            "Hammer",
+            "Three white soldiers"
+          ],
+          "answer": 1,
+          "explain": "The open and close are virtually identical, leaving a cross-shaped candle: a doji. After an advance it signals that buying enthusiasm has stalled, but you need the next candles to confirm any reversal."
+        },
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "hammer",
+          "q": "At the end of the decline, which pattern formed?",
+          "options": [
+            "Hammer",
+            "Hanging man",
+            "Shooting star",
+            "Spinning top"
+          ],
+          "answer": 0,
+          "explain": "A small body at the top of the range with a long lower shadow, appearing at a trough, is a hammer. The same shape after a rally would be a hanging man."
+        }
+      ]
+    },
+    {
+      "id": "candle-two",
+      "title": "Two-candle patterns: engulfing, harami, piercing line, dark cloud cover",
+      "minutes": 11,
+      "source": "Kirkpatrick & Dahlquist, ch. 17; Lim, ch. 14.2; Market Traders Institute guide",
+      "body": [
+        {
+          "type": "p",
+          "text": "Two-candle patterns compare a candle with the one before it. They all describe a shift in control from one side to the other, and like single candles they need a clear trend to reverse."
+        },
+        {
+          "type": "h",
+          "text": "Engulfing patterns"
+        },
+        {
+          "type": "p",
+          "text": "In a **bullish engulfing** pattern, a small black body is followed by a larger white body that completely covers it; a **bearish engulfing** pattern is the mirror image after an uptrend. Kirkpatrick and Dahlquist compare it to the Western outside-day reversal and say the signal is strongest when the first body is very small and the second very large. Lim's definition is stricter: the second candle opens beyond the first candle's close and closes beyond the first candle's entire range. For a bearish engulfing he sets the trigger at the low of the second candle and the stop at its high."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Despite their popularity, engulfing patterns did poorly in the tests Kirkpatrick and Dahlquist summarize: near the bottom of Schwager's six pattern types, with the worst net profits and the largest maximum drawdowns. A famous name is not the same as a reliable edge."
+        },
+        {
+          "type": "chart",
+          "demo": "candle-engulfing",
+          "caption": "Find the bar whose body completely covers the previous body. Then check whether the following candle confirmed it."
+        },
+        {
+          "type": "h",
+          "text": "Harami"
+        },
+        {
+          "type": "p",
+          "text": "A harami (Japanese for 'pregnant') is the reverse idea: a large body followed by a small body that sits entirely within the first body. The small candle can be a spinning top, a doji (a **harami cross**) or another small shape. Only the bodies matter, so a harami is not the same as a Western inside day, which compares full ranges. Lim says the second body should be at most a quarter to a third of the first candle's range. Kirkpatrick and Dahlquist see it as volatility contraction, which often precedes either a reversal or an acceleration, depending on which way price breaks. Lim's trigger for a bearish harami is the low of the first candle, with the stop at its high."
+        },
+        {
+          "type": "h",
+          "text": "Piercing line and dark cloud cover"
+        },
+        {
+          "type": "p",
+          "text": "**Dark cloud cover** appears at a top: a long white candle, then a candle that opens above the prior high (a gap up) but closes well down into the white body, preferably below its midpoint. Kirkpatrick and Dahlquist liken it to the Western 'Oops!' pattern and say a deeper penetration is better. The **piercing line** is the bullish mirror at a bottom: a long black candle, a gap down, then a close above the midpoint of the black body. The Market Traders Institute guide sets a stricter threshold, wanting a '60% u-turn' into the prior candle. These patterns ranked in the lower half of the six types tested, with the lowest average profit and win rate, though with small drawdowns."
+        },
+        {
+          "type": "formula",
+          "text": "Midpoint of prior body = (Open₁ + Close₁) ÷ 2",
+          "note": "Dark cloud: second close below this level. Piercing line: second close above it. For a 60% rule, use Close₁ − 0.6 × body (dark cloud) or Close₁ + 0.6 × body (piercing)."
+        },
+        {
+          "type": "h",
+          "text": "Tweezers"
+        },
+        {
+          "type": "p",
+          "text": "A **tweezers top** is two candles sharing the same high; a **tweezers bottom** shares the same low. Lim says the double test of the same price is what matters, not the colors: it marks a clear level of supply (or demand). The guide wants long wicks and small bodies."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pattern",
+            "Location",
+            "Key rule",
+            "Lim's trigger / stop (bearish version)"
+          ],
+          "rows": [
+            [
+              "Engulfing",
+              "After a trend",
+              "Second body covers first body",
+              "Low of 2nd candle / high of 2nd"
+            ],
+            [
+              "Harami",
+              "After a trend",
+              "Second body inside first body",
+              "Low of 1st candle / high of 1st"
+            ],
+            [
+              "Dark cloud cover",
+              "Top",
+              "Gap up, close below middle of white body",
+              "Low of 1st candle / high of 2nd"
+            ],
+            [
+              "Tweezers top",
+              "Top",
+              "Two equal highs",
+              "Low of the pattern / high of the pattern"
+            ]
+          ]
+        }
+      ],
+      "takeaways": [
+        "Engulfing: the second body covers the first; strongest when a tiny body is followed by a huge one.",
+        "Harami: a small body inside a large one; a contraction that often precedes a move.",
+        "Dark cloud and piercing line need a gap and a close beyond the prior body's midpoint.",
+        "Tweezers mark a price that was rejected twice.",
+        "Popular patterns like engulfing tested poorly on their own, so confirmation is essential."
+      ],
+      "quiz": [
+        {
+          "q": "What distinguishes a harami from a Western inside day?",
+          "options": [
+            "Nothing; they are identical",
+            "An inside day requires a gap",
+            "A harami needs three candles",
+            "The harami compares real bodies, while an inside day compares full high-low ranges"
+          ],
+          "answer": 3,
+          "explain": "For a harami only the second body must sit within the first body; its shadows may extend outside. An inside day requires the whole range to be inside."
+        },
+        {
+          "q": "After an uptrend, a long white candle is followed by a candle that opens above its high and closes just below the midpoint of the white body. What is this?",
+          "options": [
+            "Piercing line",
+            "Dark cloud cover",
+            "Bullish engulfing",
+            "Morning star"
+          ],
+          "answer": 1,
+          "explain": "A gap-up open followed by a close deep into the prior white body at a top is dark cloud cover. Its bullish mirror at a bottom is the piercing line."
+        },
+        {
+          "q": "According to Kirkpatrick and Dahlquist, when is an engulfing signal strongest?",
+          "options": [
+            "When both bodies are the same size",
+            "When it appears in a sideways range",
+            "When the first body is very small and the second very large",
+            "When volume is unchanged"
+          ],
+          "answer": 2,
+          "explain": "A tiny first body overwhelmed by a large second body shows the most decisive shift in control."
+        },
+        {
+          "q": "What did the tests summarized by Kirkpatrick and Dahlquist find about engulfing patterns?",
+          "options": [
+            "They were the best performers",
+            "They worked only on weekly charts",
+            "They never occurred",
+            "They had the worst net profits and the largest drawdowns of the six types"
+          ],
+          "answer": 3,
+          "explain": "Engulfing patterns ranked near the bottom of Schwager's six types, a reminder that pattern names alone do not create an edge."
+        },
+        {
+          "q": "In a tweezers top, which feature matters most according to Lim?",
+          "options": [
+            "Both candles share the same high",
+            "Both candles are white",
+            "The second candle gaps down",
+            "Volume doubles"
+          ],
+          "answer": 0,
+          "explain": "The double rejection at one price shows a clear supply level. The colors of the bodies are not significant."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "engulfing",
+          "q": "At the end of the decline, a small black candle is followed by the highlighted candle. Which pattern is this?",
+          "options": [
+            "Bearish harami",
+            "Dark cloud cover",
+            "Bullish engulfing",
+            "Tweezers top"
+          ],
+          "answer": 2,
+          "explain": "The large white body completely covers the prior small black body after a downtrend: a bullish engulfing pattern. Wait for a close above its high (Lim's trigger) before treating it as confirmed."
+        },
+        {
+          "type": "calc",
+          "q": "A long white candle opens at $50.00 and closes at $54.00. The next day opens above $54 at $55.00. Using the Market Traders Institute's 60% rule, at or below what price must the second candle close to qualify as dark cloud cover?",
+          "answer": 51.6,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "The white body is 54.00 − 50.00 = $4.00. A 60% retracement is $2.40, so the close must be at or below 54.00 − 2.40 = $51.60. The more lenient 50% midpoint rule would be $52.00."
+        }
+      ]
+    },
+    {
+      "id": "candle-three",
+      "title": "Three-candle patterns: stars, soldiers and crows",
+      "minutes": 10,
+      "source": "Kirkpatrick & Dahlquist, ch. 17 (incl. Bulkowski's ranking, Table 17.1); Lim, ch. 14.2; Market Traders Institute guide",
+      "body": [
+        {
+          "type": "p",
+          "text": "Three-candle patterns add a confirmation step built into the pattern itself, which is one reason some of them tested better than their simpler cousins."
+        },
+        {
+          "type": "h",
+          "text": "Morning star and evening star"
+        },
+        {
+          "type": "p",
+          "text": "The middle candle is the **star**: a small body that lies completely outside the body before it, implying a gap, though its shadows may overlap. Like a doji, it represents a sudden halt and indecision; if the star is a doji, the pattern is a doji star. An **evening star** (at a top) starts with a long white body, then the star, then a large black candle that closes well into the first white body. A **morning star** (at a bottom) is the mirror: long black candle, a star below it, then a white candle closing well into the black body. Kirkpatrick and Dahlquist say the depth of penetration into the first body matters more than whether the third body gaps from the star."
+        },
+        {
+          "type": "p",
+          "text": "These were the standouts in the tests: in Kirkpatrick and Dahlquist's ranking of Schwager's results, morning and evening stars were first in net profits, had the smallest drawdowns and were second in winning percentage. In Caginalp and Laurent's study of S&P 500 stocks (1992-1996) they ranked third of four three-day types. Bulkowski's data, quoted by Kirkpatrick and Dahlquist, show the evening star working as a bearish reversal about 72% of the time."
+        },
+        {
+          "type": "chart",
+          "demo": "candle-star",
+          "caption": "Locate the star between a long candle and a strong opposite candle. Check how deep the third candle closes into the first one."
+        },
+        {
+          "type": "h",
+          "text": "Three white soldiers and three black crows"
+        },
+        {
+          "type": "p",
+          "text": "**Three black crows** are three consecutive long black candles after an advance, each opening inside the previous body and closing near its low. **Three white soldiers** are the bullish mirror after a decline. Lim specifies that the bodies should overlap and close successively lower (or higher), and here the color is highly significant. Bulkowski's figures rank three black crows at about 78% accuracy as a bearish reversal. The practical problem, Kirkpatrick and Dahlquist note, is that by the time the third candle closes, much of the new move has already happened; they suggest waiting for a pullback, and cite Nison's view that the first or second bar of the pattern is the best place to enter on a retracement."
+        },
+        {
+          "type": "h",
+          "text": "Three inside and three outside"
+        },
+        {
+          "type": "p",
+          "text": "**Three inside up** is a harami at the bottom of a decline followed by a large white candle closing above the first black body; **three inside down** is the reverse. **Three outside up/down** starts with an engulfing pattern and adds a third candle extending the move. In Caginalp and Laurent's study, the inside patterns ranked best (highest percentage of winners), while the outside patterns ranked fourth, consistent with Kirkpatrick and Dahlquist's broader finding that volatility contractions (inside bars) are more predictive than expansions (outside bars)."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Pattern (Bulkowski data via Kirkpatrick & Dahlquist)",
+            "Behavior",
+            "Reported accuracy"
+          ],
+          "rows": [
+            [
+              "Three line strike",
+              "Bullish reversal",
+              "84%"
+            ],
+            [
+              "Three black crows",
+              "Bearish reversal",
+              "78%"
+            ],
+            [
+              "Evening star",
+              "Bearish reversal",
+              "72%"
+            ],
+            [
+              "Abandoned baby",
+              "Bullish reversal",
+              "70%"
+            ],
+            [
+              "Inverted hammer",
+              "Bearish continuation",
+              "65%"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "book",
+          "text": "Notice the last row: Bulkowski's numbers show the inverted hammer acting more often as a bearish *continuation* than as the bullish reversal its textbook description suggests. Statistics from 2008-2009 data on thepatternsite.com can change, but the lesson stands: test, don't assume."
+        },
+        {
+          "type": "callout",
+          "tone": "rule",
+          "text": "Lim's mechanics for an evening star: trigger at the low of the first candle, a close below it confirms, stop at the high of the star or pattern. For three black crows: trigger at the low of the second candle, the third must close below it, stop at the high of the first crow."
+        }
+      ],
+      "takeaways": [
+        "A star is a small body that does not overlap the previous body.",
+        "Morning and evening stars were among the best performers in the tests cited.",
+        "Three soldiers or crows are strong signals but often late; enter on a retracement.",
+        "Inside (harami-based) patterns tested better than outside (engulfing-based) ones.",
+        "Published accuracy rates come from specific data and periods; verify before relying on them."
+      ],
+      "quiz": [
+        {
+          "q": "What defines the 'star' in a morning or evening star?",
+          "options": [
+            "A small body that does not overlap the previous candle's body",
+            "A long body larger than the first candle",
+            "A candle with no shadows",
+            "Any doji anywhere on the chart"
+          ],
+          "answer": 0,
+          "explain": "The star's body lies entirely outside the prior body, implying a gap and a sudden halt in the trend. Its shadows may overlap."
+        },
+        {
+          "q": "For an evening star, which detail do Kirkpatrick and Dahlquist consider more important than a gap between the star and the third candle?",
+          "options": [
+            "The color of the star",
+            "The day of the week",
+            "The volume on the first candle",
+            "How deep the third candle closes into the first white body"
+          ],
+          "answer": 3,
+          "explain": "The amount of penetration into the first body is what confirms the reversal; a gap before the third body is ideal but rare and not required."
+        },
+        {
+          "q": "Why are three white soldiers hard to profit from, according to Kirkpatrick and Dahlquist?",
+          "options": [
+            "They never appear",
+            "By the time the pattern completes, much of the move has already happened",
+            "They require options",
+            "They only form intraday"
+          ],
+          "answer": 1,
+          "explain": "The pattern needs three strong candles to complete, so entry comes late. They suggest buying a pullback instead, around the first or second bar."
+        },
+        {
+          "q": "In Caginalp and Laurent's study, which three-day pattern type ranked best by winning percentage?",
+          "options": [
+            "Three inside up/down",
+            "Morning/evening star",
+            "Three outside up/down",
+            "Three black crows"
+          ],
+          "answer": 0,
+          "explain": "Three inside up/down ranked first; stars ranked third and the outside patterns fourth."
+        },
+        {
+          "q": "Under Lim's rules, where is the trigger for three black crows?",
+          "options": [
+            "The high of the first crow",
+            "The midpoint of the third crow",
+            "The low of the second crow, with the third closing below it",
+            "The prior swing high"
+          ],
+          "answer": 2,
+          "explain": "The third candle must close below the low of the second; the stop goes at the high of the first crow or the pattern."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "spot-pattern",
+          "pattern": "star",
+          "q": "After the decline, a long black candle is followed by a small-bodied candle that gapped lower and then a strong white candle. What is the pattern?",
+          "options": [
+            "Evening star",
+            "Morning star",
+            "Three black crows",
+            "Bearish harami"
+          ],
+          "answer": 1,
+          "explain": "Long black candle, a small star below it, then a white candle closing well into the first body at a trough: a morning star. The evening star is the same structure at a top."
+        },
+        {
+          "type": "calc",
+          "q": "A morning star's first candle opens at $40.00 and closes at $36.00. Using the Market Traders Institute's 60% rule, at or above what price must the third (white) candle close?",
+          "answer": 38.4,
+          "tolerance": 0.02,
+          "unit": "$",
+          "explain": "First body = 40.00 − 36.00 = $4.00. 60% of that is $2.40, so the third candle must close at or above 36.00 + 2.40 = $38.40. Kirkpatrick and Dahlquist simply ask for a close 'well within' the first body."
+        }
+      ]
+    },
+    {
+      "id": "candle-context",
+      "title": "Context and confirmation: making candles useful",
+      "minutes": 10,
+      "source": "Kirkpatrick & Dahlquist, ch. 17; Lim, ch. 14.1-14.3 and 14.5; Market Traders Institute guide",
+      "body": [
+        {
+          "type": "p",
+          "text": "The most important candlestick lesson is an unglamorous one. Kirkpatrick and Dahlquist report that candlestick patterns, though easy to computerize, have been tested surprisingly little, and the tests that exist are discouraging: profit factors are low, and drawdowns are high, in every case greater than net profits. Patterns 'are tools, not a system'. They cannot tell you how far the next move will go, or whether a turn is major or minor."
+        },
+        {
+          "type": "p",
+          "text": "They also criticize the existing studies (Schwager's commodities tests and Caginalp and Laurent's S&P 500 study) for using arbitrary holding periods rather than exits based on price behavior, and suggest results could improve by combining patterns with other evidence and protective stops. Their conclusion: watch for a **cluster of evidence**, not a single pattern."
+        },
+        {
+          "type": "h",
+          "text": "Lim's checklist before acting on a reversal candle"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "**Quality of trend.** A reversal pattern needs a trend to reverse. Patterns inside narrow consolidations are ignored.",
+            "**Proximity to a barrier.** Bearish patterns work best near resistance, bullish patterns near support. Barriers include horizontal support/resistance, Fibonacci levels, chart pattern boundaries, moving averages, bands, Ichimoku clouds and pivot points.",
+            "**Divergence.** Better still if price diverges from an oscillator, volume or open interest.",
+            "**Overextension.** Better if the market is overbought (for bearish patterns) or oversold (for bullish ones).",
+            "**Confirmation.** Enter only once price closes beyond the trigger level, then place the stop at the pattern's extreme."
+          ]
+        },
+        {
+          "type": "chart",
+          "demo": "support-resistance",
+          "caption": "Look for reversal candles that form right at a marked support or resistance zone, and compare them with ones that appear in the middle of nowhere."
+        },
+        {
+          "type": "h",
+          "text": "Context changes the strength of the same pattern"
+        },
+        {
+          "type": "p",
+          "text": "Lim separates a pattern's built-in (intrinsic) bias from the surrounding (extrinsic) context. When the two agree, the signal strengthens; when they disagree, it weakens. Context that undermines a bullish pattern includes: location near prior resistance, a slowing trend, candle ranges and ATR shrinking as the trend extends, prices converging into a wedge, and divergences in volume. He also notes that reversal patterns gain power the further a trend has run (because of overextension), while continuation patterns are most reliable early in a trend and weaken later."
+        },
+        {
+          "type": "callout",
+          "tone": "example",
+          "text": "Multi-time-frame check: Lim shows a dark cloud cover on the hourly chart of Icahn Enterprises (February 15, 2013) that was matched by a dark cloud cover on the daily chart the same day. The higher time frame agreeing with the lower one raises the odds of follow-through."
+        },
+        {
+          "type": "h",
+          "text": "From pattern to trade"
+        },
+        {
+          "type": "p",
+          "text": "The Market Traders Institute guide gives a simple template: trade only in the direction of the trend, enter at the open of the next candle once the pattern meets its criteria, and place a protective stop just beyond the pattern (in their forex examples, about 10 pips below the low for bullish setups and 15 pips above the high for bearish ones). Lim offers several possible triggers (midpoint or extreme of the preceding candle, extreme of the reversal candle, or extreme of the whole formation) and suggests choosing a later trigger when the preceding candle is overextended, so you don't enter at a poor price."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Because the pattern defines a natural stop (its high or low), candles pair neatly with the position-sizing method in the Risk & Psychology module: risk per share = trigger − stop, and shares = dollars you're willing to risk ÷ risk per share."
+        }
+      ],
+      "takeaways": [
+        "On their own, candlestick patterns have tested poorly; use them as one piece of evidence.",
+        "Require a prior trend and a nearby barrier such as support, resistance or a moving average.",
+        "Divergence, overextension and higher time-frame agreement improve the odds.",
+        "Wait for a close beyond the trigger, and put the stop at the pattern's extreme.",
+        "The pattern's natural stop makes position sizing straightforward."
+      ],
+      "quiz": [
+        {
+          "q": "What did Kirkpatrick and Dahlquist conclude about candlestick patterns tested on their own?",
+          "options": [
+            "They are highly profitable with small drawdowns",
+            "They have never been tested",
+            "They work only on weekly charts",
+            "Profit factors were low and drawdowns exceeded net profits"
+          ],
+          "answer": 3,
+          "explain": "The tests showed low profit factors and drawdowns larger than net profits. The authors call candles tools, not a system."
+        },
+        {
+          "q": "A bullish engulfing pattern forms in the middle of a tight sideways range, far from any support. How should Lim's framework treat it?",
+          "options": [
+            "As a strong buy signal",
+            "As a bearish signal",
+            "Ignore it: reversal patterns need a trend and work best at barriers",
+            "Double the position size"
+          ],
+          "answer": 2,
+          "explain": "Inside narrow consolidations there is little trend to reverse, and the pattern is away from any barrier, so it carries little weight."
+        },
+        {
+          "q": "Which surrounding condition WEAKENS a bullish continuation pattern according to Lim?",
+          "options": [
+            "Candle ranges expanding early in a new trend",
+            "Prices converging into a rising wedge near prior resistance with falling ATR",
+            "A higher time frame showing the same bullish pattern",
+            "Location just above strong support"
+          ],
+          "answer": 1,
+          "explain": "Shrinking ranges, a wedge and nearby resistance are extrinsic signs that bullishness is fading, even though the pattern itself is bullish."
+        },
+        {
+          "q": "What does the Market Traders Institute guide recommend about trade direction?",
+          "options": [
+            "Trade candlestick signals in the direction of the trend",
+            "Fade every trend",
+            "Only trade dojis",
+            "Ignore stops"
+          ],
+          "answer": 0,
+          "explain": "The guide repeatedly instructs trading the formation 'in the direction of the trend', with a protective stop beyond the pattern."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "chart",
+          "task": "predict",
+          "scenario": "candle-hammer-at-support",
+          "q": "A hammer forms after a three-week decline, right on a support zone that held twice before, and RSI shows a bullish divergence. What is the sensible next step according to the books?",
+          "options": [
+            "Buy immediately at the hammer's low",
+            "Ignore it, because candles never work",
+            "Short, because hammers are bearish",
+            "Wait for a close above the hammer's high, then enter with a stop at the hammer's low"
+          ],
+          "answer": 3,
+          "explain": "This is a well-placed hammer: prior trend, support, divergence. Lim still requires price confirmation (a close above the trigger, the hammer's high) and a stop at the low. Kirkpatrick and Dahlquist would call it a cluster of evidence."
+        },
+        {
+          "type": "calc",
+          "q": "You will risk 1% of a $26,000 account on the hammer trade above. The entry trigger is the hammer's high at $25.40 and the stop is its low at $24.10. How many shares can you buy?",
+          "answer": 200,
+          "tolerance": 0.5,
+          "unit": "shares",
+          "explain": "Risk budget = 1% × $26,000 = $260. Risk per share = 25.40 − 24.10 = $1.30. Shares = 260 ÷ 1.30 = 200."
+        }
+      ]
+    }
+  ]
+}
